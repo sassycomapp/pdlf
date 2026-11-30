@@ -46,7 +46,7 @@ What the agent does at Step 12, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 ## 6. The draft
 
-23. Write the draft design doc in the fixed structure of the configuration. State every platform fact of the configuration in its Constraints section; for a feature, add its fit with the application. List each of the 14 common aspects as shared or deviating, with the reason for each deviation. Mark every feature and decision `common` or `trade`, as [[default:adr-global/adr-common-and-trade-modules]] sets out. For a reference platform, take its domain and workflows only. Give every success criterion a metric, a threshold and a method. Give every open question the step that settles it. Write the Specification section (item 13 for route B) and the Canonical Sources section, listing every canonical file read with what the design doc takes from it.
+23. Write the draft design doc in the fixed structure of the configuration. State every platform fact of the configuration in its Constraints section; for a feature, add its fit with the application. List each of the 14 common aspects as shared or deviating, with the reason for each deviation. Mark every feature and decision `common` or `trade`, as adr-common-and-trade-modules sets out. For a reference platform, take its domain and workflows only. Give every success criterion a metric, a threshold and a method. Give every open question the step that settles it. Write the Specification section (item 13 for route B) and the Canonical Sources section, listing every canonical file read with what the design doc takes from it.
 24. Save the draft as `design-doc-first-concept.md` (unless it exists, item 3) and as `design-doc.md` in the run's design folder.
 
 ## 7. `/office-hours`
