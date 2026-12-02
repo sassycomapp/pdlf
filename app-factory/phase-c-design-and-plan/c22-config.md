@@ -1,7 +1,7 @@
 ---
 title: "c22-config"
 doc-id: "mb-6f917d23"
-updated: "2026-11-12"
+updated: "2026-12-02"
 ---
 # Step 22 — Screen Requirements: Configuration
 
@@ -35,7 +35,7 @@ The fixed values of Step 22. Agent-facing. What the agent does, in order: [[[pdl
 | Model screen requirement | `{slug}-project-library\ui\(PACKAGE-NAME)\(FORM-NAME)\(FORM-NAME)-requirement.md` |
 | Theme documentation | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\`: `base-inventory.md`, `components\`, `usage-guide.md` |
 | Allowed standard components | `approved_components` in `C:\dev\dev-{slug}\{slug}-app{n}\tests\ts-config.yaml` |
-| UI rules | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:specifications-global/mo-ui-production\|UI Production Method]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md) |
+| UI rules | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:docs-platform/mo-ui-production\|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) |
 
 ## Component choice
 

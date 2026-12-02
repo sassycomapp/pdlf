@@ -1,7 +1,7 @@
 ---
 title: "pdlf-phase-c-ui-workflow"
 doc-id: "mb-a9bcf67f"
-updated: "2026-11-06"
+updated: "2026-12-02"
 ---
 # PDLF Phase C — UI Workflow
 
@@ -10,7 +10,7 @@ updated: "2026-11-06"
 - This document is the plan that brings the UI production system into PDLF, `project-library-global`, the project template and the mb-3-cs run.
 - The system itself is defined by two global documents:
   - [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md): the rules every form meets;
-  - [[[default:specifications-global/mo-ui-production]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md): the method that produces the forms, feature by feature.
+  - [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md): the method that produces the forms, feature by feature.
 - Every user interface is built on `m3-custom-theme`, package name `m3`, which entirely replaces Anvil's M3 Theme (app `4UK6WHQ6UX7AKELK`).
 - `m3-custom-theme` is partly built. Every task that needs the finished theme waits for it (section 4, batch 5).
 
@@ -66,7 +66,7 @@ updated: "2026-11-06"
 | 7 | Swap App 1's dependency to `m3-custom-theme`; check that `4UK6WHQ6UX7AKELK` is gone from `anvil.yaml` | 5 |
 | 8 | Prove `anvil validate` on David's computer with one form | 7 |
 | 9 | Test `mb-form-builder` on one form; David approves the form in Anvil | 6, 8 |
-| 10 | Run [[[default:specifications-global/mo-ui-production]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md) feature by feature: `layouts` and `shared`, then `auth`, then the rest | 9 |
+| 10 | Run [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) feature by feature: `layouts` and `shared`, then `auth`, then the rest | 9 |
 
 ## 4. Batches
 
@@ -94,7 +94,7 @@ updated: "2026-11-06"
 | `adr-dark-mode.md` | Dark mode comes from the theme's palettes; forms hold no colour scheme |
 | `adr-ui-customization-approach.md` | Customisation lives in `m3-custom-theme` |
 | `adr-responsive-behaviour-mechanism.md` | "Wireframe" becomes "screen requirement" |
-| `spec-anvil-platform-standards.md` | Section 1: HTML form templates. Section 4: writeback is set in the form template. Section 9: replaced by a link to [[[default:specifications-global/mo-ui-production]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md) |
+| `spec-anvil-platform-standards.md` | Section 1: HTML form templates. Section 4: writeback is set in the form template. Section 9: replaced by a link to [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) |
 | `pol-common-aspects-for-mybizz-anvil-applications.md`, `spec-nomenclature.md`, `ts-catalogue.md`, `ts-conformance-checks.md` | Links to the seven removed files point to [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) |
 | `c20-build-plan.md`, `c22-build-plan.md`, `c27-build-plan.md`, `d29-build-plan.md`, `spec-skill-context-pack.md`, `pdlf-pass2-demand-map.md` (PDLF) | Links to the seven removed files point to [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) |
 | `design-doc.md`, `design-doc-first-concept.md`, `mb-3-cs-b12-app1-design-doc.md`, `mb-3-cs-b12-app1-design-doc-first-concept.md`, `mb-3-cs-b14-app1-receipt.md`, `mb-3-cs-b14-app1-reviewed-plan.md` (mb-3-cs project library) | Links to the seven removed files point to [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) |
@@ -118,9 +118,9 @@ updated: "2026-11-06"
 | `test-suite\templates\ts-config.yaml` | `approved_components` holds only the Anvil standard components the theme has no counterpart for |
 | `spec-component-properties.md` | Rebuilt from the theme's documentation |
 | `spec-nomenclature.md` | Prefixes for every theme component; the event handler rule |
-| `mb-form-builder` skill | Written to [[[default:specifications-global/mo-ui-production]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md) section 5, installed, then documented with `mb-sysdoc-creator` and `mb-config-manager` |
+| `mb-form-builder` skill | Written to [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) section 5, installed, then documented with `mb-sysdoc-creator` and `mb-config-manager` |
 | `skills-catalog.md` | `mb-form-builder` registered; the Magdoub wireframe skill removed from Phase C |
-| PDLF steps C17 to C28 | Rebuilt to [[[default:specifications-global/mo-ui-production]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md): screen requirements are written and approved in Phase C; forms are built per feature after the server code |
+| PDLF steps C17 to C28 | Rebuilt to [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md): screen requirements are written and approved in Phase C; forms are built per feature after the server code |
 | `wireframe\` folder, with its rows in `README.md` and `AGENTS.md` (project template and mb-3-cs project library) | Removed, together with the Phase C rebuild, because no step writes wireframes |
 
 ## 5. References

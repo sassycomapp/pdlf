@@ -1,7 +1,7 @@
 ---
 title: "e36-build-plan"
 doc-id: "mb-06eb6076"
-updated: "2026-11-13"
+updated: "2026-12-02"
 ---
 # Step 36 — Design Review: Build Plan
 
@@ -36,7 +36,7 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 **Gate:** none.
 
-**References:** [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:specifications-global/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md).
+**References:** [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:docs-platform/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md).
 
 **Skills.** Every skill's output is used by the step named after the arrow.
 - `browse` (GStack): each form running, in every width, mode and role → the comparison, then Step 39.

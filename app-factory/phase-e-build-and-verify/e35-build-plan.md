@@ -1,7 +1,7 @@
 ---
 title: "e35-build-plan"
 doc-id: "mb-7c6d6f2b"
-updated: "2026-11-13"
+updated: "2026-12-02"
 ---
 # Step 35 — Build: Build Plan
 
@@ -19,7 +19,7 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 **Produces:** the feature's server code, client modules and forms in the app; the forms' spec sheets in `theme\assets\docs\app{n}\`; the feature's tests in the app's `tests\`; the feature's entries in `access-matrix.yaml` and its phrase keys in `en.py`; the rework items of the ticket cleared; in `pdlf-outputs\e35\`: the review notes, the test results and the Step Receipt; the ledger row, the BFT record and Sentinel's `triage_findings` row.
 
-**Carried out by:** OpenCode, in the order [[[default:specifications-global/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md) section 4 sets, with the skills below; Anvil's agent wires the forms in the Anvil editor; Claude reviews the server code, the forms and the wiring through David; David commits, checks each form in Anvil and signs the feature off.
+**Carried out by:** OpenCode, in the order [[[default:docs-platform/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) section 4 sets, with the skills below; Anvil's agent wires the forms in the Anvil editor; Claude reviews the server code, the forms and the wiring through David; David commits, checks each form in Anvil and signs the feature off.
 
 **Must be built so that:**
 - the ticket, its approved screen requirements, the authoritative schema and the SRS are checked first and must still agree; a change to an approved screen requirement needs David's approval;
@@ -42,7 +42,7 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 **Gate:** none.
 
-**References:** [[[default:specifications-global/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md); [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack|Spec: Skill Context Pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md); [[[default:test-suite/ts-method|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md).
+**References:** [[[default:docs-platform/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md); [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack|Spec: Skill Context Pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md); [[[default:test-suite/ts-method|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md).
 
 **Skills.** Every skill's output is used by the step named after the arrow.
 - `tdd` (Matt Pocock): every behaviour test-first → Levels 1 and 2, then Step 35A.
@@ -61,7 +61,7 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 **Testing:** [[[pdlf:app-factory/phase-e-build-and-verify/e35-test-spec|Step 35 Test Specification]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-test-spec.md): the feature is built test-first, its forms match their approved screen requirements, it is proven at Levels 0 to 3, and David signs it off.
 
-**Standards:** [[[default:specifications-global/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/specifications-global/mo-ui-production.md); [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:specifications-global/spec-anvil-platform-standards|Anvil Platform Standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) sections 2, 3, 6 and 9; [[[default:specifications-global/spec-testing-methodology-standards|Testing Methodology Standards]]](C:/dev/project-library-global/specifications-global/spec-testing-methodology-standards.md).
+**Standards:** [[[default:docs-platform/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md); [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:specifications-global/spec-anvil-platform-standards|Anvil Platform Standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) sections 2, 3, 6 and 9; [[[default:specifications-global/spec-testing-methodology-standards|Testing Methodology Standards]]](C:/dev/project-library-global/specifications-global/spec-testing-methodology-standards.md).
 
 ## Why it is built this way
 
