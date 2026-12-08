@@ -1,7 +1,7 @@
 ---
 title: "pdlf-todo"
 doc-id: "mb-13a3fbc9"
-updated: "2026-12-04"
+updated: "2026-12-08"
 ---
 # Active PDLF To-Do List
 
@@ -48,6 +48,17 @@ From Step 19 of the `mb-3-cs` run, the agent runs a step's sections without stop
 
 1. **If it does not work** (a problem slips through that a section stop would have caught, or the agent runs on past a stop point): item 5a returns to one section at a time, with a stop after each section.
 2. **If it works:** every step suite already run (Phases A and B, Steps 17 and 18) is checked so that none of its files still calls for a stop after each section, and each one carries the same rule.
+
+### A6. Financial realignment: Settings form and dashboard after Step 22
+
+After Step 22, the Settings form and the Client dashboard change to carry the financial model in the Financial-ADRs. This covers the storefront currency display mode, commercial rounding and margin settings, offline payment and awaiting-conversion settlement forms, and credit note viewers. Scope follows impact analysis §4 (F-05) and §5 (c22 screen requirements). These changes are carried out after Step 22 and before Step 23.
+
+The screen requirement files and tickets in `mb-3-cs-project-library` carry the financial model. Run inside PDLF before Step 23:
+
+1. Apply the pending schema change to App 1: `anvil.yaml` through the `anvil-yaml` skill, then David's Resolve. The change is the entry marked NOT YET APPLIED in `mb-3-cs-project-library\docs-local\schema-migration-log.md`.
+2. Refresh the Step 19 ticket list and the flow diagrams for onboarding, settings, booking payment and cancellation, invoicing and credit notes, Stripe checkout and webhooks, and accounts export.
+3. Re-run `DC-05`, `DC-10`, `DC-16` and `PR-01`, produce a new Step 22 receipt and record the ledger delta note for `docs-local\b16-financial-realignment.md`.
+
 ---
 
 ## B. Rules for building every step
@@ -66,7 +77,6 @@ The `mb-3-cs` design's needs, checked:
 |---|---|---|
 | Amazon SES: sending, tenants, identities, events | `aws-ses` (AWS, `amazon-ses/skills`) | To install |
 | Cloudflare: R2 storage and DNS records | `cloudflare` and `cf-cli` (Cloudflare, `cloudflare/skills`) | To install |
-| PayPal checkout, orders, refunds, webhooks | `paypal-best-practices` and `paypal-routing` (PayPal, `paypal/AI-Toolkit`) | To install |
 | The app in five languages | A MyBizz skill written by Claude from `spec-translation.md` | To write, then install |
 | Amazon SES receiving | SES's receiving documentation | No skill needed |
 | Accounting export formats | Each vendor's import template, read at Step 15 | No skill needed |
