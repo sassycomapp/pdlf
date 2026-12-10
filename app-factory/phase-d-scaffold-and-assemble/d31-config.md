@@ -1,7 +1,7 @@
 ---
 title: "d31-config"
 doc-id: "mb-d8224bb4"
-updated: "2026-11-12"
+updated: "2026-12-10"
 ---
 # Step 31 — Scaffold Plan: Configuration
 
@@ -32,7 +32,8 @@ The fixed values of Step 31. Agent-facing. What the agent does, in order: [[[pdl
 | Access matrix and threat model | `{slug}-project-library\docs-local\design\app{n}\` |
 | Tickets | `{slug}-project-library\pdlf-tickets\{run}\` |
 | Approved screen requirements and index | `{slug}-project-library\ui\`; `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md` |
-| Authoritative schema | `{slug}-project-library\docs-standard-local\authoritative-schema.md` |
+| Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
+| Schema scope of the application | `{slug}-project-library\docs-local\{slug}-schema-scope.md` |
 | Scaffold specification | `{slug}-project-library\docs-standard-local\scaffold-spec.md` |
 | Existing app code | `C:\dev\dev-{slug}\{slug}-app{n}\client_code\`, `server_code\` |
 | Scanner settings template | `C:\dev\project-library-global\test-suite\templates\ts-config.yaml` |

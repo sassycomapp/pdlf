@@ -2,3 +2,6 @@
 *.pyc
 __pycache__/
 .opencode/
+
+# Archive folders stay on the PC only
+archive/

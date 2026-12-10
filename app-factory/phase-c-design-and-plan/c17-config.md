@@ -1,7 +1,7 @@
 ---
 title: "c17-config"
 doc-id: "mb-536f2e3d"
-updated: "2026-11-12"
+updated: "2026-12-10"
 ---
 # Step 17 — Create Anvil Data Tables: Configuration
 
@@ -32,7 +32,8 @@ The fixed values of Step 17. Agent-facing. What the agent does, in order: [[[pdl
 | Access matrix and threat model | `{slug}-project-library\docs-local\design\app{n}\` |
 | Domain map | `{slug}-project-library\pdlf-outputs\b16\{slug}-b16-{run}-domain-map.*` |
 | Step 16 receipt | `{slug}-project-library\pdlf-outputs\b16\{slug}-b16-{run}-receipt.md` |
-| Authoritative schema | `{slug}-project-library\docs-standard-local\authoritative-schema.md` |
+| Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
+| Schema scope of the application | `{slug}-project-library\docs-local\{slug}-schema-scope.md` |
 | Schema migration log | `{slug}-project-library\docs-local\schema-migration-log.md` |
 | The app's schema | `C:\dev\dev-{slug}\{slug}-app{n}\anvil.yaml`, `db_schema` |
 | The app's test copies | `C:\dev\dev-{slug}\{slug}-app{n}\tests\ts-config.yaml` and `tests\component-inventory.yaml` |
@@ -44,7 +45,7 @@ The fixed values of Step 17. Agent-facing. What the agent does, in order: [[[pdl
 
 | Output | Where |
 |---|---|
-| Authoritative schema, when it was empty | `docs-standard-local\authoritative-schema.md`, in the structure the project template gives the file |
+| Authoritative schema and schema scope, when the application has none | `project-library-global\docs-platform\authoritative-schema.md` (the application's tables added in the structure that file gives) and `docs-local\{slug}-schema-scope.md` (the tables and columns the application applies) |
 | Schema difference list | `pdlf-outputs\c17\{slug}-c17-{run}-schema-diff.md`: additions, renames and removals, table by table |
 | David's instructions | `pdlf-outputs\c17\{slug}-c17-{run}-instructions.md`, written with `wizard` |
 | App schema | `{slug}-app{n}\anvil.yaml`, `db_schema` |
@@ -104,7 +105,8 @@ A rename is taken from `schema-migration-log.md`. When a column disappears and a
 | Item | Where |
 |---|---|
 | App schema, as committed | `{slug}-app{n}\anvil.yaml` |
-| Authoritative schema | `docs-standard-local\authoritative-schema.md` |
+| Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
+| Schema scope of the application | `docs-local\{slug}-schema-scope.md` |
 | Schema migration log | `docs-local\schema-migration-log.md` |
 | Step Receipt | `pdlf-outputs\c17\{slug}-c17-{run}-receipt.md` |
 

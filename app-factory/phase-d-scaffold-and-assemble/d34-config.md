@@ -1,7 +1,7 @@
 ---
 title: "d34-config"
 doc-id: "mb-192abeee"
-updated: "2026-11-12"
+updated: "2026-12-10"
 ---
 # Step 34 — Architecture Audit: Configuration
 
@@ -29,7 +29,8 @@ The fixed values of Step 34. Agent-facing. What the agent does, in order: [[[pdl
 | The app, as pulled | `C:\dev\dev-{slug}\{slug}-app{n}` |
 | Scaffold specification | `{slug}-project-library\docs-standard-local\scaffold-spec.md` |
 | Disposition list and stub list | `{slug}-project-library\pdlf-outputs\d31\`; `pdlf-outputs\d32\` |
-| Authoritative schema | `{slug}-project-library\docs-standard-local\authoritative-schema.md` |
+| Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
+| Schema scope of the application | `{slug}-project-library\docs-local\{slug}-schema-scope.md` |
 | Reviewed plan and architecture diagram | `{slug}-project-library\docs-local\design\{run}\design-doc.md`; `pdlf-outputs\b15\{slug}-b15-{run}-architecture.*` |
 | Access matrix and threat model | `{slug}-project-library\docs-local\design\app{n}\` |
 | Approved screen requirements and index | `{slug}-project-library\ui\`; `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md` |

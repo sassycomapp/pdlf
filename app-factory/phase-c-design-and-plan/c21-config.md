@@ -1,7 +1,7 @@
 ---
 title: "c21-config"
 doc-id: "mb-2cd6bb36"
-updated: "2026-11-12"
+updated: "2026-12-10"
 ---
 # Step 21 — Concept Check: Configuration
 
@@ -32,7 +32,8 @@ The fixed values of Step 21. Agent-facing. What the agent does, in order: [[[pdl
 | Threat model | `docs-local\design\app{n}\threat-model.md` |
 | Glossary | `docs-local\GLOSSARY.md` |
 | ADRs | `adr-local\` |
-| Authoritative schema | `docs-standard-local\authoritative-schema.md` |
+| Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
+| Schema scope of the application | `docs-local\{slug}-schema-scope.md` |
 | Tickets and flows | `pdlf-tickets\{run}\`; `pdlf-outputs\c19\` |
 | Design system | `docs-local\DESIGN.md` |
 

@@ -1,7 +1,7 @@
 ---
 title: "c19-config"
 doc-id: "mb-5e1eb893"
-updated: "2026-11-12"
+updated: "2026-12-10"
 ---
 # Step 19 — Tickets: Configuration
 
@@ -30,7 +30,8 @@ The fixed values of Step 19. Agent-facing. What the agent does, in order: [[[pdl
 | Test plan | `{slug}-project-library\docs-local\design\{run}\test-plan.md` |
 | Glossary and ADRs | `{slug}-project-library\docs-local\GLOSSARY.md`; `adr-local\` |
 | Access matrix and threat model | `{slug}-project-library\docs-local\design\app{n}\` |
-| Authoritative schema | `{slug}-project-library\docs-standard-local\authoritative-schema.md` |
+| Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
+| Schema scope of the application | `{slug}-project-library\docs-local\{slug}-schema-scope.md` |
 | User flows, when they exist | `{slug}-project-library\docs-local\user-flows.md` |
 | Packages | `{slug}-project-library\ui\README.md` |
 | Ticket format and labels | `{slug}-project-library\docs\agents\issue-tracker.md`; `triage-labels.md` |

@@ -1,7 +1,7 @@
 ---
 title: "c22-config"
 doc-id: "mb-6f917d23"
-updated: "2026-12-02"
+updated: "2026-12-10"
 ---
 # Step 22 — Screen Requirements: Configuration
 
@@ -29,7 +29,8 @@ The fixed values of Step 22. Agent-facing. What the agent does, in order: [[[pdl
 | Tickets and ticket list | `{slug}-project-library\pdlf-tickets\{run}\`; `pdlf-outputs\c19\{slug}-c19-{run}-ticket-list.md` |
 | Flows | `{slug}-project-library\pdlf-outputs\c19\` |
 | Design system | `{slug}-project-library\docs-local\DESIGN.md` |
-| Authoritative schema | `{slug}-project-library\docs-standard-local\authoritative-schema.md` |
+| Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
+| Schema scope of the application | `{slug}-project-library\docs-local\{slug}-schema-scope.md` |
 | Access matrix | `{slug}-project-library\docs-local\design\app{n}\access-matrix.yaml` |
 | Glossary | `{slug}-project-library\docs-local\GLOSSARY.md` |
 | Model screen requirement | `{slug}-project-library\ui\(PACKAGE-NAME)\(FORM-NAME)\(FORM-NAME)-requirement.md` |

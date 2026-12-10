@@ -1,7 +1,7 @@
 ---
 title: "c17-build-plan"
 doc-id: "mb-2b6de0f2"
-updated: "2026-11-12"
+updated: "2026-12-10"
 ---
 # Step 17 — Create Anvil Data Tables: Build Plan
 
@@ -15,7 +15,7 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (Step 26).
 
 **Must achieve:** The data tables of the app being run (App 1 or App 5, from the entry record) in Anvil match the authoritative schema, which agrees with the data design locked at Step 16.
 
-**Starts from:** the items Step 16 handed over (the glossary, the ADRs, the reviewed plan with its data design, the access matrix, the threat model, the domain map and Step 16's receipt); the project library's `docs-standard-local\authoritative-schema.md` and `docs-local\schema-migration-log.md`; the app's `anvil.yaml`.
+**Starts from:** the items Step 16 handed over (the glossary, the ADRs, the reviewed plan with its data design, the access matrix, the threat model, the domain map and Step 16's receipt); the global `project-library-global\docs-platform\authoritative-schema.md`, the application's `docs-local\{slug}-schema-scope.md` and `docs-local\schema-migration-log.md`; the app's `anvil.yaml`.
 
 **Produces:** `authoritative-schema.md`, written from the data design when it is empty and approved by David; the schema difference list; the app's `anvil.yaml` with the whole schema in `db_schema`; the schema applied to the app's live tables by David; the rows of this run in `schema-migration-log.md`; in `pdlf-outputs\c17\`: the copies, the test results and the Step Receipt; the ledger row, the BFT record and Sentinel's `triage_findings` row.
 
