@@ -54,9 +54,9 @@ Each demand: what it is · source · steps it touches · what it means for skill
 ### D5. Payments: Stripe
 
 - Payment processing, webhooks (immediate 200, then a background task), idempotency, failure recovery (15-minute hold), PCI DSS where it applies.
-- Source: `spec-integration`, `spec-api-specification`, `adr-webhook-architecture`, `adr-payment-gateway-*`, `user-flows` section 6.
+- Source: `spec-integration`, `spec-api-specification`, `spec-stripe-payments-and-tax`, `stripe-config`, `adr-stripe-direct-client-account-without-connect`, `adr-stripe-official-python-library-not-anvil-stripe-service`, `user-flows` section 6.
 - Steps: b15, c19, e35, e35a, e37, e38.
-- Skills: `secure-software-engineering` and `/cso` on payment and webhook code; webhook handlers need integration tests against the gateways' test modes, which the testing layer does not yet name (Pass 3).
+- Skills: `secure-software-engineering` and `/cso` on payment and webhook code; webhook handlers need integration tests against Stripe test mode, which the testing layer does not yet name (Pass 3).
 
 ### D6. Email: three systems (Anvil, Brevo SMTP, Brevo Campaigns) and Brevo webhooks
 
