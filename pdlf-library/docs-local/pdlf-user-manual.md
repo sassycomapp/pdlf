@@ -1,6 +1,6 @@
 ---
 title: "pdlf-user-manual"
-updated: "2026-11-08"
+updated: "2026-12-12"
 doc-id: "mb-6ea8e798"
 ---
 # PDLF User Manual
@@ -46,7 +46,7 @@ How to operate PDLF, step by step. Each step says where it happens: **WSL termin
 | A change to App 1 | 05 |
 | Release App 1 into App 2 | 06 |
 | Create App 3, the client template | 07 |
-| Create App 5, the management app | 08 |
+| Create App 5, the management app (project `mb-5-mgmt`) | 08 |
 | A new feature in App 3 or App 5 | 09 |
 | A change to App 3 or App 5 | 10 |
 
@@ -61,9 +61,9 @@ How to operate PDLF, step by step. Each step says where it happens: **WSL termin
 3. **A deviation:** the agent sets out options. You decide. Ask Claude for the recommended option if unsure.
 4. **Your own actions.** The agent gives exact instructions; you carry them out, then tell it you are done:
    - create an app in Anvil and connect it to GitHub as `{slug}-app{n}`;
-   - in the App 3 run, create the GitHub repository `{slug}-app4` on GitHub, never in Anvil;
+   - in the App 3 run, create the GitHub repository `{slug}-deploy` on GitHub, never in Anvil;
    - switch on the app's Users service and add its `role` column;
-   - set App 1's and App 5's web address, `{slug}-app{n}.mybizz.live`, in Anvil and Cloudflare;
+   - set App 1's web address, `{slug}-app1.mybizz.live`, or App 5's, `mb-5-mgmt.mybizz.live`, in Anvil and Cloudflare;
    - write the app's `.env` with the command the agent gives;
    - apply a schema change in Anvil's Data Tables view.
 5. **A permission slip:** if the agent needs to write outside its business, it stops and gives you an `mg-grant` line. Run it in the WSL terminal only if you agree, then tell the agent to continue.

@@ -1,7 +1,7 @@
 ---
 title: "b16-build-plan"
 doc-id: "mb-625b446e"
-updated: "2026-11-12"
+updated: "2026-12-12"
 ---
 # Step 16 — Domain Modeling: Build Plan
 
@@ -28,7 +28,7 @@ Ends with the gate `domain-locked` (this step).
 - an ADR is offered only for a decision that is hard to reverse, surprising without context and the result of a real trade-off, and written only with David's approval;
 - every open question the plan gives to Step 16 is settled and removed from Open Questions, so that Open Questions is empty when Phase B closes;
 - for an existing application, `domain-modeling` checks what the documents say against the code through the code graph and shows David every contradiction; an existing glossary under another name (such as `CONTEXT.md`) and its decisions are prior material: their terms are reconciled with the data design before any term is settled, the settled terms are written into `GLOSSARY.md`, and David decides whether the old file is removed;
-- for a feature, the glossary and the decisions are extended, never rewritten; for App 5, its terms join the same glossary, because the business has one vocabulary;
+- for a feature, the glossary and the decisions are extended, never rewritten; for App 5, its terms go in the `mb-5-mgmt` project's own glossary, and names shared by every application keep the names `spec-nomenclature` gives them;
 - Anvil's `data-models` is used to check that the glossary and the data design agree: every entity in the glossary has an owner and a place in the data design, and the data design uses only the glossary's terms; each mismatch is corrected with David in the glossary or in the plan, and GStack's report stays the last section of the plan;
 - once the glossary is settled, the wording of the whole reviewed plan is aligned with it: a term the glossary lists under Avoid is replaced by the glossary's term, while feature names and flow names stay as they are; every document outside the hand-over that still uses a replaced term is listed on the Step Receipt for David to align, because a document left with an old word carries the drift the glossary exists to stop;
 - an entity whose life is uncertain is proven with `prototype` (logic branch) before its terms are settled;
@@ -63,7 +63,7 @@ Ends with the gate `domain-locked` (this step).
 ## Why it is built this way
 
 - **The skill's own pair.** `grill-with-docs` is Matt Pocock's composition of the interview and the domain discipline; running it as designed gets both, and its files use the skill's own names so every later Matt Pocock skill reads them.
-- **One glossary for the business.** All the business's apps serve one domain; one glossary keeps a term identical in App 1, App 5 and every feature.
+- **One glossary per project.** All of a project's apps serve one domain; one glossary keeps a term identical in App 1 and every feature of the project. App 5's project, `mb-5-mgmt`, has its own.
 - **The glossary and the data design agree.** Step 17 builds the tables from the data design; a table named differently from the glossary would split the vocabulary from its first build.
 - **Phase B is closed in one check.** The gate locks everything Phase B produced, so it is offered only when every step of the phase is complete, tested and approved, and every question is answered.
 - **David passes the gate.** The gate is the hard stop before tables are built in Anvil; only David's yes lets Phase C begin.

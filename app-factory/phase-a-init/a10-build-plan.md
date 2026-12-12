@@ -1,7 +1,7 @@
 ---
 title: "a10-build-plan"
 doc-id: "mb-47feff2f"
-updated: "2026-10-29"
+updated: "2026-12-12"
 ---
 # Step 10 — Update to App 3 or App 5: Build Plan
 
@@ -11,7 +11,7 @@ updated: "2026-10-29"
 
 #### Step 10: Entry point `update-management-app`
 
-**Must achieve:** an update to App 3 or App 5 entered into PDLF, after the business is shown healthy, as a feature when it changes what the app does and otherwise at the step David names, with the root cause of a fault found first.
+**Must achieve:** an update to App 3 (in its project) or App 5 (in the project `mb-5-mgmt`) entered into PDLF, after the business is shown healthy, as a feature when it changes what the app does and otherwise at the step David names, with the root cause of a fault found first.
 
 **Starts from:** the business folder; App 1, in which David opened OpenCode; the business's `projects` row and the app's run `app{n}`; David's answers; the values in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 

@@ -1,7 +1,7 @@
 ---
 title: "pdlf-step-list"
 doc-id: "mb-7c3e91b5"
-updated: "2026-11-25"
+updated: "2026-12-12"
 
 ---
 
@@ -20,7 +20,7 @@ Every phase and step of PDLF, with what each step is principally about. Each ste
 | 5    | Update to App 1              | Enters a change or a correction to App 1                                                        |
 | 6    | Release into App 2           | Enters a release of App 1's approved code into App 2                                            |
 | 7    | Create App 3                 | Enters App 3, the client app every client instance runs                                         |
-| 8    | Create App 5                 | Enters App 5, the management app                                                                |
+| 8    | Create App 5                 | Enters App 5, the management app, as the project `mb-5-mgmt`                                     |
 | 9    | Feature for App 3 or App 5   | Enters a new feature for App 3 or App 5                                                         |
 | 10   | Update to App 3 or App 5     | Enters a change or a correction to App 3 or App 5                                               |
 

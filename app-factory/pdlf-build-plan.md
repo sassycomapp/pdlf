@@ -1,7 +1,7 @@
 ---
 title: "pdlf-build-plan"
 doc-id: "mb-64817b10"
-updated: "2026-11-17"
+updated: "2026-12-12"
 ---
 # PDLF Build Plan
 
@@ -49,19 +49,18 @@ C:\dev\dev-{slug}\
   {slug}-app1              code repository of App 1, the development workspace
   {slug}-app2              code repository of App 2, master_template
   {slug}-app3              code repository of App 3, blank_client_template
-  {slug}-app4              the release image definition every client instance runs
-  {slug}-app5              code repository of App 5, the management tooling
+  {slug}-deploy            the release image definition every client instance of the project runs
   {slug}-project-library   the project library: the working documentation for the whole business
   wip                      David's temporary working folder; not part of the project
 ```
 
-Each code repository of Apps 1, 2, 3 and 5 is one Anvil application and synchronises with Anvil through GitHub. `{slug}-app4` is a GitHub repository only: it holds the release image definition, the container start script, the release checks and the image build workflow ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)). The project library holds everything else for all of the business's apps: documents, decisions and PDLF records. Code and documentation are never mixed. One project library serves the whole business because its apps share one design, one vocabulary and one set of decisions; anything specific to one app has its own folder inside the library. The project library is the project's GBrain source.
+App 5 is not in a project folder: it is the PDLF project `mb-5-mgmt`, `C:\dev\dev-mb-5-mgmt\`, holding the app `mb-5-mgmt` and the project library `mb-5-mgmt-project-library`, one app shared by every project. Each code repository of Apps 1, 2 and 3, and App 5's `mb-5-mgmt`, is one Anvil application and synchronises with Anvil through GitHub. `{slug}-deploy` is a GitHub repository only: it holds the release image definition, the container start script, the release checks and the image build workflow ([[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md)). The project library holds everything else for all of the business's apps: documents, decisions and PDLF records. Code and documentation are never mixed. One project library serves the whole business because its apps share one design, one vocabulary and one set of decisions; anything specific to one app has its own folder inside the library. The project library is the project's GBrain source.
 
 No project data is stored in PDLF; all project data is stored in the project folders at `C:\dev\`. Every project folder is made by Step 11 from the project template, `C:\dev\project-template\dev-(SLUG)\`, in which each folder's `README.md` states what belongs in it.
 
 **Step outputs.** Every project library holds a folder `pdlf-outputs\`, with one folder per step, named as in the app factory: `a01\` to `a10\`, `b11\` to `b16\`, `c17\` to `c28\`, `d29\` to `d34\`, `e35\` to `e40b\` and `f41\` to `f46\`, including `b13\`, `c24\` and `c25\`. Everything a step produces for that project is kept in its folder, whichever skill produced it: the step's receipt, a copy of every artifact a skill saved elsewhere (GStack, for example, saves in its own place), and the artifacts of skills that are told where to save (such as Archify, the Magdoub wireframe skills and Sentinel), which save there directly. Each file name begins with the slug, the step and the run (`app{n}` for a whole application, or the feature's short name), for example `mb-3-cs-b15-app1-test-plan.md`, so the step and the run that produced it are clear and a feature never overwrites the application's files. The project template holds these folders, and Step 11 copies them for a new project.
 
-The business slug is the business's short name as recorded at Step 11, all lowercase, with its hyphens kept. Each app's folder and repository is named `{slug}-app{n}`, with no descriptive word. Client instances run on Mybizz's Hetzner application servers and have no folder; `{slug}-app4` holds the image they run. Application code is never a GBrain source: agents read it directly from the app folder.
+The business slug is the business's short name as recorded at Step 11, all lowercase, with its hyphens kept. Every app folder bears the name of its Anvil app and GitHub repository: `{slug}-app{n}` in the four projects, with no descriptive word, and `mb-5-mgmt` for App 5. Client instances run on Mybizz's Hetzner application servers and have no folder; `{slug}-deploy` holds the image they run. Application code is never a GBrain source: agents read it directly from the app folder.
 
 ### 2. Control and gates
 
@@ -87,24 +86,24 @@ PDLF builds many Anvil applications, each a separate business of Mybizz. Every b
 | App 2 | `master_template` | The published dependency. The sole source of all server-side logic and UI forms for every client instance. |
 | App 3 | `blank_client_template` | The client app: the startup module, the table definitions and the scheduled tasks every client instance runs. |
 | App 4 | `[client-name]-{vertical}` | One per paying client: a dedicated, isolated client instance, running the release image in its own container with its own database. |
-| App 5 | `{Product}_management` | The platform operator's internal tooling: provisioning, health monitoring, billing automation and release distribution. |
+| App 5 | `mb-5-mgmt` | The Mybizz management app, one app shared by every project: provisioning, health monitoring, billing automation and release distribution. |
 
-**Which apps PDLF develops.** PDLF develops Apps 1, 3 and 5, and the release image definition in `{slug}-app4`. App 2 and the client instances are produced from them, never developed directly.
+**Which apps PDLF develops.** PDLF develops, in each project, Apps 1 and 3 and the release image definition in `{slug}-deploy`, and App 5 in the project `mb-5-mgmt`. App 2 and the client instances are produced from them, never developed directly.
 
 **App 2 always holds a release of App 1.** It has nothing of its own. It exists so that work in progress on App 1 never reaches clients. Only when David is satisfied with work in App 1 is it released: David pushes App 1's approved, tagged release into App 2's repository, as a gated step (Step 42). That release is built into the release image, and App 5's Release action moves every client instance to it. There is no separate staging or production environment. App 1's documents, in the project library, cover App 2.
 
-**App 4 runs the release image.** Every client instance runs on the Anvil App Server, as one container on a Mybizz Hetzner application server, named after the client's business, with its own database in Mybizz's Ubicloud managed PostgreSQL service: for a client whose business is `marysyoga.com`, that container and database are the client's App 4 ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)). The only thing unique to a client instance is that client's own data, in its own database, so App 4 has nothing to document and no folder in the project. PDLF builds and verifies the release image, the test client instance, the provisioning procedure, and the README App 3 and `{slug}-app4` carry. The test client instance is a client instance of its own, holding test data only. Provisioning each client follows the procedure as normal business operations, outside the pipeline.
+**App 4 runs the release image.** Every client instance runs on the Anvil App Server, as one container on a Mybizz Hetzner application server, named after the client's business, with its own database in Mybizz's Ubicloud managed PostgreSQL service: for a client whose business is `marysyoga.com`, that container and database are the client's App 4 ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)). The only thing unique to a client instance is that client's own data, in its own database, so App 4 has nothing to document and no folder in the project. PDLF builds and verifies the release image, the test client instance, the provisioning procedure, and the README App 3 and `{slug}-deploy` carry. The test client instance is a client instance of its own, holding test data only. Provisioning each client follows the procedure as normal business operations, outside the pipeline.
 
 **Hosting.** Apps 1, 2, 3 and 5 are hosted on Mybizz's Anvil Business account; each App 4 runs on Mybizz's Hetzner application servers, with its database in Mybizz's Ubicloud service. Every web address belongs to the Mybizz domain `mybizz.live`, except App 4's. Only the apps people open have an address: App 1, where the business is built and tested in the browser, and App 5, the management app. App 2 is reached only as a dependency, by its Anvil app ID, and App 3 only runs inside the release image, so neither has an address. Each App 4 uses its client's own domain, approved on its server so that Caddy obtains the domain's certificate.
 
-| Business | App 1 | App 5 |
-|---|---|---|
-| Mybizz (the company website) | `mybizz.live` | — |
-| `mb-1-edu` | `mb-1-edu-app1.mybizz.live` | `mb-1-edu-app5.mybizz.live` |
-| `mb-2-subs` | `mb-2-subs-app1.mybizz.live` | `mb-2-subs-app5.mybizz.live` |
-| `mb-3-cs` | `mb-3-cs-app1.mybizz.live` | `mb-3-cs-app5.mybizz.live` |
-| `mb-4-ecom` | `mb-4-ecom-app1.mybizz.live` | `mb-4-ecom-app5.mybizz.live` |
-| `mb-5-hosp` | `mb-5-hosp-app1.mybizz.live` | `mb-5-hosp-app5.mybizz.live` |
+| Project | Address |
+|---|---|
+| Mybizz (the company website) | `mybizz.live` |
+| `mb-1-fda`, App 1 | `mb-1-fda-app1.mybizz.live` |
+| `mb-2-subs`, App 1 | `mb-2-subs-app1.mybizz.live` |
+| `mb-3-cs`, App 1 | `mb-3-cs-app1.mybizz.live` |
+| `mb-4-ecom`, App 1 | `mb-4-ecom-app1.mybizz.live` |
+| `mb-5-mgmt`, App 5 | `mb-5-mgmt.mybizz.live` |
 
 An address is the app's repository name followed by `.mybizz.live`. It is set up in two places: in Anvil, as the app's custom domain, and in Cloudflare, as the DNS record Anvil gives, proxied. An address is set up once its app exists in Anvil.
 
@@ -126,17 +125,17 @@ An address is the app's repository name followed by `.mybizz.live`. It is set up
 
 **First builds.** `mb-3-cs` (Mybizz CS, consulting and services) is the first application pulled through PDLF, to prove it. It runs through PDLF phase by phase, as each phase is built, and resumes where it stopped each time a phase is added; it is made in a copy of the project template; and David backs it up before every run ([[[pdlf:pdlf-library/docs-local/app-factory-docs-update-method|App Factory Docs Update Method]]](C:/pdlf/pdlf-library/docs-local/app-factory-docs-update-method.md)). The other Mybizz businesses follow, one at a time.
 
-**The Mybizz businesses.** PDLF builds five businesses, in this order:
+**The Mybizz projects.** PDLF builds four projects and the shared management app, in this order ([[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 3.1):
 
-| Order | Slug | Business |
+| Order | Slug | Project |
 |---|---|---|
-| 1 | `mb-3-cs` | Consulting and services |
-| 2 | `mb-4-ecom` | E-commerce |
-| 3 to 5 | `mb-1-edu` | Courses and other education services |
-| 3 to 5 | `mb-2-subs` | Subscription businesses |
-| 3 to 5 | `mb-5-hosp` | Hospitality: catering, guest houses, boutique hotels and restaurants |
+| 1 | `mb-3-cs` | Mybizz-CS: consultants and service businesses |
+| 1, alongside `mb-3-cs` | `mb-1-fda` | Mybizz-FDA: the Front Desk Assistant |
+| 2, after `mb-3-cs` | `mb-4-ecom` | Mybizz-Shop: e-commerce |
+| 3, after `mb-4-ecom` | `mb-2-subs` | Mybizz-Subs: subscription businesses |
+| 4, after the four projects | `mb-5-mgmt` | App 5, the Mybizz management app |
 
-The order of the last three is set when each is started. Every business is built from the project template, and after each business is finished, what it added that every business needs is made general and placed in the project template, so each later business starts from a broader template.
+At most two projects run at once. Every project is built from the project template, and after each project is finished, what it added that every project needs is made general and placed in the project template, so each later project starts from a broader template.
 
 ### 4. Entry points
 
@@ -152,9 +151,9 @@ David starts PDLF by running `/pdlf-init` in OpenCode opened in the business's A
 | 05 | `update-main-app` | App 1 | Health check, then the update path (below). |
 | 06 | `compile-master-template` | App 2 | Step 41, then the release in Steps 42 to 44. |
 | 07 | `create-client-template` | App 3 | Step 11, route C. Steps 12 to 16 do not run for App 3. |
-| 08 | `create-management-app` | App 5 | Step 11, route C, then Steps 12 to 16. |
-| 09 | `add-feature-management-app` | App 3 or App 5 | Health check, then the feature path (below). |
-| 10 | `update-management-app` | App 3 or App 5 | Health check, then the update path (below). |
+| 08 | `create-management-app` | App 5, in the project `mb-5-mgmt` only, once the four projects are built | Step 11, route C, then Steps 12 to 16. |
+| 09 | `add-feature-management-app` | App 3 of a project, or App 5 of `mb-5-mgmt` | Health check, then the feature path (below). |
+| 10 | `update-management-app` | App 3 of a project, or App 5 of `mb-5-mgmt` | Health check, then the update path (below). |
 
 For every entry point except 02 and 03, the orchestrator asks David questions to establish which application is meant, and for 04, 05, 09 and 10 also where the work begins.
 
@@ -280,12 +279,12 @@ Every step's entry is held in its own build plan, `{letter}{number}-build-plan.m
 
 ### Phase G — Remaining apps
 
-**Must achieve:** the steps that build the rest of the five-app set in the same pipeline: `blank_client_template`, the release image and the test client instance, the provisioning procedure and the README App 3 and `{slug}-app4` carry, and the management tooling. Provisioning a client instance creates its container on a Hetzner application server, its database in the Ubicloud service and its R2 storage in the client's own Cloudflare account, and follows [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md), with `wizard` instructions for every manual step. App 5 receives the client instances' health metrics, as the observability ADR sets out. Not yet designed.
+**Must achieve:** the steps that build the rest of the five-app set in the same pipeline: `blank_client_template`, the release image and the test client instance, the provisioning procedure and the README App 3 and `{slug}-deploy` carry; App 5 is built in the project `mb-5-mgmt`. Provisioning a client instance creates its container on a Hetzner application server, its database in the Ubicloud service and its R2 storage in the client's own Cloudflare account, and follows [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md), with `wizard` instructions for every manual step. App 5 receives the client instances' health metrics, as the observability ADR sets out. Not yet designed.
 
 Phase G must also achieve, each item checked as it is set up:
 
 - **The platform of the business,** as the runbook's platform set-up sets out: Mybizz's Ubicloud database service at its stage, with its standby, the Sunday 06:00 UK maintenance window, its firewall admitting only Mybizz's Hetzner servers and the provisioning database role that creates each client's database user with its three limits; the business's Hetzner project, its firewall and its first `CPX42` application server running Docker, Caddy and the provisioning runner ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 4); the release image in GitHub's container registry; the test client instance.
 - **The test client instance set up exactly as every client is:** its domain proxied through Cloudflare with the web application firewall, DDoS protection and bot blocking on, and its R2 bucket's backup lock rules set.
 - **App 5's operating keys and checks:** the Hetzner API key of the business's project, the Ubicloud API key and each runner's Uplink key in App 5's Vault ([[[default:security-global/cloud/sec-client-provisioning-security|Client Provisioning Security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)); the UptimeRobot check on App 5's status endpoint; the two CloudWatch alarms on Mybizz's SES account; the Groq organisation spend limit with its alerts ([[[default:adr-global/adr-fair-use-limits|Fair-Use Limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)).
-- **The `{slug}-app4` workflows:** the release image scanned at every build and every week, each finding reported to App 5 with its 14-day countdown for high and critical findings, a build containing end-of-life software failed, each image signed at build, and the registry cleaned at every release ([[[default:adr-global/adr-dependency-update-model|Dependency Update Model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md)).
+- **The `{slug}-deploy` workflows:** the release image scanned at every build and every week, each finding reported to App 5 with its 14-day countdown for high and critical findings, a build containing end-of-life software failed, each image signed at build, and the registry cleaned at every release ([[[default:adr-global/adr-dependency-update-model|Dependency Update Model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md)).
 - **The pre-launch conditions** of Client Instance Hosting section 10, each proved by its test in the catalogue (RL-13 to RL-22).

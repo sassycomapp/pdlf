@@ -1,7 +1,7 @@
 ---
 title: "pol-anvil-platform"
 doc-id: "mb-f219a912"
-updated: "2026-11-08"
+updated: "2026-12-12"
 ---
 # PDLF Policy — Anvil Platform
 
@@ -17,7 +17,7 @@ The agent changes `anvil.yaml` only through Anvil's `anvil-yaml` skill, which An
 
 ### Code and documents are kept apart
 
-Every business has one code repository per app it develops (`{slug}-app1`, `{slug}-app2`, `{slug}-app3`, `{slug}-app5`), each an Anvil app holding `anvil.yaml`, `client_code/`, `server_code/` and `theme/`; one GitHub repository, `{slug}-app4`, holding the release image definition; and one project library, `{slug}-project-library`, which holds everything else: documents, decisions and PDLF records.
+Every project has one code repository per app it develops (`{slug}-app1`, `{slug}-app2`, `{slug}-app3`; App 5 is the project `mb-5-mgmt`, with its one app `mb-5-mgmt`), each an Anvil app holding `anvil.yaml`, `client_code/`, `server_code/` and `theme/`; one GitHub repository, `{slug}-deploy`, holding the release image definition; and one project library, `{slug}-project-library`, which holds everything else: documents, decisions and PDLF records.
 
 They are never mixed: no project documents in a code repository, no code in the project library. Client-facing material that the application itself serves to its users, such as help documents, is part of the application, not project documentation; it lives in `theme/assets` under the rules below.
 

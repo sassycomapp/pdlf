@@ -1,7 +1,7 @@
 ---
 title: "f42-config"
 doc-id: "mb-ae23ef5b"
-updated: "2026-11-13"
+updated: "2026-12-12"
 ---
 # Step 42 — Release to App 2: Configuration
 
@@ -28,7 +28,7 @@ The fixed values of Step 42. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Release tag | App 1's tag from Step 41 |
 | Migration plan | `{slug}-project-library\docs-local\schema-migration-log.md` |
-| App 2, App 3, App 4 | `C:\dev\dev-{slug}\{slug}-app2`, `{slug}-app3`, `{slug}-app4` |
+| App 2, App 3, `{slug}-deploy` | `C:\dev\dev-{slug}\{slug}-app2`, `{slug}-app3`, `{slug}-deploy` |
 
 ## Order of work
 
@@ -37,7 +37,7 @@ The fixed values of Step 42. Agent-facing. What the agent does, in order: [[[pdl
 | 1 | Every client instance backs up to its own bucket | RL-02 |
 | 2 | App 1's tag pushed into App 2 | App 2 equals the tag |
 | 3 | Table changes written into App 3 | RL-03 |
-| 4 | The image built, scanned and signed by the `{slug}-app4` workflow | No end-of-life software; no high or critical finding older than 14 days |
+| 4 | The image built, scanned and signed by the `{slug}-deploy` workflow | No end-of-life software; no high or critical finding older than 14 days |
 | 5 | The suite runs on the image | PR-08 |
 | 6 | App 5 moves the test client instance to the image by digest | RL-04, RL-05, RL-19 |
 

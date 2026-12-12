@@ -1,7 +1,7 @@
 ---
 title: "pdlf-explainer"
 doc-id: "mb-4ba5a053"
-updated: "2026-11-17"
+updated: "2026-12-12"
 ---
 # PDLF — How It Works
 
@@ -79,7 +79,7 @@ Review and QA findings are always written to a file, including a statement when 
 
 ### Finishing
 
-PDLF builds the whole five-app structure of the business in one pipeline. It releases the application to `master_template`: David pushes App 1's approved, tagged release into App 2's repository, as a gated step; the release is built with App 3 into the release image, and App 5's Release action moves every client instance to it. It then builds the remaining apps of the set, including the release image definition in `{slug}-app4`, the test client instance, the provisioning procedure, and the README App 3 and `{slug}-app4` carry. The steps after Step 46 that build the remaining apps are added in steps work.
+PDLF builds each project's App 1, App 2, App 3 and release image, and builds App 5 once, as the project `mb-5-mgmt`. It releases the application to `master_template`: David pushes App 1's approved, tagged release into App 2's repository, as a gated step; the release is built with App 3 into the release image, and App 5's Release action moves every client instance to it. It then builds the remaining apps of the set, including the release image definition in `{slug}-deploy`, the test client instance, the provisioning procedure, and the README App 3 and `{slug}-deploy` carry. The steps after Step 46 that build the remaining apps are added in steps work.
 
 ## 3. The ledger
 

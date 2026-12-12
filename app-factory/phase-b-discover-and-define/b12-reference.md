@@ -1,7 +1,7 @@
 ---
 title: "b12-reference"
 doc-id: "mb-585a9d95"
-updated: "2026-11-30"
+updated: "2026-12-12"
 ---
 # Step 12 — Office Hours: Reference
 
@@ -16,7 +16,7 @@ What the agent does at Step 12, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 ## 2. Route A — a new application
 
-5. Read the three pre-project files. For App 5, also read App 1's approved design doc and the five-app, management-visibility and observability documents in the context pack and the common aspects.
+5. Read the three pre-project files. For App 5, also read the approved App 1 design docs of the four projects and the five-app, management-visibility and observability documents in the context pack and the common aspects.
 6. Run `grilling` with that material, the fixed structure of the design doc and the context pack. Look up every fact yourself; never ask David for a fact you can find. Continue until every branch of the design tree is settled and David confirms the shared understanding.
 7. Continue at section 6.
 

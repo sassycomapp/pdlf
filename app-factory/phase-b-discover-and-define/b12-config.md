@@ -1,7 +1,7 @@
 ---
 title: "b12-config"
 doc-id: "mb-8b21d27b"
-updated: "2026-11-10"
+updated: "2026-12-12"
 ---
 # Step 12 — Office Hours: Configuration
 
@@ -27,7 +27,7 @@ The fixed values of Step 12. Agent-facing. What the agent does, in order: [[[pdl
 
 | Route | When | Starts from |
 |---|---|---|
-| A, new application | Entry 02; entry 08 for a new App 5 | The three pre-project files; for App 5, also App 1's approved design doc |
+| A, new application | Entry 02; entry 08 for a new App 5 | The three pre-project files; for App 5, also the four projects' approved App 1 design docs |
 | B, existing application | Entry 03; any app whose folder already holds forms or server modules made outside PDLF | Every file of the project's documents (Canonical folders), read in full from the folders: the application's canonical specification; the code graph |
 | C, feature | The feature path of entries 04 and 09; an update that changes what the application does | David's statement in the entry record; the application's approved design doc, `GLOSSARY.md`, `adr-local\`; the code graph |
 ## Canonical folders
@@ -45,7 +45,7 @@ Read in full before any work, as [[[pdlf:pdlf-library/specifications-local/spec-
 |---|---|
 | Entry record and earlier ledger rows | The ledger, through the PowerShell bridge ([[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)) |
 | Pre-project files | `{slug}-project-library\pre-project\project-brief.md`, `scoping-ideas.md`, `constraints-and-notes.md` |
-| The application's approved design doc | For a feature: `{slug}-project-library\docs-local\design\app{n}\design-doc.md` of the app worked on; for a new App 5: `docs-local\design\app1\design-doc.md` |
+| The application's approved design doc | For a feature: `{slug}-project-library\docs-local\design\app{n}\design-doc.md` of the app worked on; for a new App 5: each of the four projects' `docs-local\design\app1\design-doc.md` |
 | Vocabulary and decisions (features) | `{slug}-project-library\docs-local\GLOSSARY.md`; `{slug}-project-library\adr-local\` |
 | Code graph (routes B and C) | Graphify, for the app folder worked on |
 | Reference platform's analysis | The context material listed at Step 03 |

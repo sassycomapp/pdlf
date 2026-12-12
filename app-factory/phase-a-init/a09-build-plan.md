@@ -1,7 +1,7 @@
 ---
 title: "a09-build-plan"
 doc-id: "mb-690664f0"
-updated: "2026-10-29"
+updated: "2026-12-12"
 ---
 # Step 9 — Feature for App 3 or App 5: Build Plan
 
@@ -11,7 +11,7 @@ updated: "2026-10-29"
 
 #### Step 9: Entry point `add-feature-management-app`
 
-**Must achieve:** a new feature for App 3 or App 5 entered into PDLF with its statement and its own short name, after the business is shown healthy, so that Step 12 describes it against that app's approved design.
+**Must achieve:** a new feature for App 3 or App 5 entered into PDLF with its statement and its own short name, after the business is shown healthy, so that Step 12 describes it against that app's approved design. App 3 is worked on in its project; App 5 in the project `mb-5-mgmt`.
 
 **Starts from:** the business folder; App 1, in which David opened OpenCode; the business's `projects` row and the app's run `app{n}`; David's answers; the values in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 

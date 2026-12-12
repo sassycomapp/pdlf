@@ -1,7 +1,7 @@
 ---
 title: "a10-config"
 doc-id: "mb-46b8aeb3"
-updated: "2026-10-29"
+updated: "2026-12-12"
 ---
 # Step 10 — Update to App 3 or App 5: Configuration
 
@@ -43,7 +43,7 @@ The fixed values of Step 10. Agent-facing. What the agent does, in order: [[[pdl
 | Item | Value |
 |---|---|
 | App | App 5, when App 5 is the app worked on |
-| Commands | `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-{slug}/{slug}-app5 start`; `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-{slug}/{slug}-app5 run pytest tests --junitxml=/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/a10/{slug}-a10-{run}-suite.xml`; `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-{slug}/{slug}-app5 stop` |
+| Commands | `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt start`; `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt run pytest tests --junitxml=/mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/pdlf-outputs/a10/mb-5-mgmt-a10-{run}-suite.xml`; `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt stop` |
 | A failure | Recorded in the checks file as a finding of the existing app; the entry continues |
 
 ## Outputs
