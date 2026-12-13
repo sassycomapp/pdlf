@@ -1,7 +1,7 @@
 ---
 title: "spec-postgres-ledger"
 doc-id: "mb-dcf9c65e"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # PDLF Postgres Ledger Specification
 
@@ -76,8 +76,8 @@ Seven tables in schema `public`, owned by `pdlf_agent`, referentially enforced:
 | `mode` | text | NO | — | `full` or `test` (CHECK `projects_mode_check`) |
 | `library_path` | text | YES | — | Path to the project's project-library repo |
 | `gbrain_source_docs` | text | YES | — | GBrain source ID for the project library (`{slug}-project-library`) |
-| `app1_path`, `app2_path`, `app3_path`, `app5_path` | text | YES | — | Local path of each app's code repository (`C:\dev\dev-{slug}\{slug}-app{n}`; `app5_path` is `C:\dev\dev-mb-5-mgmt\mb-5-mgmt`, held in the `mb-5-mgmt` row only). Client instances run on Mybizz's Hetzner application servers and have no path; `{slug}-deploy` sits beside the other app folders at `C:\dev\dev-{slug}\{slug}-deploy` |
-| `app1_address`, `app2_address`, `app3_address`, `app5_address` | text | YES | — | Each app's Anvil address. App 2's is recorded at release |
+| `app1_path`, `app2_path`, `app3_path`, `mgmt_path` | text | YES | — | Local path of each app's code repository (`C:\dev\dev-{slug}\{slug}-app{n}`; `mgmt_path` is `C:\dev\dev-mb-5-mgmt\mb-5-mgmt`, held in the `mb-5-mgmt` row only). Client instances run on Mybizz's Hetzner application servers and have no path; `{slug}-deploy` sits beside the other app folders at `C:\dev\dev-{slug}\{slug}-deploy` |
+| `app1_address`, `app2_address`, `app3_address`, `mgmt_address` | text | YES | — | Each app's Anvil address. App 2's is recorded at release |
 | `is_active` | boolean | NO | `true` | Whether project is currently active |
 | `created_at` | timestamptz | NO | `now()` | When the project row was created |
 
@@ -93,7 +93,7 @@ Primary key: `slug`. Referenced by `steps`, `gates`, `deviations`, `bft_records`
 | `step_number` | text | NO | — | Step number: `02` to `10` for an entry point, `11` to `46` for a pipeline step, plus lettered sub-steps. **Text, not integer** — text supports lettered sub-steps (e.g. `35A`) |
 | `sort_order` | numeric | NO | — | Numeric ordering value for the step |
 | `phase` | text | YES | — | Phase label |
-| `run` | text | NO | — | `app{n}` for the whole application (`app1`, `app2`, `app3` or `app5`, matching `app_number`), or the feature's short name for a feature or an update |
+| `run` | text | NO | — | `app{n}` for the whole application (`app1`, `app2` or `app3`, matching `app_number`), `mgmt` for the management app `mb-5-mgmt`, or the feature's short name for a feature or an update |
 | `ticket` | text | NO | `''` | The ticket's slug for a row of the Phase E build loop (Steps 35 to 40B), which runs once per ticket; empty for every other step |
 | `app_number` | smallint | NO | `1` | The app the row concerns: 1, 2, 3 or 5 (CHECK) |
 | `step_type` | text | NO | — | `skill`, `manual`, `optional`, or `gate` (CHECK; lowercase values) |

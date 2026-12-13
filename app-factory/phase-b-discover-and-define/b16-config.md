@@ -1,7 +1,7 @@
 ---
 title: "b16-config"
 doc-id: "mb-e2e6e760"
-updated: "2026-11-12"
+updated: "2026-12-13"
 ---
 # Step 16 — Domain Modeling: Configuration
 
@@ -139,7 +139,7 @@ All paths are inside `{slug}-project-library\`.
 | `step_number` | `16` |
 | `step_type` | `gate` |
 | `skill_family` | `matt-skills` |
-| `run` | From the entry record: `app1`, `app5` or the feature slug |
+| `run` | From the entry record: `app1`, `mgmt` or the feature slug |
 | `app_number` | From the entry record: 1 or 5 |
 | `status` | `complete` after the gate passes; `blocked` when David says no |
 | `synthesized` | `false` |

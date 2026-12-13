@@ -1,7 +1,7 @@
 ---
 title: "c17-config"
 doc-id: "mb-536f2e3d"
-updated: "2026-12-10"
+updated: "2026-12-13"
 ---
 # Step 17 — Create Anvil Data Tables: Configuration
 
@@ -117,7 +117,7 @@ A rename is taken from `schema-migration-log.md`. When a column disappears and a
 | `step_number` | `17` |
 | `step_type` | `skill` |
 | `skill_family` | `anvil` |
-| `run` | From the entry record: `app1`, `app5` or the feature slug |
+| `run` | From the entry record: `app1`, `mgmt` or the feature slug |
 | `app_number` | From the entry record: 1 or 5 |
 | `status` | `complete` when David confirms no schema mismatch remains |
 | `synthesized` | `false` |

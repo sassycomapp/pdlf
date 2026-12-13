@@ -1,7 +1,7 @@
 ---
 title: "b14-config"
 doc-id: "mb-497c1373"
-updated: "2026-11-10"
+updated: "2026-12-13"
 ---
 # Step 14 — CEO Review: Configuration
 
@@ -121,7 +121,7 @@ The review's own sections follow, and GStack's report is always the last section
 | `step_number` | `14` |
 | `step_type` | `skill` |
 | `skill_family` | `gstack` |
-| `run` | From the entry record: `app1`, `app5` or the feature slug |
+| `run` | From the entry record: `app1`, `mgmt` or the feature slug |
 | `app_number` | From the entry record: 1 or 5 |
 | `status` | `complete` |
 | `synthesized` | `false` |

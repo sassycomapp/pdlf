@@ -1,7 +1,7 @@
 ---
 title: "b15-config"
 doc-id: "mb-4401e749"
-updated: "2026-11-06"
+updated: "2026-12-13"
 ---
 # Step 15 — Engineering Review: Configuration
 
@@ -155,7 +155,7 @@ All are in `C:\dev\project-library-global\security-global\`. The threat model ho
 | `step_number` | `15` |
 | `step_type` | `skill` |
 | `skill_family` | `gstack` |
-| `run` | From the entry record: `app1`, `app5` or the feature slug |
+| `run` | From the entry record: `app1`, `mgmt` or the feature slug |
 | `app_number` | From the entry record: 1 or 5 |
 | `status` | `complete` |
 | `synthesized` | `false` |

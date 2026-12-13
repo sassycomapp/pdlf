@@ -1,7 +1,7 @@
 ---
 title: "a08-config"
 doc-id: "mb-40ed67de"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Step 8 — Create App 5: Configuration
 
@@ -15,7 +15,7 @@ The fixed values of Step 8. Agent-facing. What the agent does, in order: [[[pdlf
 | Phase | A, Init |
 | Carried out by | The orchestrator (Step 1) |
 | App worked on | App 5, `mb-5-mgmt`, in the project `mb-5-mgmt` (`C:\dev\dev-mb-5-mgmt\mb-5-mgmt`); the slug is always `mb-5-mgmt` |
-| Run | `app5` |
+| Run | `mgmt` |
 | Route | Management app |
 | Joins the pipeline at | Step 11, route C |
 | Health check first | Yes: [[[pdlf:pdlf-library/operating-procedures/sop-health-check\|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md) |
@@ -31,7 +31,7 @@ The fixed values of Step 8. Agent-facing. What the agent does, in order: [[[pdlf
 
 ## The entry record
 
-`route` `management-app`, `app_number` 5, `run` `app5`, `start_step` `11`, `existing_apps`.
+`route` `management-app`, `app_number` 5, `run` `mgmt`, `start_step` `11`, `existing_apps`.
 
 ## Outputs
 

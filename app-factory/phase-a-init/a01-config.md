@@ -1,7 +1,7 @@
 ---
 title: "a01-config"
 doc-id: "mb-0aff45b8"
-updated: "2026-11-13"
+updated: "2026-12-13"
 ---
 # Step 1 — Orchestrator: Configuration
 
@@ -59,7 +59,7 @@ The orchestrator runs only the steps of these phases. A run that reaches a step 
 | 05 | `update-main-app` | 1 | the update slug | Yes | Feature, when the update changes what the app does; otherwise Update |
 | 06 | `compile-master-template` | 2 | `app2` | Yes | Release |
 | 07 | `create-client-template` | 3 | `app3` | Yes | Client template |
-| 08 | `create-management-app` | 5 | `app5` | Yes | Management app |
+| 08 | `create-management-app` | 5 | `mgmt` | Yes | Management app |
 | 09 | `add-feature-management-app` | 3 or 5 | the feature slug | Yes | Feature |
 | 10 | `update-management-app` | 3 or 5 | the update slug | Yes | Feature, when the update changes what the app does; otherwise Update |
 
@@ -150,7 +150,7 @@ Written by the entry point into the `inputs_used` of its own `steps` row, as JSO
 | `entry_point` | `02` to `10` |
 | `route` | `application`, `management-app`, `client-template`, `feature`, `update` or `release` |
 | `app_number` | 1, 2, 3 or 5 |
-| `run` | `app1`, `app2`, `app3`, `app5`, or the feature or update slug |
+| `run` | `app1`, `app2`, `app3`, `mgmt`, or the feature or update slug |
 | `statement` | For a feature or an update: David's statement of it, in his words; otherwise `null` |
 | `start_step` | For an Update run: the step David names; otherwise the route's first step |
 | `fault` | For an update: `true` when it corrects a fault; otherwise `false` |

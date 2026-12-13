@@ -1,7 +1,7 @@
 ---
 title: "b11-config"
 doc-id: "mb-ea7e8074"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Step 11 — Init: Configuration
 
@@ -189,5 +189,5 @@ The `.gitignore` in every app folder of the project template. It keeps out `.env
 | `step_number` | `11` |
 | `step_type` | `skill` |
 | `skill_family` | `opencode` |
-| `run` | `app1` for routes A and B; `app3` or `app5` for route C |
+| `run` | `app1` for routes A and B; `app3` or `mgmt` for route C |
 | `app_number` | 1 for routes A and B; 3 or 5 for route C |

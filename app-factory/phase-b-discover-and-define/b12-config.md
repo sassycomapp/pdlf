@@ -1,7 +1,7 @@
 ---
 title: "b12-config"
 doc-id: "mb-8b21d27b"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # Step 12 — Office Hours: Configuration
 
@@ -155,7 +155,7 @@ Read in full before any work, as [[[pdlf:pdlf-library/specifications-local/spec-
 | `step_number` | `12` |
 | `step_type` | `skill` |
 | `skill_family` | `gstack` when `/office-hours` ran; `opencode` when it did not |
-| `run` | From the entry record: `app1`, `app5` or the feature slug |
+| `run` | From the entry record: `app1`, `mgmt` or the feature slug |
 | `app_number` | From the entry record: 1 or 5 |
 | `status` | `complete` |
 | `synthesized` | `false` when `/office-hours` ran; `true` when it did not |
