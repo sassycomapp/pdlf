@@ -1,6 +1,6 @@
 ---
 title: "pdlf-claude-code-migration"
-updated: "2026-12-11"
+updated: "2026-12-13"
 doc-id: "mb-32de8eba"
 ---
 # PDLF — Move from OpenCode to Claude Code
@@ -85,6 +85,11 @@ The session that agreed this move and completed tasks 1 and 2 ended on 2026-12-1
 2. `commit-all.sh` copies changed skills into OpenCode's skills folder only.
 3. `mybizz-structure.md` states the docmap was last updated on 14 November 2026; `build-docmap.py` last rebuilt it on 2026-12-11.
 4. Run settings for `Projects-FDA` and `Projects-Shop` are created before their first PDLF run, as `claude-code-reference.md` sets out.
+5. **Step 11 redesign (suite redesign audit, 2026-12-13):** the project-context folder is dropped. A new project's context goes straight into its project library, and a new project starts in a Claude Code session.
+6. **PDLF wording:** the remaining "business" wording in PDLF that means a Mybizz project becomes "project", as already done in `project-library-global`.
+7. **Step 16:** writes common terms to the global glossary (`project-library-global/specifications-global/GLOSSARY.md`) and trade terms to the project's own glossary.
+8. **mb-project-docs** (`C:\mybizz\mb-project-docs\mb-project-docs.md`) gains Mybizz-FDA and Mybizz-Subs.
+9. **Easyship research, before any build:** from Easyship's public documentation only. Mybizz does not sign up to Easyship; each client connects its own account.
 
 ### 6.5 Working rules learned with David
 

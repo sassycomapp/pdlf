@@ -1,7 +1,7 @@
 ---
 title: "pdlf-build-plan"
 doc-id: "mb-64817b10"
-updated: "2026-12-12"
+updated: "2026-12-13"
 ---
 # PDLF Build Plan
 
@@ -123,7 +123,7 @@ An address is the app's repository name followed by `.mybizz.live`. It is set up
 
 **Quality.** Every feature is built, tested and signed off by David before the next feature begins. Each feature is tested as the test suite sets out ([[[default:test-suite/ts-method|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md)), which includes the testing and quality methodology: its logic on its own, then connected to the Anvil application, then by hand in the browser, each level only after the one before passes. Every step proves itself through its own test specification. The findings of every review and every quality check are written to a file; a review that left no file did not happen.
 
-**First builds.** `mb-3-cs` (Mybizz CS, consulting and services) is the first application pulled through PDLF, to prove it. It runs through PDLF phase by phase, as each phase is built, and resumes where it stopped each time a phase is added; it is made in a copy of the project template; and David backs it up before every run ([[[pdlf:pdlf-library/docs-local/app-factory-docs-update-method|App Factory Docs Update Method]]](C:/pdlf/pdlf-library/docs-local/app-factory-docs-update-method.md)). The other Mybizz businesses follow, one at a time.
+**First builds.** `mb-3-cs` (Mybizz-CS, consulting and services) is the first application pulled through PDLF, to prove it. It runs through PDLF phase by phase, as each phase is built, and resumes where it stopped each time a phase is added; it is made in a copy of the project template; and David backs it up before every run ([[[pdlf:pdlf-library/docs-local/app-factory-docs-update-method|App Factory Docs Update Method]]](C:/pdlf/pdlf-library/docs-local/app-factory-docs-update-method.md)). The other Mybizz businesses follow, one at a time.
 
 **The Mybizz projects.** PDLF builds four projects and the shared management app, in this order ([[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 3.1):
 
@@ -131,7 +131,7 @@ An address is the app's repository name followed by `.mybizz.live`. It is set up
 |---|---|---|
 | 1 | `mb-3-cs` | Mybizz-CS: consultants and service businesses |
 | 1, alongside `mb-3-cs` | `mb-1-fda` | Mybizz-FDA: the Front Desk Assistant |
-| 2, after `mb-3-cs` | `mb-4-ecom` | Mybizz-Shop: e-commerce |
+| 2, after `mb-3-cs` | `mb-4-ecom` | Mybizz-Ecom: e-commerce |
 | 3, after `mb-4-ecom` | `mb-2-subs` | Mybizz-Subs: subscription businesses |
 | 4, after the four projects | `mb-5-mgmt` | App 5, the Mybizz management app |
 
