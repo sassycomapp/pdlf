@@ -110,7 +110,7 @@ Labels: **verified** (checked live, sound), **outstanding** (checked live, wrong
 | 9 | Shop names | Container suffix verified fixed; folder, workspace and one line remain | Finding 19 |
 | 10 | Stray items | Investigated: both obsolete | Findings 17, 18 |
 | 11 | `mb-5-mgmt` absent | Verified absent; not stated | Finding 22 |
-| 12 | App 3 schedules for David's review | Tables in `spec-client-app-and-deploy.md` section 6 and each architecture reference's App 3 table | David reviews (task R12) |
+| 12 | App 3 schedules for David's review | Tables in `spec-client-app-and-deploy.md` section 6 and each architecture reference's App 3 table | Reviewed by Claude 2026-12-14: the four global tasks run 02:00 to 03:00 UTC, each project's daily tasks at 00:30 and from 03:30, so no two daily tasks share a time; every task names its feature; sound |
 | 13 | Backup key pair | Belongs to the `mb-5-mgmt` design | Accepted until `mb-5-mgmt` (App 5 out of scope) |
 | 14 | `mb-close-out`, docmap date, `stripe-config` | Skill difference is front matter only; date wrong; Stripe file correctly placed | Findings 3, 23, 30 |
 | 15 | Videos without hyphen | Not spoken | Accepted |
@@ -134,7 +134,7 @@ Labels: **verified** (checked live, sound), **outstanding** (checked live, wrong
 | R9 | Ecom App 1 dependencies in Anvil (finding 11); FDA architecture reference Routing line (finding 12); Phase G item for App 3 dependency, startup module and `{slug}-deploy` contents (findings 13, 14) | David, Claude |
 | R10 | Folders: `README.md` and `wip\.gitkeep` in `dev-mb-1-fda` and `dev-mb-2-subs`; delete 11 files in `dev-mb-3-cs\wip\`, `mb4ecom-config.yaml`, `mybizz-config-docs\.sources\` (findings 16, 17, 18, 29) | Claude |
 | R11 | Shop names per Decision Q2 (finding 19); `Projects-FDA` settings and proof test (finding 20) | Claude, David |
-| R12 | David reviews App 3 schedules (item 12) | David |
+| R12 | App 3 schedules reviewed (item 12) | Claude, done |
 | R13 | Text fixes: findings 21, 22, 23, 24, 25, 26, 28 | Claude |
 | R14 | "business" to "project" PDLF sweep (finding 27) | Claude |
 | R15 | Developer duties 4 and 5 (finding 31) | David, Claude |
@@ -156,7 +156,7 @@ Labels: **verified** (checked live, sound), **outstanding** (checked live, wrong
 | R9 | Done by Claude: FDA Routing line; Phase G item for App 3. Open: David's command 5 (Ecom App 1 dependencies in Anvil) |
 | R10 | Done: 11 files deleted from `dev-mb-3-cs\wip\` (folder kept with `.gitkeep`); `mb4ecom-config.yaml` and `mybizz-config-docs\.sources\` deleted; `V2\README.md` added to the CS library. The FDA and Subs project `README.md` and `wip\`, and every `{slug}-deploy` README and `.gitignore`, are created by Step 11 at each project's run, one rule for every project |
 | R11 | Done: `business\mybizz-shop` renamed `mybizz-ecom`; `mybizz-structure.md` line 81; settings for `Projects-CS`, `Projects-FDA`, `Projects-Shop` (to become `Projects-Ecom`) and `Projects-Subs`, each with `~/.gstack`. Open: David's commands 6 and 8 |
-| R12 | Open: David reviews the App 3 schedules |
+| R12 | Done: Claude reviewed the App 3 schedules; sound |
 | R13 | Done: findings 21 to 25, 28 (Step 16 uses the common glossary). Finding 26 corrected: the Enterprise item was only partly done; Claude finished the four references, and the remaining hosting section belongs to the `mb-5-mgmt` run, as the master task list now states |
 | R14 | Done: 209 uses of "business" meaning a project changed; uses meaning a real business kept |
 | R15 | Duty 5 closed: the 900 lint warnings are two rules Mybizz's front matter omits by design, recorded in `gbrain-reference.md`. Duty 4 open: David's command 3 |
