@@ -1,7 +1,7 @@
 ---
 title: "b14-config"
 doc-id: "mb-497c1373"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 # Step 14 — CEO Review: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 14. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 14, CEO review |
 | Phase | B, Discover and Define |
-| Carried out by | OpenCode, with `secure-software-engineering`, `/plan-ceo-review` and `mb-sentinel-review` |
+| Carried out by | Claude Code, with `secure-software-engineering`, `/plan-ceo-review` and `mb-sentinel-review` |
 | Runs for | App 1 and App 5 as a whole application; every feature; never App 3 |
 | Previous step | 12 |
 | Next step | 15 |
@@ -83,10 +83,10 @@ The review's own sections follow, and GStack's report is always the last section
 | Working plan and output file | `docs-local\design\{run}\design-doc.md`, in every mode |
 | No design doc found: run `/office-hours` | Decline: the design doc is given in full |
 | Review depth | Strategy-only: scope, ambition and feasibility at the level of capabilities |
-| Landscape web search | Skip: outbound access is limited to Cupcake's allowlist |
+| Landscape web search | Skip: every web read needs David's approval and the step works from the project's own sources |
 | Cross-project learnings | Keep learnings to this project |
 | Defer to `TODOS.md` | Never write `TODOS.md`: record the deferral and its reason in NOT in scope |
-| Outside voice | Decline: sub-agents are blocked and outside AI services are not approved destinations |
+| Outside voice | Decline: the step keeps every finding in its own session, and outside AI services are not approved destinations |
 | Promote to `docs/designs/` | Decline: keep in GStack's own folder |
 | Run the next review | Skip: PDLF runs Step 15 next |
 | GStack upgrade prompt | Decline: no tool changes during a run ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover\|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8) |

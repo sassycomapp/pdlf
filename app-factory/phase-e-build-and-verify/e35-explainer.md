@@ -1,7 +1,7 @@
 ---
 title: "e35-explainer"
 doc-id: "mb-7febe5a3"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 35 — Build: Explainer
 
@@ -21,7 +21,7 @@ Finally, any old code this ticket was due to replace is cleared, and David tries
 
 - **Code first, forms second.** A form is wired to server code that already works, so a fault is found in one place.
 - **Built as approved.** Each form comes straight from the screen requirement David approved.
-- **No agent judges itself.** OpenCode builds, Anvil's agent wires, Claude reviews and David signs off.
+- **No agent judges itself.** Claude Code builds, Anvil's agent wires, a separate Claude review checks and David signs off.
 
 ## What has to happen
 

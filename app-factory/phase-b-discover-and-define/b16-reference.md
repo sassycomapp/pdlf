@@ -1,7 +1,7 @@
 ---
 title: "b16-reference"
 doc-id: "mb-741c244a"
-updated: "2026-12-12"
+updated: "2026-12-14"
 ---
 # Step 16 — Domain Modeling: Reference
 
@@ -9,7 +9,7 @@ What the agent does at Step 16, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 ## 1. Start
 
-1. Read the entry record and Step 15's ledger row. Check Step 15 is complete for this run and its outputs approved (test PR-01). If not: stop and raise a deviation. Then hand David `mg-grant --path ~/.gstack --count 15` and wait until he confirms it ran ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
+1. Read the entry record and Step 15's ledger row. Check Step 15 is complete for this run and its outputs approved (test PR-01). If not: stop and raise a deviation. Then confirm the workspace settings allow writes to `~/.gstack`: write and delete the empty file `~/.gstack/.pdlf-write-check`; if the write is refused, stop and raise a deviation ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
 2. Carry forward every input notice of Steps 12 to 15 to this step's receipt.
 3. Read every input in the configuration, including the glossary and decisions that exist.
 4. For an existing application: find any existing glossary, under any name, and its decision records, and query the code graph of the app folder. Treat all of it as prior material.
@@ -19,7 +19,7 @@ What the agent does at Step 16, in order. Agent-facing. Fixed values: [[[pdlf:ap
 5. Start `grill-with-docs` from the project library, `C:\dev\dev-{slug}\{slug}-project-library`. Paste the full text of every input and the context pack. State the fixed answers and the vocabulary rules in the configuration.
 6. `grilling` asks each round's frontier, each question with its recommended answer; David answers. Look up every fact yourself. Never limit or reshape the questions.
 7. As each term is settled, `domain-modeling` writes it into `docs-local\GLOSSARY.md` at once, in its `GLOSSARY-FORMAT.md`, marked `common` or `trade` (adr-common-and-trade-modules). For a feature, extend the glossary; never rewrite it. For App 5, write the `mb-5-mgmt` glossary.
-8. Apply the vocabulary rules: shared names from `spec-nomenclature`; never "multi-tenant" for the five-app model; a reference platform's terms adopted or renamed.
+8. Apply the vocabulary rules: shared names from `spec-nomenclature`; a term common to the Mybizz projects is used as the common glossary defines it, never redefined in the project's glossary, and a new common term is proposed to David for the common glossary; never "multi-tenant" for the five-app model; a reference platform's terms adopted or renamed.
 9. For an existing application: `domain-modeling` checks each statement against the code graph and shows David each contradiction. Reconcile the prior glossary's terms with the data design before settling them, and write them into `GLOSSARY.md`. Ask David whether the old glossary file is removed.
 10. When a decision is hard to reverse, surprising without context and the result of a real trade-off, offer an ADR. On David's yes, write `adr-local\adr-{kebab-case-name}.md` in the skill's `ADR-FORMAT.md`, marked `common` or `trade`.
 11. For an entity whose life is uncertain: build a `prototype`, logic branch, as `pdlf-outputs\b16\{slug}-b16-{run}-prototype-{entity}.html`. David drives it. Settle its terms from the verdict.

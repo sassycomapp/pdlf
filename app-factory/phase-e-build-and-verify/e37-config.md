@@ -1,7 +1,7 @@
 ---
 title: "e37-config"
 doc-id: "mb-c7c8ad61"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 37 — Code Review: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 37. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 37, Code Review |
 | Phase | E, Build and Verify |
-| Carried out by | OpenCode, with the skills below, each in its own session |
+| Carried out by | Claude Code, with the skills below, each in its own session |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | 36 |
 | Next step | 38 |

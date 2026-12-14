@@ -1,7 +1,7 @@
 ---
 title: "e36-reference"
 doc-id: "mb-60ebe004"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 36 — Design Review: Reference
 
@@ -9,7 +9,7 @@ What the agent does at Step 36, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 1. Read the entry record and the ledger row of Step 40B for this ticket. Check it is complete or skipped (test PR-01). If not: stop and raise a deviation.
 2. Read the ticket, and every input in the configuration.
-3. Hand David `mg-grant --path ~/.gstack --count 15` and wait until he confirms it ran ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
+3. Confirm the workspace settings allow writes to `~/.gstack`: write and delete the empty file `~/.gstack/.pdlf-write-check`; if the write is refused, stop and raise a deviation ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
 4. With `browse`, open each of the ticket's forms in every view in the configuration, and save a screenshot of each.
 5. Compare each form with its approved screen requirement, element by element. Check theme usage against the inventory and `DESIGN.md`, accessibility against `spec-ui-standards` section 13, the always-available controls, and page addresses and browser storage for anything sensitive.
 6. Write each finding with its form, evidence and severity; with none, write the clean-pass statement. Change no form.

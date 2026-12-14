@@ -1,7 +1,7 @@
 ---
 title: "b15-config"
 doc-id: "mb-4401e749"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 # Step 15 — Engineering Review: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 15. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 15, Engineering review |
 | Phase | B, Discover and Define |
-| Carried out by | OpenCode, with the skills below |
+| Carried out by | Claude Code, with the skills below |
 | Runs for | App 1 and App 5 as a whole application; every feature; never App 3 |
 | Previous step | 14 |
 | Next step | 16 |
@@ -88,13 +88,13 @@ The review's own sections follow, and GStack's report is always the last section
 | Selected plan and report file | `docs-local\design\{run}\design-doc.md` |
 | No design doc found: run `/office-hours` | Decline: the design doc is given in full |
 | Review depth | Implementation-ready |
-| Web search check | Skip: outbound access is limited to Cupcake's allowlist |
+| Web search check | Skip: every web read needs David's approval and the step works from the project's own sources |
 | Cross-project learnings | Keep learnings to this project |
 | Test-framework detection | Not applicable: PDLF's test method is `ts-method`, given in full |
 | Distribution check and distribution architecture | Not applicable: an Anvil application |
 | Worktree parallelisation strategy | Not applicable: an Anvil application |
 | Defer to `TODOS.md` | Never write `TODOS.md`: record the deferral and its reason in NOT in scope |
-| Outside voice | Decline: sub-agents are blocked and outside AI services are not approved destinations |
+| Outside voice | Decline: the step keeps every finding in its own session, and outside AI services are not approved destinations |
 | Run the next review | Skip: PDLF runs Step 16 next |
 | GStack upgrade prompt | Decline: no tool changes during a run ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover\|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8) |
 | Offer to write routing rules into a project `CLAUDE.md` | Decline: PDLF uses no project `CLAUDE.md` ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover\|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8) |

@@ -1,7 +1,7 @@
 ---
 title: "f43-config"
 doc-id: "mb-c55a9572"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 43 — Client Instance Check: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 43. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 43, Client Instance Check |
 | Phase | F, Ship and Monitor |
-| Carried out by | OpenCode, with the skills below |
+| Carried out by | Claude Code, with the skills below |
 | Runs for | App 1 and App 5 runs, and every release |
 | Previous step | 42A |
 | Next step | 44 |

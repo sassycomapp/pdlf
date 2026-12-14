@@ -1,7 +1,7 @@
 ---
 title: "c18-config"
 doc-id: "mb-721ae22b"
-updated: "2026-12-10"
+updated: "2026-12-14"
 ---
 # Step 18 — Pull to Local: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 18. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 18, Pull to local |
 | Phase | C, Design and Plan |
-| Carried out by | David runs the pull; OpenCode checks it |
+| Carried out by | David runs the pull; Claude Code checks it |
 | Runs for | Every run that reached Step 17; the same procedure runs as Step 33 |
 | Previous step | 17 |
 | Next step | 19 |

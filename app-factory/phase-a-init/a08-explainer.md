@@ -1,7 +1,7 @@
 ---
 title: "a08-explainer"
 doc-id: "mb-714f8928"
-updated: "2026-12-12"
+updated: "2026-12-14"
 ---
 # Step 8 — Create App 5: Explainer
 
@@ -11,15 +11,15 @@ Step 8 is the entry point `create-management-app`. Its job: App 5, the managemen
 
 ## How it works
 
-David opens `projects/{slug}-app1` in OpenCode and runs `/pdlf-init`, then chooses this entry. The orchestrator runs the health check, asks its questions, and writes the entry record. The run continues at Step 11, route C.
+David starts a Claude Code session in the project's workspace, `Projects-<name>`, and runs `/pdlf-init`, then chooses this entry. The orchestrator runs the health check, asks its questions, and writes the entry record. The run continues at Step 11, route C.
 
 ## Why it works this way
 
 - **Designed, unlike App 3.** App 5 is an application of its own, with its own users and work, so it runs through the design steps.
-- **It only records.** An entry point asks and writes the entry record; every change to the business is made by the steps it joins, where it is checked.
+- **It only records.** An entry point asks and writes the entry record; every change to the project is made by the steps it joins, where it is checked.
 
 ## What has to happen
 
-- David opens `projects/{slug}-app1` in OpenCode and runs `/pdlf-init`.
+- David starts a Claude Code session in the project's workspace, `Projects-<name>`, and runs `/pdlf-init`.
 - David answers the entry's questions.
 - David runs `/mb-close-out` when the entry stops, and says "continue".

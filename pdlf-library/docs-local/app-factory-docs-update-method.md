@@ -1,6 +1,6 @@
 ---
 title: "app-factory-docs-update-method"
-updated: "2026-11-12"
+updated: "2026-12-14"
 doc-id: "mb-567f5152"
 ---
 # App Factory Docs Update Method
@@ -30,7 +30,7 @@ The phases are taken in this order:
 
 An entry point is proven the first time a run takes it. A step is proven when `mb-3-cs` has run through it.
 
-**Before every run, David backs up `mb-3-cs`.** Each time `mb-3-cs` runs through PDLF, David first copies its business folder, `C:\dev\dev-mb-3-cs\`, to his backup folder, so that a run that goes wrong can be undone.
+**Before every run, David backs up `mb-3-cs`.** Each time `mb-3-cs` runs through PDLF, David first copies its project folder, `C:\dev\dev-mb-3-cs\`, to his backup folder, so that a run that goes wrong can be undone.
 
 ## How it works
 

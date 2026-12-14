@@ -1,7 +1,7 @@
 ---
 title: "d34-config"
 doc-id: "mb-192abeee"
-updated: "2026-12-10"
+updated: "2026-12-14"
 ---
 # Step 34 — Architecture Audit: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 34. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 34, Architecture audit |
 | Phase | D, Scaffold and Assemble; the last step of the phase |
-| Carried out by | OpenCode, with the skills below; David decides findings and answers the gate |
+| Carried out by | Claude Code, with the skills below; David decides findings and answers the gate |
 | Runs for | Every run that reached Step 33 |
 | Previous step | 33 |
 | Next step | 35, the first step of Phase E |
@@ -44,10 +44,10 @@ The fixed values of Step 34. Agent-facing. What the agent does, in order: [[[pdl
 | Static checks | `ts_scan.py`; bandit, pip-audit, `/cso` | ST-02 to ST-13 pass, or each failure in existing code is on the rework list |
 | Tables | `data-models` | Tables, model classes and client access equal the authoritative schema and the data design |
 | Structure | `graphify` | Every module and function traces to `scaffold-spec.md` and the architecture diagram; nothing unplanned |
-| Screens | OpenCode | Every server function a screen requirement names exists, with its access rule |
+| Screens | Claude Code | Every server function a screen requirement names exists, with its access rule |
 | Trust boundaries | `secure-software-engineering` | Every boundary's control exists in the skeleton (DC-06) |
 | Security assessment | `security-audit-methodology` | The architecture part of Step 15's plan passes |
-| Common aspects | OpenCode | Each common aspect is met or has its ADR; App 3 needs no code (DC-08) |
+| Common aspects | Claude Code | Each common aspect is met or has its ADR; App 3 needs no code (DC-08) |
 | Receipts | `ts_report.py --check` | The receipts of Steps 31 to 33 match their evidence (PR-05) |
 
 ## Fault handling
@@ -101,7 +101,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 |---|---|
 | `step_number` | `34` |
 | `step_type` | `gate` |
-| `skill_family` | `opencode` |
+| `skill_family` | `claude-code` |
 | `run` | From the entry record |
 | `app_number` | From the entry record |
 | `status` | `complete` after the gate passes; `blocked` when David says no |

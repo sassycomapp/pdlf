@@ -1,7 +1,7 @@
 ---
 title: "spec-execution-discipline"
 doc-id: "mb-913cd6af"
-updated: "2026-11-17"
+updated: "2026-12-14"
 ---
 # PDLF Execution Discipline
 
@@ -20,8 +20,8 @@ Every step follows this sequence. The agent never skips a substep without a devi
 
 0. Open the step's `steps` row with `status = 'in_progress'` and `started_at`, or, when the row exists from an earlier attempt of the same run, set it back to `in_progress`. The open row is how the orchestrator resumes a run that stopped part-way through a step, and the row a gate's approval refers to.
 1. Read the canonical sources ([[[pdlf:pdlf-library/policy-local/pol-memory-and-knowledge|Policy: Memory and Knowledge]]](C:/pdlf/pdlf-library/policy-local/pol-memory-and-knowledge.md), Canonical sources):
-   - List the canonical folders named in the step's configuration, in `project-library-global` and in the project's documents (`{slug}-project-context` while it exists, and `{slug}-project-library`), and read in full every file that bears on the step.
-   - Search GBrain on the step's subject across the federated documentation sources (the project library, the project context while it exists, `default`, which is `project-library-global`, and `pdlf`), adding `anvil-agent-references-code` when the step needs Anvil knowledge. Read in full each file a result points to. GBrain is advisory; where a result differs from its file, follow the file and report the difference.
+   - List the canonical folders named in the step's configuration, in `project-library-global` and in the project's documents (`{slug}-project-library`), and read in full every file that bears on the step.
+   - Search GBrain on the step's subject across the federated documentation sources (the project library, `default`, which is `project-library-global`, and `pdlf`), adding `anvil-agent-references-code` when the step needs Anvil knowledge. Read in full each file a result points to. GBrain is advisory; where a result differs from its file, follow the file and report the difference.
    - A step whose configuration has no Canonical folders table reads every folder of the project's documents and every `project-library-global` folder that bears on its subject.
    - Record each canonical file read; the Step Receipt lists them with what the step applied from each.
    - Search GBrain again at the start of every later task within the step.
@@ -30,17 +30,17 @@ Every step follows this sequence. The agent never skips a substep without a devi
 2. Check step type: SKILL / MANUAL / OPTIONAL / GATE.
 3. If OPTIONAL: present recommendation + justification, wait for RUN/SKIP decision.
 4. If MANUAL: present instructions + references, wait for "done," verify.
-5. If SKILL or OpenCode-native: invoke the skill or perform the documented procedure.
+5. If SKILL or agent-native: invoke the skill or perform the documented procedure.
 5a. Carry out the step's reference section after section without stopping. Stop only for: a test or check that still fails after one fix attempt; a deviation; a decision only David may make; a hand action for David (a terminal command or an action in the Anvil editor); or a gate. At each stop, report what was done, what stopped the work, and what is needed from David. When the step's work is done, go to item 6.
 6. Verify the expected output exists. If missing: STOP, present a deviation request.
-7. Run BFT checkpoint at the step's assigned level (Full / Light / None) per `[[spec-bft]]`.
+7. Run BFT checkpoint at the step's assigned level (Full / Light / None) per [[[pdlf:pdlf-library/specifications-local/spec-bft]]](C:/pdlf/pdlf-library/specifications-local/spec-bft.md).
 8. Complete the `steps` ledger row opened at substep 0, per [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md): `step_number`, `run` (`app{n}` for a whole application, or the feature slug), `app_number`, `step_type` and `skill_family` in their allowed lowercase values, `status`, `artifact_path`, `synthesized`, and `inputs_used` listing every earlier step whose output this step used, so that input notices reach every later step.
 9. Check every test of the step's test specification has its result in the step's output folder, recorded as [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) section 5 sets out. Generate and save the Step Receipt, with the table `ts_report.py` prints for this run's evidence in the step's output folder, to `{slug}-project-library\pdlf-outputs\{step}\{slug}-{step}-{run}-receipt.md`, where `{run}` is `app{n}` for a whole application, or the feature slug ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 4).
 10. Explain to the developer, in plain language, what was done and why, and show the Step Receipt.
 11. STOP and ask the developer to run `/mb-close-out`.
-12. Wait for "continue". The next step runs in a new OpenCode session, started with `/pdlf-init`, which resumes the run from the ledger.
+12. Wait for "continue". The next step runs in a new Claude Code session, started in the project's workspace and started with `/pdlf-init`, which resumes the run from the ledger.
 
-Applies to every step, including OpenCode-native steps. Feature cycles inside Step 35 each
+Applies to every step, including agent-native steps. Feature cycles inside Step 35 each
 follow this sequence individually (35.1, 35.2, etc.).
 
 ---
@@ -95,7 +95,7 @@ work manually.
 
 ### Gate Steps
 
-Gate steps follow the expanded gate procedure defined in `[[spec-gate-procedure]]`: Full BFT,
+Gate steps follow the expanded gate procedure defined in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md): Full BFT,
 gate summary block, and explicit developer approval.
 
 ---
@@ -134,7 +134,7 @@ step numbers listed in that step's `inputs_used` correspond to a ledger row with
 `synthesized = true` or `status = "skipped"`. If so, the Step Receipt for the current
 step must show an INPUT NOTICE warning:
 
-- Synthesized: `INPUT NOTICE: Input from Step {N} was synthesized (OpenCode produced it from pre-existing inputs, or an abbreviated test-mode run), not a full skill run. Treat this step's output as provisional to the same degree.`
+- Synthesized: `INPUT NOTICE: Input from Step {N} was synthesized (the agent produced it from pre-existing inputs, or an abbreviated test-mode run), not a full skill run. Treat this step's output as provisional to the same degree.`
 - Skipped: `INPUT NOTICE: Input from Step {N} was skipped (developer declined). Treat
   this step's output as provisional.`
 

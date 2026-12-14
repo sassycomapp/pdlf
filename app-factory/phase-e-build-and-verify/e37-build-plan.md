@@ -1,7 +1,7 @@
 ---
 title: "e37-build-plan"
 doc-id: "mb-78301dea"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 37 — Code Review: Build Plan
 
@@ -19,7 +19,7 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 **Produces:** the code findings; in `pdlf-outputs\e37\`: the findings, the test results and the Step Receipt; the ledger row, the BFT record and Sentinel's `triage_findings` row.
 
-**Carried out by:** OpenCode, with Matt Pocock's `code-review`, GStack's `/cso --diff` and `mb-sentinel-review`, each in its own session.
+**Carried out by:** Claude Code, with Matt Pocock's `code-review`, GStack's `/cso --diff` and `mb-sentinel-review`, each in its own session.
 
 **Must be built so that:**
 - `code-review` reviews the changes on its two axes: standards (the rules of Anvil's `server-code`, `client-modules`, `client-forms`, `data-models` and `anvil-yaml` skills, [[[default:specifications-global/spec-anvil-platform-standards|Anvil Platform Standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md), [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications|Common Aspects for Mybizz Anvil Applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md) and [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md)) and the ticket (does the change do what the ticket asks);

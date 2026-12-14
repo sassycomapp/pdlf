@@ -1,7 +1,7 @@
 ---
 title: "c18-build-plan"
 doc-id: "mb-1d6a836c"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # Step 18 — Pull to Local: Build Plan
 
@@ -19,7 +19,7 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (Step 26).
 
 **Produces:** The app's local repository brought level with GitHub; in `pdlf-outputs\c18\`: the test results and the Step Receipt; the ledger row.
 
-**Carried out by:** David runs one command; OpenCode checks the result.
+**Carried out by:** David runs one command; Claude Code checks the result.
 
 **Must be built so that:**
 - David pulls the app with the one command in the configuration;

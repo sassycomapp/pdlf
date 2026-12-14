@@ -1,7 +1,7 @@
 ---
 title: "e40b-build-plan"
 doc-id: "mb-b74e415a"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 40B — Approved Fixes: Build Plan
 
@@ -19,13 +19,13 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 **Produces:** the approved fixes in the app; in `pdlf-outputs\e40b\`: the test results and the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** OpenCode, with the skills below. David commits.
+**Carried out by:** Claude Code, with the skills below. David commits.
 
 **Must be built so that:**
 - only the fixes David approved are applied, within `scaffold-spec.md`'s modules, with `codebase-design` and the Anvil skill for each part of the code touched;
 - every test of the feature, and the whole suite, runs again and passes; no test is weakened;
 - David commits the app with `git pull` followed by `gcp`;
-- its ledger row carries the ticket, with `step_type = 'optional'`, `skill_family = 'opencode'`, `synthesized = false`, and `inputs_used` naming Step 40.
+- its ledger row carries the ticket, with `step_type = 'optional'`, `skill_family = 'claude-code'`, `synthesized = false`, and `inputs_used` naming Step 40.
 
 **BFT level:** Light.
 

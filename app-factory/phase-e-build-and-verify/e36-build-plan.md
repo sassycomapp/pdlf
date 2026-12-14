@@ -1,7 +1,7 @@
 ---
 title: "e36-build-plan"
 doc-id: "mb-06eb6076"
-updated: "2026-12-02"
+updated: "2026-12-14"
 ---
 # Step 36 — Design Review: Build Plan
 
@@ -19,7 +19,7 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 **Produces:** the design findings; in `pdlf-outputs\e36\`: the screenshots, the findings, the test results and the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** OpenCode, with GStack's `browse`.
+**Carried out by:** Claude Code, with GStack's `browse`.
 
 **Must be built so that:**
 - `browse` opens each of the ticket's forms on hosted App {n}, signed in as each role that may use it, at phone (390 px) and desktop (1440 px) width, in light and dark mode, and saves a screenshot of each;
@@ -43,7 +43,7 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 **Not used:** GStack's `/design-review`, because it commits each fix itself; agents never commit.
 
-**Layers with no skill:** the comparison with the screen requirement and the theme inventory; no installed skill knows `m3-custom-theme`, so OpenCode makes it.
+**Layers with no skill:** the comparison with the screen requirement and the theme inventory; no installed skill knows `m3-custom-theme`, so the agent makes it.
 
 **Testing:** [[[pdlf:app-factory/phase-e-build-and-verify/e36-test-spec|Step 36 Test Specification]]](C:/pdlf/app-factory/phase-e-build-and-verify/e36-test-spec.md).
 

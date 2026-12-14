@@ -1,7 +1,7 @@
 ---
 title: "e35-build-plan"
 doc-id: "mb-7c6d6f2b"
-updated: "2026-12-02"
+updated: "2026-12-14"
 ---
 # Step 35 — Build: Build Plan
 
@@ -19,7 +19,7 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 **Produces:** the feature's server code, client modules and forms in the app; the forms' spec sheets in `theme\assets\docs\app{n}\`; the feature's tests in the app's `tests\`; the feature's entries in `access-matrix.yaml` and its phrase keys in `en.py`; the rework items of the ticket cleared; in `pdlf-outputs\e35\`: the review notes, the test results and the Step Receipt; the ledger row, the BFT record and Sentinel's `triage_findings` row.
 
-**Carried out by:** OpenCode, in the order [[[default:docs-platform/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) section 4 sets, with the skills below; Anvil's agent wires the forms in the Anvil editor; Claude reviews the server code, the forms and the wiring through David; David commits, checks each form in Anvil and signs the feature off.
+**Carried out by:** Claude Code, in the order [[[default:docs-platform/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) section 4 sets, with the skills below; Anvil's agent wires the forms in the Anvil editor; Claude reviews the server code, the forms and the wiring through David; David commits, checks each form in Anvil and signs the feature off.
 
 **Must be built so that:**
 - the ticket, its approved screen requirements, the authoritative schema and the SRS are checked first and must still agree; a change to an approved screen requirement needs David's approval;
@@ -36,7 +36,7 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 - `wizard` writes David's instructions for each commit, each check of a form in Anvil, and the Level 3 check;
 - the agent never commits; David commits the documentation repositories with `commit-all` and the app with `git pull` followed by `gcp`;
 - David signs the feature off against its ticket and its screen requirements (test BR-09);
-- its ledger row carries the ticket, with `step_type = 'skill'`, `skill_family = 'opencode'`, `synthesized = false`, and `inputs_used` naming Step 34 or the previous ticket's Step 39.
+- its ledger row carries the ticket, with `step_type = 'skill'`, `skill_family = 'claude-code'`, `synthesized = false`, and `inputs_used` naming Step 34 or the previous ticket's Step 39.
 
 **BFT level:** Full.
 
@@ -67,5 +67,5 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 - **Server first, then forms.** Forms call server functions; building and proving those first means each form is wired to code that already works.
 - **The approved design is built exactly.** `mb-form-builder` builds each form from its approved screen requirement, so the form David sees is the one he approved.
-- **Each agent does what it does best.** OpenCode builds, Anvil's agent wires inside the editor it knows, and Claude reviews; no agent judges its own work.
+- **Each agent does what it does best.** Claude Code builds, Anvil's agent wires inside the editor it knows, and a separate Claude review checks; no agent judges its own work.
 - **Levels in order.** Each level tests only what the one before has proven, so a failure points to one place.

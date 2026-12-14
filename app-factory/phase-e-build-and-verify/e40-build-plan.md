@@ -1,7 +1,7 @@
 ---
 title: "e40-build-plan"
 doc-id: "mb-71500d0b"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 40 — Architecture Scan: Build Plan
 
@@ -19,7 +19,7 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 **Produces:** the scan report, when it runs; David's decision on each finding; in `pdlf-outputs\e40\`: the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** OpenCode, with Matt Pocock's `improve-codebase-architecture` and `graphify`. David decides whether the scan runs and which findings are fixed.
+**Carried out by:** Claude Code, with Matt Pocock's `improve-codebase-architecture` and `graphify`. David decides whether the scan runs and which findings are fixed.
 
 **Must be built so that:**
 - David is asked whether the scan runs for this ticket; on no, the step is recorded `skipped`;

@@ -1,7 +1,7 @@
 ---
 title: "e40b-config"
 doc-id: "mb-25f93005"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 40B — Approved Fixes: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 40B. Agent-facing. What the agent does, in order: [[[pd
 |---|---|
 | Step | 40B, Approved Fixes |
 | Phase | E, Build and Verify |
-| Carried out by | OpenCode, with the skills below; David commits |
+| Carried out by | Claude Code, with the skills below; David commits |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | 40 |
 | Next step | 36 |
@@ -52,7 +52,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 |---|---|
 | `step_number` | `40B` |
 | `step_type` | `optional` |
-| `skill_family` | `opencode` |
+| `skill_family` | `claude-code` |
 | `run` | From the entry record |
 | `ticket` | The ticket's slug |
 | `app_number` | From the entry record |

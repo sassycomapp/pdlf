@@ -1,7 +1,7 @@
 ---
 title: "f46-config"
 doc-id: "mb-652cce5f"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 46 — Learning: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 46. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 46, Learning |
 | Phase | F, Ship and Monitor |
-| Carried out by | OpenCode, with the skills below; David approves lessons and answers the gate |
+| Carried out by | Claude Code, with the skills below; David approves lessons and answers the gate |
 | Runs for | App 1 and App 5 runs, and every release |
 | Previous step | 45 |
 | Next step | None: the run is finished |

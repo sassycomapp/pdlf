@@ -1,7 +1,7 @@
 ---
 title: "AGENTS"
 doc-id: "mb-a65c6e3a"
-updated: "2026-10-23"
+updated: "2026-12-14"
 ---
 # AGENTS.md — PDLF
 
@@ -9,7 +9,7 @@ updated: "2026-10-23"
 
 `C:\pdlf` is the PDLF system: the framework that builds Anvil applications step by step, with gates, reviews, QA and verification. PDLF is a system, not a project, and has no code repository. All work on PDLF happens here.
 
-The global `AGENTS.md` (`~/.config/opencode/AGENTS.md`) governs everything this file does not cover, including Git, grants, credentials, links and close-out.
+The global instructions govern everything this file does not cover, including Git, permissions, credentials, links and close-out: `~/.claude/CLAUDE.md` for Claude Code, `~/.config/opencode/AGENTS.md` for OpenCode. A PDLF run takes its rules from the skill `pdlf-init` and the step files, not from this file.
 
 ## Structure
 

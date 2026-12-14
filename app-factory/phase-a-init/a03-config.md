@@ -1,7 +1,7 @@
 ---
 title: "a03-config"
 doc-id: "mb-235785c2"
-updated: "2026-10-29"
+updated: "2026-12-14"
 ---
 # Step 3 — New application with context: Configuration
 
@@ -27,15 +27,15 @@ The fixed values of Step 3. Agent-facing. What the agent does, in order: [[[pdlf
 
 | Question | Recorded as |
 |---|---|
-| The business's name | `projects.project_name` |
+| The project's name | `projects.project_name` |
 | The mode: `full` or `test` | `projects.mode` |
 | Which apps already exist: 1, 2, 3, 5 | `existing_apps` |
-| Whether the business's existing project library holds its context | `project_context` |
+| The documents already in the project library, as David confirmed them | `library_documents` |
 | Whether the application follows a reference platform, which, and where its material is kept | `reference_platform` |
 
 ## The entry record
 
-`route` `application`, `app_number` 1, `run` `app1`, `start_step` `11`, `existing_apps`, `project_context` and `reference_platform` from David's answers.
+`route` `application`, `app_number` 1, `run` `app1`, `start_step` `11`, `existing_apps`, `library_documents` and `reference_platform` from David's answers.
 
 ## Outputs
 

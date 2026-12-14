@@ -1,7 +1,7 @@
 ---
 title: "d33-config"
 doc-id: "mb-273c04d9"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # Step 33 — Pull to Local: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 33. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 33, Pull to local |
 | Phase | D, Scaffold and Assemble |
-| Carried out by | David runs the pull; OpenCode checks it |
+| Carried out by | David runs the pull; Claude Code checks it |
 | Runs for | Every run that reached Step 32 |
 | Previous step | 32 |
 | Next step | 34 |

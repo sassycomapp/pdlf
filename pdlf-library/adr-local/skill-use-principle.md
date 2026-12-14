@@ -1,7 +1,7 @@
 ---
 title: "skill-use-principle"
 doc-id: "mb-5a21b240"
-updated: "2026-10-23"
+updated: "2026-12-14"
 ---
 # ADR — Skill-Use Principle
 
@@ -16,7 +16,7 @@ PDLF builds Anvil.works applications through steps that use installed skills fro
 
 ## Decision
 
-1. A skill takes precedence over OpenCode doing the work itself. When a skill covers a task, the step uses it and the agent never improvises that task.
+1. A skill takes precedence over the agent doing the work itself. When a skill covers a task, the step uses it and the agent never improvises that task.
 2. Before a skill is chosen, its own `SKILL.md` is read, and what it really does is recorded in the step's build plan.
 3. Every skill a step runs produces an output that a named later step, or the developer at a gate, uses. A skill whose output nothing uses is not run.
 4. Skills that overlap are compared on what each one actually does. Each is used where it serves best, and both may run in one step.

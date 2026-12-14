@@ -1,7 +1,7 @@
 ---
 title: "c20-build-plan"
 doc-id: "mb-696b4ce8"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # Step 20 — Design System: Build Plan
 
@@ -15,11 +15,11 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (Step 26).
 
 **Must achieve:** the application's design system, `DESIGN.md`, written within `m3-custom-theme`: the choices the theme leaves to each application made and recorded, so that every screen requirement and every form follows one design.
 
-**Starts from:** the reviewed plan, the glossary and the ticket list from Step 19; the business's brand material in `assets-local\`; an existing `DESIGN.md`, when there is one; the theme's documentation: `m3-custom-theme-project-library\docs\usage-guide.md`, `docs\base-inventory.md` and `docs\components\`.
+**Starts from:** the reviewed plan, the glossary and the ticket list from Step 19; the project's brand material in `assets-local\`; an existing `DESIGN.md`, when there is one; the theme's documentation: `m3-custom-theme-project-library\docs\usage-guide.md`, `docs\base-inventory.md` and `docs\components\`.
 
 **Produces:** `docs-local\DESIGN.md`; in `pdlf-outputs\c20\`: its copy, the test results and the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** OpenCode, with GStack's `/design-consultation`. David approves `DESIGN.md`.
+**Carried out by:** Claude Code, with GStack's `/design-consultation`. David approves `DESIGN.md`.
 
 **Must be built so that:**
 - `/design-consultation` makes only the choices `m3-custom-theme` leaves to the application: the starting palette, one of the theme's eight, and its mode; whether users may change palette and mode; the menu style; the brand's logo and imagery; the tone of the text; it never defines a colour value, font size or spacing of its own, because the theme's tokens hold them all;

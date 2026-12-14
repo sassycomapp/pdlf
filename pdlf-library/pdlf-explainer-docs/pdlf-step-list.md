@@ -1,7 +1,7 @@
 ---
 title: "pdlf-step-list"
 doc-id: "mb-7c3e91b5"
-updated: "2026-12-12"
+updated: "2026-12-14"
 
 ---
 
@@ -13,9 +13,9 @@ Every phase and step of PDLF, with what each step is principally about. Each ste
 
 | Step | Name                         | What it does                                                                                    |
 | ---- | ---------------------------- | ----------------------------------------------------------------------------------------------- |
-| 1    | Orchestrator                 | Finds where a business's work stands, starts or resumes a run, and runs its steps one at a time |
-| 2    | New application, no context  | Enters a new business that has no earlier material                                              |
-| 3    | New application with context | Enters a business that already has material but has never run through PDLF                      |
+| 1    | Orchestrator                 | Finds where a project's work stands, starts or resumes a run, and runs its steps one at a time |
+| 2    | New application, no context  | Enters a new project that has no earlier material                                              |
+| 3    | New application with context | Enters a project that already has material but has never run through PDLF                      |
 | 4    | Feature for App 1            | Enters a new feature for App 1                                                                  |
 | 5    | Update to App 1              | Enters a change or a correction to App 1                                                        |
 | 6    | Release into App 2           | Enters a release of App 1's approved code into App 2                                            |
@@ -28,7 +28,7 @@ Every phase and step of PDLF, with what each step is principally about. Each ste
 
 | Step | Name               | What it does                                                                                  |     |
 | ---- | ------------------ | --------------------------------------------------------------------------------------------- | --- |
-| 11   | Init               | Sets up the business's folders, repositories, project library and tools                       |     |
+| 11   | Init               | Sets up the project's folders, repositories, project library and tools                       |     |
 | 12   | Office hours       | Writes the design doc: what is built, for whom and why                                        |     |
 | 14   | CEO review         | Settles how far the scope goes, and the data, law and exit that follow from it                |     |
 | 15   | Engineering review | Turns the scope into an architecture and writes the test plan, access matrix and threat model |     |

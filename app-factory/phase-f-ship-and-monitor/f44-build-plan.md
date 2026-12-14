@@ -1,7 +1,7 @@
 ---
 title: "f44-build-plan"
 doc-id: "mb-c7cb929d"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 44 — Release: Build Plan
 
@@ -19,7 +19,7 @@ Ends with the gates `production-released` (Step 44) and `released` (Step 46). Fo
 
 **Produces:** the `gates` row of `production-released`; the release carried out; in `pdlf-outputs\f44\`: the release record, the test results and the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** David, at the gate; OpenCode prepares the gate and checks the release.
+**Carried out by:** David, at the gate; Claude Code prepares the gate and checks the release.
 
 **Must be built so that:**
 - an open finding in `triage_findings` blocks the gate;

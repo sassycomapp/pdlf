@@ -1,7 +1,7 @@
 ---
 title: "e39-config"
 doc-id: "mb-a9424736"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 39 — Triage: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 39. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 39, Triage |
 | Phase | E, Build and Verify |
-| Carried out by | OpenCode, with `triage`; David decides findings and answers the gate |
+| Carried out by | Claude Code, with `triage`; David decides findings and answers the gate |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | 38A |
 | Next step | 35 of the next ticket; after the last ticket, 41 |

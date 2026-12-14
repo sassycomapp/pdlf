@@ -1,7 +1,7 @@
 ---
 title: "chk-pdlf-self-test"
 doc-id: "mb-afcdd367"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # Checklist — PDLF Self-Test
 
@@ -47,7 +47,7 @@ Run per gate (`domain-locked`, `concept-locked`, `screens-approved`,
 
 ## 3. Ledger Schema Conformance
 
-Run against the live database. Items 3.1, 3.3 and 3.4 need database access and are run by OpenCode with the instruction below; items 3.2 and 3.5 are document checks.
+Run against the live database. Items 3.1, 3.3 and 3.4 need database access and are run by Claude Code with the instruction below; items 3.2 and 3.5 are document checks.
 
 | # | Check | Method |
 |---|---|---|
@@ -90,13 +90,13 @@ Run against a live or seeded deviation.
 
 ---
 
-## OpenCode Instruction — Section 3
+## Claude Code Instruction — Section 3
 
-Run in **build mode**: it writes and removes test rows.
+It writes and removes test rows.
 
 **TASK: run checks 3.1, 3.3 and 3.4 against the live `pdlf` database.**
 
-Use the WSL to Windows PowerShell bridge in [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md). Do not touch any real project's rows: use the dummy `project_slug` `_selftest` only.
+Use `pdlf-sql.sh`, as [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md). Do not touch any real project's rows: use the dummy `project_slug` `_selftest` only.
 
 1. **Check 3.1:** run `\dt` against `pdlf`. Report which of the seven tables exist, pass or fail per table.
 2. **Check 3.3:** for `project_slug = '_selftest'`, seed three `triage_findings` rows for one feature's `step_id`: one `wontfix`, one with `resolved_at` set, one `needs-triage` with `resolved_at` empty. Run the `build-verified` query from the ledger specification; it must not pass. Resolve the third row and run it again; it must pass. Report both results.

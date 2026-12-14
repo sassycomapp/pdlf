@@ -1,7 +1,7 @@
 ---
 title: "f42-config"
 doc-id: "mb-ae23ef5b"
-updated: "2026-12-12"
+updated: "2026-12-14"
 ---
 # Step 42 — Release to App 2: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 42. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 42, Release to App 2 |
 | Phase | F, Ship and Monitor |
-| Carried out by | David, with `wizard` instructions; OpenCode checks |
+| Carried out by | David, with `wizard` instructions; Claude Code checks |
 | Runs for | App 1 and App 5 runs, and every release |
 | Previous step | 41 |
 | Next step | 42A |

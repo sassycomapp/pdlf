@@ -1,7 +1,7 @@
 ---
 title: "c21-config"
 doc-id: "mb-2cd6bb36"
-updated: "2026-12-10"
+updated: "2026-12-14"
 ---
 # Step 21 — Concept Check: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 21. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 21, Concept check |
 | Phase | C, Design and Plan |
-| Carried out by | OpenCode; David resolves contradictions and answers the gate |
+| Carried out by | Claude Code; David resolves contradictions and answers the gate |
 | Runs for | App 1 and App 5 as a whole application; every feature |
 | Previous step | 20 |
 | Next step | 22 |
@@ -80,7 +80,7 @@ All paths are inside `{slug}-project-library\`.
 |---|---|
 | `step_number` | `21` |
 | `step_type` | `gate` |
-| `skill_family` | `opencode` |
+| `skill_family` | `claude-code` |
 | `run` | From the entry record |
 | `app_number` | From the entry record |
 | `status` | `complete` after the gate passes; `blocked` when David says no |

@@ -1,7 +1,7 @@
 ---
 title: "e38a-build-plan"
 doc-id: "mb-df4a6f60"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 38A — Package Check: Build Plan
 
@@ -19,7 +19,7 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 **Produces:** the package report; its findings in `triage_findings`; in `pdlf-outputs\e38a\`: the report, the test results and the Step Receipt; the ledger row.
 
-**Carried out by:** OpenCode; David copies Anvil's report from the Anvil editor.
+**Carried out by:** Claude Code; David copies Anvil's report from the Anvil editor.
 
 **Must be built so that:**
 - when the feature rebuilt the server environment, David copies Anvil's package report from the Anvil editor, following the agent's instructions, into the step folder; when it did not, the step is recorded `skipped`;

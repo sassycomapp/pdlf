@@ -1,7 +1,7 @@
 ---
 title: "e39-build-plan"
 doc-id: "mb-011df646"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 39 — Triage: Build Plan
 
@@ -19,7 +19,7 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 **Produces:** every finding labelled and decided; the ticket closed; the `gates` row of `build-verified` for the ticket; in `pdlf-outputs\e39\`: the triage record, the test results and the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** OpenCode, with Matt Pocock's `triage`. David decides each finding he is asked about and passes or blocks the gate.
+**Carried out by:** Claude Code, with Matt Pocock's `triage`. David decides each finding he is asked about and passes or blocks the gate.
 
 **Must be built so that:**
 - `triage` sorts every finding with the label vocabulary set at Step 11, and writes its decision to `triage_findings`;

@@ -1,7 +1,7 @@
 ---
 title: "c21-build-plan"
 doc-id: "mb-00f53c9a"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # Step 21 — Concept Check: Build Plan
 
@@ -19,7 +19,7 @@ Ends with the gates `concept-locked` (this step) and `screens-approved` (Step 26
 
 **Produces:** the concept check report; each contradiction corrected at its source; the `gates` row of `concept-locked`; in `pdlf-outputs\c21\`: the report, the test results and the Step Receipt; the ledger row, the BFT record and Sentinel's `triage_findings` row.
 
-**Carried out by:** OpenCode and `mb-sentinel-review`. David resolves each contradiction and passes or blocks the gate.
+**Carried out by:** Claude Code and `mb-sentinel-review`. David resolves each contradiction and passes or blocks the gate.
 
 **Must be built so that:**
 - every pair of the concept documents is checked, and the report names each pair and what was compared;
@@ -28,7 +28,7 @@ Ends with the gates `concept-locked` (this step) and `screens-approved` (Step 26
 - before the gate, the receipts of Steps 17 to 20 of the run match their evidence (test PR-05);
 - the gate follows `spec-gate-procedure`: Full BFT, the gate summary block, and David's explicit yes or no; on yes David records his approval with `pdlf-gate.sh`, which writes the `gates` row, and the agent reads the row; the agent never writes it;
 - after the gate, no feature is added without the gate being reopened by a deviation David authorises;
-- its ledger row is `step_type = 'gate'`, `skill_family = 'opencode'`, `synthesized = false`, `run` and `app_number` from the entry record, and `inputs_used` naming Steps 16 to 20.
+- its ledger row is `step_type = 'gate'`, `skill_family = 'claude-code'`, `synthesized = false`, `run` and `app_number` from the entry record, and `inputs_used` naming Steps 16 to 20.
 
 **BFT level:** Full (gate).
 
@@ -36,7 +36,7 @@ Ends with the gates `concept-locked` (this step) and `screens-approved` (Step 26
 
 **References:** [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md), [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), [[[default:test-suite/ts-method|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md).
 
-**Skills.** No installed skill checks documents against each other for contradictions, so OpenCode does it.
+**Skills.** No installed skill checks documents against each other for contradictions, so the agent does it.
 - `mb-sentinel-review`, Medium → `triage_findings`.
 
 **Layers with no skill:** all but security; the step reads and compares.

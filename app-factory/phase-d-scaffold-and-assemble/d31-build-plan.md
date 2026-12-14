@@ -1,7 +1,7 @@
 ---
 title: "d31-build-plan"
 doc-id: "mb-ea170848"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # Step 31 — Scaffold Plan: Build Plan
 
@@ -19,7 +19,7 @@ Ends with the gate `architecture-verified` (Step 34).
 
 **Produces:** `docs-standard-local\scaffold-spec.md`, written or extended; the scanner settings for Step 32; for an existing app, the module disposition list; in `pdlf-outputs\d31\`: the copies, the test results and the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** OpenCode, with Matt Pocock's `codebase-design`, Anvil's `data-models`, `server-code` and `client-modules`, and `graphify` for an existing app. David approves `scaffold-spec.md`.
+**Carried out by:** Claude Code, with Matt Pocock's `codebase-design`, Anvil's `data-models`, `server-code` and `client-modules`, and `graphify` for an existing app. David approves `scaffold-spec.md`.
 
 **Must be built so that:**
 - `scaffold-spec.md` is the one home of the app's structure: its packages, client and server modules, functions, navigation, startup and dependencies; no other structure document is written;

@@ -1,7 +1,7 @@
 ---
 title: "c22-build-plan"
 doc-id: "mb-70132173"
-updated: "2026-12-02"
+updated: "2026-12-14"
 ---
 # Step 22 — Screen Requirements: Build Plan
 
@@ -19,7 +19,7 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (Step 26).
 
 **Produces:** `ui\<package path>\<FormName>\<FormName>-requirement.md` for every form the tickets name, each with `status: draft`; each new form's entry in `access-matrix.yaml`; in `pdlf-outputs\c22\`: the requirement index, the test results and the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** OpenCode. David answers the questions the agent cannot settle from the documents.
+**Carried out by:** Claude Code. David answers the questions the agent cannot settle from the documents.
 
 **Must be built so that:**
 - before writing any screen requirement, the agent reads the theme's whole component inventory and every component specification in `docs\components\`;
@@ -35,7 +35,7 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (Step 26).
 - the forms of a ticket are written together, in the tickets' build order;
 - for an existing application, every existing form the tickets name is given a screen requirement at its module path; an existing form no ticket names is listed on the receipt, because `mb-form-builder` removes it when its feature is built;
 - every screen requirement is written with `status: draft`; only Step 26 sets it to `approved`;
-- its ledger row is `step_type = 'skill'`, `skill_family = 'opencode'`, `synthesized = false`, `run` and `app_number` from the entry record, and `inputs_used` naming Steps 19 to 21.
+- its ledger row is `step_type = 'skill'`, `skill_family = 'claude-code'`, `synthesized = false`, `run` and `app_number` from the entry record, and `inputs_used` naming Steps 19 to 21.
 
 **BFT level:** Full.
 
@@ -43,7 +43,7 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (Step 26).
 
 **References:** [[[default:docs-platform/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md), [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack|Spec: Skill Context Pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md), [[[default:test-suite/ts-method|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md).
 
-**Skills.** No installed skill writes a screen requirement from a theme's documentation, so OpenCode writes them, from the model and the rules.
+**Skills.** No installed skill writes a screen requirement from a theme's documentation, so the agent writes them, from the model and the rules.
 
 **Layers with no skill:** display (the requirement is the design; the form is built later by `mb-form-builder`); security (each form's access comes from the access matrix, checked by DC-05; data rules live in the server code, which Sentinel reviews at Step 35).
 

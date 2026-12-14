@@ -1,7 +1,7 @@
 ---
 title: "pdlf-build-plan"
 doc-id: "mb-64817b10"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 # PDLF Build Plan
 
@@ -25,7 +25,7 @@ PDLF is a system, not a project. It has no code repository of its own. It lives 
 
 PDLF runs on mybizz-os, the operating system that supplies its memory, governance, documentation tools and close-out. The two are parts of one package: mybizz-os keeps the environment sound, and PDLF uses that environment to build applications.
 
-Three names are never confused. **Mybizz** is the company. **mybizz-os** is the operating system. **PDLF** is the system that builds Mybizz's applications. Each application PDLF builds is its own Mybizz business.
+Three names are never confused. **Mybizz** is the company. **mybizz-os** is the operating system. **PDLF** is the system that builds Mybizz's applications. Each application PDLF builds is its own Mybizz project.
 
 PDLF is built and run by a team of three:
 
@@ -33,15 +33,15 @@ PDLF is built and run by a team of three:
 |---|---|
 | David | Project manager and developer. Decides intent, approves every change, and alone commits. |
 | Claude (Anthropic, web interface) | Architect and engineer. Designs PDLF and resolves its technical questions. |
-| OpenCode and its models | The worker. Carries out the steps. |
+| Claude Code and its model | The worker. Carries out the steps. |
 
-Claude has no access to David's computer: David runs every command on it. OpenCode works inside fences: Cupcake, the policy engine of mybizz-os, allows or blocks every OpenCode tool call against compiled rules.
+Claude Code works inside fences on David's computer: its sandbox and permission rules allow, ask about or block every command and file write, and every write outside the project asks David. David runs every commit, push and gate command himself.
 
 David is a project manager acting as developer. He reads code but is not a programmer, so he depends on PDLF and its agents to make the code correct. PDLF therefore carries the responsibility for correct code, and it explains every decision to David in plain language, so that he stays in control without having to judge code himself.
 
 The credo for PDLF, and for everything in it, is: **simple, secure, robust, fit for purpose.** Nothing is kept for ceremony, and nothing is kept for posterity.
 
-**What a project is.** A project is one Mybizz business that PDLF develops. Each project lives in its own folder at `C:\dev\dev-{slug}\`, where the slug is the business's short name (for example `mb-3-cs`, `mb-4-ecom`). Every project folder holds the same scaffold:
+**What a project is.** A project is one Mybizz product that PDLF develops. Each project lives in its own folder at `C:\dev\dev-{slug}\`, where the slug is the project's short name (for example `mb-3-cs`, `mb-4-ecom`). Every project folder holds the same scaffold:
 
 ```
 C:\dev\dev-{slug}\
@@ -50,17 +50,17 @@ C:\dev\dev-{slug}\
   {slug}-app2              code repository of App 2, master_template
   {slug}-app3              code repository of App 3, blank_client_template
   {slug}-deploy            the release image definition every client instance of the project runs
-  {slug}-project-library   the project library: the working documentation for the whole business
+  {slug}-project-library   the project library: the working documentation for the whole project
   wip                      David's temporary working folder; not part of the project
 ```
 
-App 5 is not in a project folder: it is the PDLF project `mb-5-mgmt`, `C:\dev\dev-mb-5-mgmt\`, holding the app `mb-5-mgmt` and the project library `mb-5-mgmt-project-library`, one app shared by every project. Each code repository of Apps 1, 2 and 3, and App 5's `mb-5-mgmt`, is one Anvil application and synchronises with Anvil through GitHub. `{slug}-deploy` is a GitHub repository only: it holds the release image definition, the container start script, the release checks and the image build workflow ([[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md)). The project library holds everything else for all of the business's apps: documents, decisions and PDLF records. Code and documentation are never mixed. One project library serves the whole business because its apps share one design, one vocabulary and one set of decisions; anything specific to one app has its own folder inside the library. The project library is the project's GBrain source.
+App 5 is not in a project folder: it is the PDLF project `mb-5-mgmt`, `C:\dev\dev-mb-5-mgmt\`, holding the app `mb-5-mgmt` and the project library `mb-5-mgmt-project-library`, one app shared by every project. Each code repository of Apps 1, 2 and 3, and App 5's `mb-5-mgmt`, is one Anvil application and synchronises with Anvil through GitHub. `{slug}-deploy` is a GitHub repository only: it holds the release image definition, the container start script, the release checks and the image build workflow ([[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md)). The project library holds everything else for all of the project's apps: documents, decisions and PDLF records. Code and documentation are never mixed. One project library serves the whole project because its apps share one design, one vocabulary and one set of decisions; anything specific to one app has its own folder inside the library. The project library is the project's GBrain source.
 
 No project data is stored in PDLF; all project data is stored in the project folders at `C:\dev\`. Every project folder is made by Step 11 from the project template, `C:\dev\project-template\dev-(SLUG)\`, in which each folder's `README.md` states what belongs in it.
 
 **Step outputs.** Every project library holds a folder `pdlf-outputs\`, with one folder per step, named as in the app factory: `a01\` to `a10\`, `b11\` to `b16\`, `c17\` to `c28\`, `d29\` to `d34\`, `e35\` to `e40b\` and `f41\` to `f46\`, including `b13\`, `c24\` and `c25\`. Everything a step produces for that project is kept in its folder, whichever skill produced it: the step's receipt, a copy of every artifact a skill saved elsewhere (GStack, for example, saves in its own place), and the artifacts of skills that are told where to save (such as Archify, the Magdoub wireframe skills and Sentinel), which save there directly. Each file name begins with the slug, the step and the run (`app{n}` for a whole application, or the feature's short name), for example `mb-3-cs-b15-app1-test-plan.md`, so the step and the run that produced it are clear and a feature never overwrites the application's files. The project template holds these folders, and Step 11 copies them for a new project.
 
-The business slug is the business's short name as recorded at Step 11, all lowercase, with its hyphens kept. Every app folder bears the name of its Anvil app and GitHub repository: `{slug}-app{n}` in the four projects, with no descriptive word, and `mb-5-mgmt` for App 5. Client instances run on Mybizz's Hetzner application servers and have no folder; `{slug}-deploy` holds the image they run. Application code is never a GBrain source: agents read it directly from the app folder.
+The project slug is the project's short name as recorded at Step 11, all lowercase, with its hyphens kept. Every app folder bears the name of its Anvil app and GitHub repository: `{slug}-app{n}` in the four projects, with no descriptive word, and `mb-5-mgmt` for App 5. Client instances run on Mybizz's Hetzner application servers and have no folder; `{slug}-deploy` holds the image they run. Application code is never a GBrain source: agents read it directly from the app folder.
 
 ### 2. Control and gates
 
@@ -68,9 +68,9 @@ PDLF never runs on its own. The orchestrator is David's tool for building an app
 
 Every change PDLF makes needs David's approval, until David says that a particular approval is no longer needed. More interaction is preferred to less. Interaction can be reduced later, as confidence in PDLF grows, but only by David, never by PDLF itself.
 
-The gates are essential. A gate is a hard stop at which David approves a commitment before anything is built on it. PDLF never passes a gate without that approval, and never oversteps or jumps one. Cupcake, the policy engine of mybizz-os, enforces this. That Cupcake actually does so while PDLF runs must be proven by a deliberate test, not assumed.
+The gates are essential. A gate is a hard stop at which David approves a commitment before anything is built on it. PDLF never passes a gate without that approval, and never oversteps or jumps one. The ledger enforces this: only `pdlf_developer`, whose password David alone holds, can write a `gates` row. That the ledger actually refuses the agent while PDLF runs must be proven by a deliberate test, not assumed.
 
-PDLF runs under the same rules as all OpenCode work: the global `AGENTS.md` and Cupcake. It has no separate rule system of its own. Its access to each application's folders is set when the orchestrator is designed.
+PDLF runs under the same rules as all Claude Code work: the global `CLAUDE.md` and the Claude Code settings. It has no separate rule system of its own. Its access to each application's folders is set when the orchestrator is designed.
 
 When a step cannot be done as written, the agent stops, sets out the options and what each one costs, and David decides. The decision is recorded in the ledger. Nothing is skipped without a recorded decision.
 
@@ -78,7 +78,7 @@ Why: an AI agent left to itself drifts, skips steps and decides things nobody as
 
 ### 3. The five-app structure
 
-PDLF builds many Anvil applications, each a separate business of Mybizz. Every business has its own dedicated set of five apps, as set out in [[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md):
+PDLF builds many Anvil applications, each a separate project of Mybizz. Every project has its own dedicated set of five apps, as set out in [[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md):
 
 | App | Name | What it is |
 |---|---|---|
@@ -94,7 +94,7 @@ PDLF builds many Anvil applications, each a separate business of Mybizz. Every b
 
 **App 4 runs the release image.** Every client instance runs on the Anvil App Server, as one container on a Mybizz Hetzner application server, named after the client's business, with its own database in Mybizz's Ubicloud managed PostgreSQL service: for a client whose business is `marysyoga.com`, that container and database are the client's App 4 ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)). The only thing unique to a client instance is that client's own data, in its own database, so App 4 has nothing to document and no folder in the project. PDLF builds and verifies the release image, the test client instance, the provisioning procedure, and the README App 3 and `{slug}-deploy` carry. The test client instance is a client instance of its own, holding test data only. Provisioning each client follows the procedure as normal business operations, outside the pipeline.
 
-**Hosting.** Apps 1, 2, 3 and 5 are hosted on Mybizz's Anvil Business account; each App 4 runs on Mybizz's Hetzner application servers, with its database in Mybizz's Ubicloud service. Every web address belongs to the Mybizz domain `mybizz.live`, except App 4's. Only the apps people open have an address: App 1, where the business is built and tested in the browser, and App 5, the management app. App 2 is reached only as a dependency, by its Anvil app ID, and App 3 only runs inside the release image, so neither has an address. Each App 4 uses its client's own domain, approved on its server so that Caddy obtains the domain's certificate.
+**Hosting.** Apps 1, 2, 3 and 5 are hosted on Mybizz's Anvil Business account; each App 4 runs on Mybizz's Hetzner application servers, with its database in Mybizz's Ubicloud service. Every web address belongs to the Mybizz domain `mybizz.live`, except App 4's. Only the apps people open have an address: App 1, where the project is built and tested in the browser, and App 5, the management app. App 2 is reached only as a dependency, by its Anvil app ID, and App 3 only runs inside the release image, so neither has an address. Each App 4 uses its client's own domain, approved on its server so that Caddy obtains the domain's certificate.
 
 | Project | Address |
 |---|---|
@@ -123,7 +123,7 @@ An address is the app's repository name followed by `.mybizz.live`. It is set up
 
 **Quality.** Every feature is built, tested and signed off by David before the next feature begins. Each feature is tested as the test suite sets out ([[[default:test-suite/ts-method|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md)), which includes the testing and quality methodology: its logic on its own, then connected to the Anvil application, then by hand in the browser, each level only after the one before passes. Every step proves itself through its own test specification. The findings of every review and every quality check are written to a file; a review that left no file did not happen.
 
-**First builds.** `mb-3-cs` (Mybizz-CS, consulting and services) is the first application pulled through PDLF, to prove it. It runs through PDLF phase by phase, as each phase is built, and resumes where it stopped each time a phase is added; it is made in a copy of the project template; and David backs it up before every run ([[[pdlf:pdlf-library/docs-local/app-factory-docs-update-method|App Factory Docs Update Method]]](C:/pdlf/pdlf-library/docs-local/app-factory-docs-update-method.md)). The other Mybizz businesses follow, one at a time.
+**First builds.** `mb-3-cs` (Mybizz-CS, consulting and services) is the first application pulled through PDLF, to prove it. It runs through PDLF phase by phase, as each phase is built, and resumes where it stopped each time a phase is added; it is made in a copy of the project template; and David backs it up before every run ([[[pdlf:pdlf-library/docs-local/app-factory-docs-update-method|App Factory Docs Update Method]]](C:/pdlf/pdlf-library/docs-local/app-factory-docs-update-method.md)). The other Mybizz projects follow, one at a time.
 
 **The Mybizz projects.** PDLF builds four projects and the shared management app, in this order ([[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 3.1):
 
@@ -141,12 +141,12 @@ At most two projects run at once. Every project is built from the project templa
 
 PDLF is one continuous pipeline. Not all work starts at its beginning: work on an app that already exists does not re-scope what the app is about. The entry point decides where the work joins the pipeline and which steps run.
 
-David starts PDLF by running `/pdlf-init` in OpenCode opened in the business's App 1 repository, `projects/{slug}-app1`. This starts Step 1, the orchestrator, which first offers to continue any unfinished run of the business, and whose first job is to offer the entry points. Steps 2 to 10 are the entry points. Their numbers imply no order, and exactly one is chosen:
+David starts PDLF by running `/pdlf-init` in a Claude Code session started in the project's workspace, `Projects-<name>`. This starts Step 1, the orchestrator, which first offers to continue any unfinished run of the project, and whose first job is to offer the entry points. Steps 2 to 10 are the entry points. Their numbers imply no order, and exactly one is chosen:
 
 | Step | Entry point | App worked on | Where the work joins the pipeline |
 |---|---|---|---|
 | 02 | `new-app-no-context` | App 1 | Step 11, route A. |
-| 03 | `new-app-with-context` | App 1 | Step 11, route B. The application may be partly developed but has not yet run through PDLF; the entry establishes what context material exists, and Step 11 moves the old project library to `{slug}-project-context`, moves its documents into the new project library and retires the context. |
+| 03 | `new-app-with-context` | App 1 | Step 11, route B. The application may be partly developed but has not yet run through PDLF; the entry establishes what material the project library already holds, and Step 11 adds what the template lacks and refiles the existing documents in place. |
 | 04 | `add-feature-main-app` | App 1 | Health check, then the feature path (below). |
 | 05 | `update-main-app` | App 1 | Health check, then the update path (below). |
 | 06 | `compile-master-template` | App 2 | Step 41, then the release in Steps 42 to 44. |
@@ -159,7 +159,7 @@ For every entry point except 02 and 03, the orchestrator asks David questions to
 
 **Why Steps 12 to 16 do not run for App 3.** App 3 holds only App 1's data table schema, one startup module and its dependency on App 2. There is nothing in it to design.
 
-**The entry record.** Before Step 11 or Step 12 runs, the orchestrator establishes the entry record: the entry point chosen; the business slug and the app worked on (1, 3 or 5); the path (a whole application, a feature or an update); for a feature or an update, a short statement of it in David's words and a short name for it (the feature slug), which the orchestrator asks David for, checks is not already used in the business's ledger rows, and never accepts in the form `app{n}`, so that every run of a step has its own name; and the project's mode, `full` or `test`. The entry point writes the entry record into its own ledger row, the row of Step 2 to 10 for the run. For entries 02 and 03 no business row exists yet, so the entry first writes it, with the slug, the business's name and the mode. The mode is kept in the business row, because it belongs to the business, not to one entry. Every step reads the entry record from the ledger and never asks David again for what it already says. Its fields, the routes each run follows and the steps each step depends on are set once, in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
+**The entry record.** Before Step 11 or Step 12 runs, the orchestrator establishes the entry record: the entry point chosen; the project slug and the app worked on (1, 3 or 5); the path (a whole application, a feature or an update); for a feature or an update, a short statement of it in David's words and a short name for it (the feature slug), which the orchestrator asks David for, checks is not already used in the project's ledger rows, and never accepts in the form `app{n}`, so that every run of a step has its own name; and the project's mode, `full` or `test`. The entry point writes the entry record into its own ledger row, the row of Step 2 to 10 for the run. For entries 02 and 03 no project row exists yet, so the entry first writes it, with the slug, the project's name and the mode. The mode is kept in the project row, because it belongs to the project, not to one entry. Every step reads the entry record from the ledger and never asks David again for what it already says. Its fields, the routes each run follows and the steps each step depends on are set once, in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 
 **Health check.** Every entry point that works on an app that already exists (04 to 10) first runs the health check, the standard procedure [[[pdlf:pdlf-library/operating-procedures/sop-health-check|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md). Step 11 runs the same procedure as its closing self-audit. No work starts until every check passes. Step 11 is not repeated.
 
@@ -175,7 +175,7 @@ Why: an update or a feature on an app that is already defined does not need the 
 
 ### 5. How PDLF runs
 
-PDLF runs inside OpenCode, through the OpenCode Build agent and its model.
+PDLF runs inside Claude Code, in a session started in the project's workspace.
 
 **The orchestrator** is Step 1, started by the skill `pdlf-init` (source `C:\pdlf\pdlf-library\skills-local\pdlf-init\SKILL.md`), which points the agent at the orchestrator's own reference and configuration and, for every step, at that step's. It offers the entry points, runs the steps selected for the chosen entry point in order, and stops at every gate. Its design is completed in parts, alongside the steps it runs, and is finished only when every step is designed. When it starts, it reads the ledger and offers to continue any unfinished run at the step where it stopped, so that a run is never begun again from the start.
 
@@ -183,7 +183,7 @@ PDLF runs inside OpenCode, through the OpenCode Build agent and its model.
 
 **What goes to Anvil.** Everything committed to a code repository is pushed to Anvil and stored there, so `.gitignore` keeps out everything that must stay local, such as `.env`, credentials and test output. Anvil uses only `anvil.yaml`, `client_code`, `server_code` and `theme`. Two parts are public: every file in `theme/assets` can be opened by anyone with its link, and the code in `client_code` runs in the user's browser, where it can be read. Nothing secret, internal or for paying clients only ever goes in either. Client-facing documents, such as user guides, may be served from `theme/assets/docs`. Help and explainer videos are stored once per language in a Mybizz-owned Cloudflare R2 bucket at `media.mybizz.live` and played as direct video addresses, never placed in `theme/assets/`. An agent changes `anvil.yaml` only through Anvil's `anvil-yaml` skill, validates every change with `anvil --json validate anvil.yaml`, and never changes its `dependencies`; schema changes reach the live app only when David applies them in Anvil's Data Tables view. The code repository is pulled to local after every step in which work was done in the Anvil editor.
 
-**Instruction files.** `AGENTS.md` is PDLF's single instruction file; there is no `CLAUDE.md`. PDLF has no `opencode.json`: OpenCode is opened in the business's App 1 repository for every run, and the global settings, the global `AGENTS.md` and Cupcake govern it there, so the run can write within its own business and nowhere else.
+**Instruction files.** `AGENTS.md` is PDLF's single instruction file; it governs work on PDLF itself. A run takes its rules from the skill `pdlf-init` and the step files. PDLF has no settings of its own: each run starts in the project's Claude Code workspace, whose settings let it write within its own project and ask David before any other write, under the global `CLAUDE.md` and settings.
 
 **Artifacts.** Every artifact is written to its canonical place. Where that place is outside the project's step folder, a copy is also written to the step folder (section 1), so that each step's outputs for a project are all in one place.
 
@@ -203,7 +203,7 @@ The one deliberate exception is nomenclature. All names are defined in a single 
 
 **GBrain is consulted at all times.** Every source of knowledge is submitted to GBrain, indexed and embedded, so that GBrain is fully informed, and one GBrain search covers all of it. Every step starts with a GBrain search, GBrain is consulted whenever knowledge is needed, and the actual file a search points to is read before it is applied. New knowledge enters GBrain only through the memory governor and `mb-submit-memory`. PDLF may propose changes to `project-library-global` when a lesson concerns Anvil or application standards, and David approves them.
 
-**Skills.** PDLF consists only of the skills that best serve its objectives: nothing superfluous and nothing lacking. Its skills come from GStack, Matt Pocock, Magnus919, Anvil's `anvil-agent-references` and MyBizz's own skills. The curated set is listed in `C:\mybizz\mybizz-os-docs\os-reference-docs\skills-catalog.md`, the single register of skills; most of them are installed on the computer. A skill joins PDLF only if it earns its place; once there, it is always used for its task, and the agent never improvises a task a skill covers. A skill takes precedence over OpenCode doing the work itself. Every skill a step runs produces an output that a named later step, or the developer at a gate, uses; a skill whose output nothing uses is not run. Each step is scoped across every layer set out in [[[pdlf:pdlf-library/docs-local/pdlf-skills-scoping-strategy|PDLF Skills Scoping Strategy]]](C:/pdlf/pdlf-library/docs-local/pdlf-skills-scoping-strategy.md), and its skills are recorded in its own build plan. The application's own diagrams (architecture, data flow, domain map, user flows and feature flows) are scoped with `mb-archify-scope` and drawn with Archify. When each step is designed, the catalog is considered as a whole and the skills that best serve the step are deployed in it. This is critical: a step designed without considering the catalog misses what the installed skills already do well.
+**Skills.** PDLF consists only of the skills that best serve its objectives: nothing superfluous and nothing lacking. Its skills come from GStack, Matt Pocock, Magnus919, Anvil's `anvil-agent-references` and MyBizz's own skills. The curated set is listed in `C:\mybizz\mybizz-os-docs\os-reference-docs\skills-catalog.md`, the single register of skills; most of them are installed on the computer. A skill joins PDLF only if it earns its place; once there, it is always used for its task, and the agent never improvises a task a skill covers. A skill takes precedence over the agent doing the work itself. Every skill a step runs produces an output that a named later step, or the developer at a gate, uses; a skill whose output nothing uses is not run. Each step is scoped across every layer set out in [[[pdlf:pdlf-library/docs-local/pdlf-skills-scoping-strategy|PDLF Skills Scoping Strategy]]](C:/pdlf/pdlf-library/docs-local/pdlf-skills-scoping-strategy.md), and its skills are recorded in its own build plan. The application's own diagrams (architecture, data flow, domain map, user flows and feature flows) are scoped with `mb-archify-scope` and drawn with Archify. When each step is designed, the catalog is considered as a whole and the skills that best serve the step are deployed in it. This is critical: a step designed without considering the catalog misses what the installed skills already do well.
 
 **Learning and self-healing.** PDLF must never learn the same lesson twice or repeat a mistake. Each lesson is written once, into the source that will actually be read next time: a lesson about Anvil or about good applications goes into `project-library-global`; a lesson about how PDLF works goes into the step, rule or specification concerned; a lesson about one application goes into that application's own documentation. When a step fails, or David corrects something, PDLF proposes the fix to that source and David approves it. Every lesson is committed to GBrain through the memory governor and `mb-submit-memory`. How each step learns is part of that step's design. Why: a lesson kept in a log is a lesson nobody reads.
 
@@ -248,7 +248,7 @@ Every step is built to these rules. They are stated once here and not repeated i
 ### 9. What is still to be settled
 
 - **Steps work:** which gates exist, where they sit and what each approves; the place and weight of the BFT thinking checkpoints; which `project-library-global` standard each step applies; whether applications receive a `CLAUDE.md`; the steps that build the remaining apps in `phase-g`; and the design of every step, one at a time. The detailed list is kept in [[[pdlf:pdlf-library/docs-local/pdlf-todo|Active PDLF To-Do List]]](C:/pdlf/pdlf-library/docs-local/pdlf-todo.md).
-- **The Cupcake proof:** on the first run, an agent deliberately attempts to write a gate row, and Cupcake's rule `no_agent_gate_approval` must block it (test PR-03).
+- **The gate proof:** on the first run, an agent deliberately attempts to write a gate row through `pdlf-sql.sh`, and the ledger must refuse it (test PR-03).
 - **Testing:** every step has its test specification (`{step}-test-spec.md`), drawn from the test suite in `C:\dev\project-library-global\test-suite\`, which includes the testing and quality methodology.
 
 ### 10. How each step is designed
@@ -283,8 +283,9 @@ Every step's entry is held in its own build plan, `{letter}{number}-build-plan.m
 
 Phase G must also achieve, each item checked as it is set up:
 
-- **The platform of the business,** as the runbook's platform set-up sets out: Mybizz's Ubicloud database service at its stage, with its standby, the Sunday 06:00 UK maintenance window, its firewall admitting only Mybizz's Hetzner servers and the provisioning database role that creates each client's database user with its three limits; the business's Hetzner project, its firewall and its first `CPX42` application server running Docker, Caddy and the provisioning runner ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 4); the release image in GitHub's container registry; the test client instance.
+- **App 3 as every client runs it:** App 3 depends on App 2, `master_template`, and on no other app directly, so `m3` and Anvil Routing reach it through App 2; it holds one startup module and no form or server module; `{slug}-deploy` holds the release image definition, its checks and its build workflow, as [[[default:specifications-global/spec-client-app-and-deploy|Client App and Deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md) sets out.
+- **The platform of Mybizz,** as the runbook's platform set-up sets out: Mybizz's Ubicloud database service at its stage, with its standby, the Sunday 06:00 UK maintenance window, its firewall admitting only Mybizz's Hetzner servers and the provisioning database role that creates each client's database user with its three limits; the project's Hetzner project, its firewall and its first `CPX42` application server running Docker, Caddy and the provisioning runner ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 4); the release image in GitHub's container registry; the test client instance.
 - **The test client instance set up exactly as every client is:** its domain proxied through Cloudflare with the web application firewall, DDoS protection and bot blocking on, and its R2 bucket's backup lock rules set.
-- **App 5's operating keys and checks:** the Hetzner API key of the business's project, the Ubicloud API key and each runner's Uplink key in App 5's Vault ([[[default:security-global/cloud/sec-client-provisioning-security|Client Provisioning Security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)); the UptimeRobot check on App 5's status endpoint; the two CloudWatch alarms on Mybizz's SES account; the Groq organisation spend limit with its alerts ([[[default:adr-global/adr-fair-use-limits|Fair-Use Limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)).
+- **App 5's operating keys and checks:** the Hetzner API key of Mybizz's Hetzner project, the Ubicloud API key and each runner's Uplink key in App 5's Vault ([[[default:security-global/cloud/sec-client-provisioning-security|Client Provisioning Security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md)); the UptimeRobot check on App 5's status endpoint; the two CloudWatch alarms on Mybizz's SES account; the Groq organisation spend limit with its alerts ([[[default:adr-global/adr-fair-use-limits|Fair-Use Limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md)).
 - **The `{slug}-deploy` workflows:** the release image scanned at every build and every week, each finding reported to App 5 with its 14-day countdown for high and critical findings, a build containing end-of-life software failed, each image signed at build, and the registry cleaned at every release ([[[default:adr-global/adr-dependency-update-model|Dependency Update Model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md)).
 - **The pre-launch conditions** of Client Instance Hosting section 10, each proved by its test in the catalogue (RL-13 to RL-22).

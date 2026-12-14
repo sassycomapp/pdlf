@@ -1,7 +1,7 @@
 ---
 title: "c23-config"
 doc-id: "mb-1cbe5e07"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # Step 23 — Design Review: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 23. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 23, Design review |
 | Phase | C, Design and Plan |
-| Carried out by | OpenCode, with `/plan-design-review` |
+| Carried out by | Claude Code, with `/plan-design-review` |
 | Runs for | Every run that reached Step 22 |
 | Previous step | 22 |
 | Next step | 26 (Steps 24 and 25 are not used) |
@@ -37,9 +37,9 @@ The fixed values of Step 23. Agent-facing. What the agent does, in order: [[[pdl
 | Review | By | Covers |
 |---|---|---|
 | Usability | `/plan-design-review` | Each design dimension the skill rates |
-| Theme usage | OpenCode | Every element against the whole inventory |
-| Accessibility | OpenCode | `spec-ui-standards` section 13 |
-| Always-available controls | OpenCode | `spec-ui-standards` section 12 |
+| Theme usage | Claude Code | Every element against the whole inventory |
+| Accessibility | Claude Code | `spec-ui-standards` section 13 |
+| Always-available controls | Claude Code | `spec-ui-standards` section 12 |
 
 ## Severity
 

@@ -1,7 +1,7 @@
 ---
 title: "f41-config"
 doc-id: "mb-dccc0401"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 41 — Release Readiness: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 41. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 41, Release Readiness |
 | Phase | F, Ship and Monitor |
-| Carried out by | OpenCode, with the skills below; David commits, tags and pushes |
+| Carried out by | Claude Code, with the skills below; David commits, tags and pushes |
 | Runs for | App 1 and App 5 runs, and every release |
 | Previous step | 39 of the last ticket |
 | Next step | 42 |
@@ -66,7 +66,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 |---|---|
 | `step_number` | `41` |
 | `step_type` | `skill` |
-| `skill_family` | `opencode` |
+| `skill_family` | `claude-code` |
 | `run` | From the entry record |
 | `ticket` | Empty |
 | `app_number` | From the entry record |

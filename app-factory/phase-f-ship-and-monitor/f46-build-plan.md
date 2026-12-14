@@ -1,7 +1,7 @@
 ---
 title: "f46-build-plan"
 doc-id: "mb-9d39104e"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 46 — Learning: Build Plan
 
@@ -19,7 +19,7 @@ Ends with the gates `production-released` (Step 44) and `released` (Step 46). Fo
 
 **Produces:** the lessons, each written into its source; each approved lesson submitted to GBrain; the `gates` row of `released`; in `pdlf-outputs\f46\`: the retrospective, the test results and the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** OpenCode, with the skills below. David approves each lesson and answers the gate.
+**Carried out by:** Claude Code, with the skills below. David approves each lesson and answers the gate.
 
 **Must be built so that:**
 - `/retro` reviews the build's history and `/learn` exports what GStack's own skills learned during the build;
@@ -42,7 +42,7 @@ Ends with the gates `production-released` (Step 44) and `released` (Step 46). Fo
 
 **Not used:** GStack's `/context-save`; the ledger already records where a build stands.
 
-**Layers with no skill:** sorting each lesson to its source; OpenCode does it by the rule above.
+**Layers with no skill:** sorting each lesson to its source; the agent does it by the rule above.
 
 **Testing:** [[[pdlf:app-factory/phase-f-ship-and-monitor/f46-test-spec|Step 46 Test Specification]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f46-test-spec.md).
 

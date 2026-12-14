@@ -1,7 +1,7 @@
 ---
 title: "d33-build-plan"
 doc-id: "mb-b57f0c0c"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # Step 33 — Pull to Local: Build Plan
 
@@ -19,7 +19,7 @@ Ends with the gate `architecture-verified` (Step 34).
 
 **Produces:** the app's local repository level with GitHub; in `pdlf-outputs\d33\`: the test results and the Step Receipt; the ledger row.
 
-**Carried out by:** David runs one command; OpenCode checks the result.
+**Carried out by:** David runs one command; Claude Code checks the result.
 
 **Must be built so that:**
 - the step runs Step 18's pull procedure ([[[pdlf:app-factory/phase-c-design-and-plan/c18-reference|Step 18 Reference]]](C:/pdlf/app-factory/phase-c-design-and-plan/c18-reference.md)); the change it expects is every module and function on Step 32's stub list, and the filled `tests\ts-config.yaml`;

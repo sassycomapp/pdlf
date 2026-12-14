@@ -1,7 +1,7 @@
 ---
 title: "e38-reference"
 doc-id: "mb-1c768333"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 38 — Quality Testing: Reference
 
@@ -9,7 +9,7 @@ What the agent does at Step 38, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 1. Read the entry record and the ledger row of Step 37 for this ticket. Check it is complete or skipped (test PR-01). If not: stop and raise a deviation.
 2. Read the ticket, and every input in the configuration.
-3. Hand David `mg-grant --path ~/.gstack --count 15` and wait until he confirms it ran ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
+3. Confirm the workspace settings allow writes to `~/.gstack`: write and delete the empty file `~/.gstack/.pdlf-write-check`; if the write is refused, stop and raise a deviation ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
 4. Run `/qa-only` on every action of every spec sheet of the feature, as each role and signed out, with `TEST_` data only. Then run every flow of every earlier signed-off feature again. Test payments end to end in test mode when the feature touches them.
 5. Run `benchmark` on each of the feature's pages.
 6. Write every finding with its evidence and severity; with none, write the clean-pass statement. Fix nothing. Remove the `TEST_` data.

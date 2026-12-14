@@ -1,7 +1,7 @@
 ---
 title: "spec-gate-procedure"
 doc-id: "mb-e1c94b00"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # PDLF Gate Procedure
 
@@ -9,7 +9,7 @@ updated: "2026-11-12"
 follow. A gate is a hard checkpoint — the developer must explicitly approve before the
 pipeline continues past it. Non-gate steps do not reference this file.
 
-**Use:** At a gate step, as part of the execution sequence in `[[spec-execution-discipline]]`, the agent
+**Use:** At a gate step, as part of the execution sequence in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), the agent
 expands the step with the gate ceremony defined below. The agent does not proceed past
 a gate without explicit developer approval. If approval is denied, the agent stops and
 records the blocker.
@@ -43,7 +43,7 @@ Presented to the developer in this visually distinct format:
 ### 3. Developer Approval
 
 The agent does not proceed past a gate without explicit approval:
-- **Yes:** The agent gives the developer the command that records the approval, `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} {gate} {run}`, and waits until the developer confirms it ran. The agent then reads the `gates` row and checks it is passed for this run. Only then does the gate pass. The agent never writes the row: Cupcake's rule `no_agent_gate_approval` blocks it.
+- **Yes:** The agent gives the developer the command that records the approval, `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} {gate} {run}`, and waits until the developer confirms it ran. The agent then reads the `gates` row and checks it is passed for this run. Only then does the gate pass. The agent never writes the row: the ledger refuses it, because `pdlf_agent` may only read the `gates` table and `pdlf-gate.sh` asks David for the `pdlf_developer` password.
 - **No:** Gate blocked. Agent stops and records the blocker. Pipeline does not advance.
 
 ---
@@ -75,4 +75,7 @@ A passed gate is a hard checkpoint. After gate approval:
 - The agent explains what was done and why, stops, and asks the developer to run `/mb-close-out`.
 
 A gate that was passed cannot be silently unwound. Reopening a gate requires a formal
-deviation request with developer authorization.
+deviation request with developer authorization. The developer reopens it with
+`bash /mnt/c/mybizz/scripts/pdlf-gate.sh reopen {slug} {gate} {run} "{reason}"`, which keeps the
+row and records `reopened_at` and the reason. The steps behind it are then re-run by the
+procedure in [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md), section 6.

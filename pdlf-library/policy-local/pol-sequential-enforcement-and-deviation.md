@@ -1,7 +1,7 @@
 ---
 title: "pol-sequential-enforcement-and-deviation"
 doc-id: "mb-bdadd132"
-updated: "2026-10-23"
+updated: "2026-12-14"
 ---
 # PDLF Policy — Sequential Enforcement and Deviation
 
@@ -30,7 +30,7 @@ At each gate:
 3. the agent waits for David's explicit yes or no;
 4. only after a yes is the gate recorded as passed, and David is asked to run `/mb-close-out`.
 
-The agent never passes a gate without David's yes. Cupcake enforces this. A passed gate is never silently undone; reopening it is a recorded decision. The procedure is in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md).
+The agent never passes a gate without David's yes. The ledger enforces this: `pdlf_agent` may only read the `gates` table. A passed gate is never silently undone; reopening it is a recorded decision. The procedure is in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md).
 
 ### Deviations
 

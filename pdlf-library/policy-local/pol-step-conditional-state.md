@@ -1,7 +1,7 @@
 ---
 title: "step-conditional-state-policy"
 doc-id: "mb-5a62c5ff"
-updated: "2026-10-23"
+updated: "2026-12-14"
 ---
 # PDLF Conditional Step State Policy
 
@@ -21,14 +21,14 @@ values and downstream propagation.
 | State | `status` | `synthesized` | Meaning |
 |---|---|---|---|
 | Full run | `complete` | `false` | Complete skill run, no shortcut |
-| Synthesized | `complete` | `true` | OpenCode synthesized output from pre-existing inputs (Step 12), OR collapsed skill version ran (Step 20 test mode) |
+| Synthesized | `complete` | `true` | Claude Code synthesized output from pre-existing inputs (Step 12), OR collapsed skill version ran (Step 20 test mode) |
 | Skipped | `skipped` | `false` | Developer declined; no artifact produced. Pre-existing inputs may serve as context but no new artifact is created. |
 
 ### Key Distinction
 
 `synthesized` is NOT `skipped`:
 
-- **Synthesized** = the skill did not run, but OpenCode produced an artifact from
+- **Synthesized** = the skill did not run, but Claude Code produced an artifact from
   pre-existing inputs (Step 12), OR a collapsed version of the skill ran (Step 20).
   An artifact exists.
 - **Skipped** = nothing ran and no artifact was produced. Pre-existing inputs

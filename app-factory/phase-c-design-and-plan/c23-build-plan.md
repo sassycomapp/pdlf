@@ -1,7 +1,7 @@
 ---
 title: "c23-build-plan"
 doc-id: "mb-780ca546"
-updated: "2026-12-02"
+updated: "2026-12-14"
 ---
 # Step 23 — Design Review: Build Plan
 
@@ -19,7 +19,7 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (Step 26).
 
 **Produces:** the design review, with every finding; in `pdlf-outputs\c23\`: the review, the test results and the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** OpenCode, with GStack's `/plan-design-review`. David decides the severity of any finding the agent cannot rate.
+**Carried out by:** Claude Code, with GStack's `/plan-design-review`. David decides the severity of any finding the agent cannot rate.
 
 **Must be built so that:**
 - `/plan-design-review` rates the screen requirements and `DESIGN.md` on each design dimension it covers, and every gap it finds becomes a finding;
@@ -38,7 +38,7 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (Step 26).
 **Skills.** Every skill's output is used by the step named after the arrow.
 - `/plan-design-review` (GStack): the usability findings → Step 26.
 
-**Layers with no skill:** the theme-usage check; no installed skill knows `m3-custom-theme`, so OpenCode runs it against the theme's inventory.
+**Layers with no skill:** the theme-usage check; no installed skill knows `m3-custom-theme`, so Claude Code runs it against the theme's inventory.
 
 **Testing:** [[[pdlf:app-factory/phase-c-design-and-plan/c23-test-spec|Step 23 Test Specification]]](C:/pdlf/app-factory/phase-c-design-and-plan/c23-test-spec.md): every screen requirement was reviewed, and every finding is recorded with its severity.
 

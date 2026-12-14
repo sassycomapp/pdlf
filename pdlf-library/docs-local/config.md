@@ -1,7 +1,7 @@
 ---
 title: "config"
 doc-id: "mb-dea37a55"
-updated: "2026-10-29"
+updated: "2026-12-14"
 ---
 # PDLF System Configuration
 
@@ -20,21 +20,21 @@ Database `pdlf` on the Windows PostgreSQL 15 server, port 5433, role `pdlf_agent
 | PDLF home | `/mnt/c/pdlf/` | The app factory and the PDLF library |
 | App factory | `/mnt/c/pdlf/app-factory/` | One folder per phase; each step's set of seven |
 | Templates | `/mnt/c/pdlf/pdlf-library/templates-local/` | Step Receipt, ISA, BFT checkpoint, self-test checklist, pre-project files |
-| Project template | `/mnt/c/dev/project-template/dev-(SLUG)/` | The scaffold Step 11 copies for a new business |
+| Project template | `/mnt/c/dev/project-template/dev-(SLUG)/` | The scaffold Step 11 copies for a new project, and compares an existing project with |
 | Global library | `/mnt/c/dev/project-library-global/` | Read directly, never copied |
 
-## OpenCode
+## Claude Code
 
 | Setting | Value |
 |---|---|
-| Project configuration | None: PDLF has no `opencode.json`. OpenCode is opened in the business's App 1 repository for every run, under the global configuration and Cupcake |
-| Orchestrator skill | `pdlf-init`: source `C:\pdlf\pdlf-library\skills-local\pdlf-init\SKILL.md`, installed at `~/.config/opencode/skills/pdlf-init/SKILL.md` |
+| Project configuration | None: PDLF has no settings of its own. Every run starts in the project's Claude Code workspace, `/home/dev-p/claude-workspace/Projects-<name>`, under the global `CLAUDE.md` and settings and the workspace's settings |
+| Orchestrator skill | `pdlf-init`: source `C:\pdlf\pdlf-library\skills-local\pdlf-init\SKILL.md`, installed at `~/.config/opencode/skills/pdlf-init/SKILL.md` and reached by Claude Code through the link `~/.claude/skills/pdlf-init`; `commit-all.sh` keeps the installed copy current |
 
 ## GStack
 
 | Setting | Value |
 |---|---|
-| Binary path | `/home/dev-p/.config/opencode/skills/gstack/bin/` |
+| Binary path | `/home/dev-p/.claude/skills/gstack/bin/` |
 | Project name | `sassycomapp-pdlf`, from the GitHub repository |
 | GStack home | `~/.gstack/projects/sassycomapp-pdlf/` |
 
@@ -44,7 +44,7 @@ Database `pdlf` on the Windows PostgreSQL 15 server, port 5433, role `pdlf_agent
 |---|---|
 | PDLF's source | `pdlf`, covering `/mnt/c/pdlf` |
 | The global library's source | `default`, covering `/mnt/c/dev/project-library-global` |
-| Each business's source | `{slug}-project-library`, covering its project library |
+| Each project's source | `{slug}-project-library`, covering its project library |
 | Federation | Every documentation source is federated, so one search covers all of them |
 | Application code | Never a GBrain source; agents read it directly, and Graphify answers questions about it |
 | Database | GBrain's own PostgreSQL in WSL, `localhost:5432`, database `gbrain` |

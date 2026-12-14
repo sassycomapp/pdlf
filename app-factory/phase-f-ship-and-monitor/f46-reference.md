@@ -1,7 +1,7 @@
 ---
 title: "f46-reference"
 doc-id: "mb-2630906c"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 46 — Learning: Reference
 
@@ -9,7 +9,7 @@ What the agent does at Step 46, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 1. Read the entry record and the ledger row of Step 45 for this run. Check it is complete or skipped (test PR-01). If not: stop and raise a deviation.
 2. Carry forward every input notice to this step's receipt, and read every input in the configuration.
-3. Hand David `mg-grant --path ~/.gstack --count 15` and wait until he confirms it ran ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
+3. Confirm the workspace settings allow writes to `~/.gstack`: write and delete the empty file `~/.gstack/.pdlf-write-check`; if the write is refused, stop and raise a deviation ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
 4. Run `/retro` on the build's history, and `/learn` to export what GStack's skills learned.
 5. Sort each lesson by the table in the configuration. Present each to David with where it goes; write each approved lesson into its source, and add a test where it fixes a problem.
 6. Submit each written lesson to GBrain with `mb-submit-memory`.

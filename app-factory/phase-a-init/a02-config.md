@@ -1,7 +1,7 @@
 ---
 title: "a02-config"
 doc-id: "mb-052a9eac"
-updated: "2026-10-29"
+updated: "2026-12-14"
 ---
 # Step 2 — New application, no context: Configuration
 
@@ -27,7 +27,7 @@ The fixed values of Step 2. Agent-facing. What the agent does, in order: [[[pdlf
 
 | Question | Recorded as |
 |---|---|
-| The business's name | `projects.project_name` |
+| The project's name | `projects.project_name` |
 | The mode: `full` or `test` | `projects.mode` |
 
 ## The entry record

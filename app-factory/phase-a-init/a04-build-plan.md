@@ -1,7 +1,7 @@
 ---
 title: "a04-build-plan"
 doc-id: "mb-cb089222"
-updated: "2026-10-29"
+updated: "2026-12-14"
 ---
 # Step 4 — Feature for App 1: Build Plan
 
@@ -11,9 +11,9 @@ updated: "2026-10-29"
 
 #### Step 4: Entry point `add-feature-main-app`
 
-**Must achieve:** a new feature for App 1 entered into PDLF with its statement and its own short name, after the business is shown healthy, so that Step 12 describes the feature against the application's approved design without re-scoping the application.
+**Must achieve:** a new feature for App 1 entered into PDLF with its statement and its own short name, after the project is shown healthy, so that Step 12 describes the feature against the application's approved design without re-scoping the application.
 
-**Starts from:** the business folder; App 1, in which David opened OpenCode; the business's `projects` row and its application run `app1`; David's answers; the values in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
+**Starts from:** the project folder; App 1; the project's `projects` row and its application run `app1`; David's answers; the values in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 
 **Produces:** the entry-point `steps` row holding the entry record; the health check report; the baseline suite results; the checks file and the Step Receipt in `pdlf-outputs\a04\`; the Light BFT record.
 
@@ -21,12 +21,12 @@ updated: "2026-10-29"
 
 **Must be built so that:**
 - it works on App 1, run the feature slug, and its run follows the Feature route of [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), joining at Step 12, route C;
-- the business's health check, [[[pdlf:pdlf-library/operating-procedures/sop-health-check|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md), passes first, before any other work, and its report is saved;
-- the feature is described in David's words and named by a short name that is unique in the business and never `app{n}`, so its runs of Steps 12 to 16 never overwrite the application's;
+- the project's health check, [[[pdlf:pdlf-library/operating-procedures/sop-health-check|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md), passes first, before any other work, and its report is saved;
+- the feature is described in David's words and named by a short name that is unique in the project and never `app{n}`, so its runs of Steps 12 to 16 never overwrite the application's;
 - it runs only for an application whose run `app1` has passed `domain-locked`;
 - App 1's whole test suite runs once before the feature starts, so a later failure can be told apart from one that already existed;
 - it writes the entry record into the `inputs_used` of its own `steps` row, with the fields of [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), so every step of the run reads how the run began from one place;
-- it changes nothing in the business's folders: it records, and the steps it joins act.
+- it changes nothing in the project's folders: it records, and the steps it joins act.
 
 **BFT level:** Light, because the entry record shapes the whole run.
 

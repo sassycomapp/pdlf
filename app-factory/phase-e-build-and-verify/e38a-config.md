@@ -1,7 +1,7 @@
 ---
 title: "e38a-config"
 doc-id: "mb-fe48d787"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 38A — Package Check: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 38A. Agent-facing. What the agent does, in order: [[[pd
 |---|---|
 | Step | 38A, Package Check |
 | Phase | E, Build and Verify |
-| Carried out by | OpenCode; David copies Anvil's report |
+| Carried out by | Claude Code; David copies Anvil's report |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | 38 |
 | Next step | 39 |

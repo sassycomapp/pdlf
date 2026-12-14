@@ -19,7 +19,7 @@ flowchart TD
     Start(["a01 item 8: entry 04, after the health check"]) --> I1
     I1["1. Ask David for the feature in his own<br/>words, or the release specification<br/>in docs-local\releases\v{n}\ that<br/>holds it."]
     I1 --> I2
-    I2["2. Ask David for the feature's short<br/>name: lowercase, hyphens, unique in<br/>the business."]
+    I2["2. Ask David for the feature's short<br/>name: lowercase, hyphens, unique in<br/>the project."]
     I2 --> I3
     I3{"3. Check the application run app1 has<br/>passed the gate domain-locked?"}
     I3 -->|"No"| X3["Stop: deviation"]

@@ -1,7 +1,7 @@
 ---
 title: "e40-config"
 doc-id: "mb-8575eede"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 40 — Architecture Scan: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 40. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 40, Architecture Scan |
 | Phase | E, Build and Verify |
-| Carried out by | OpenCode, with the skills below; David decides |
+| Carried out by | Claude Code, with the skills below; David decides |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | 35A |
 | Next step | 40B |

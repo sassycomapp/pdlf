@@ -1,7 +1,7 @@
 ---
 title: "c20-config"
 doc-id: "mb-47b5f04b"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # Step 20 — Design System: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 20. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 20, Design system |
 | Phase | C, Design and Plan |
-| Carried out by | OpenCode, with the skills below; David approves `DESIGN.md` |
+| Carried out by | Claude Code, with the skills below; David approves `DESIGN.md` |
 | Runs for | App 1 and App 5 as a whole application; a feature only when it changes the design system |
 | Previous step | 19 |
 | Next step | 21 |

@@ -1,11 +1,11 @@
 ---
 title: "README"
 doc-id: "mb-1e7a8e2e"
-updated: "2026-10-29"
+updated: "2026-12-14"
 ---
 # skills-local
 
-PDLF's own OpenCode skills, one folder per skill, each holding its `SKILL.md`. A skill here is the source; OpenCode loads the installed copy at `~/.config/opencode/skills/{skill}/SKILL.md`, which David makes with one `cp` command whenever the source changes. The commit hook never touches a `SKILL.md` file, so its frontmatter stays in OpenCode's form (`name`, `description`) and its paths are written plainly.
+PDLF's own skills, one folder per skill, each holding its `SKILL.md`. A skill here is the source; the installed copy is `~/.config/opencode/skills/{skill}/SKILL.md`, which Claude Code reaches through its link in `~/.claude/skills/`, and `commit-all.sh` copies the source over it whenever they differ. The commit hook never touches a `SKILL.md` file, so its frontmatter stays in the skill form (`name`, `description`) and its paths are written plainly.
 
 | Skill | What it does | Used at |
 |---|---|---|

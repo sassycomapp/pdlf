@@ -1,7 +1,7 @@
 ---
 title: "d32-config"
 doc-id: "mb-a141bf99"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # Step 32 — Create the Scaffold: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 32. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 32, Create the scaffold |
 | Phase | D, Scaffold and Assemble |
-| Carried out by | OpenCode, with the skills below; David commits and pushes |
+| Carried out by | Claude Code, with the skills below; David commits and pushes |
 | Runs for | Every run that reached Step 31 |
 | Previous step | 31 |
 | Next step | 33 |

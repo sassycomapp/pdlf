@@ -1,13 +1,13 @@
 ---
 title: "b16-explainer"
 doc-id: "mb-7df11eae"
-updated: "2026-12-12"
+updated: "2026-12-14"
 ---
 # Step 16 — Domain Modeling: Explainer
 
 ## What it is
 
-Step 16 fixes the business's vocabulary and closes Phase B. It writes the glossary, the one place where each word the business uses is defined, so that a term means the same thing in every later step, every app and every feature. It records the decisions that would be hard to undo. It checks that the words and the data design agree. Then it checks that the whole of Phase B is complete, tested and approved, and asks David to lock it at the gate `domain-locked`. Only after that gate does Phase C start building in Anvil.
+Step 16 fixes the project's vocabulary and closes Phase B. It writes the glossary, the one place where each word the project uses is defined, so that a term means the same thing in every later step, every app and every feature. It records the decisions that would be hard to undo. It checks that the words and the data design agree. Then it checks that the whole of Phase B is complete, tested and approved, and asks David to lock it at the gate `domain-locked`. Only after that gate does Phase C start building in Anvil.
 
 ## How it works
 
@@ -23,10 +23,10 @@ Finally the step closes Phase B. It checks every step of the phase for this run:
 
 - **One word, one meaning.** An agent has no memory between sessions. Without a fixed glossary, a word drifts in meaning from step to step, and the drift is built into tables and code before anyone notices.
 - **The skill's own design.** `grill-with-docs` is how Matt Pocock's skills are meant to build a glossary, and its files keep the skills' own names, so every later Matt Pocock skill reads them without being told where they are.
-- **Words and data agree before tables exist.** Step 17 builds the tables next. A table named differently from the glossary would split the business's language at its very first build.
+- **Words and data agree before tables exist.** Step 17 builds the tables next. A table named differently from the glossary would split the project's language at its very first build.
 - **Phase B is checked as a whole.** The gate locks everything Phase B produced, so it is offered only when the whole phase is finished, tested and approved, and nothing is left open.
 - **The plan speaks the glossary's language.** Phase C builds from the plan, so a replaced word left in it would carry the old meaning straight into tables and screens.
-- **Only David passes the gate.** The gate is the last stop before work starts in Anvil. David records his own approval with `pdlf-gate.sh`, and Cupcake stops the agent from writing it. After it, nothing from Phase B changes unless David reopens it.
+- **Only David passes the gate.** The gate is the last stop before work starts in Anvil. David records his own approval with `pdlf-gate.sh`, and the ledger stops the agent from writing it, because `pdlf_agent` may only read the `gates` table. After it, nothing from Phase B changes unless David reopens it.
 
 ## What has to happen
 

@@ -1,7 +1,7 @@
 ---
 title: "b12-explainer"
 doc-id: "mb-634cedf5"
-updated: "2026-11-10"
+updated: "2026-12-14"
 ---
 # Step 12 — Office Hours: Explainer
 
@@ -16,7 +16,7 @@ Step 12 runs once for each whole application (App 1, and App 5 when it is create
 Step 12 first gathers the material the concept comes from. The route depends on what already exists.
 
 - **A new application.** The agent reads the three pre-project files and questions David with Matt Pocock's `grilling` skill. It asks a round of numbered questions, each with its recommended answer, and keeps going until every branch of the concept is settled. It looks up facts itself and asks David only for decisions. For App 5, the questions start from App 5's role in the five-app structure and from App 1's design doc.
-- **An existing application.** The agent opens every folder of the business's project documents and reads every file in full, searches GBrain as well, and reads the code graph of the app. The documents are the application's specification, as David has set them: every statement is a requirement. The agent lists every conflict between documents, and every place the code disagrees with them, and David decides each one. The design doc's Specification section then names every feature, rule and decision of the documents, with the document that states it, and David confirms nothing is missing.
+- **An existing application.** The agent opens every folder of the project's documents and reads every file in full, searches GBrain as well, and reads the code graph of the app. The documents are the application's specification, as David has set them: every statement is a requirement. The agent lists every conflict between documents, and every place the code disagrees with them, and David decides each one. The design doc's Specification section then names every feature, rule and decision of the documents, with the document that states it, and David confirms nothing is missing.
 - **A feature.** The agent questions David from his description of the feature, and checks it against the application's design doc, its vocabulary, its decisions and the code it touches.
 
 When the application follows a reference platform, such as Medusa for `mb-4-ecom`, Matt Pocock's `research` skill first checks the reference's analysis against the reference's own source code and documentation, kept in the project library's `reference-platform-local` folder, and writes its findings with a source for every claim.
@@ -36,7 +36,7 @@ Finally the agent checks the design doc against tests DC-01 and DC-02, David app
 - **An existing application's documents are its specification.** David has brought them into line with what the application must be. An agent that treats them as material to check, or squeezes them into a summary, replaces David's specification with its own reading. Naming every feature with its source keeps the documents the authority for every later step.
 - **Canonical documents are read from their folders.** A search returns what it ranks highest; reading the folders in full means nothing is missed.
 - **A reference platform gives its domain, never its technology.** Its workflows are proven by real use. Its technology does not run on Anvil and would break the five-app structure.
-- **`/office-hours` is told its answers.** Many of its questions are settled by PDLF's rules: sub-agents and most websites are blocked, screens come later, and Step 14 is always next. Answering them in advance means David is asked only what is his to decide.
+- **`/office-hours` is told its answers.** Many of its questions are settled by PDLF's rules: the step keeps every finding in its own session, every web read needs David's approval, screens come later, and Step 14 is always next. Answering them in advance means David is asked only what is his to decide.
 - **One design doc in the project library.** `/office-hours` also writes a copy into the project library. Two copies would drift apart and GBrain would index both, so that copy is moved into the step folder as the record.
 - **David approves here; the gate locks at Step 21.** Step 14 exists to challenge the scope, so the concept is locked only after the reviews that may change it.
 
@@ -44,7 +44,7 @@ Finally the agent checks the design doc against tests DC-01 and DC-02, David app
 
 - David answers the interview questions and confirms the shared understanding.
 - For an existing application, David decides each conflict the agent lists and confirms the Specification section is complete.
-- David runs a network grant if the reference-platform research needs a site outside Cupcake's allowlist.
+- David approves each web read in the Claude app if the reference-platform research needs a web page.
 - David decides whether `/office-hours` runs, and answers its questions on premises and approach.
 - David approves the design doc before the step ends.
 - Only David commits, with `commit-all`, after `/mb-close-out`.

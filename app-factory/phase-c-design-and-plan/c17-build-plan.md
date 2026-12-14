@@ -1,7 +1,7 @@
 ---
 title: "c17-build-plan"
 doc-id: "mb-2b6de0f2"
-updated: "2026-12-10"
+updated: "2026-12-14"
 ---
 # Step 17 — Create Anvil Data Tables: Build Plan
 
@@ -19,7 +19,7 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (Step 26).
 
 **Produces:** `authoritative-schema.md`, written from the data design when it is empty and approved by David; the schema difference list; the app's `anvil.yaml` with the whole schema in `db_schema`; the schema applied to the app's live tables by David; the rows of this run in `schema-migration-log.md`; in `pdlf-outputs\c17\`: the copies, the test results and the Step Receipt; the ledger row, the BFT record and Sentinel's `triage_findings` row.
 
-**Carried out by:** OpenCode, with Anvil's `data-models` and `anvil-yaml`, Magnus919's `secure-software-engineering`, Matt Pocock's `wizard` and `mb-sentinel-review`. David approves the authoritative schema, renames columns by hand, commits the app and applies the schema with Resolve in Anvil's Data Tables view.
+**Carried out by:** Claude Code, with Anvil's `data-models` and `anvil-yaml`, Magnus919's `secure-software-engineering`, Matt Pocock's `wizard` and `mb-sentinel-review`. David approves the authoritative schema, renames columns by hand, commits the app and applies the schema with Resolve in Anvil's Data Tables view.
 
 **Must be built so that:**
 - the authoritative schema is the one source the tables are built from: when `authoritative-schema.md` is empty, the agent writes it from the data design, in the structure the project template gives the file, with `data-models`, and David approves it before anything else is done; when it is filled, the agent checks it against the data design and stops with a deviation on any disagreement;
@@ -59,5 +59,5 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (Step 26).
 
 - **One source for the tables.** The authoritative schema names every table and column; building from it, and checking it against the data design first, means the tables carry the vocabulary and decisions locked at Step 16.
 - **Renames by hand first.** Anvil applies a rename made in `anvil.yaml` as a removal and an addition, which deletes the column's data. A rename made by hand in the Data Tables view keeps it.
-- **OpenCode writes, David applies.** The agent can write the schema but cannot change the live tables; Anvil applies a schema change only when David clicks Resolve and accepts each difference. Every removal is therefore seen by David before any data is deleted.
+- **The agent writes, David applies.** The agent can write the schema but cannot change the live tables; Anvil applies a schema change only when David clicks Resolve and accepts each difference. Every removal is therefore seen by David before any data is deleted.
 - **Checked twice.** The comparison before the commit proves `anvil.yaml` is what was designed; the absence of a schema mismatch after Resolve proves the live tables match `anvil.yaml`. Together they prove the tables are what was designed, before any code is written against them.

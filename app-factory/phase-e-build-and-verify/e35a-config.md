@@ -1,7 +1,7 @@
 ---
 title: "e35a-config"
 doc-id: "mb-b18165ee"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 35A — Testing: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 35A. Agent-facing. What the agent does, in order: [[[pd
 |---|---|
 | Step | 35A, Testing |
 | Phase | E, Build and Verify |
-| Carried out by | OpenCode, with the skills below |
+| Carried out by | Claude Code, with the skills below |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | 35 |
 | Next step | 40 |

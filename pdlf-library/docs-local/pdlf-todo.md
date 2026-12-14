@@ -1,7 +1,7 @@
 ---
 title: "pdlf-todo"
 doc-id: "mb-13a3fbc9"
-updated: "2026-12-10"
+updated: "2026-12-14"
 ---
 # Active PDLF To-Do List
 
@@ -14,19 +14,6 @@ Action items only. Completed and closed items are not tracked here.
 ### A1. Rebuild Steps 17–46, one at a time
 
 Steps 17–46 are audited and rebuilt one at a time as each phase is reached, with the same rigour as Steps 11/12/14/15/16. Each step is rebuilt with the build rules in section B and ends with `/mb-close-out`. Each rebuilt step writes the project's documents into the folders of the project template (`C:\dev\project-template\dev-(SLUG)\`), as each folder's `README.md` names them. Each phase is built, proven on `mb-3-cs` and finished in the order the [[[pdlf:pdlf-library/docs-local/app-factory-docs-update-method|App Factory Docs Update Method]]](C:/pdlf/pdlf-library/docs-local/app-factory-docs-update-method.md) sets out.
-
-### A2. Prove Phases A and B on `mb-3-cs`
-
-Phases A and B are built. They are proven by running `mb-3-cs` through them by entry point 03, in this order:
-
-1. David installs the `pdlf-init` skill with the command in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
-2. Cupcake's rule `no_agent_gate_approval` is compiled with `/mb-compile-rules` and tested by David, block case and allow case.
-3. David proves with `cupcake eval` that, with OpenCode opened in `projects/mb-3-cs-app1`, a write to `/mnt/c/dev/dev-mb-3-cs/mb-3-cs-project-library` is allowed and a write to `/mnt/c/pdlf` is blocked.
-4. David runs `bash /mnt/c/mybizz/scripts/pdlf-gate.sh --check`, which must print `ledger answers`.
-5. David backs up `C:\dev\dev-mb-3-cs\`.
-6. David opens `projects/mb-3-cs-app1` in OpenCode, runs `/pdlf-init` and takes entry point 03. The project context `mb-3-cs-project-context` is already moved, so Step 11 checks it and makes the new `mb-3-cs-project-library` from the template.
-
-Whatever fails or is missing is corrected in PDLF, and the run continues from the step corrected.
 
 ### A3. Finish PDLF: review, backup, modules
 
@@ -107,7 +94,7 @@ When `mb-3-cs` first runs through Phase B, Step 11 runs PR-09 to prove the local
 
 ### E1. Verify the security skills and GBrain results against the steps
 
-For each phase, before it is proven: compare the two Magnus919 security skill files installed in `~/.config/opencode/skills/`, and the GBrain results the steps were scoped from, with the steps that use them. Correct any step that does not match.
+For each phase, before it is proven: compare the two Magnus919 security skill files installed in `~/.config/opencode/skills/` and reached by Claude Code through `~/.claude/skills/`, and the GBrain results the steps were scoped from, with the steps that use them. Correct any step that does not match.
 
 ### E2. Anvil's `$app-testing` skill
 
@@ -121,19 +108,19 @@ Design the user help documentation and the video documentation, as one design jo
 
 ## F. Applications
 
-### F1. Make `mb-4-ecom` in a copy of the project template
+### F1. Enter `mb-4-ecom` into PDLF
 
-`mb-4-ecom` enters PDLF by entry point 03 after `mb-3-cs`. Step 11 makes it in a copy of the project template, as for `mb-3-cs` (A2), with its existing repositories as the context it brings, and moves its Medusa material from the project library's `wip\` into `reference-platform-local\` (`source\`, `reference\`, `notes\`) with David's permission. Until then, nothing in `mb-4-ecom` is moved. Before its run, each of its app folders' `opencode.json` allows the Build agent's shell commands (`bash` `"*": "allow"`, with the Plan agent's `bash` `"*": "ask"`), as in `mb-3-cs-app1`, so OpenCode does not ask before every command.
+`mb-4-ecom` enters PDLF by entry point 03 after `mb-3-cs`. Step 11 works on its project library in place: it adds what the project template has and the library lacks, refiles its documents by the approved refile map, and moves its Medusa material from the project library's `wip\` into `reference-platform-local\` (`source\`, `reference\`, `notes\`) with David's permission. Until then, nothing in `mb-4-ecom` is moved. The run starts in the Claude Code workspace `Projects-Ecom`.
 
-### F2. Make the project template general after each business
+### F2. Make the project template general after each project
 
-When a business is finished, every item its design marked `common` that is not yet in the project template is made general and placed there (adr-common-and-trade-modules), so the next business starts from it. Done first when `mb-3-cs` is finished.
+When a project is finished, every item its design marked `common` that is not yet in the project template is made general and placed there (adr-common-and-trade-modules), so the next project starts from it. Done first when `mb-3-cs` is finished.
 
 ---
 
 ## G. `mb-3-cs` before its PDLF run
 
-The `mb-3-cs` project context (`docs-local\`, `docs-standard-local\`, `policy-local\`, `adr-local\`) holds the complete, consistent design of every feature in `mb-3-cs-feature-list.md`.
+The `mb-3-cs` project library (`docs-local\`, `docs-standard-local\`, `policy-local\`, `adr-local\`) holds the complete, consistent design of every feature in `mb-3-cs-feature-list.md`.
 
 ### G1. Before the first step that uses SES or R2
 
@@ -145,20 +132,17 @@ Document Amazon SES and Cloudflare with `mb-sysdoc-creator` (both are registered
 2. Set up Mybizz's Cloudflare user, which clients invite with the roles Cloudflare R2 Admin and DNS.
 3. Switch on Zero Data Retention in the Groq console (Settings → Data Controls) for Mybizz's Groq organisation (SR-53a).
 4. In the Anvil editor, App 1's Users service: "Require 2-factor authentication" is on; switch on "Allow 2-factor reset by email".
-5. Open Mybizz's Paddle account and complete Paddle's approval of the business; create the subscription product with its monthly price before tax, £119, its annual price at 10 times the monthly price, and assisted setup as a one-off price of one month's price, and limit the checkout to Mybizz's markets ([[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md)).
+5. Open Mybizz's Paddle account and complete Paddle's approval of the project; create the subscription product with its monthly price before tax, £119, its annual price at 10 times the monthly price, and assisted setup as a one-off price of one month's price, and limit the checkout to Mybizz's markets ([[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md)).
 6. In Mybizz's Cloudflare account, create Mybizz's own R2 bucket for App 5, which holds Paddle's billing notifications.
 7. Register Mybizz-Live Ltd for UK VAT at incorporation, as an intending trader; the accountant confirms how Paddle's reverse invoices are entered on the VAT return.
 8. Register Mybizz-Live Ltd with the Information Commissioner's Office and pay its data protection fee, before launch.
 
-### G4. After the C22 close-out
+### G4. Before Phase E: Easyship and Paddle test accounts
 
-Two links in `mb-3-cs-project-library` point to the Mybizz-Live marketing plan, [[[data-mybizz-mgt:marketing/mybizz-live-marketing-plan]]](C:/data-mybizz-mgt/marketing/mybizz-live-marketing-plan.md). Claude makes these changes and pushes them once the C22 OpenCode session has closed out:
-
-Done: 1. `docs-local/mb-3-cs-concept.md`, section 10: the go-to-market link points to the marketing plan.
-Done: 2. `docs-local/brand-profile.md`, line 14 (the source line): the marketing-plan link points to the marketing plan, section 1.
-Done: 3. `docs-local/brand-profile.md`, lines 23 and 319: the brand statement "One platform. One price. You own it." becomes "One platform. One price. Your customers. Your data.", the approved statement in [[[data-mybizz-mgt:marketing/brand-assets/profile-texts]]](C:/data-mybizz-mgt/marketing/brand-assets/profile-texts.md).
+1. David opens a free Easyship account (no card) and reads the four points of [[[default:docs-platform/mybizz-easyship-research|Mybizz Easyship Research]]](C:/dev/project-library-global/docs-platform/mybizz-easyship-research.md), section 3; Claude adds them to its section 1.
+2. In Paddle's sandbox, David makes one test checkout with a price override; Claude records in [[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md), section 2, that the exact override amount was charged and no extra fee applied.
 
 ### G5. Master template and Step 23
 
 1. The App 2 master template takes the amended Clause Builder tables (`policies`, `policy_clauses`, `clause_library`) and the Mybizz Enterprise plan once their items in `C:\data-mybizz-mgt\desktop\master-task-list.md` are done.
-2. PDLF Step 23 (design review) for mb-3-cs app1 runs after section A6 and after the b12 to b16 re-opening in `master-task-list.md`.
+2. `mb-3-cs` is re-run from Step 12 (`master-task-list.md`, mb-3-cs item 1), by the re-run procedure of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md), section 6. Step 11 stands. Section A6 follows the re-run of Step 22; Step 23 (design review) follows A6.

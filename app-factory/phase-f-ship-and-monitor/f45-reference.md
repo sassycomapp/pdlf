@@ -1,7 +1,7 @@
 ---
 title: "f45-reference"
 doc-id: "mb-eac0114b"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 45 — Production Check: Reference
 
@@ -9,7 +9,7 @@ What the agent does at Step 45, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 1. Read the entry record and the ledger row of Step 44 for this run. Check it is complete or skipped (test PR-01). If not: stop and raise a deviation.
 2. Carry forward every input notice to this step's receipt, and read every input in the configuration.
-3. Hand David `mg-grant --path ~/.gstack --count 15` and wait until he confirms it ran ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
+3. Confirm the workspace settings allow writes to `~/.gstack`: write and delete the empty file `~/.gstack/.pdlf-write-check`; if the write is refused, stop and raise a deviation ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
 4. Run `/canary` against the baseline. Read every client's heartbeat in App 5. On a rollback trigger: give David the rollback instructions at once; stop and raise a deviation.
 5. Run the post-release part of the assessment plan with `security-audit-methodology`, and schedule the periodic checks.
 6. Write the production report. Run `mb-sentinel-review` for Step 45 at Medium scrutiny. On Flag or Escalate: stop and present it to David. Check the review's `triage_findings` row exists (test PR-04).

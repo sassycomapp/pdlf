@@ -1,7 +1,7 @@
 ---
 title: "e35-config"
 doc-id: "mb-d062d332"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 35 — Build: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 35. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 35, Build |
 | Phase | E, Build and Verify |
-| Carried out by | OpenCode, with the skills below; Anvil's agent wires; Claude reviews through David; David commits and signs off |
+| Carried out by | Claude Code, with the skills below; Anvil's agent wires; Claude reviews through David; David commits and signs off |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | 34 (gate `architecture-verified`), or 39 of the previous ticket |
 | Next step | 35A |
@@ -39,17 +39,17 @@ The fixed values of Step 35. Agent-facing. What the agent does, in order: [[[pdl
 
 | # | Who | Work | `mo-ui-production` section 4 |
 |---|---|---|---|
-| 1 | OpenCode | Check the ticket, its screen requirements, the schema and the SRS agree | step 1 |
-| 2 | OpenCode | Server code test-first into the stubs; Levels 0, 1 and 2 | step 2 |
+| 1 | Claude Code | Check the ticket, its screen requirements, the schema and the SRS agree | step 1 |
+| 2 | Claude Code | Server code test-first into the stubs; Levels 0, 1 and 2 | step 2 |
 | 3 | Claude, through David | Review the server code against the screen requirements and the SRS | step 3 |
 | 4 | David | Commit the documentation repositories and the app | step 4 |
-| 5 | OpenCode | `mb-form-builder` for the ticket's forms; old forms removed | step 5 |
+| 5 | Claude Code | `mb-form-builder` for the ticket's forms; old forms removed | step 5 |
 | 6 | Claude, through David | Review each form and spec sheet | step 6 |
 | 7 | David | Commit; open each form in Anvil | steps 7 and 8 |
 | 8 | David, Anvil's agent | Wiring task; `/review-commit` | steps 9 and 10 |
-| 9 | David, OpenCode | Pull; `anvil --json validate`, `ts_scan.py` | step 11 |
+| 9 | David, Claude Code | Pull; `anvil --json validate`, `ts_scan.py` | step 11 |
 | 10 | Claude, through David | Confirm only handler bodies changed | step 12 |
-| 11 | OpenCode, David | Rework items cleared; Level 3 in the browser; sign-off | steps 13 and 14 |
+| 11 | Claude Code, David | Rework items cleared; Level 3 in the browser; sign-off | steps 13 and 14 |
 
 ## Commands David runs
 
@@ -78,7 +78,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 |---|---|
 | `step_number` | `35` |
 | `step_type` | `skill` |
-| `skill_family` | `opencode` |
+| `skill_family` | `claude-code` |
 | `run` | From the entry record |
 | `ticket` | The ticket's slug |
 | `app_number` | From the entry record |

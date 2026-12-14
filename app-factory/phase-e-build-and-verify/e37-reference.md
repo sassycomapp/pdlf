@@ -1,7 +1,7 @@
 ---
 title: "e37-reference"
 doc-id: "mb-7004c91f"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 37 — Code Review: Reference
 
@@ -9,7 +9,7 @@ What the agent does at Step 37, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 1. Read the entry record and the ledger row of Step 36 for this ticket. Check it is complete or skipped (test PR-01). If not: stop and raise a deviation.
 2. Read the ticket, and every input in the configuration.
-3. Hand David `mg-grant --path ~/.gstack --count 15` and wait until he confirms it ran ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
+3. Confirm the workspace settings allow writes to `~/.gstack`: write and delete the empty file `~/.gstack/.pdlf-write-check`; if the write is refused, stop and raise a deviation ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
 4. In its own session, run `code-review` on the feature's changes with the review standards in the configuration. Check each form and spec sheet against its approved screen requirement, and that Anvil's agent changed only handler bodies.
 5. Run `ts_scan.py` on the app.
 6. In its own session, run `/cso --diff` on the feature's changes.

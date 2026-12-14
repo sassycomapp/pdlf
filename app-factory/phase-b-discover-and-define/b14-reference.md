@@ -1,7 +1,7 @@
 ---
 title: "b14-reference"
 doc-id: "mb-708686df"
-updated: "2026-11-08"
+updated: "2026-12-14"
 ---
 # Step 14 — CEO Review: Reference
 
@@ -9,7 +9,7 @@ What the agent does at Step 14, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 ## 1. Start
 
-1. Read the entry record and Step 12's ledger row. Check Step 12 is complete for this run and its design doc approved (test PR-01). If not: stop and raise a deviation. Then hand David `mg-grant --path ~/.gstack --count 15` and wait until he confirms it ran ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
+1. Read the entry record and Step 12's ledger row. Check Step 12 is complete for this run and its design doc approved (test PR-01). If not: stop and raise a deviation. Then confirm the workspace settings allow writes to `~/.gstack`: write and delete the empty file `~/.gstack/.pdlf-write-check`; if the write is refused, stop and raise a deviation ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
 2. If Step 12's `synthesized` is `true`, put Step 12's input notice on this step's receipt.
 3. Read every input in the configuration. For a feature, also read the application's reviewed plan.
 

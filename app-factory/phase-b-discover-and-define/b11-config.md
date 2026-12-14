@@ -1,7 +1,7 @@
 ---
 title: "b11-config"
 doc-id: "mb-ea7e8074"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 # Step 11 — Init: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 11. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 11, Init |
 | Phase | B, Discover and Define |
-| Carried out by | OpenCode |
+| Carried out by | Claude Code |
 | Entry points that run it | 02 (route A), 03 (route B), 07 and 08 (route C) |
 | Next step | 12, except entry 07 (App 3), for which Steps 12 to 16 do not run |
 | Gate | None |
@@ -25,26 +25,26 @@ The fixed values of Step 11. Agent-facing. What the agent does, in order: [[[pdl
 | Input | Where |
 |---|---|
 | Entry record | The `inputs_used` of the run's entry-point row ([[[pdlf:app-factory/phase-a-init/a01-config\|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md)) |
-| Business row | The `projects` row: for routes A and B, written by the orchestrator with the slug, the name and the mode |
-| Project context (route B) | `C:\dev\dev-{slug}\{slug}-project-context\`, the business's existing documentation, read-only until it is moved into the project library |
+| Project row | The `projects` row: for routes A and B, written by the orchestrator with the slug, the name and the mode |
+| Existing project library (route B) | `C:\dev\dev-{slug}\{slug}-project-library\`, with the project's pre-development material |
 | Project template | `C:\dev\project-template\dev-(SLUG)\` |
 | Blank pre-project files | `C:\pdlf\pdlf-library\templates-local\pre-project\` |
 | Anvil's `AGENTS.md` template and skills | `C:\mybizz\anvil-agent-references\` |
 | Test templates | `C:\dev\project-library-global\test-suite\templates\` |
 | Local runtime tool | `/mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh` |
 | Sign-in settings | [[[default:specifications-global/spec-security\|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md), section 3 |
-| The ledger | Database `pdlf`, port 5433, through the PowerShell bridge ([[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)) |
+| The ledger | Database `pdlf`, port 5433, through `pdlf-sql.sh` ([[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)) |
 
 ## Outputs
 
 | Output | Where |
 |---|---|
-| Business folder | `C:\dev\dev-{slug}\` |
+| Project folder | `C:\dev\dev-{slug}\` |
 | App folders | `C:\dev\dev-{slug}\{slug}-app1`, `-app2`, `-app3`, `-deploy`; for App 5, `C:\dev\dev-mb-5-mgmt\mb-5-mgmt` |
 | App repository | `sassycomapp/{slug}-app{n}` on GitHub, created by David through Anvil; `sassycomapp/{slug}-deploy`, created by David on GitHub, only if it does not exist, in the App 3 run; `sassycomapp/mb-5-mgmt`, created by David through Anvil |
 | Test setup (App 1, App 5) | `{slug}-app{n}\tests\` and `{slug}-app{n}\.env` |
 | Project library | `C:\dev\dev-{slug}\{slug}-project-library\`, public GitHub repository `sassycomapp/{slug}-project-library` |
-| Project context (route B) | `C:\dev\dev-{slug}\{slug}-project-context\`, GitHub repository `sassycomapp/{slug}-project-context`, GBrain source `{slug}-project-context` |
+| Refile map (route B) | `{slug}-project-library\wip\context-migration-map.md` |
 | Entry receipt (entries 02 and 03) | `{slug}-project-library\pdlf-outputs\a02\` or `a03\`: the entry's checks file and Step Receipt |
 | GBrain source | `{slug}-project-library`, federated |
 | Ledger | the `projects` row; the Step 11 `steps` row; its BFT record; its `triage_findings` row |
@@ -100,6 +100,7 @@ David sets these in the Anvil editor when he creates the app.
 | Version | The `master` branch, which holds only the released theme |
 | Never alongside | Anvil's Material 3 Theme, app ID `4UK6WHQ6UX7AKELK` |
 | How it is added | The theme's usage guide, section 1 (`m3-custom-theme-project-library\docs\usage-guide.md`) |
+| Second dependency | Anvil Routing, app ID `3PIDO5P3H4VPEMPL`, version tag `v0.7.0`, on the same apps |
 
 ## Test setup
 
@@ -119,7 +120,7 @@ David sets these in the Anvil editor when he creates the app.
 |---|---|
 | Issue tracker | Local markdown files in `pdlf-tickets\` |
 | Triage labels | `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix` |
-| Domain documents | Single context, shared by all the business's apps: the glossary `docs-local\GLOSSARY.md`; decisions in `adr-local\`, one file each, `adr-{kebab-case-name}.md`; `docs\agents\domain.md` states both, as the project template holds it |
+| Domain documents | Single context, shared by all the project's apps: the glossary `docs-local\GLOSSARY.md`; decisions in `adr-local\`, one file each, `adr-{kebab-case-name}.md`; `docs\agents\domain.md` states both, as the project template holds it |
 | `CLAUDE.md` | Never created |
 
 ## Bringing an app's repository into its folder
@@ -134,49 +135,23 @@ git remote set-head origin -a
 git checkout -t "$(git rev-parse --abbrev-ref origin/HEAD)"
 ```
 
-## The project context (route B)
+## Refiling the project library (route B)
 
-The commands David runs, one at a time, after renaming the GitHub repository and moving the old library's contents into `{slug}-project-context\`.
-
-| Order | What it does | Command |
-|---|---|---|
-| 1 | Points the context at its new GitHub address | `git -C /mnt/c/dev/dev-{slug}/{slug}-project-context remote set-url origin https://github.com/sassycomapp/{slug}-project-context.git` |
-| 2 | Registers the context in GBrain in place of the old library, after setting a default source that stays | `gbrain sources add {slug}-project-context --path /mnt/c/dev/dev-{slug}/{slug}-project-context && gbrain sources federate {slug}-project-context && gbrain sources default pdlf && gbrain sources remove {slug}-project-library --confirm-destructive` |
-| 3 | Puts the context on the commit tools in place of the old library | `sed -i 's#^{slug}-project-library = /mnt/c/dev/dev-{slug}/{slug}-project-library$#{slug}-project-context = /mnt/c/dev/dev-{slug}/{slug}-project-context#' /mnt/c/mybizz/scripts/mb-doc-check.sources && sed -i 's#^  /mnt/c/dev/dev-{slug}/{slug}-project-library$#  /mnt/c/dev/dev-{slug}/{slug}-project-context#' /mnt/c/mybizz/scripts/commit-all.sh` |
-| 4 | Points the context's own links at its new name; nothing else in it changes | `cd /mnt/c/dev/dev-{slug}/{slug}-project-context && git ls-files -z '*.md' '*.html' \| xargs -0 sed -i -e 's#\[\[\[{slug}-project-library:#[[[{slug}-project-context:#g' -e 's#C:/dev/dev-{slug}/{slug}-project-library/#C:/dev/dev-{slug}/{slug}-project-context/#g'` |
-| 5 | Commits and pushes the context and the scripts, which syncs the context into GBrain | `REPOS_OVERRIDE="/mnt/c/dev/dev-{slug}/{slug}-project-context /mnt/c/mybizz/scripts" bash /mnt/c/mybizz/scripts/commit-all.sh "{slug} library becomes {slug}-project-context"` |
-
-While it exists, the row of `{slug}-project-context` in `repo-organization.md` names it read-only, with no OpenCode project and no Dream cycle. The row is removed when the context is retired.
-
-## Moving the project context into the library (route B)
-
-The commands David runs, one at a time, once the agent has written the migration map and David has approved it.
+The commands David runs, one at a time, once the agent has written the refile map `wip\context-migration-map.md` and David has approved it. Everything happens inside `{slug}-project-library`; nothing is renamed and no second repository exists.
 
 | Order | What it does | Command |
 |---|---|---|
-| 1 | Commits the migration map, because the script runs only on fully committed repositories | `cd ~ && bash /mnt/c/mybizz/scripts/commit-all.sh "{slug} context migration map"` |
-| 2 | Checks the map against both repositories; changes nothing | `cd /mnt/c/mybizz/scripts && python3 /mnt/c/mybizz/scripts/migrate-project-context.py {slug} --check` |
-| 3 | Copies every file, verifies each copy, repairs plain-text mentions, then removes the files from the context | `cd /mnt/c/mybizz/scripts && python3 /mnt/c/mybizz/scripts/migrate-project-context.py {slug} --run` |
-| 4 | Commits both repositories; the commit hook recognises each moved document by its doc-id and rewrites every link to it | `cd ~ && bash /mnt/c/mybizz/scripts/commit-all.sh "migrate {slug} project context into the project library"` |
+| 1 | Commits the refile map and the template folders Step 11 added, because the script runs only on a fully committed repository | `cd ~ && bash /mnt/c/mybizz/scripts/commit-all.sh "{slug} refile map"` |
+| 2 | Checks the map against the library; changes nothing | `cd /mnt/c/mybizz/scripts && python3 /mnt/c/mybizz/scripts/migrate-project-context.py {slug} --check` |
+| 3 | Moves every mapped file with `git mv`, replacing a template placeholder where the map says so, and repairs plain-text mentions | `cd /mnt/c/mybizz/scripts && python3 /mnt/c/mybizz/scripts/migrate-project-context.py {slug} --run` |
+| 4 | Commits the library; the commit hook recognises each moved document by its doc-id and rewrites every link to it | `cd ~ && bash /mnt/c/mybizz/scripts/commit-all.sh "refile {slug} project library"` |
 | 5 | Lists any link in the project library that points to nothing | `cd ~ && python3 /mnt/c/mybizz/scripts/mb-doc-check.py check --root /mnt/c/dev/dev-{slug}/{slug}-project-library` |
-
-## Retiring the project context (route B)
-
-| Order | What it does | Command |
-|---|---|---|
-| 1 | Shows what removing the context from GBrain would delete; changes nothing | `cd ~ && gbrain sources remove {slug}-project-context --dry-run` |
-| 2 | Removes the context from GBrain | `cd ~ && gbrain sources remove {slug}-project-context --confirm-destructive` |
-| 3 | Takes the context off the commit tools | `cd /mnt/c/mybizz/scripts && sed -i '/^{slug}-project-context = /d' /mnt/c/mybizz/scripts/mb-doc-check.sources && sed -i '\#^  /mnt/c/dev/dev-{slug}/{slug}-project-context$#d' /mnt/c/mybizz/scripts/commit-all.sh` |
-| 4 | Commits the scripts and `repo-organization.md` | `cd ~ && bash /mnt/c/mybizz/scripts/commit-all.sh "retire {slug} project context"` |
-| 5 | Archives the context's repository: on `https://github.com/sassycomapp/{slug}-project-context`, Settings, "Archive this repository" | In the browser |
-| 6 | Lists the files left in the context's folder; changes nothing | `cd /mnt/c/dev/dev-{slug} && find {slug}-project-context -path "*/.git" -prune -o -type f -print` |
-| 7 | Deletes the context's folder, which holds only `.gitignore` and its Git history, kept on GitHub | `cd /mnt/c/dev/dev-{slug} && rm -rf {slug}-project-context` |
 
 ## Refreshing the system documents
 
-The OpenCode prompt David runs, in build mode, after the project library or the project context joins or leaves GBrain:
+The prompt David gives Claude Code after a project library joins GBrain:
 
-> Run `/mb-sysdoc-creator` in Refresh mode for the systems `gbrain` and `mb-doc-check`. The business `{slug}` has new sources. Check each document's list of sources against the output of `gbrain sources list` and against `/mnt/c/mybizz/scripts/mb-doc-check.sources`, and correct only what differs.
+> Run `/mb-sysdoc-creator` in Refresh mode for the systems `gbrain` and `mb-doc-check`. The project `{slug}` has a new source. Check each document's list of sources against the output of `gbrain sources list` and against `/mnt/c/mybizz/scripts/mb-doc-check.sources`, and correct only what differs.
 
 ## App `.gitignore` baseline
 
@@ -188,6 +163,6 @@ The `.gitignore` in every app folder of the project template. It keeps out `.env
 |---|---|
 | `step_number` | `11` |
 | `step_type` | `skill` |
-| `skill_family` | `opencode` |
+| `skill_family` | `claude-code` |
 | `run` | `app1` for routes A and B; `app3` or `mgmt` for route C |
 | `app_number` | 1 for routes A and B; 3 or 5 for route C |

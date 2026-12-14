@@ -2,7 +2,7 @@
 
 title: "pdlf-skills-scoping-strategy"
 doc-id: "mb-bf8e49f0"
-updated: "2026-10-30"
+updated: "2026-12-14"
 
 ---
 
@@ -20,7 +20,7 @@ Where this document and the system build plan, `C:\pdlf\app-factory\pdlf-build-p
 
 ## 2. What PDLF is, and why its skills matter
 
-MyBizz builds many applications. Every one of them is an Anvil.works web application, and every one is its own Mybizz business, with its own five-app set.
+MyBizz builds many applications. Every one of them is an Anvil.works web application, and every one is its own Mybizz project, with its own five-app set.
 
 PDLF is the system that builds them. It consists of two things:
 
@@ -35,7 +35,7 @@ PDLF is built and run by three members:
 | ----------------------- | --------------------------------------------------------------------------------------------------------------- |
 | David                   | Project manager and developer. Decides intent and approves every change. He reads code but is not a programmer. |
 | Claude (web interface)  | Architect and engineer. Designs PDLF, resolves its technical questions, and makes the engineering decisions.    |
-| OpenCode and its models | The worker. Carries out the steps, inside the WSL terminal.                                                     |
+| Claude Code and its model | The worker. Carries out the steps, inside the WSL terminal.                                                     |
 
 Because David does not judge code himself, PDLF carries the responsibility for correct code. The steps do the work, and the skills are what make a step's work good. A step that uses the wrong skill, or misses a skill that does its job better, builds a worse application with no one placed to notice. That is why skill scoping is foundational, and why it is done deliberately, step by step, against the whole catalog.
 
@@ -45,7 +45,7 @@ PDLF's credo applies to the skill set as to everything else: **simple, secure, r
 
 Skills are scoped from the outcome down, never from the skills up. Each level serves the level above it:
 
-1. **Outcome.** Working, secure Anvil.works web applications, built well, for each Mybizz business.
+1. **Outcome.** Working, secure Anvil.works web applications, built well, for each Mybizz project.
 2. **Objectives.** What PDLF must achieve to deliver that outcome.
 3. **Intent.** The declared statement of what PDLF is and does. It must serve the objectives. It is held in the system build plan.
 4. **Build plan and steps.** The intent turned into a sequence of steps. Each step has documented obligations: what that step must do.

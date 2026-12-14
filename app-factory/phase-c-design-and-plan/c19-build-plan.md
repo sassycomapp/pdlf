@@ -1,7 +1,7 @@
 ---
 title: "c19-build-plan"
 doc-id: "mb-de445841"
-updated: "2026-12-02"
+updated: "2026-12-14"
 ---
 # Step 19 — Tickets: Build Plan
 
@@ -15,11 +15,11 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (Step 26).
 
 **Must achieve:** the locked plan broken into feature tickets in the order they can be built, each naming its forms, server functions, tables and tests, so that Step 22 knows every form to design and the build loop knows what to build next.
 
-**Starts from:** the reviewed plan with its data design, the test plan, the glossary, the ADRs, the access matrix and the threat model, handed over at Step 16; the authoritative schema from Step 17; the business's user flows, `docs-local\user-flows.md`, when they exist; `docs\agents\issue-tracker.md` and `docs\agents\triage-labels.md`, configured at Step 11.
+**Starts from:** the reviewed plan with its data design, the test plan, the glossary, the ADRs, the access matrix and the threat model, handed over at Step 16; the authoritative schema from Step 17; the project's user flows, `docs-local\user-flows.md`, when they exist; `docs\agents\issue-tracker.md` and `docs\agents\triage-labels.md`, configured at Step 11.
 
 **Produces:** one ticket file per feature in `pdlf-tickets\{run}\`; the flow diagrams in `pdlf-outputs\c19\`; in `pdlf-outputs\c19\`: the test results and the Step Receipt; the ledger row, the BFT record and Sentinel's `triage_findings` row.
 
-**Carried out by:** OpenCode, with Matt Pocock's `to-tickets`, Magnus919's `secure-software-engineering`, `mb-archify-scope` with `archify`, and `mb-sentinel-review`. David approves the ticket list and each flow's scope.
+**Carried out by:** Claude Code, with Matt Pocock's `to-tickets`, Magnus919's `secure-software-engineering`, `mb-archify-scope` with `archify`, and `mb-sentinel-review`. David approves the ticket list and each flow's scope.
 
 **Must be built so that:**
 - `to-tickets` writes the tickets as local markdown files in `pdlf-tickets\{run}\`, in the format `docs\agents\issue-tracker.md` sets out;

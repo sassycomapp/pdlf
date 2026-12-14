@@ -1,11 +1,11 @@
 ---
 title: "spec-postgres-ledger"
 doc-id: "mb-dcf9c65e"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 # PDLF Postgres Ledger Specification
 
-**Purpose:** This file is the single source of truth for the PDLF Postgres ledger — the database schema, role, connection method, and operating principles. Based on ADR `[[postgres-ledger]]`.
+**Purpose:** This file is the single source of truth for the PDLF Postgres ledger — the database schema, role, connection method, and operating principles. Based on ADR [[[pdlf:pdlf-library/adr-local/postgres-ledger]]](C:/pdlf/pdlf-library/adr-local/postgres-ledger.md).
 
 **Status:** Binding specification.
 
@@ -22,9 +22,10 @@ updated: "2026-12-13"
 | Role | `pdlf_agent` |
 | Password | Held on the Windows side; an agent never sets, reads or passes one. `-w` makes `psql.exe` fail rather than ask for one |
 | Installation | `C:\Program Files\PostgreSQL\15\` (Windows) |
-| WSL bridge | `PSQL='C:\Program Files\PostgreSQL\15\bin\psql.exe'; powershell.exe -NoProfile -Command "& '$PSQL' -h 127.0.0.1 -p 5433 -U pdlf_agent -d pdlf -w -At -v ON_ERROR_STOP=1 -c \"<SQL>\"; exit \$LASTEXITCODE" \| tr -d '\r'` — the one form every agent and script uses, the same as `pdlf-gate.sh` |
+| WSL bridge | `PSQL='C:\Program Files\PostgreSQL\15\bin\psql.exe'; powershell.exe -NoProfile -Command "& '$PSQL' -h 127.0.0.1 -p 5433 -U pdlf_agent -d pdlf -w -At -v ON_ERROR_STOP=1 -c \"<SQL>\"; exit \$LASTEXITCODE" \| tr -d '\r'` — the form the scripts use inside; an agent never types it |
+| Agent doorway | `bash /mnt/c/mybizz/scripts/pdlf-sql.sh "<SQL>"`: the one way Claude Code reaches the ledger. It wraps the WSL bridge, signs in as `pdlf_agent` and runs outside the sandbox, because the sandbox blocks Windows programs |
 
-PostgreSQL (the ledger) runs on Windows. OpenCode runs in WSL. There are **two independent
+PostgreSQL (the ledger) runs on Windows. Claude Code runs in WSL. There are **two independent
 reasons** the direct route is forbidden:
 
 1. **WSL's binfmt does not pass Linux env vars to Windows executables** — so no password
@@ -36,14 +37,14 @@ reasons** the direct route is forbidden:
    `-p 5433` (from Windows) does not fail visibly: it **silently connects to the wrong
    server**.
 
-Always use the PowerShell bridge pattern with `-p 5433`. It executes on the Windows side,
+An agent always uses `pdlf-sql.sh`, which applies the PowerShell bridge pattern with `-p 5433`. It executes on the Windows side,
 where `localhost:5433` is the ledger cluster.
 
-### Direct Windows PowerShell connection (human-run, not via OpenCode)
+### Direct Windows PowerShell connection (human-run, not via an agent)
 
 A separate connection pattern for a
 developer running commands directly in Windows PowerShell, not through
-OpenCode/WSL:
+Claude Code/WSL:
 
 ```powershell
 $env:PGPASSWORD = "<value from .env>"
@@ -71,10 +72,10 @@ Seven tables in schema `public`, owned by `pdlf_agent`, referentially enforced:
 
 | Column | Type | Nullable | Default | Notes |
 |---|---|---|---|---|
-| `slug` | text | NO | — | Primary key. The business slug, hyphens kept (e.g., `mb-3-cs`) |
+| `slug` | text | NO | — | Primary key. The project slug, hyphens kept (e.g., `mb-3-cs`) |
 | `project_name` | text | NO | — | Human-readable name |
 | `mode` | text | NO | — | `full` or `test` (CHECK `projects_mode_check`) |
-| `library_path` | text | YES | — | Path to the project's project-library repo |
+| `library_path` | text | YES | — | Path to the project's project library repository |
 | `gbrain_source_docs` | text | YES | — | GBrain source ID for the project library (`{slug}-project-library`) |
 | `app1_path`, `app2_path`, `app3_path`, `mgmt_path` | text | YES | — | Local path of each app's code repository (`C:\dev\dev-{slug}\{slug}-app{n}`; `mgmt_path` is `C:\dev\dev-mb-5-mgmt\mb-5-mgmt`, held in the `mb-5-mgmt` row only). Client instances run on Mybizz's Hetzner application servers and have no path; `{slug}-deploy` sits beside the other app folders at `C:\dev\dev-{slug}\{slug}-deploy` |
 | `app1_address`, `app2_address`, `app3_address`, `mgmt_address` | text | YES | — | Each app's Anvil address. App 2's is recorded at release |
@@ -97,7 +98,7 @@ Primary key: `slug`. Referenced by `steps`, `gates`, `deviations`, `bft_records`
 | `ticket` | text | NO | `''` | The ticket's slug for a row of the Phase E build loop (Steps 35 to 40B), which runs once per ticket; empty for every other step |
 | `app_number` | smallint | NO | `1` | The app the row concerns: 1, 2, 3 or 5 (CHECK) |
 | `step_type` | text | NO | — | `skill`, `manual`, `optional`, or `gate` (CHECK; lowercase values) |
-| `skill_family` | text | YES | — | `gstack`, `matt-skills`, `opencode`, `manual`, `anvil`, `mybizz` (Sentinel and the mybizz-os skills), `security`, or NULL (CHECK) |
+| `skill_family` | text | YES | — | `gstack`, `matt-skills`, `claude-code`, `opencode`, `manual`, `anvil`, `mybizz` (Sentinel and the mybizz-os skills), `security`; `claude-code` for every new row of a step Claude Code carries out without a named skill, `opencode` on the rows of steps OpenCode carried out, `security`, or NULL (CHECK) |
 | `skill_name` | text | YES | — | The invoked skill |
 | `inputs_used` | jsonb | YES | — | Input artifacts/steps consumed by this step. On an entry point's row, the entry record (below) |
 | `artifact_path` | text | YES | — | Path to step output artifact |
@@ -127,7 +128,7 @@ UNIQUE constraint: (`project_slug`, `step_number`, `run`, `ticket`), so the feat
 | `passed` | boolean | NO | `false` | Whether gate was approved |
 | `approved_at` | timestamptz | YES | — | When developer approved |
 
-A `gates` row is written only by the developer, with `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} {gate} {run}`. Cupcake's rule `no_agent_gate_approval` blocks any agent from running that script or writing to this table; agents only read it.
+A `gates` row is written only by the developer, with `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} {gate} {run}`. the ledger's permissions stop any agent from writing a `gates` row: `pdlf_agent` may only read the table, and the script signs in as `pdlf_developer`, whose password only David holds, or writing to this table; agents only read it.
 | `notes` | text | YES | — | Free-text gate notes |
 
 ### `deviations`
@@ -203,7 +204,7 @@ The `build-verified` gate queries this table: every row for the feature's `step_
 ## Principles
 
 1. **The ledger is the single source of truth.** If it is not in `pdlf`, it did not happen.
-2. **Step sequencing is enforced by the orchestrator, not the database.** The only foreign key on `steps` is `project_slug → projects(slug)`; there is no inter-step constraint. Step dependencies vary per step and are held in the orchestrator's run order ([[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md)). The orchestrator checks that order before writing a step's ledger row; that is the enforcement point. A database trigger would need a second, hand-maintained copy of the dependency graph, with nothing keeping the two in step. The only legitimate writer is OpenCode, operating through a PDLF step; a raw write that bypasses the orchestrator is a policy violation before it reaches the schema.
+2. **Step sequencing is enforced by the orchestrator, not the database.** The only foreign key on `steps` is `project_slug → projects(slug)`; there is no inter-step constraint. Step dependencies vary per step and are held in the orchestrator's run order ([[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md)). The orchestrator checks that order before writing a step's ledger row; that is the enforcement point. A database trigger would need a second, hand-maintained copy of the dependency graph, with nothing keeping the two in step. The only legitimate writer is the agent, operating through a PDLF step; a raw write that bypasses the orchestrator is a policy violation before it reaches the schema.
 3. **Step Receipts are generated from ledger rows.** The receipt IS the ledger row, formatted for reading — not a separately composed summary.
 4. **No other register.** There is no state file, log or completion report beside the ledger.
 5. **No narrative gloss can diverge from what actually happened.** The receipt is a snapshot of the row at the time it was written.

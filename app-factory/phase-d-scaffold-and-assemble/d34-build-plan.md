@@ -1,7 +1,7 @@
 ---
 title: "d34-build-plan"
 doc-id: "mb-08fb22cb"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # Step 34 — Architecture Audit: Build Plan
 
@@ -19,7 +19,7 @@ Ends with the gate `architecture-verified` (this step).
 
 **Produces:** the architecture audit report; the rework list of an existing app, each fault with its ticket; the `gates` row of `architecture-verified`; in `pdlf-outputs\d34\`: the report, the test results and the Step Receipt; the ledger row, the BFT record and Sentinel's `triage_findings` row.
 
-**Carried out by:** OpenCode, with `graphify`, Anvil's `data-models`, Magnus919's `secure-software-engineering` and `security-audit-methodology`, GStack's `/cso` and `mb-sentinel-review`. David decides each finding he is asked about and passes or blocks the gate.
+**Carried out by:** Claude Code, with `graphify`, Anvil's `data-models`, Magnus919's `secure-software-engineering` and `security-audit-methodology`, GStack's `/cso` and `mb-sentinel-review`. David decides each finding he is asked about and passes or blocks the gate.
 
 **Must be built so that:**
 - `anvil --json validate .` passes over the whole app, and `ts_scan.py` runs every static check, ST-02 to ST-12, with bandit, pip-audit and `/cso` for ST-13;
@@ -35,7 +35,7 @@ Ends with the gate `architecture-verified` (this step).
 - the gate follows `spec-gate-procedure`: Full BFT, the gate summary block, and David's explicit yes or no; on yes David records his approval with `pdlf-gate.sh`, and the agent reads the row; the agent never writes it;
 - after the gate, the structure changes only through a deviation David authorises;
 - it hands to Phase E the verified app, `scaffold-spec.md`, the rework list, the approved screen requirements and the tickets;
-- its ledger row is `step_type = 'gate'`, `skill_family = 'opencode'`, `synthesized = false`, `run` and `app_number` from the entry record, and `inputs_used` naming Steps 31 to 33.
+- its ledger row is `step_type = 'gate'`, `skill_family = 'claude-code'`, `synthesized = false`, `run` and `app_number` from the entry record, and `inputs_used` naming Steps 31 to 33.
 
 **BFT level:** Full (gate).
 

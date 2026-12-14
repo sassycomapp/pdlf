@@ -1,7 +1,7 @@
 ---
 title: "f42a-config"
 doc-id: "mb-1de372f7"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 42A — Release Regression: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 42A. Agent-facing. What the agent does, in order: [[[pd
 |---|---|
 | Step | 42A, Release Regression |
 | Phase | F, Ship and Monitor |
-| Carried out by | OpenCode, with the skills below |
+| Carried out by | Claude Code, with the skills below |
 | Runs for | App 1 and App 5 runs, and every release |
 | Previous step | 42 |
 | Next step | 43 |

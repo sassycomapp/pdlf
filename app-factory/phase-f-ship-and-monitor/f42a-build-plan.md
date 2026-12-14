@@ -1,7 +1,7 @@
 ---
 title: "f42a-build-plan"
 doc-id: "mb-f3b31ed1"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 42A — Release Regression: Build Plan
 
@@ -19,7 +19,7 @@ Ends with the gates `production-released` (Step 44) and `released` (Step 46). Fo
 
 **Produces:** the regression findings; the dynamic scan result; in `pdlf-outputs\f42a\`: the findings, the test results and the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** OpenCode, with the skills below.
+**Carried out by:** Claude Code, with the skills below.
 
 **Must be built so that:**
 - `/qa-only` runs every feature's flows on the test client instance, signed in as each role and signed out, in Chrome, Firefox and Safari (RL-06);

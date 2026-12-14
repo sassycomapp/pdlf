@@ -1,7 +1,7 @@
 ---
 title: "d32-build-plan"
 doc-id: "mb-b5303e24"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # Step 32 — Create the Scaffold: Build Plan
 
@@ -19,7 +19,7 @@ Ends with the gate `architecture-verified` (Step 34).
 
 **Produces:** the missing modules and functions as stubs in the app's `client_code\` and `server_code\`; the app's `tests\ts-config.yaml` filled from the scanner settings; the stubs committed and pushed by David; in `pdlf-outputs\d32\`: the stub list, the test results and the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** OpenCode, with Anvil's `server-code` and `client-modules`. David commits and pushes the app.
+**Carried out by:** Claude Code, with Anvil's `server-code` and `client-modules`. David commits and pushes the app.
 
 **Must be built so that:**
 - each planned module and function that does not yet exist is created exactly as `scaffold-spec.md` names it, with its access decorator, its rate-limit marker where planned, and a one-line docstring naming its behaviour and its test;

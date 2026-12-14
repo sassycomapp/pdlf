@@ -1,7 +1,7 @@
 ---
 title: "c17-config"
 doc-id: "mb-536f2e3d"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 # Step 17 — Create Anvil Data Tables: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 17. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 17, Create Anvil data tables |
 | Phase | C, Design and Plan; the first step of the phase |
-| Carried out by | OpenCode, with the skills below; David renames, commits and applies |
+| Carried out by | Claude Code, with the skills below; David renames, commits and applies |
 | Runs for | App 1 and App 5 as a whole application; every feature that adds or changes tables |
 | Previous step | 16 |
 | Next step | 18 |

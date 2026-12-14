@@ -1,7 +1,7 @@
 ---
 title: "e35a-build-plan"
 doc-id: "mb-cc2d83a1"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 35A — Testing: Build Plan
 
@@ -19,7 +19,7 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 **Produces:** the feature's added tests; the test audit; the package and supply-chain findings in `triage_findings`; in `pdlf-outputs\e35a\`: the test results and the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** OpenCode, with the skills below.
+**Carried out by:** Claude Code, with the skills below.
 
 **Must be built so that:**
 - `tdd` extends the feature's tests to every edge case, integration test and security test the test plan names for its ticket, at Levels 1 and 2;

@@ -1,7 +1,7 @@
 ---
 title: "c19-config"
 doc-id: "mb-5e1eb893"
-updated: "2026-12-10"
+updated: "2026-12-14"
 ---
 # Step 19 — Tickets: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 19. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 19, Tickets |
 | Phase | C, Design and Plan |
-| Carried out by | OpenCode, with the skills below; David approves the ticket list |
+| Carried out by | Claude Code, with the skills below; David approves the ticket list |
 | Runs for | App 1 and App 5 as a whole application; every feature |
 | Previous step | 18 |
 | Next step | 20 |

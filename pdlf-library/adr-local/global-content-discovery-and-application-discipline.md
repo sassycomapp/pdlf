@@ -1,7 +1,7 @@
 ---
 title: "adr-global-content-discovery-and-application-discipline"
 doc-id: "mb-c0174316"
-updated: "2026-11-02"
+updated: "2026-12-14"
 ---
 # ADR — Canonical Sources: Discovery and Application Discipline
 
@@ -14,7 +14,7 @@ updated: "2026-11-02"
 Every application PDLF builds is bound by two bodies of documents:
 
 - `project-library-global`: what every Mybizz application must be.
-- The project's own documents (`{slug}-project-context` while it exists, and `{slug}-project-library`): what this one application is and does, as David has stated it.
+- The project's own documents (`{slug}-project-library`): what this one application is and does, as David has stated it.
 
 PDLF's steps and skills are how a building agent meets these documents. Two failures follow when nothing forces the agent to them:
 

@@ -1,7 +1,7 @@
 ---
 title: "b12-config"
 doc-id: "mb-8b21d27b"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 # Step 12 — Office Hours: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 12. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 12, Office hours |
 | Phase | B, Discover and Define |
-| Carried out by | OpenCode, with `grilling`, `research`, `/office-hours` and `mb-sentinel-review` |
+| Carried out by | Claude Code, with `grilling`, `research`, `/office-hours` and `mb-sentinel-review` |
 | Runs for | App 1 and App 5 as a whole application; every feature; never App 3 |
 | Previous step | 11 for a whole application; the health check for a feature |
 | Next step | 14 (Step 13 is not used) |
@@ -43,7 +43,7 @@ Read in full before any work, as [[[pdlf:pdlf-library/specifications-local/spec-
 
 | Input | Where |
 |---|---|
-| Entry record and earlier ledger rows | The ledger, through the PowerShell bridge ([[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)) |
+| Entry record and earlier ledger rows | The ledger, through `pdlf-sql.sh` ([[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)) |
 | Pre-project files | `{slug}-project-library\pre-project\project-brief.md`, `scoping-ideas.md`, `constraints-and-notes.md` |
 | The application's approved design doc | For a feature: `{slug}-project-library\docs-local\design\app{n}\design-doc.md` of the app worked on; for a new App 5: each of the four projects' `docs-local\design\app1\design-doc.md` |
 | Vocabulary and decisions (features) | `{slug}-project-library\docs-local\GLOSSARY.md`; `{slug}-project-library\adr-local\` |
@@ -108,10 +108,10 @@ Read in full before any work, as [[[pdlf:pdlf-library/specifications-local/spec-
 | Product stage | As the draft states |
 | The plan | The draft is a fully formed plan: skip questioning except where the draft lacks the evidence startup mode requires |
 | Cross-project learnings | Keep learnings to this project |
-| Landscape web search | Skip: outbound access is limited to Cupcake's allowlist |
-| Cross-model second opinion | Decline: sub-agents are blocked |
+| Landscape web search | Skip: every web read needs David's approval and the step works from the project's own sources |
+| Cross-model second opinion | Decline: the step keeps every finding in its own session |
 | Visual sketches and design exploration | Decline: screens are designed at Steps 22 to 26 |
-| Spec review loop | Replaced by `mb-sentinel-review` at item 35, because it needs a sub-agent; the receipt records it as replaced |
+| Spec review loop | Replaced by `mb-sentinel-review` at item 35, because PDLF reviews the design doc once, with Sentinel; the receipt records it as replaced |
 | GStack upgrade prompt | Decline: no tool changes during a run ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover\|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8) |
 | Offer to write routing rules into a project `CLAUDE.md` | Decline: PDLF uses no project `CLAUDE.md` ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover\|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8) |
 | Run the next review now | Not now: PDLF runs Step 14 next |
@@ -134,8 +134,7 @@ Read in full before any work, as [[[pdlf:pdlf-library/specifications-local/spec-
 | Item | Value |
 |---|---|
 | Read first, with no network | `{slug}-project-library\reference-platform-local\` |
-| Allowed without a grant | `github.com`, `raw.githubusercontent.com` (Cupcake's allowlist) |
-| Any other domain | David runs `net-grant --domain {domain} --count {n}`; the agent states the domain and the count |
+| Any web page | Read with Claude Code's web tools; David approves each read in the Claude app; the agent states the address first |
 
 ## Hand-over to Step 14
 
@@ -154,7 +153,7 @@ Read in full before any work, as [[[pdlf:pdlf-library/specifications-local/spec-
 |---|---|
 | `step_number` | `12` |
 | `step_type` | `skill` |
-| `skill_family` | `gstack` when `/office-hours` ran; `opencode` when it did not |
+| `skill_family` | `gstack` when `/office-hours` ran; `claude-code` when it did not |
 | `run` | From the entry record: `app1`, `mgmt` or the feature slug |
 | `app_number` | From the entry record: 1 or 5 |
 | `status` | `complete` |

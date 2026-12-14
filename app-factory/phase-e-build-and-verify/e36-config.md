@@ -1,7 +1,7 @@
 ---
 title: "e36-config"
 doc-id: "mb-67e8bd49"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 36 — Design Review: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 36. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 36, Design Review |
 | Phase | E, Build and Verify |
-| Carried out by | OpenCode, with `browse` |
+| Carried out by | Claude Code, with `browse` |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | 40B |
 | Next step | 37 |

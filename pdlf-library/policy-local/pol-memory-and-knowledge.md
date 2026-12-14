@@ -1,7 +1,7 @@
 ---
 title: "pol-memory-and-knowledge"
 doc-id: "mb-d07a9e52"
-updated: "2026-11-02"
+updated: "2026-12-14"
 ---
 # PDLF Policy — Memory and Knowledge
 
@@ -19,7 +19,7 @@ Each fact lives in exactly one place:
 |---|---|
 | `C:\pdlf\pdlf-library` | How PDLF works. |
 | `project-library-global` | What a good application is: standards, specifications and decisions that apply to every application, Anvil knowledge included. Project-agnostic. |
-| The project's own documents: `{slug}-project-context` while it exists, and `{slug}-project-library` (`docs-local`, `docs-standard-local`, `policy-local`, `adr-local`) | What is true of that one application only. |
+| The project's own documents: `{slug}-project-library` (`docs-local`, `docs-standard-local`, `policy-local`, `adr-local`) | What is true of that one application only. |
 
 ### Canonical sources
 
@@ -28,7 +28,7 @@ Each fact lives in exactly one place:
 | Canonical source | Authority for |
 |---|---|
 | `project-library-global`, every folder | What every Mybizz application must be |
-| The project's documents: `{slug}-project-context` while it exists (read-only), and `{slug}-project-library` `docs-local`, `docs-standard-local`, `policy-local` and `adr-local` | What this application is and does |
+| The project's documents: `{slug}-project-library` `docs-local`, `docs-standard-local`, `policy-local` and `adr-local` | What this application is and does |
 
 1. **Read in full, from the folders.** Before any work, the step reads in full every canonical file its subject touches. The step's configuration names its canonical folders; the agent lists those folders itself and reads each file that bears on the step. A GBrain search never decides alone what is read.
 2. **Requirements, not prior material.** Every statement in a canonical document is a requirement. The agent never treats a canonical document as background, a suggestion or prior material to check; never summarises it in place of carrying it; and never drops, softens or reinterprets a statement in it. A change to what a canonical document says is David's decision, made in that document.
@@ -50,7 +50,7 @@ Every task, not only the start of a step, begins with a GBrain search on its sub
 
 Where a GBrain result differs from the file it points to, the file is followed and the difference is reported, so GBrain is synced at the next `commit-all`.
 
-The search covers the federated documentation sources (one search covers the project library `{slug}-project-library`, the project context `{slug}-project-context` while it exists, `default`, which is `project-library-global`, and `pdlf`). A step that needs Anvil knowledge also names `anvil-agent-references-code`. Application code is never a GBrain source; the agent reads it directly from the app folder.
+The search covers the federated documentation sources (one search covers the project library `{slug}-project-library`, `default`, which is `project-library-global`, and `pdlf`). A step that needs Anvil knowledge also names `anvil-agent-references-code`. Application code is never a GBrain source; the agent reads it directly from the app folder.
 
 A claim of compliance that cannot be checked is not compliance (rule 6). The reasoning is in [[[pdlf:pdlf-library/adr-local/global-content-discovery-and-application-discipline|ADR: Global Content Discovery and Application Discipline]]](C:/pdlf/pdlf-library/adr-local/global-content-discovery-and-application-discipline.md).
 

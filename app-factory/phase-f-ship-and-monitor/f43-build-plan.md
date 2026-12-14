@@ -1,7 +1,7 @@
 ---
 title: "f43-build-plan"
 doc-id: "mb-7ecf0cbd"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 43 — Client Instance Check: Build Plan
 
@@ -19,7 +19,7 @@ Ends with the gates `production-released` (Step 44) and `released` (Step 46). Fo
 
 **Produces:** the smoke test result; the health baseline; in `pdlf-outputs\f43\`: the results, the test results and the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** OpenCode, with GStack's `/qa-only` and `/canary`.
+**Carried out by:** Claude Code, with GStack's `/qa-only` and `/canary`.
 
 **Must be built so that:**
 - the test client instance reports the release version and schema fingerprint in its heartbeat, and passes a quick smoke test with `/qa-only` (RL-05);
@@ -39,7 +39,7 @@ Ends with the gates `production-released` (Step 44) and `released` (Step 46). Fo
 - `/qa-only` (GStack), quick tier: the smoke test → Step 44.
 - `/canary` (GStack): the health baseline → Step 45.
 
-**Layers with no skill:** the first-release check; OpenCode runs it against the hosting specification.
+**Layers with no skill:** the first-release check; Claude Code runs it against the hosting specification.
 
 **Testing:** [[[pdlf:app-factory/phase-f-ship-and-monitor/f43-test-spec|Step 43 Test Specification]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f43-test-spec.md).
 

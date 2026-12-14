@@ -1,11 +1,11 @@
 ---
 title: "a09-test-spec"
 doc-id: "mb-1de3b3eb"
-updated: "2026-10-29"
+updated: "2026-12-14"
 ---
 # Step 9: Feature for App 3 or App 5 — Test Specification
 
-**Proves:** The entry record is complete and true, the business is healthy, and the run joins its route at Step 12, route C.
+**Proves:** The entry record is complete and true, the project is healthy, and the run joins its route at Step 12, route C.
 
 Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) and, for the PR tests, in [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md). Evidence is saved in `{slug}-project-library\pdlf-outputs\a09\`; every result is recorded in `{slug}-a09-{run}-checks.xml`, naming its evidence, as `ts-method` section 5 sets out.
 

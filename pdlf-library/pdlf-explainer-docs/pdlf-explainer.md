@@ -1,7 +1,7 @@
 ---
 title: "pdlf-explainer"
 doc-id: "mb-4ba5a053"
-updated: "2026-12-12"
+updated: "2026-12-14"
 ---
 # PDLF — How It Works
 
@@ -22,18 +22,18 @@ PDLF lives at `C:\pdlf`. It has four parts, and each does one job.
 
 PDLF also depends on things it does not own:
 
-- **OpenCode** runs PDLF. Every step is carried out by the OpenCode Build agent and its model.
-- **mybizz-os** supplies memory (GBrain and governed memory), governance (the global `AGENTS.md` and Cupcake), documentation upkeep and close-out.
+- **Claude Code** runs PDLF. Every step is carried out by Claude Code and its model, signed in with David's Claude subscription.
+- **mybizz-os** supplies memory (GBrain and governed memory), governance (the global `CLAUDE.md` and the Claude Code settings), documentation upkeep and close-out.
 - **`project-library-global`** holds the standards every application is built to.
 - **The skill library** supplies specialised skills from GStack, Matt Pocock, Magdoub and Anvil.
 
-PDLF has one instruction file for agents, `C:\pdlf\AGENTS.md`, which sits under the global `AGENTS.md`. There is no `CLAUDE.md`. PDLF has no OpenCode settings file of its own: OpenCode is opened in the business's App 1 repository for every run, under the global settings and Cupcake.
+A PDLF run takes its rules from the skill `pdlf-init` and the step files; `C:\pdlf\AGENTS.md` governs work on PDLF itself. PDLF has no settings of its own: every run starts in the project's Claude Code workspace, under the global `CLAUDE.md` and settings and the workspace's settings.
 
 ## 2. How a build runs
 
 ### Starting
 
-David opens the business's App 1 repository, `projects/{slug}-app1`, in OpenCode and starts the orchestrator with `/pdlf-init`. It first offers to continue any unfinished run of the business, at the step where it stopped. Otherwise it offers the entry points, Steps 2 to 10, and David chooses exactly one:
+David starts a Claude Code session in the project's workspace, `Projects-<name>`, and starts the orchestrator with `/pdlf-init`. It first offers to continue any unfinished run of the project, at the step where it stopped. Otherwise it offers the entry points, Steps 2 to 10, and David chooses exactly one:
 
 | Work | Entry point |
 |---|---|
@@ -65,7 +65,7 @@ Why the same pattern everywhere: a pattern written once and enforced by the orch
 
 The pipeline runs in phases. Each phase ends at a gate: a hard stop where David approves a commitment before anything is built on it. The gates in the current step design are `domain-locked`, `concept-locked`, `screens-approved`, `architecture-verified`, `build-verified` (once per feature), `production-released` and `released`. Where each gate sits and what it locks is in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md).
 
-At a gate, the orchestrator presents a gate summary and waits for David's explicit yes or no. A passed gate is never silently undone; reopening it is a recorded decision. PDLF never passes a gate without David's approval, and Cupcake enforces this. The procedure is in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md).
+At a gate, the orchestrator presents a gate summary and waits for David's explicit yes or no. A passed gate is never silently undone; reopening it is a recorded decision. PDLF never passes a gate without David's approval, and the ledger enforces this: only David's `pdlf_developer` sign-in can write a `gates` row. The procedure is in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md).
 
 ### Building features
 
@@ -83,7 +83,7 @@ PDLF builds each project's App 1, App 2, App 3 and release image, and builds App
 
 ## 3. The ledger
 
-The ledger is PDLF's own PostgreSQL database, `pdlf`. It runs on Windows (PostgreSQL 15, port 5433); OpenCode runs in WSL and reaches it through PowerShell, as set out in [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md). The connection settings and passwords are in `C:\pdlf\.env`, which is never committed.
+The ledger is PDLF's own PostgreSQL database, `pdlf`. It runs on Windows (PostgreSQL 15, port 5433); Claude Code runs in WSL and reaches it through `pdlf-sql.sh`, as set out in [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md). The connection settings and passwords are in `C:\pdlf\.env`, which is never committed.
 
 It holds seven tables: `projects`, `steps`, `gates`, `deviations`, `bft_records`, `isc` (the criteria for "done") and `triage_findings`.
 

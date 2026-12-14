@@ -1,7 +1,7 @@
 ---
 title: "c20-reference"
 doc-id: "mb-64d59065"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # Step 20 — Design System: Reference
 
@@ -11,7 +11,7 @@ What the agent does at Step 20, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 1. Read the entry record and Step 19's ledger row. Check Step 19 is complete for this run (test PR-01). If not: stop and raise a deviation.
 2. In a test run: offer David full, abbreviated or skipped, as `pol-step-conditional-state` sets out. On skip: record it and go to step 9.
-3. Hand David `mg-grant --path ~/.gstack --count 15` and wait until he confirms it ran ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8). Carry forward every input notice of Step 19 to this step's receipt. Read every input in the configuration, including the theme guide and the whole component inventory.
+3. Confirm the workspace settings allow writes to `~/.gstack`: write and delete the empty file `~/.gstack/.pdlf-write-check`; if the write is refused, stop and raise a deviation ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8). Carry forward every input notice of Step 19 to this step's receipt. Read every input in the configuration, including the theme guide and the whole component inventory.
 
 ## 2. The design system
 

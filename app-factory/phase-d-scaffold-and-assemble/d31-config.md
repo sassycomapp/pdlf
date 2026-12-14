@@ -1,7 +1,7 @@
 ---
 title: "d31-config"
 doc-id: "mb-d8224bb4"
-updated: "2026-12-10"
+updated: "2026-12-14"
 ---
 # Step 31 — Scaffold Plan: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 31. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 31, Scaffold plan |
 | Phase | D, Scaffold and Assemble; the first step of the phase |
-| Carried out by | OpenCode, with the skills below; David approves `scaffold-spec.md` |
+| Carried out by | Claude Code, with the skills below; David approves `scaffold-spec.md` |
 | Runs for | App 1 and App 5 as a whole application; every feature |
 | Previous step | 26 (Steps 27 to 30 are not used) |
 | Next step | 32 |

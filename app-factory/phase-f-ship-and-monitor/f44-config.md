@@ -1,7 +1,7 @@
 ---
 title: "f44-config"
 doc-id: "mb-1edd98fd"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 44 — Release: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 44. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 44, Release |
 | Phase | F, Ship and Monitor |
-| Carried out by | David, at the gate; OpenCode prepares and checks |
+| Carried out by | David, at the gate; Claude Code prepares and checks |
 | Runs for | App 1 and App 5 runs, and every release |
 | Previous step | 43 |
 | Next step | 45 |

@@ -1,7 +1,7 @@
 ---
 title: "c26-config"
 doc-id: "mb-b69a9094"
-updated: "2026-11-12"
+updated: "2026-12-14"
 ---
 # Step 26 — Screens Approved: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 26. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 26, Screens approved |
 | Phase | C, Design and Plan; the last step of the phase |
-| Carried out by | OpenCode; David decides findings, approves each screen requirement and answers the gate |
+| Carried out by | Claude Code; David decides findings, approves each screen requirement and answers the gate |
 | Runs for | Every run that reached Step 23 |
 | Previous step | 23 (Steps 24 and 25 are not used) |
 | Next step | 31, the first step of Phase D (Steps 27 to 30 are not used) |
@@ -84,7 +84,7 @@ All paths are inside `{slug}-project-library\`.
 |---|---|
 | `step_number` | `26` |
 | `step_type` | `gate` |
-| `skill_family` | `opencode` |
+| `skill_family` | `claude-code` |
 | `run` | From the entry record |
 | `app_number` | From the entry record |
 | `status` | `complete` after the gate passes; `blocked` when David says no |

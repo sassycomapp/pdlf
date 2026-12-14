@@ -20,7 +20,7 @@ flowchart TD
     Checks -->|"No"| Dev1["Stop: deviation"]
     Checks -->|"Yes"| Route{"Which entry?"}
 
-    Route -->|"02: new business"| A1["3. Slug, name and mode from the projects row;<br/>ask David the domain"]
+    Route -->|"02: new project"| A1["3. Slug, name and mode from the projects row;<br/>ask David the domain"]
     A1 --> A2["4. Copy the project template into C:\dev\dev-{slug}<br/>replace names, remove doc-ids"]
     A2 --> A3[["5. Set up App 1 (section 5)"]]
     A3 --> A4{"6. David approves the public<br/>project library on GitHub?"}
@@ -38,7 +38,7 @@ flowchart TD
     B3 -->|"No"| Dev5["Stop: deviation"]
     B3 -->|"Yes"| B4{"13. New library from the template;<br/>David approves it on GitHub?"}
     B4 -->|"No"| Stop4(["Stop"])
-    B4 -->|"Yes"| B5["14. Add only what is missing to the business<br/>and app folders; reference material moved<br/>with permission"]
+    B4 -->|"Yes"| B5["14. Add only what is missing to the project<br/>and app folders; reference material moved<br/>with permission"]
     B5 --> B6[["15. Each app: section 5, only what is missing;<br/>PR-09 always for an app with code"]]
     B6 --> B7["16-17. graphify the run's app (code only); /cso secret scan<br/>a secret is removed and rotated"]
     B7 --> B8["18-19. Report old names; David confirms data is sound"]

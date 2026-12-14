@@ -1,7 +1,7 @@
 ---
 title: "a05-build-plan"
 doc-id: "mb-006840c0"
-updated: "2026-10-29"
+updated: "2026-12-14"
 ---
 # Step 5 — Update to App 1: Build Plan
 
@@ -11,9 +11,9 @@ updated: "2026-10-29"
 
 #### Step 5: Entry point `update-main-app`
 
-**Must achieve:** an update to App 1 entered into PDLF, after the business is shown healthy, as a feature when it changes what the app does and otherwise at the step David names, with the root cause of a fault found first, so that a correction never re-scopes the application.
+**Must achieve:** an update to App 1 entered into PDLF, after the project is shown healthy, as a feature when it changes what the app does and otherwise at the step David names, with the root cause of a fault found first, so that a correction never re-scopes the application.
 
-**Starts from:** the business folder; App 1, in which David opened OpenCode; the business's `projects` row and its application run `app1`; David's answers; the values in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
+**Starts from:** the project folder; App 1; the project's `projects` row and its application run `app1`; David's answers; the values in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 
 **Produces:** the entry-point `steps` row holding the entry record; the health check report; the baseline suite results; the diagnosis, when the update corrects a fault; the checks file and the Step Receipt in `pdlf-outputs\a05\`; the Light BFT record.
 
@@ -21,12 +21,12 @@ updated: "2026-10-29"
 
 **Must be built so that:**
 - it works on App 1, run the update slug, and its run follows the Feature, when the update changes what the app does; otherwise Update route of [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), joining at Step 12 for a Feature run; otherwise the step David names;
-- the business's health check, [[[pdlf:pdlf-library/operating-procedures/sop-health-check|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md), passes first, before any other work, and its report is saved;
+- the project's health check, [[[pdlf:pdlf-library/operating-procedures/sop-health-check|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md), passes first, before any other work, and its report is saved;
 - an update that changes what the app does is a feature and takes the feature path from Step 12; any other update starts at the step David names;
 - a fault's root cause is found with `diagnosing-bugs` before the work starts, and the diagnosis is kept for the step that fixes it;
 - App 1's whole test suite runs once before the update starts;
 - it writes the entry record into the `inputs_used` of its own `steps` row, with the fields of [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), so every step of the run reads how the run began from one place;
-- it changes nothing in the business's folders: it records, and the steps it joins act.
+- it changes nothing in the project's folders: it records, and the steps it joins act.
 
 **BFT level:** Light, because the entry record shapes the whole run.
 

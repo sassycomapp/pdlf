@@ -1,11 +1,11 @@
 ---
 title: "a04-test-spec"
 doc-id: "mb-1d584a36"
-updated: "2026-10-29"
+updated: "2026-12-14"
 ---
 # Step 4: Feature for App 1 — Test Specification
 
-**Proves:** The entry record is complete and true, the business is healthy, and the run joins its route at Step 12, route C.
+**Proves:** The entry record is complete and true, the project is healthy, and the run joins its route at Step 12, route C.
 
 Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) and, for the PR tests, in [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md). Evidence is saved in `{slug}-project-library\pdlf-outputs\a04\`; every result is recorded in `{slug}-a04-{run}-checks.xml`, naming its evidence, as `ts-method` section 5 sets out.
 

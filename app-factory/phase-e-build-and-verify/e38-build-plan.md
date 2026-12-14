@@ -1,7 +1,7 @@
 ---
 title: "e38-build-plan"
 doc-id: "mb-8b5ce355"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 38 — Quality Testing: Build Plan
 
@@ -19,7 +19,7 @@ Phase E runs once for each ticket, in the build order of the ticket list; every 
 
 **Produces:** the quality findings; the performance results; in `pdlf-outputs\e38\`: the findings, the test results and the Step Receipt; the ledger row, the BFT record and Sentinel's `triage_findings` row.
 
-**Carried out by:** OpenCode, with GStack's `/qa-only` and `benchmark`, and `mb-sentinel-review`.
+**Carried out by:** Claude Code, with GStack's `/qa-only` and `benchmark`, and `mb-sentinel-review`.
 
 **Must be built so that:**
 - `/qa-only` carries out every action of every spec sheet of the feature, on hosted App {n} with `TEST_` data only, signed in as each role and signed out for public pages, and checks each gives the result its spec sheet states;

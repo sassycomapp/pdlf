@@ -1,7 +1,7 @@
 ---
 title: "c22-config"
 doc-id: "mb-6f917d23"
-updated: "2026-12-10"
+updated: "2026-12-14"
 ---
 # Step 22 — Screen Requirements: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 22. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 22, Screen requirements |
 | Phase | C, Design and Plan |
-| Carried out by | OpenCode; David answers what the documents do not settle |
+| Carried out by | Claude Code; David answers what the documents do not settle |
 | Runs for | App 1 and App 5 as a whole application; every feature with forms |
 | Previous step | 21 |
 | Next step | 23 |
@@ -65,7 +65,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 |---|---|
 | `step_number` | `22` |
 | `step_type` | `skill` |
-| `skill_family` | `opencode` |
+| `skill_family` | `claude-code` |
 | `run` | From the entry record |
 | `app_number` | From the entry record |
 | `status` | `complete` when every form the tickets name has its screen requirement |

@@ -1,7 +1,7 @@
 ---
 title: "f42-build-plan"
 doc-id: "mb-204ff45b"
-updated: "2026-12-12"
+updated: "2026-12-14"
 ---
 # Step 42 — Release to App 2: Build Plan
 
@@ -19,7 +19,7 @@ Ends with the gates `production-released` (Step 44) and `released` (Step 46). Fo
 
 **Produces:** App 2 at the release tag; App 3's table definitions updated; the release image under the release tag; the test client instance on the release image; in `pdlf-outputs\f42\`: the test results and the Step Receipt; the ledger row and the BFT record.
 
-**Carried out by:** David, following instructions written with `wizard`; OpenCode checks each result.
+**Carried out by:** David, following instructions written with `wizard`; Claude Code checks each result.
 
 **Must be built so that:**
 - before the push, every client instance copies its data to its own bucket (RL-02);

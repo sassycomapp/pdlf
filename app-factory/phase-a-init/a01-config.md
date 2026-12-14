@@ -1,7 +1,7 @@
 ---
 title: "a01-config"
 doc-id: "mb-0aff45b8"
-updated: "2026-12-13"
+updated: "2026-12-14"
 ---
 # Step 1 — Orchestrator: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 1. Agent-facing. What the agent does, in order: [[[pdlf
 |---|---|
 | Step | 1, Orchestrator |
 | Phase | A, Init |
-| Carried out by | OpenCode's Build agent, through the skill `pdlf-init` |
+| Carried out by | Claude Code, through the skill `pdlf-init` |
 | Started by | David, with `/pdlf-init` |
 | Gate | None of its own; it stops at every gate of the steps it runs |
 | BFT level | None for itself; each step at its own level; every gate Full |
@@ -23,18 +23,16 @@ The fixed values of Step 1. Agent-facing. What the agent does, in order: [[[pdlf
 
 | Item | Value |
 |---|---|
-| OpenCode opened in | The business's App 1 repository, `C:\dev\dev-{slug}\{slug}-app1\`, through its link in the home folder, `/home/dev-p/projects/{slug}-app1`, chosen in the OpenCode project picker, because OpenCode opens only Git repositories inside `/home/dev-p` and App 1 is in every business |
-| The link | One line in `/etc/fstab`: `/mnt/c/dev/dev-{slug}/{slug}-app1 /home/dev-p/projects/{slug}-app1 none bind,nofail 0 0`. Checked at every start with `mountpoint -q /home/dev-p/projects/{slug}-app1` |
-| The working folder | App 1, the folder OpenCode was opened in. Every file of the business is written through its real path: `/mnt/c/dev/dev-{slug}/{slug}-project-library/...`, `/mnt/c/dev/dev-{slug}/{slug}-app{n}/...`. Cupcake allows writes anywhere in the business and blocks every other folder |
-| The slug | The App 1 repository's name without `-app1`: lowercase letters, digits and hyphens only |
-| A new business | David first creates `C:\dev\dev-{slug}\{slug}-app1\`, runs `git init` in it and adds its link, then opens OpenCode in it |
+| Session started in | The project's Claude Code workspace, `/home/dev-p/claude-workspace/Projects-<name>` (`Projects-CS`, `Projects-FDA`, `Projects-Ecom`, `Projects-Subs`), whose `.claude/settings.local.json` fences writes to the project folder ([[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md)) |
+| The working folder | Every file of the project is written through its real path: `/mnt/c/dev/dev-{slug}/{slug}-project-library/...`, `/mnt/c/dev/dev-{slug}/{slug}-app{n}/...`. The sandbox allows writes in the project folder; a write anywhere else asks David |
+| The slug | The project folder the workspace settings add, `/mnt/c/dev/dev-{slug}`, without `dev-`: lowercase letters, digits and hyphens only |
+| A new project | David first creates the workspace `Projects-<name>` with its run settings and proves it with the governance proof test |
 | PDLF | `/mnt/c/pdlf`, read only |
-| OpenCode session | One new session per step: the run resumes from the ledger, so a session never carries an earlier step's history |
-| OpenCode configuration | The global configuration, the global `AGENTS.md` and Cupcake; PDLF has no `opencode.json` of its own |
+| Claude Code session | One new session per step: the run resumes from the ledger, so a session never carries an earlier step's history |
+| Claude Code controls | `~/.claude/settings.json`, the workspace's `settings.local.json`, and `~/.claude/CLAUDE.md`; PDLF has no settings of its own |
 | Skill source | `C:\pdlf\pdlf-library\skills-local\pdlf-init\SKILL.md` |
-| Skill installed | `~/.config/opencode/skills/pdlf-init/SKILL.md` |
-| David's install command | `mkdir -p ~/.config/opencode/skills/pdlf-init && cp /mnt/c/pdlf/pdlf-library/skills-local/pdlf-init/SKILL.md ~/.config/opencode/skills/pdlf-init/SKILL.md` |
-| Ledger | Database `pdlf`, port 5433, through the PowerShell bridge ([[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)), always with exactly this command, `<SQL>` replaced: `PSQL='C:\Program Files\PostgreSQL\15\bin\psql.exe'; powershell.exe -NoProfile -Command "& '$PSQL' -h 127.0.0.1 -p 5433 -U pdlf_agent -d pdlf -w -At -v ON_ERROR_STOP=1 -c \"<SQL>\"; exit \$LASTEXITCODE" \| tr -d '\r'`. No other method; no password is ever looked for |
+| Skill installed | `~/.config/opencode/skills/pdlf-init/SKILL.md`, reached by Claude Code through the link `~/.claude/skills/pdlf-init`; `commit-all.sh` copies the source over it when they differ |
+| Ledger | Database `pdlf`, port 5433, always through `bash /mnt/c/mybizz/scripts/pdlf-sql.sh "<SQL>"`, which signs in as `pdlf_agent` and runs outside the sandbox ([[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)). No other method; no password is ever looked for |
 
 ## The built phases
 
@@ -130,6 +128,8 @@ A step runs only when every step it depends on is `complete` or `skipped`, and e
 | `production-released` | 44 | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} production-released {run}` |
 | `released` | 46 | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} released {run}` |
 
+Reopening a passed gate, for the re-run of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md) section 6: `bash /mnt/c/mybizz/scripts/pdlf-gate.sh reopen {slug} {gate} {run} "{reason}"` (for `build-verified`, the ticket follows the run).
+
 ## The resume check
 
 | Ledger state of a run | What the orchestrator does |
@@ -155,7 +155,7 @@ Written by the entry point into the `inputs_used` of its own `steps` row, as JSO
 | `start_step` | For an Update run: the step David names; otherwise the route's first step |
 | `fault` | For an update: `true` when it corrects a fault; otherwise `false` |
 | `existing_apps` | For entries 03, 07 and 08: the app numbers that already exist; otherwise `null` |
-| `project_context` | For entry 03: `{slug}-project-context` when the business's existing project library holds its context; otherwise `null` |
+| `library_documents` | For entry 03: the documents already in `{slug}-project-library`, as David confirmed them; otherwise `null` |
 | `reference_platform` | For entry 03: the reference platform's name and where its material is kept now; otherwise `null` |
 
 ## Ledger values
@@ -168,7 +168,7 @@ Written by the entry point into the `inputs_used` of its own `steps` row, as JSO
 | | `phase` | `A` |
 | | `run`, `app_number` | From the entry record |
 | | `step_type` | `skill` |
-| | `skill_family` | `opencode` |
+| | `skill_family` | `claude-code` |
 | | `skill_name` | `pdlf-init` |
 | | `inputs_used` | The entry record |
 | | `status` | `complete` |

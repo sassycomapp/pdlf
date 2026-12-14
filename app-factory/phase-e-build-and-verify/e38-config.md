@@ -1,7 +1,7 @@
 ---
 title: "e38-config"
 doc-id: "mb-eaf9d4db"
-updated: "2026-11-13"
+updated: "2026-12-14"
 ---
 # Step 38 — Quality Testing: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 38. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 38, Quality Testing |
 | Phase | E, Build and Verify |
-| Carried out by | OpenCode, with the skills below |
+| Carried out by | Claude Code, with the skills below |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | 37 |
 | Next step | 38A |
