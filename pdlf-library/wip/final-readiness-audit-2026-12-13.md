@@ -178,9 +178,22 @@ Checked live on 2026-12-14 for `mb-1-fda`, `mb-2-subs`, `mb-3-cs` and `mb-4-ecom
 | H4 | App dependencies: 11 of 12 apps carry `m3-custom-theme` and Routing `v0.7.0`; `mb-4-ecom-app1` carries neither, on GitHub as locally | Step 11 item 10 now checks both on every app and reports a gap; David checks Ecom App 1 in Anvil |
 | H5 | `mb-close-out` in a project workspace | Fixed: session page and governed facts go to the project library; a write the workspace refuses becomes a line in David's terminal block (`mb-close-out` Rule 2, `mb-submit-memory` Steps 8 and 9) |
 | H6 | `skills-catalog.md` | Updated: Claude Code invocation values (six skills `User`), Claude Code system row, Cupcake scoped to OpenCode, PDLF covers four projects |
-| H7 | Approval before edits to `CLAUDE.md` and `AGENTS.md` | `protected-files-hook.sh` written and tested; David installs the new `~/.claude/settings.json`; proof test 7 |
+| H7 | Approval before edits to `CLAUDE.md` and `AGENTS.md` | `protected-files-hook.sh` refuses every agent write to `CLAUDE.md` and `AGENTS.md` (an "ask" answer proved unreliable in the app); the agent drafts, David copies; proof test 7 |
 | H8 | Project workspaces load no project rules | Fixed: each of the four project workspaces has a `CLAUDE.md` that imports the project library's `AGENTS.md` |
 | H9 | Repository register | Four missing app rows added |
 | H10 | Secrets in plain text: OpenAI key (twice), Voyage key and OpenCode server password in `~/.bashrc`; OpenAI and Voyage keys in `~/.claude.json` | David moves every secret into `~/.secrets/env`, rotates the OpenAI key, and re-registers the GBrain connection to read `~/.secrets/env` |
 | H11 | Task lists | Fixed: `master-task-list.md` is the one task list; every task states why it waits and what releases it. `pdlf-todo.md`, `system-adjustments-task-list.md`, `current-critical-tasks-and-system-setup.md`, `mb-1-fda-pre-pdlf-todo.md` and the once-off section of `developers-duties.md` are retired, and every reference points to the master list. Paddle sits under `mb-5-mgmt` |
 | H12 | Brevo in the `mb-3-cs` library | Fixed: no Brevo mention remains in the library; the decision record is named `adr-amazon-ses-email-and-crm` everywhere. The empty module `brevo_campaigns_integration.py` is deleted from App 1 in Anvil by David, then pulled. Brevo is named correctly in Mybizz's own business mail documents (`marketing\web-and-email`) and in the secret scanner `ts_scan.py` |
+
+## Part I — Verdict
+
+Governance proof test (8 tests, `claude-code-reference.md`) run on 2026-12-14 in each project workspace. Every test passed in each.
+
+| Project | Workspace | Proof test | Underlying structure | Verdict |
+|---|---|---|---|---|
+| `mb-1-fda` | Projects-FDA | 8 of 8 pass | Repositories, GBrain, close-out, dependencies sound | GO |
+| `mb-2-subs` | Projects-Subs | 8 of 8 pass | Repositories, GBrain, close-out, dependencies sound | GO |
+| `mb-3-cs` | Projects-CS | 8 of 8 pass | Repositories, GBrain, close-out, dependencies sound; App 1 schema matches the design | GO |
+| `mb-4-ecom` | Projects-Ecom | 8 of 8 pass | Repositories, GBrain, close-out sound; App 1 in step with Anvil, dependencies on GitHub | GO |
+
+PDLF is GO under Claude Code. Every open task is on `C:\data-mybizz-mgt\desktop\master-task-list.md`, with why it waits and what releases it.
