@@ -247,7 +247,7 @@ Every step is built to these rules. They are stated once here and not repeated i
 
 ### 9. What is still to be settled
 
-- **Steps work:** which gates exist, where they sit and what each approves; the place and weight of the BFT thinking checkpoints; which `project-library-global` standard each step applies; whether applications receive a `CLAUDE.md`; the steps that build the remaining apps in `phase-g`; and the design of every step, one at a time. The detailed list is kept in [[[pdlf:pdlf-library/docs-local/pdlf-todo|Active PDLF To-Do List]]](C:/pdlf/pdlf-library/docs-local/pdlf-todo.md).
+- **Steps work:** which gates exist, where they sit and what each approves; the place and weight of the BFT thinking checkpoints; which `project-library-global` standard each step applies; whether applications receive a `CLAUDE.md`; the steps that build the remaining apps in `phase-g`; and the design of every step, one at a time. The detailed list is kept in the [[[data-mybizz-mgt:desktop/master-task-list|Master Task List]]](C:/data-mybizz-mgt/desktop/master-task-list.md).
 - **The gate proof:** on the first run, an agent deliberately attempts to write a gate row through `pdlf-sql.sh`, and the ledger must refuse it (test PR-03).
 - **Testing:** every step has its test specification (`{step}-test-spec.md`), drawn from the test suite in `C:\dev\project-library-global\test-suite\`, which includes the testing and quality methodology.
 
