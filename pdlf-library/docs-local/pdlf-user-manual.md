@@ -62,7 +62,7 @@ How to operate PDLF, step by step. Each step says where it happens: **WSL termin
    - set App 1's web address, `{slug}-app1.mybizz.live`, or App 5's, `mb-5-mgmt.mybizz.live`, in Anvil and Cloudflare;
    - write the app's `.env` with the command the agent gives;
    - click **Resolve** in Anvil after the agent changes a table in `anvil.yaml`.
-5. **An approval box:** if the agent needs to write outside the project or read a web page, the Claude app shows an approval box. Approve only if the agent has said why; otherwise deny and ask Claude.
+5. **An approval box:** if the agent needs to read a web page, the Claude app shows an approval box; writes outside the project are refused. Approve only if the agent has said why; otherwise deny and ask Claude.
 6. **A flag:** when something fails, the agent stops with a block headed `FLAG`. Paste it to Claude, do what Claude gives you, and paste Claude's instruction back to the agent. Never let the agent carry on past a flag on its own. The fault is fixed in PDLF, and the run continues from the item that failed.
 7. **Anvil shows the app out of sync with GitHub:** in the pop-up, choose **Merge changes**. Never choose **Discard the remote changes**: it overwrites GitHub with the editor's copy, and the work committed from the PC is lost from GitHub.
 
