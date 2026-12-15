@@ -1,7 +1,7 @@
 ---
 title: "pdlf-build-plan"
 doc-id: "mb-64817b10"
-updated: "2026-12-14"
+updated: "2026-12-15"
 ---
 # PDLF Build Plan
 
@@ -125,17 +125,17 @@ An address is the app's repository name followed by `.mybizz.live`. It is set up
 
 **First builds.** `mb-3-cs` (Mybizz-CS, consulting and services) is the first application pulled through PDLF, to prove it. It runs through PDLF phase by phase, as each phase is built, and resumes where it stopped each time a phase is added; it is made in a copy of the project template; and David backs it up before every run ([[[pdlf:pdlf-library/docs-local/app-factory-docs-update-method|App Factory Docs Update Method]]](C:/pdlf/pdlf-library/docs-local/app-factory-docs-update-method.md)). The other Mybizz projects follow, one at a time.
 
-**The Mybizz projects.** PDLF builds four projects and the shared management app, in this order ([[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 3.1):
+**The Mybizz projects.** PDLF builds four projects and the shared management app ([[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 3):
 
-| Order | Slug | Project |
-|---|---|---|
-| 1 | `mb-3-cs` | Mybizz-CS: consultants and service businesses |
-| 1, alongside `mb-3-cs` | `mb-1-fda` | Mybizz-FDA: the Front Desk Assistant |
-| 2, after `mb-3-cs` | `mb-4-ecom` | Mybizz-Ecom: e-commerce |
-| 3, after `mb-4-ecom` | `mb-2-subs` | Mybizz-Subs: subscription businesses |
-| 4, after the four projects | `mb-5-mgmt` | App 5, the Mybizz management app |
+| Slug | Project |
+|---|---|
+| `mb-1-fda` | Mybizz-FDA: the Front Desk Assistant |
+| `mb-2-subs` | Mybizz-Subs: subscription businesses |
+| `mb-3-cs` | Mybizz-CS: consultants and service businesses |
+| `mb-4-ecom` | Mybizz-Ecom: e-commerce |
+| `mb-5-mgmt` | App 5, the Mybizz management app |
 
-At most two projects run at once. Every project is built from the project template, and after each project is finished, what it added that every project needs is made general and placed in the project template, so each later project starts from a broader template.
+At most two projects run at once. Every project is built from the project template's documents, and builds every shared feature from its one design in `project-library-global`. No project's code is placed in the project template or taken by another project.
 
 ### 4. Entry points
 
