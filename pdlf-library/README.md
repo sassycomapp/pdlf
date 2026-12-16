@@ -1,7 +1,7 @@
 ---
 title: "README"
 doc-id: "mb-2c28aeef"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # PDLF Library
 
@@ -12,6 +12,7 @@ The PDLF library holds how PDLF itself works: the machinery every step relies on
 | Folder | What it holds |
 |---|---|
 | `adr-local/` | PDLF's own decisions and why they were made. |
+| `planned-work/` | PDLF's planned work, one file per task, each stating why it waits and what releases it. A finished task's file is deleted. |
 | `specifications-local/` | What must be true of PDLF: execution discipline, gates, BFT, the ledger, artifact handover, the skill context pack, and PDLF's process tests. |
 | `policy-local/` | How PDLF makes decisions and works; `pol-INDEX.md` lists them. |
 | `operating-procedures/` | PDLF's repeatable procedures, such as the health check. |

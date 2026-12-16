@@ -1,7 +1,7 @@
 ---
 title: "chk-pdlf-self-test"
 doc-id: "mb-afcdd367"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Checklist — PDLF Self-Test
 
@@ -11,7 +11,7 @@ updated: "2026-12-14"
 
 **Cadence:** continuous. The relevant sections are run again whenever a step document, policy or specification changes.
 
-**How to use:** each item is a pass or fail check with a stated method. Run it against its target (a step's documents, a live run, the ledger) and report the result to the developer; an action that follows goes on `C:\data-mybizz-mgt\desktop\master-task-list.md`.
+**How to use:** each item is a pass or fail check with a stated method. Run it against its target (a step's documents, a live run, the ledger) and report the result to the developer; an action that follows goes in `C:\pdlf\pdlf-library\planned-work\`, one file per task.
 
 ---
 
