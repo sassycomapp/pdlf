@@ -1,9 +1,9 @@
 ---
 title: "a08-config"
 doc-id: "mb-40ed67de"
-updated: "2026-12-13"
+updated: "2026-12-16"
 ---
-# Step 8 — Create App 5: Configuration
+# Step 8 — Create Mgmt: Configuration
 
 The fixed values of Step 8. Agent-facing. What the agent does, in order: [[[pdlf:app-factory/phase-a-init/a08-reference|Step 8 Reference]]](C:/pdlf/app-factory/phase-a-init/a08-reference.md). What the step is and why: [[[pdlf:app-factory/phase-a-init/a08-explainer|Step 8 Explainer]]](C:/pdlf/app-factory/phase-a-init/a08-explainer.md). What it must prove: [[[pdlf:app-factory/phase-a-init/a08-test-spec|Step 8 Test Specification]]](C:/pdlf/app-factory/phase-a-init/a08-test-spec.md). The values every entry point shares (the entry record's fields, the ledger values, the routes) are in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 
@@ -14,7 +14,7 @@ The fixed values of Step 8. Agent-facing. What the agent does, in order: [[[pdlf
 | Step | 8, entry point `create-management-app` |
 | Phase | A, Init |
 | Carried out by | The orchestrator (Step 1) |
-| App worked on | App 5, `mb-5-mgmt`, in the project `mb-5-mgmt` (`C:\dev\dev-mb-5-mgmt\mb-5-mgmt`); the slug is always `mb-5-mgmt` |
+| App worked on | Mgmt, `mb-5-mgmt`, in the project `mb-5-mgmt` (`C:\dev\dev-mb-5-mgmt\mb-5-mgmt`); the slug is always `mb-5-mgmt` |
 | Run | `mgmt` |
 | Route | Management app |
 | Joins the pipeline at | Step 11, route C |
@@ -27,7 +27,7 @@ The fixed values of Step 8. Agent-facing. What the agent does, in order: [[[pdlf
 
 | Question | Recorded as |
 |---|---|
-| Whether App 5 already exists | `existing_apps` |
+| Whether Mgmt already exists | `existing_apps` |
 
 ## The entry record
 

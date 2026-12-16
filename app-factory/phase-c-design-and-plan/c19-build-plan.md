@@ -1,7 +1,7 @@
 ---
 title: "c19-build-plan"
 doc-id: "mb-de445841"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 19 — Tickets: Build Plan
 
@@ -24,7 +24,7 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (Step 26).
 **Must be built so that:**
 - `to-tickets` writes the tickets as local markdown files in `pdlf-tickets\{run}\`, in the format `docs\agents\issue-tracker.md` sets out;
 - the tickets follow the order [[[default:docs-platform/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) section 3 sets: `layouts` and `shared` first, `auth` second, then every other feature in the order its dependencies allow; every shared custom component is its own ticket, ahead of the tickets that use it;
-- every ticket names: its feature; each form it needs, by module path (`<package path>.<FormName>`), with the package taken from the project library's `ui\README.md`; each server function it needs, by name; each table it reads or writes, by its name in the authoritative schema; its acceptance tests, by their IDs in the test plan; and its security acceptance criteria;
+- every ticket names: its feature; each form it needs, by module path (`<package path>.<FormName>`), with the package taken from `spec-ui-standards` section 4; each server function it needs, by name; each table it reads or writes, by its name in the authoritative schema; its acceptance tests, by their IDs in the test plan; and its security acceptance criteria;
 - `secure-software-engineering` writes each ticket's security acceptance criteria from Step 15's threat model;
 - `mb-archify-scope`, then `archify`, draws the user flows of the application and the feature flow of each ticket that spans more than one form, into `pdlf-outputs\c19\`;
 - every feature of the plan has a ticket, every ticket belongs to a feature of the plan, and the order has no cycle;

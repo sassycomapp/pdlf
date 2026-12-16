@@ -1,7 +1,7 @@
 ---
 title: "c26-build-plan"
 doc-id: "mb-220a58b2"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 26 — Screens Approved: Build Plan
 
@@ -25,7 +25,7 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (this step
 - every high finding is corrected in its screen requirement; every medium or low finding is corrected, or declined by David with his reason;
 - a theme-usage finding is never declined: the better-fitting component replaces the plainer one;
 - after the corrections, every screen requirement passes test DC-16 again;
-- David approves each screen requirement; the agent then sets its front matter to `status: approved`;
+- David approves each screen requirement; once every form of a feature is approved, the agent sets that feature's `screens.md` to `status: approved`;
 - the gate is not offered while any finding is open or any screen requirement is not approved;
 - before the gate, the receipts of Steps 21 to 23 of the run match their evidence (test PR-05);
 - the gate follows `spec-gate-procedure`: Full BFT, the gate summary block, and David's explicit yes or no; on yes David records his approval with `pdlf-gate.sh`, which writes the `gates` row, and the agent reads the row; the agent never writes it;

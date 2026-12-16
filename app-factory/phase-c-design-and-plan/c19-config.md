@@ -1,7 +1,7 @@
 ---
 title: "c19-config"
 doc-id: "mb-5e1eb893"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 19 — Tickets: Configuration
 
@@ -31,9 +31,9 @@ The fixed values of Step 19. Agent-facing. What the agent does, in order: [[[pdl
 | Glossary and ADRs | `{slug}-project-library\docs-local\GLOSSARY.md`; `adr-local\` |
 | Access matrix and threat model | `{slug}-project-library\docs-local\design\app{n}\` |
 | Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
-| Schema scope of the application | `{slug}-project-library\docs-local\{slug}-schema-scope.md` |
+| Tables of the application | The `schema.md` of every feature and part the feature register gives the application: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` |
 | User flows, when they exist | `{slug}-project-library\docs-local\user-flows.md` |
-| Packages | `{slug}-project-library\ui\README.md` |
+| Packages | `project-library-global\specifications-global\spec-ui-standards.md`, section 4 |
 | Ticket format and labels | `{slug}-project-library\docs\agents\issue-tracker.md`; `triage-labels.md` |
 | Context pack | [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack\|Spec: Skill Context Pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) |
 
@@ -41,7 +41,7 @@ The fixed values of Step 19. Agent-facing. What the agent does, in order: [[[pdl
 
 | Output | Where |
 |---|---|
-| Tickets | `pdlf-tickets\{run}\{ticket-slug}.md`, one per feature |
+| Tickets | `pdlf-tickets\{run}\{nn}-f-nnn-{name}.md`, one per feature: `{nn}` the build order, `f-nnn` the feature's register number, `{name}` the feature's name in kebab-case |
 | Ticket list | `pdlf-outputs\c19\{slug}-c19-{run}-ticket-list.md`: every ticket in build order, with its forms |
 | Flow diagrams | `pdlf-outputs\c19\{slug}-c19-{run}-flow-{name}.*`, written by `archify` |
 | Test results | `pdlf-outputs\c19\{slug}-c19-{run}-checks.xml` |
@@ -54,7 +54,7 @@ All paths are inside `{slug}-project-library\`.
 
 | Section | Holds |
 |---|---|
-| Feature | The feature of the plan the ticket builds |
+| Feature | The feature the ticket builds: its register number and its folder (`shared-features\shared-f-nnn\` or `features\{slug}-f-nnn\`, and the adaptation folder `{slug}-f-nnn-a\` where there is one) |
 | Forms | Each form, by module path `<package path>.<FormName>` |
 | Server functions | Each server function, by name |
 | Tables | Each table read or written, by its name in the authoritative schema |

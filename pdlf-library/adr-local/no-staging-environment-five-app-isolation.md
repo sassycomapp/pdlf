@@ -1,7 +1,7 @@
 ---
 title: "adr-no-staging-environment-five-app-isolation"
 doc-id: "mb-5b1e8fd8"
-updated: "2026-12-12"
+updated: "2026-12-16"
 ---
 # ADR — PDLF Has No Staging/Production Environment Split
 
@@ -27,7 +27,7 @@ Every build step works inside App 1, and every push a build step makes lands in 
 
 ## Why there is no staging environment
 
-Real users see only App 4. App 4 changes only when App 5's Release action moves it to a new release image, after the developer approves the release at Step 44; the release image is built only from App 1's approved, tagged release, pushed into App 2's repository by the developer at Step 42. No agent performs either action.
+Real users see only App 4. App 4 changes only when Mgmt's Release action moves it to a new release image, after the developer approves the release at Step 44; the release image is built only from App 1's approved, tagged release, pushed into App 2's repository by the developer at Step 42. No agent performs either action.
 
 So the risk a staging environment exists to prevent — a broken push reaching a live user before anyone reviews it — cannot arise through PDLF's pipeline, whether or not the application already has paying clients. This is structural isolation, permanent for as long as only the developer releases into App 2 and approves the Release action.
 
@@ -41,8 +41,8 @@ A staging environment would add complexity against a risk this architecture does
 
 ## Decision
 
-PDLF has no staging/production environment split. Build steps work only in App 1 and never publish to anything a real user can reach. The release reaches clients at Step 44, when App 5's Release action moves every client instance to the release image built at Step 42. Testing before release runs on the Anvil App Server on the developer's computer, on the release image and on the test client instance.
+PDLF has no staging/production environment split. Build steps work only in App 1 and never publish to anything a real user can reach. The release reaches clients at Step 44, when Mgmt's Release action moves every client instance to the release image built at Step 42. Testing before release runs on the Anvil App Server on the developer's computer, on the release image and on the test client instance.
 
 ## Consequences
 
-- Steps 42, 42A, 43 and 44 are built around the release image: Step 42 releases into App 2 and App 3, builds and checks the release image and moves the test client instance to it, Step 42A tests every feature on the test client instance, Step 43 checks the test client instance and records its baseline, and at Step 44 the developer confirms the release on the results of Steps 41 to 43 (the `production-released` gate), after which App 5's Release action moves every client instance.
+- Steps 42, 42A, 43 and 44 are built around the release image: Step 42 releases into App 2 and App 3, builds and checks the release image and moves the test client instance to it, Step 42A tests every feature on the test client instance, Step 43 checks the test client instance and records its baseline, and at Step 44 the developer confirms the release on the results of Steps 41 to 43 (the `production-released` gate), after which Mgmt's Release action moves every client instance.

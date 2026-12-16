@@ -1,7 +1,7 @@
 ---
 title: "a10-test-spec"
 doc-id: "mb-206988a2"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 10: Update to App 3 or App 5 — Test Specification
 
@@ -13,6 +13,6 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 |---|---|
 | PR-01 | The entry record holds the app, the statement, the route, the start step and the unique update slug. |
 | PR-02 | The health check passes before any work. |
-| PR-08 | For App 5: its whole suite ran as the baseline; any failure is recorded as a finding of the existing app. |
+| PR-08 | For Mgmt: its whole suite ran as the baseline; any failure is recorded as a finding of the existing app. |
 
 **On failure:** The entry stops; nothing joins the pipeline until the failure is resolved.

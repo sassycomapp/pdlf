@@ -1,7 +1,7 @@
 ---
 title: "f42-build-plan"
 doc-id: "mb-204ff45b"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 42 — Release to App 2: Build Plan
 
@@ -9,7 +9,7 @@ updated: "2026-12-14"
 
 ### Phase F — Ship and Monitor
 
-Ends with the gates `production-released` (Step 44) and `released` (Step 46). For App 1, the release is App 1's approved code pushed into App 2, `master_template`, built with App 3 into the release image, and moved to every client instance by App 5's Release action ([[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)). For App 5, Mybizz's own management app, the release is its tagged version published in Anvil; Steps 42, 42A and 43 are recorded `skipped`.
+Ends with the gates `production-released` (Step 44) and `released` (Step 46). For App 1, the release is App 1's approved code pushed into App 2, `master_template`, built with App 3 into the release image, and moved to every client instance by Mgmt's Release action ([[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)). For Mgmt, Mybizz's own management app, the release is its tagged version published in Anvil; Steps 42, 42A and 43 are recorded `skipped`.
 
 #### Step 42: Release to App 2
 
@@ -28,9 +28,9 @@ Ends with the gates `production-released` (Step 44) and `released` (Step 46). Fo
 - the image build workflow in `{slug}-deploy` builds the release image from the release tag and stores it under that tag; the build stops if App 3 holds any form or server module, or if the table-change check finds a table or column removed, renamed or retyped;
 - the workflow scans the release image and signs it; the build fails on end-of-life software, and the release stops while any high or critical finding is older than 14 days, as [[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) sets out;
 - the whole suite passes on the release image;
-- App 5 verifies the image's signature and moves the test client instance to it by its digest (RL-19), and its App Server adds the release's new tables and columns;
+- Mgmt verifies the image's signature and moves the test client instance to it by its digest (RL-19), and its App Server adds the release's new tables and columns;
 - rollback moves client instances back to the previous release image with `auto-migrate` off, as [[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) sets out;
-- an App 5 run records this step `skipped`;
+- an Mgmt run records this step `skipped`;
 - its ledger row is `step_type = 'manual'`, `skill_family = 'manual'`, `synthesized = false`, `run` and `app_number` from the entry record, and `inputs_used` naming Step 41.
 
 **BFT level:** Light.

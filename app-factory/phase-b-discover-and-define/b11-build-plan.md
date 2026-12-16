@@ -1,7 +1,7 @@
 ---
 title: "b11-build-plan"
 doc-id: "mb-4f446919"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 11 — Init: Build Plan
 
@@ -31,7 +31,7 @@ Ends with the gate `domain-locked` (Step 16).
 - the same `wizard` instructions have David switch on the app's Users service with the settings of `spec-security`: email and password sign-in; "Require 2-factor authentication", with authenticator apps and security keys (FIDO2) allowed and "Allow 2-factor reset by email" on; "Require secure passwords"; email confirmation required; remember-me at most 7 days; embedding off; new sign-ups off (the access matrix at Step 15 decides them); and add a text column `role` to the Users table in the Data Tables view; the agent then pulls the app and checks `anvil.yaml` holds the Users service;
 - every app folder holds an `AGENTS.md`: where one is missing, David copies Anvil's own template (`C:\mybizz\anvil-agent-references\AGENTS.md`) into it with one command, because agents never write `AGENTS.md`, and `mb-project-docs` keeps it current at close-out; every app folder keeps the `.gitignore` the project template places in it, which keeps out `.env`, credentials, `__pycache__`, test output, the code graph and development files, because everything committed is pushed to Anvil; an app folder without one gets it from the project template; the `.gitignore` is in place before `.env` exists;
 - an app that holds code (App 1, App 5) gets its test setup; App 3 holds no code and gets none: the folders `tests\logic\`, `tests\integration\` and `tests\security\`, which the project template provides; the templates `conftest.py`, `pytest.ini` and `ts-config.yaml` copied into `tests\`, with `role: app1` in `ts-config.yaml`; and `test_pr09_environment.py` copied into `tests\integration\`;
-- App 1 and App 5 each get their web address, `{slug}-app1.mybizz.live` for App 1 and `mb-5-mgmt.mybizz.live` for App 5, set by David in Anvil and Cloudflare with the `wizard` instructions, as [[[pdlf:app-factory/pdlf-build-plan]]](C:/pdlf/app-factory/pdlf-build-plan.md) sets out under Hosting; App 2 and App 3 have none, because App 2 is reached only as a dependency and App 3 only runs inside the release image;
+- App 1 and App 5 each get their web address, `{slug}-app1.mybizz.live` for App 1 and `mb-5-mgmt.mybizz.live` for Mgmt, set by David in Anvil and Cloudflare with the `wizard` instructions, as [[[pdlf:app-factory/pdlf-build-plan]]](C:/pdlf/app-factory/pdlf-build-plan.md) sets out under Hosting; App 2 and App 3 have none, because App 2 is reached only as a dependency and App 3 only runs inside the release image;
 - for the App 3 run (entry 07), the agent brings `sassycomapp/{slug}-deploy` into `{slug}-deploy`; David first creates the repository on GitHub, public and empty, with the same `wizard` instructions, only if it does not exist; `{slug}-deploy` is a GitHub repository only, never an Anvil app, because it holds the release image definition ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)), which Phase G builds;
 - for an existing application, only the app the run works on is set up and checked; the project's other apps are set up in their own runs;
 - the agent gives David the one command that writes the app's `.env` (`ts_local.sh {app folder} init`), because no agent reads or writes `.env`; the step waits until David confirms;

@@ -1,9 +1,9 @@
 ---
 title: "a08-build-plan"
 doc-id: "mb-b38b9010"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
-# Step 8 — Create App 5: Build Plan
+# Step 8 — Create Mgmt: Build Plan
 
 ## Step entry
 
@@ -11,18 +11,18 @@ updated: "2026-12-14"
 
 #### Step 8: Entry point `create-management-app`
 
-**Must achieve:** App 5, the management app, entered into PDLF for the project `mb-5-mgmt`, once the four projects are built and shown healthy, so that Step 11 sets it up and Steps 12 to 16 design it: it creates, releases to and removes client instances through each application server's provisioning runner, receives every client instance's heartbeat, resizes a client's container and the database service at their thresholds, enforces every fair-use limit, receives Paddle's billing notifications, suspends and unsuspends clients by their payments, runs each client's exit handover, and carries Mybizz's business reminders and incident record.
+**Must achieve:** Mgmt, the management app, entered into PDLF for the project `mb-5-mgmt`, once the four projects are built and shown healthy, so that Step 11 sets it up and Steps 12 to 16 design it: it creates, releases to and removes client instances through each application server's provisioning runner, receives every client instance's heartbeat, resizes a client's container and the database service at their thresholds, enforces every fair-use limit, receives Paddle's billing notifications, suspends and unsuspends clients by their payments, runs each client's exit handover, and carries Mybizz's business reminders and incident record.
 
-**Starts from:** the project folder `C:\dev\dev-mb-5-mgmt\`; App 5, `mb-5-mgmt`; the `mb-5-mgmt` `projects` row; the approved App 1 design docs of the four projects; David's answers; the values in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
+**Starts from:** the project folder `C:\dev\dev-mb-5-mgmt\`; Mgmt, `mb-5-mgmt`; the `mb-5-mgmt` `projects` row; the approved App 1 design docs of the four projects; David's answers; the values in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 
 **Produces:** the entry-point `steps` row holding the entry record; the health check report; the checks file and the Step Receipt in `pdlf-outputs\a08\`; the Light BFT record.
 
 **Carried out by:** the orchestrator (Step 1), with David answering every question.
 
 **Must be built so that:**
-- it works on App 5, run `mgmt`, and its run follows the Management app route of [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), joining at Step 11, route C;
+- it works on Mgmt, run `mgmt`, and its run follows the Management app route of [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), joining at Step 11, route C;
 - the project's health check, [[[pdlf:pdlf-library/operating-procedures/sop-health-check|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md), passes first, before any other work, and its report is saved;
-- App 5 is designed by Steps 12 to 16 from its own pre-project files in `mb-5-mgmt-project-library`, the approved App 1 design docs of the four projects, and the management, observability and five-app documents of `project-library-global`: it runs the New client, Release and Remove actions of [[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) through each application server's provisioning runner, receives every client instance's heartbeat, carries out the operations automation of [[[default:adr-global/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/adr-global/adr-mybizz-management-visibility.md) (the scheduled checks, both resizes of [[[default:adr-global/adr-automatic-resizing|Automatic Resizing]]](C:/dev/project-library-global/adr-global/adr-automatic-resizing.md), the limits of [[[default:adr-global/adr-fair-use-limits|Fair-Use Limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md), the **Suspend** and **Rebuild** actions, the status endpoint, the audit record, the daily summary and immediate messages, the business reminders, the read-only FreeAgent connection of [[[default:adr-global/adr-freeagent-integration|FreeAgent Integration]]](C:/dev/project-library-global/adr-global/adr-freeagent-integration.md), and the incident record), receives Paddle's billing notifications and acts on them as set out in [[[default:specifications-global/spec-client-billing|Client Billing]]](C:/dev/project-library-global/specifications-global/spec-client-billing.md), and runs the client exit handover of [[[default:adr-global/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/adr-global/adr-client-r2-storage-and-exit-handover.md);
+- Mgmt is designed by Steps 12 to 16 from its own pre-project files in `mb-5-mgmt-project-library`, the approved App 1 design docs of the four projects, and the management, observability and five-app documents of `project-library-global`: it runs the New client, Release and Remove actions of [[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) through each application server's provisioning runner, receives every client instance's heartbeat, carries out the operations automation of [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility|Mybizz Management Visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) (the scheduled checks, both resizes of [[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing|Automatic Resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md), the limits of [[[default:adr-global/adr-fair-use-limits|Fair-Use Limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md), the **Suspend** and **Rebuild** actions, the status endpoint, the audit record, the daily summary and immediate messages, the business reminders, the read-only FreeAgent connection of [[[mb-5-mgmt-project-library:adr-local/adr-freeagent-integration|FreeAgent Integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/adr-local/adr-freeagent-integration.md), and the incident record), receives Paddle's billing notifications and acts on them as set out in [[[default:shared-features/shared-f-013/specification|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md), and runs the client exit handover of [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md);
 - it writes the entry record into the `inputs_used` of its own `steps` row, with the fields of [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), so every step of the run reads how the run began from one place;
 - it changes nothing in the project's folders: it records, and the steps it joins act.
 
@@ -41,5 +41,5 @@ updated: "2026-12-14"
 
 ## Why it is built this way
 
-- **Designed, unlike App 3.** App 5 is an application of its own, with its own users and work, so it runs through the design steps.
+- **Designed, unlike App 3.** Mgmt is an application of its own, with its own users and work, so it runs through the design steps.
 - **The entry record in the entry's own row.** Every step of the run reads it from one place, and the entry is itself a step that is checked and recorded.

@@ -1,7 +1,7 @@
 ---
 title: "f42-config"
 doc-id: "mb-ae23ef5b"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 42 — Release to App 2: Configuration
 
@@ -20,7 +20,7 @@ The fixed values of Step 42. Agent-facing. What the agent does, in order: [[[pdl
 | Gate | None |
 | BFT level | Light |
 | Sentinel scrutiny | None |
-| Conditional | Skipped for an App 5 run |
+| Conditional | Skipped for an Mgmt run |
 
 ## Inputs
 
@@ -39,7 +39,7 @@ The fixed values of Step 42. Agent-facing. What the agent does, in order: [[[pdl
 | 3 | Table changes written into App 3 | RL-03 |
 | 4 | The image built, scanned and signed by the `{slug}-deploy` workflow | No end-of-life software; no high or critical finding older than 14 days |
 | 5 | The suite runs on the image | PR-08 |
-| 6 | App 5 moves the test client instance to the image by digest | RL-04, RL-05, RL-19 |
+| 6 | Mgmt moves the test client instance to the image by digest | RL-04, RL-05, RL-19 |
 
 ## Outputs
 
@@ -62,7 +62,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `run` | From the entry record |
 | `ticket` | Empty |
 | `app_number` | From the entry record |
-| `status` | `complete` when the test client instance runs the image; `skipped` for App 5 |
+| `status` | `complete` when the test client instance runs the image; `skipped` for Mgmt |
 | `synthesized` | `false` |
 | `artifact_path` | `pdlf-outputs\f42\{slug}-f42-{run}-image.md` |
 | `inputs_used` | Step 41 |

@@ -1,7 +1,7 @@
 ---
 title: "d34-config"
 doc-id: "mb-192abeee"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 34 — Architecture Audit: Configuration
 
@@ -30,10 +30,10 @@ The fixed values of Step 34. Agent-facing. What the agent does, in order: [[[pdl
 | Scaffold specification | `{slug}-project-library\docs-standard-local\scaffold-spec.md` |
 | Disposition list and stub list | `{slug}-project-library\pdlf-outputs\d31\`; `pdlf-outputs\d32\` |
 | Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
-| Schema scope of the application | `{slug}-project-library\docs-local\{slug}-schema-scope.md` |
+| Tables of the application | The `schema.md` of every feature and part the feature register gives the application: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` |
 | Reviewed plan and architecture diagram | `{slug}-project-library\docs-local\design\{run}\design-doc.md`; `pdlf-outputs\b15\{slug}-b15-{run}-architecture.*` |
 | Access matrix and threat model | `{slug}-project-library\docs-local\design\app{n}\` |
-| Approved screen requirements and index | `{slug}-project-library\ui\`; `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md` |
+| Approved screen requirements and index | the `screens.md` files the requirement index lists; `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md` |
 | Receipts of Steps 31 to 33 | `{slug}-project-library\pdlf-outputs\d31\` to `d33\` |
 
 ## Checks
@@ -91,7 +91,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | The verified app | `{slug}-app{n}` |
 | Scaffold specification | `docs-standard-local\scaffold-spec.md` |
 | Rework list | `pdlf-outputs\d34\{slug}-d34-{run}-rework.md` |
-| Approved screen requirements | `ui\` |
+| Approved screen requirements | the `screens.md` of each feature the run builds (`shared-features\shared-f-nnn\`, `features\{slug}-f-nnn\` and its adaptation `-a\` folder) |
 | Tickets | `pdlf-tickets\{run}\` |
 | Step Receipt | `pdlf-outputs\d34\{slug}-d34-{run}-receipt.md` |
 

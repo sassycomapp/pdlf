@@ -1,7 +1,7 @@
 ---
 title: "c20-build-plan"
 doc-id: "mb-696b4ce8"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 20 — Design System: Build Plan
 
@@ -45,7 +45,7 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (Step 26).
 
 **Testing:** [[[pdlf:app-factory/phase-c-design-and-plan/c20-test-spec|Step 20 Test Specification]]](C:/pdlf/app-factory/phase-c-design-and-plan/c20-test-spec.md): the design system is readable in light and dark mode and stays within the theme.
 
-**Standards:** [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:adr-global/adr-dark-mode|Dark Mode]]](C:/dev/project-library-global/adr-global/adr-dark-mode.md); the documentation of `m3-custom-theme`.
+**Standards:** [[[default:specifications-global/spec-ui-standards|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:shared-features/shared-f-010/decisions/adr-dark-mode|Dark Mode]]](C:/dev/project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md); the documentation of `m3-custom-theme`.
 
 ## Why it is built this way
 

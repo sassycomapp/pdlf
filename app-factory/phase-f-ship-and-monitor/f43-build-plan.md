@@ -1,7 +1,7 @@
 ---
 title: "f43-build-plan"
 doc-id: "mb-7ecf0cbd"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 43 — Client Instance Check: Build Plan
 
@@ -9,7 +9,7 @@ updated: "2026-12-14"
 
 ### Phase F — Ship and Monitor
 
-Ends with the gates `production-released` (Step 44) and `released` (Step 46). For App 1, the release is App 1's approved code pushed into App 2, `master_template`, built with App 3 into the release image, and moved to every client instance by App 5's Release action ([[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)). For App 5, Mybizz's own management app, the release is its tagged version published in Anvil; Steps 42, 42A and 43 are recorded `skipped`.
+Ends with the gates `production-released` (Step 44) and `released` (Step 46). For App 1, the release is App 1's approved code pushed into App 2, `master_template`, built with App 3 into the release image, and moved to every client instance by Mgmt's Release action ([[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)). For Mgmt, Mybizz's own management app, the release is its tagged version published in Anvil; Steps 42, 42A and 43 are recorded `skipped`.
 
 #### Step 43: Client instance check
 
@@ -26,7 +26,7 @@ Ends with the gates `production-released` (Step 44) and `released` (Step 46). Fo
 - `/canary` records the instance's health baseline for Step 45;
 - at a first release, a new client instance starts secure (RL-10);
 - client isolation holds (SC-14);
-- an App 5 run records this step `skipped`;
+- an Mgmt run records this step `skipped`;
 - its ledger row is `step_type = 'skill'`, `skill_family = 'gstack'`, `synthesized = false`, `run` and `app_number` from the entry record, and `inputs_used` naming Step 42A.
 
 **BFT level:** Light.

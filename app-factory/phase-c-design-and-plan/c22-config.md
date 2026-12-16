@@ -1,7 +1,7 @@
 ---
 title: "c22-config"
 doc-id: "mb-6f917d23"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 22 — Screen Requirements: Configuration
 
@@ -30,10 +30,10 @@ The fixed values of Step 22. Agent-facing. What the agent does, in order: [[[pdl
 | Flows | `{slug}-project-library\pdlf-outputs\c19\` |
 | Design system | `{slug}-project-library\docs-local\DESIGN.md` |
 | Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
-| Schema scope of the application | `{slug}-project-library\docs-local\{slug}-schema-scope.md` |
+| Tables of the application | The `schema.md` of every feature and part the feature register gives the application: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` |
 | Access matrix | `{slug}-project-library\docs-local\design\app{n}\access-matrix.yaml` |
 | Glossary | `{slug}-project-library\docs-local\GLOSSARY.md` |
-| Model screen requirement | `{slug}-project-library\ui\(PACKAGE-NAME)\(FORM-NAME)\(FORM-NAME)-requirement.md` |
+| Model screens file | `project-library-global\docs-standard-global\docstd-screens-model.md` |
 | Theme documentation | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\`: `base-inventory.md`, `components\`, `usage-guide.md` |
 | Allowed standard components | `approved_components` in `C:\dev\dev-{slug}\{slug}-app{n}\tests\ts-config.yaml` |
 | UI rules | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:docs-platform/mo-ui-production\|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) |
@@ -50,9 +50,9 @@ The fixed values of Step 22. Agent-facing. What the agent does, in order: [[[pdl
 
 | Output | Where |
 |---|---|
-| Screen requirements | `ui\<package path>\<FormName>\<FormName>-requirement.md`, `status: draft` |
+| Screen requirements | One section per form in the `screens.md` of the feature that owns the form, `status: draft` |
 | Access matrix | `docs-local\design\app{n}\access-matrix.yaml`, `forms` entries added |
-| Requirement index | `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md`: every form by module path, its ticket, its requirement's path; and every existing form no ticket names |
+| Requirement index | `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md`: every form by module path, its ticket, the feature that owns it and the path of that feature's `screens.md`; and every existing form no ticket names |
 | Test results | `pdlf-outputs\c22\{slug}-c22-{run}-checks.xml` |
 | Step Receipt | `pdlf-outputs\c22\{slug}-c22-{run}-receipt.md` |
 | Ledger | the Step 22 `steps` row; its BFT record |
@@ -70,5 +70,5 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `app_number` | From the entry record |
 | `status` | `complete` when every form the tickets name has its screen requirement |
 | `synthesized` | `false` |
-| `artifact_path` | `ui\` |
+| `artifact_path` | the feature folders' `screens.md` |
 | `inputs_used` | Steps 19 to 21 |

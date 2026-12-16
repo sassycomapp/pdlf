@@ -1,7 +1,7 @@
 ---
 title: "a09-build-plan"
 doc-id: "mb-690664f0"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 9 — Feature for App 3 or App 5: Build Plan
 
@@ -11,7 +11,7 @@ updated: "2026-12-14"
 
 #### Step 9: Entry point `add-feature-management-app`
 
-**Must achieve:** a new feature for App 3 or App 5 entered into PDLF with its statement and its own short name, after the project is shown healthy, so that Step 12 describes it against that app's approved design. App 3 is worked on in its project; App 5 in the project `mb-5-mgmt`.
+**Must achieve:** a new feature for App 3 or App 5 entered into PDLF with its statement and its own short name, after the project is shown healthy, so that Step 12 describes it against that app's approved design. App 3 is worked on in its project; Mgmt in the project `mb-5-mgmt`.
 
 **Starts from:** the project folder; App 1; the project's `projects` row and the app's run `app{n}`; David's answers; the values in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 
@@ -23,7 +23,7 @@ updated: "2026-12-14"
 - it works on App 3 or 5, run the feature slug, and its run follows the Feature route of [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), joining at Step 12, route C;
 - the project's health check, [[[pdlf:pdlf-library/operating-procedures/sop-health-check|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md), passes first, before any other work, and its report is saved;
 - the feature belongs to App 3 or App 5, named by a short name unique in the project;
-- App 5's whole suite runs once before the feature starts; App 3 holds no code;
+- Mgmt's whole suite runs once before the feature starts; App 3 holds no code;
 - it writes the entry record into the `inputs_used` of its own `steps` row, with the fields of [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), so every step of the run reads how the run began from one place;
 - it changes nothing in the project's folders: it records, and the steps it joins act.
 

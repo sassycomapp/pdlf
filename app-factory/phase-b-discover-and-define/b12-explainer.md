@@ -1,7 +1,7 @@
 ---
 title: "b12-explainer"
 doc-id: "mb-634cedf5"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 12 — Office Hours: Explainer
 
@@ -9,13 +9,13 @@ updated: "2026-12-14"
 
 Step 12 writes the concept of what is being built: the design doc. It says what problem the application or feature solves, for whom and how, inside the facts of the platform and the aspects every Mybizz application shares, with success stated so that it can be measured. David approves it, and every later step builds on it.
 
-Step 12 runs once for each whole application (App 1, and App 5 when it is created) and once for every feature. Each run has its own design folder, `docs-local\design\{run}\`, so no concept ever overwrites another.
+Step 12 runs once for each whole application (App 1, and Mgmt when it is created) and once for every feature. Each run has its own design folder, `docs-local\design\{run}\`, so no concept ever overwrites another.
 
 ## How it works
 
 Step 12 first gathers the material the concept comes from. The route depends on what already exists.
 
-- **A new application.** The agent reads the three pre-project files and questions David with Matt Pocock's `grilling` skill. It asks a round of numbered questions, each with its recommended answer, and keeps going until every branch of the concept is settled. It looks up facts itself and asks David only for decisions. For App 5, the questions start from App 5's role in the five-app structure and from App 1's design doc.
+- **A new application.** The agent reads the three pre-project files and questions David with Matt Pocock's `grilling` skill. It asks a round of numbered questions, each with its recommended answer, and keeps going until every branch of the concept is settled. It looks up facts itself and asks David only for decisions. For Mgmt, the questions start from Mgmt's role in the five-app structure and from App 1's design doc.
 - **An existing application.** The agent opens every folder of the project's documents and reads every file in full, searches GBrain as well, and reads the code graph of the app. The documents are the application's specification, as David has set them: every statement is a requirement. The agent lists every conflict between documents, and every place the code disagrees with them, and David decides each one. The design doc's Specification section then names every feature, rule and decision of the documents, with the document that states it, and David confirms nothing is missing.
 - **A feature.** The agent questions David from his description of the feature, and checks it against the application's design doc, its vocabulary, its decisions and the code it touches.
 

@@ -1,7 +1,7 @@
 ---
 title: "e36-config"
 doc-id: "mb-67e8bd49"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 36 — Design Review: Configuration
 
@@ -26,7 +26,7 @@ The fixed values of Step 36. Agent-facing. What the agent does, in order: [[[pdl
 
 | Input | Where |
 |---|---|
-| Approved screen requirements | `{slug}-project-library\ui\`, the ticket's forms |
+| Approved screen requirements | The `screens.md` of the ticket's feature, the sections of the ticket's forms |
 | Design system | `{slug}-project-library\docs-local\DESIGN.md` |
 | Theme inventory | `C:\dev\dev-{slug}\{slug}-app{n}\tests\component-inventory.yaml` |
 | Hosted app | App {n}'s address, with a `TEST_` user for each role |

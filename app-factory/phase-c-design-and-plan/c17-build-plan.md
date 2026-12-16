@@ -1,7 +1,7 @@
 ---
 title: "c17-build-plan"
 doc-id: "mb-2b6de0f2"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 17 — Create Anvil Data Tables: Build Plan
 
@@ -15,15 +15,15 @@ Ends with the gates `concept-locked` (Step 21) and `screens-approved` (Step 26).
 
 **Must achieve:** The data tables of the app being run (App 1 or App 5, from the entry record) in Anvil match the authoritative schema, which agrees with the data design locked at Step 16.
 
-**Starts from:** the items Step 16 handed over (the glossary, the ADRs, the reviewed plan with its data design, the access matrix, the threat model, the domain map and Step 16's receipt); the global `project-library-global\docs-platform\authoritative-schema.md`, the application's `docs-local\{slug}-schema-scope.md` and `docs-local\schema-migration-log.md`; the app's `anvil.yaml`.
+**Starts from:** the items Step 16 handed over (the glossary, the ADRs, the reviewed plan with its data design, the access matrix, the threat model, the domain map and Step 16's receipt); the global `project-library-global\docs-platform\authoritative-schema.md`, the `schema.md` of every feature and part the feature register gives the application and `docs-local\schema-migration-log.md`; the app's `anvil.yaml`.
 
-**Produces:** `authoritative-schema.md`, written from the data design when it is empty and approved by David; the schema difference list; the app's `anvil.yaml` with the whole schema in `db_schema`; the schema applied to the app's live tables by David; the rows of this run in `schema-migration-log.md`; in `pdlf-outputs\c17\`: the copies, the test results and the Step Receipt; the ledger row, the BFT record and Sentinel's `triage_findings` row.
+**Produces:** the `schema.md` of each feature the application uses whose tables were not yet written, written from the data design and approved by David; the schema difference list; the app's `anvil.yaml` with the whole schema in `db_schema`; the schema applied to the app's live tables by David; the rows of this run in `schema-migration-log.md`; in `pdlf-outputs\c17\`: the copies, the test results and the Step Receipt; the ledger row, the BFT record and Sentinel's `triage_findings` row.
 
-**Carried out by:** Claude Code, with Anvil's `data-models` and `anvil-yaml`, Magnus919's `secure-software-engineering`, Matt Pocock's `wizard` and `mb-sentinel-review`. David approves the authoritative schema, renames columns by hand, commits the app and applies the schema with Resolve in Anvil's Data Tables view.
+**Carried out by:** Claude Code, with Anvil's `data-models` and `anvil-yaml`, Magnus919's `secure-software-engineering`, Matt Pocock's `wizard` and `mb-sentinel-review`. David approves each new `schema.md`, renames columns by hand, commits the app and applies the schema with Resolve in Anvil's Data Tables view.
 
 **Must be built so that:**
-- the authoritative schema is the one source the tables are built from: when `authoritative-schema.md` is empty, the agent writes it from the data design, in the structure the project template gives the file, with `data-models`, and David approves it before anything else is done; when it is filled, the agent checks it against the data design and stops with a deviation on any disagreement;
-- the agent lists every difference between the authoritative schema and the tables in the app's `anvil.yaml`, sorted into three kinds: additions, renames and removals; a rename is taken from `schema-migration-log.md`, or confirmed by David when a column disappears and another appears in the same table;
+- the application's schema (the `schema.md` of each feature and part the register gives it, and the tables no feature owns in `authoritative-schema.md`) is the one source the tables are built from: a feature whose tables are not yet written gets its `schema.md` from the data design, with `data-models`, approved by David before anything else is done; every table is checked against the data design, and any disagreement stops the step with a deviation;
+- the agent lists every difference between the application's schema and the tables in the app's `anvil.yaml`, sorted into three kinds: additions, renames and removals; a rename is taken from `schema-migration-log.md`, or confirmed by David when a column disappears and another appears in the same table;
 - renames are done first, by David, by hand in the Data Tables view, following numbered instructions written with `wizard`, and David then pulls the app, because a rename done by hand keeps the column's data, while the same change made through Resolve deletes it;
 - before any check runs on the app, the app's `tests\component-inventory.yaml` is made equal to the theme library's `docs\component-inventory.yaml`, and the theme keys of the app's `tests\ts-config.yaml` (`component_inventory`, `theme_app_id`, `theme_package`, `approved_components`) are made equal to the template's in `project-library-global\test-suite\templates\`; every change is listed on the receipt, so that every check of this run reads the current theme;
 - the agent then writes the whole schema into `db_schema` in `anvil.yaml`, only through Anvil's `anvil-yaml` skill, and checks the file with `anvil --json validate anvil.yaml`;

@@ -1,7 +1,7 @@
 ---
 title: "c18-config"
 doc-id: "mb-721ae22b"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 18 — Pull to Local: Configuration
 
@@ -28,7 +28,7 @@ The fixed values of Step 18. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step 17 receipt | `{slug}-project-library\pdlf-outputs\c17\{slug}-c17-{run}-receipt.md` |
 | Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
-| Schema scope of the application | `{slug}-project-library\docs-local\{slug}-schema-scope.md` |
+| Tables of the application | The `schema.md` of every feature and part the feature register gives the application: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` |
 | The app's local repository | `C:\dev\dev-{slug}\{slug}-app{n}` |
 
 ## Command David runs

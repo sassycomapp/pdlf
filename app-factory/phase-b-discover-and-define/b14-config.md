@@ -1,7 +1,7 @@
 ---
 title: "b14-config"
 doc-id: "mb-497c1373"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 14 — CEO Review: Configuration
 
@@ -43,7 +43,7 @@ Read in full before any work, as [[[pdlf:pdlf-library/specifications-local/spec-
 | Context pack | [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack\|Spec: Skill Context Pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) |
 | Protection levels | [[[default:specifications-global/spec-security-architecture\|Security Architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md), section 4 |
 | Retention, GDPR, PCI DSS, legal documents | [[[default:specifications-global/spec-regulatory-compliance-baseline\|Regulatory Compliance Baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md) |
-| Client exit | [[[default:adr-global/adr-client-r2-storage-and-exit-handover\|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/adr-global/adr-client-r2-storage-and-exit-handover.md) |
+| Client exit | [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover\|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md) |
 | Client instance limits | [[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md), sections 3 and 4: 1 GiB container memory, 3 database connections, about 100 MB of data a year; email through Amazon SES |
 | Anvil feasibility | `C:\dev\project-library-global\anvil-docs\`; `C:\mybizz\anvil-agent-references\` |
 | Global standards | [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications\|Common Aspects for Mybizz Anvil Applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md); `adr-global\`; `specifications-global\` |

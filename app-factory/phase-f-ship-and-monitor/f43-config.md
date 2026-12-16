@@ -1,7 +1,7 @@
 ---
 title: "f43-config"
 doc-id: "mb-c55a9572"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 43 — Client Instance Check: Configuration
 
@@ -20,13 +20,13 @@ The fixed values of Step 43. Agent-facing. What the agent does, in order: [[[pdl
 | Gate | None |
 | BFT level | Light |
 | Sentinel scrutiny | None |
-| Conditional | Skipped for an App 5 run; RL-10 only at a first release |
+| Conditional | Skipped for an Mgmt run; RL-10 only at a first release |
 
 ## Inputs
 
 | Input | Where |
 |---|---|
-| Test client instance | Its address and heartbeat in App 5 |
+| Test client instance | Its address and heartbeat in Mgmt |
 | Hosting specification | `spec-client-instance-hosting` |
 
 ## Outputs
@@ -51,7 +51,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `run` | From the entry record |
 | `ticket` | Empty |
 | `app_number` | From the entry record |
-| `status` | `complete` when every check passes; `skipped` for App 5 |
+| `status` | `complete` when every check passes; `skipped` for Mgmt |
 | `synthesized` | `false` |
 | `artifact_path` | `pdlf-outputs\f43\{slug}-f43-{run}-results.md` |
 | `inputs_used` | Step 42A |

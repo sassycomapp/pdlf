@@ -1,7 +1,7 @@
 ---
 title: "f42a-config"
 doc-id: "mb-1de372f7"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 42A — Release Regression: Configuration
 
@@ -20,7 +20,7 @@ The fixed values of Step 42A. Agent-facing. What the agent does, in order: [[[pd
 | Gate | None |
 | BFT level | Light |
 | Sentinel scrutiny | None |
-| Conditional | Skipped for an App 5 run |
+| Conditional | Skipped for an Mgmt run |
 
 ## Inputs
 
@@ -52,7 +52,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `run` | From the entry record |
 | `ticket` | Empty |
 | `app_number` | From the entry record |
-| `status` | `complete` when every flow passes; `skipped` for App 5 |
+| `status` | `complete` when every flow passes; `skipped` for Mgmt |
 | `synthesized` | `false` |
 | `artifact_path` | `pdlf-outputs\f42a\{slug}-f42a-{run}-findings.md` |
 | `inputs_used` | Step 42 |

@@ -1,6 +1,6 @@
 ---
 title: "pdlf-user-manual"
-updated: "2026-12-14"
+updated: "2026-12-16"
 doc-id: "mb-6ea8e798"
 ---
 # PDLF User Manual
@@ -42,7 +42,7 @@ How to operate PDLF, step by step. Each step says where it happens: **WSL termin
 | A change to App 1 | 05 |
 | Release App 1 into App 2 | 06 |
 | Create App 3, the client template | 07 |
-| Create App 5, the management app (project `mb-5-mgmt`) | 08 |
+| Create Mgmt, the management app (project `mb-5-mgmt`) | 08 |
 | A new feature in App 3 or App 5 | 09 |
 | A change to App 3 or App 5 | 10 |
 
@@ -59,7 +59,7 @@ How to operate PDLF, step by step. Each step says where it happens: **WSL termin
    - create an app in Anvil and connect it to GitHub as `{slug}-app{n}`;
    - in the App 3 run, create the GitHub repository `{slug}-deploy` on GitHub, never in Anvil;
    - switch on the app's Users service and add its `role` column;
-   - set App 1's web address, `{slug}-app1.mybizz.live`, or App 5's, `mb-5-mgmt.mybizz.live`, in Anvil and Cloudflare;
+   - set App 1's web address, `{slug}-app1.mybizz.live`, or Mgmt's, `mb-5-mgmt.mybizz.live`, in Anvil and Cloudflare;
    - write the app's `.env` with the command the agent gives;
    - click **Resolve** in Anvil after the agent changes a table in `anvil.yaml`.
 5. **An approval box:** if the agent needs to read a web page, the Claude app shows an approval box; writes outside the project are refused. Approve only if the agent has said why; otherwise deny and ask Claude.

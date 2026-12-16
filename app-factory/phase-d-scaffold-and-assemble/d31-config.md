@@ -1,7 +1,7 @@
 ---
 title: "d31-config"
 doc-id: "mb-d8224bb4"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 31 — Scaffold Plan: Configuration
 
@@ -31,9 +31,9 @@ The fixed values of Step 31. Agent-facing. What the agent does, in order: [[[pdl
 | Glossary and ADRs | `{slug}-project-library\docs-local\GLOSSARY.md`; `adr-local\` |
 | Access matrix and threat model | `{slug}-project-library\docs-local\design\app{n}\` |
 | Tickets | `{slug}-project-library\pdlf-tickets\{run}\` |
-| Approved screen requirements and index | `{slug}-project-library\ui\`; `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md` |
+| Approved screen requirements and index | the `screens.md` files the requirement index lists; `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md` |
 | Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
-| Schema scope of the application | `{slug}-project-library\docs-local\{slug}-schema-scope.md` |
+| Tables of the application | The `schema.md` of every feature and part the feature register gives the application: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` |
 | Scaffold specification | `{slug}-project-library\docs-standard-local\scaffold-spec.md` |
 | Existing app code | `C:\dev\dev-{slug}\{slug}-app{n}\client_code\`, `server_code\` |
 | Scanner settings template | `C:\dev\project-library-global\test-suite\templates\ts-config.yaml` |

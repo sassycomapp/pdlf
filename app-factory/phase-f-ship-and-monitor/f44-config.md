@@ -1,7 +1,7 @@
 ---
 title: "f44-config"
 doc-id: "mb-1edd98fd"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 44 — Release: Configuration
 
@@ -55,7 +55,7 @@ The fixed values of Step 44. Agent-facing. What the agent does, in order: [[[pdl
 
 | Output | Where |
 |---|---|
-| Release record | `pdlf-outputs\f44\{slug}-f44-{run}-release.md`: each stage and its health check, or App 5's published version |
+| Release record | `pdlf-outputs\f44\{slug}-f44-{run}-release.md`: each stage and its health check, or Mgmt's published version |
 | Ledger | the Step 44 `steps` row; the `gates` row of `production-released`; its BFT record |
 | Test results | `pdlf-outputs\f44\{slug}-f44-{run}-checks.xml` |
 | Step Receipt | `pdlf-outputs\f44\{slug}-f44-{run}-receipt.md` |

@@ -1,7 +1,7 @@
 ---
 title: "b15-config"
 doc-id: "mb-4401e749"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 15 — Engineering Review: Configuration
 
@@ -116,7 +116,7 @@ The review's own sections follow, and GStack's report is always the last section
 |---|---|
 | Browser to server | `sec-server-side-authority`, `sec-broken-access-control-within-instance`, `sec-insecure-direct-object-reference` |
 | Server to each outside service | `sec-requirements-third-party-integration`, `sec-payment-gateway-trust-boundary`, `sec-email-service-trust-boundary` |
-| App 5 to the instance | `sec-management-service-authentication` |
+| Mgmt to the instance | `sec-management-service-authentication` |
 | Role to role | `sec-privilege-escalation` |
 | The instance to its storage | `sec-backup-recovery-integrity`, `sec-data-exfiltration-bulk-export` |
 

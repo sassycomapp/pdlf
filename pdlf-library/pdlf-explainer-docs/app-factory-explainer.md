@@ -1,7 +1,7 @@
 ---
 title: "pdlf-explainer"
 doc-id: "mb-1cb64793"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # PDLF — How It Works
 
@@ -42,7 +42,7 @@ David starts a Claude Code session in the project's workspace, `Projects-<name>`
 | A new feature for App 1, or for App 3 or App 5 | 04, or 09 |
 | An update to App 1, or to App 3 or App 5 | 05, or 10 |
 | A release into App 2 (`master_template`) | 06 |
-| Creating App 3 (`blank_client_template`) or App 5 (management) | 07, or 08 |
+| Creating App 3 (`blank_client_template`) or Mgmt (management) | 07, or 08 |
 
 A new application with no prior context starts from three pre-project files that David fills in: a brief, scoping ideas, and constraints and notes. An existing application brings its own context, read from its repositories. Where each entry joins the pipeline is set in [[[pdlf:app-factory/pdlf-build-plan|PDLF Build Plan]]](C:/pdlf/app-factory/pdlf-build-plan.md), section 4.
 
@@ -79,7 +79,7 @@ Review and QA findings are always written to a file, including a statement when 
 
 ### Finishing
 
-PDLF builds each project's App 1, App 2, App 3 and release image, and builds App 5 once, as the project `mb-5-mgmt`. It releases the application to `master_template`: David pushes App 1's approved, tagged release into App 2's repository, as a gated step; the release is built with App 3 into the release image, and App 5's Release action moves every client instance to it. It then builds the remaining apps of the set, including the release image definition in `{slug}-deploy`, the test client instance, the provisioning procedure, and the README App 3 and `{slug}-deploy` carry. The steps after Step 46 that build the remaining apps are added in steps work.
+PDLF builds each project's App 1, App 2, App 3 and release image, and builds Mgmt once, as the project `mb-5-mgmt`. It releases the application to `master_template`: David pushes App 1's approved, tagged release into App 2's repository, as a gated step; the release is built with App 3 into the release image, and Mgmt's Release action moves every client instance to it. It then builds the remaining apps of the set, including the release image definition in `{slug}-deploy`, the test client instance, the provisioning procedure, and the README App 3 and `{slug}-deploy` carry. The steps after Step 46 that build the remaining apps are added in steps work.
 
 ## 3. The ledger
 
@@ -149,7 +149,7 @@ PDLF builds for Anvil.works only. The rules are in [[[pdlf:pdlf-library/policy-l
 - **What goes to Anvil.** Everything committed to the code repository is pushed to Anvil; `.gitignore` keeps local-only material, such as `.env`, out. Anvil uses only `anvil.yaml`, `client_code`, `server_code` and `theme`. `theme/assets` and `client_code` are public, so nothing secret or internal goes there. Client documents may be served from `theme/assets/docs`; explainer videos are hosted on YouTube.
 - **`anvil.yaml` is changed only through Anvil's `anvil-yaml` skill**, validated with `anvil --json validate`; David applies schema changes in Anvil's Data Tables view.
 - **No multi-tenancy, ever.** Every client has its own app instance and its own database. No code shares one database between clients and separates them by filtering. AI agents reach for that pattern by default, so it is given to them as context before any code is written: [[[default:adr-global/adr-dependency-based-not-multi-tenant|ADR: Dependency-Based, Not Multi-Tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md).
-- **Each client instance runs in its own container on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud service, and each client has its own R2 bucket in its own Cloudflare account** ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)). When a client leaves, all its data is written to that bucket and Mybizz leaves the account: [[[default:adr-global/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/adr-global/adr-client-r2-storage-and-exit-handover.md).
+- **Each client instance runs in its own container on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud service, and each client has its own R2 bucket in its own Cloudflare account** ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)). When a client leaves, all its data is written to that bucket and Mybizz leaves the account: [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md).
 - **Mybizz applications share everything they can.** `mb-3-cs`, `mb-4-ecom` and later applications are built the same way wherever their business domains allow, in both directions: [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications|Common Aspects for Mybizz Anvil Applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md).
 - **A reference platform supplies the domain, never the technology.** An application built from a reference (for `mb-4-ecom`, Medusa) takes its business domain and workflows, analysed outside the Mybizz process, and rebuilds them in Python for Anvil.
 - **Never add forms or server modules to App 3.** Every client instance runs App 3 on `master_template`; a form or module added to App 3 overrides `master_template` for every client, and the image build stops on it: [[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md).

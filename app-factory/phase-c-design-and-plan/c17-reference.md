@@ -1,7 +1,7 @@
 ---
 title: "c17-reference"
 doc-id: "mb-0ecf17ed"
-updated: "2026-11-12"
+updated: "2026-12-16"
 ---
 # Step 17 — Create Anvil Data Tables: Reference
 
@@ -13,15 +13,17 @@ What the agent does at Step 17, in order. Agent-facing. Fixed values: [[[pdlf:ap
 2. Carry forward every input notice of Step 16 to this step's receipt.
 3. Read every input in the configuration.
 
-## 2. The authoritative schema
+## 2. The application's schema
 
-4. If `authoritative-schema.md` holds no tables: write it from the data design with `data-models`, in the structure the project template gives the file, applying the schema rules in the configuration. Present it to David and wait for his approval. Never continue without it.
-5. If it holds tables: check it against the data design, table by table. On any disagreement: stop and raise a deviation.
-6. Run `secure-software-engineering` on the schema against Step 15's threat model and trust boundaries. Correct each finding with David, in the authoritative schema.
+The application's schema is every table in the `schema.md` of each feature and part the feature register gives the application, with the tables no feature owns in `authoritative-schema.md`.
+
+4. For each feature the application uses whose tables are not yet written: write its `schema.md` in its feature folder from the data design with `data-models`, applying the schema rules of `authoritative-schema.md` and of `docstd-feature-organisation`. Present it to David and wait for his approval. Never continue without it.
+5. Check every table of the application's schema against the data design, table by table. On any disagreement: stop and raise a deviation.
+6. Run `secure-software-engineering` on the schema against Step 15's threat model and trust boundaries. Correct each finding with David, in the `schema.md` that holds the table.
 
 ## 3. The difference list
 
-7. Compare the authoritative schema with `db_schema` in the app's `anvil.yaml`. Write every difference to the schema difference list, sorted by kind as the configuration sets out: additions, renames, removals, type changes.
+7. Compare the application's schema with `db_schema` in the app's `anvil.yaml`. Write every difference to the schema difference list, sorted by kind as the configuration sets out: additions, renames, removals, type changes.
 8. Take each rename from `schema-migration-log.md`. Where a column disappears and another appears in the same table with no log row, ask David whether it is a rename.
 9. For a feature run: any rename, removal or type change is a breaking change. Name each one to David and apply it only with his approval.
 

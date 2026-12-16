@@ -1,7 +1,7 @@
 ---
 title: "f41-build-plan"
 doc-id: "mb-4042f695"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 41 — Release Readiness: Build Plan
 
@@ -9,7 +9,7 @@ updated: "2026-12-14"
 
 ### Phase F — Ship and Monitor
 
-Ends with the gates `production-released` (Step 44) and `released` (Step 46). For App 1, the release is App 1's approved code pushed into App 2, `master_template`, built with App 3 into the release image, and moved to every client instance by App 5's Release action ([[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)). For App 5, Mybizz's own management app, the release is its tagged version published in Anvil; Steps 42, 42A and 43 are recorded `skipped`.
+Ends with the gates `production-released` (Step 44) and `released` (Step 46). For App 1, the release is App 1's approved code pushed into App 2, `master_template`, built with App 3 into the release image, and moved to every client instance by Mgmt's Release action ([[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md)). For Mgmt, Mybizz's own management app, the release is its tagged version published in Anvil; Steps 42, 42A and 43 are recorded `skipped`.
 
 #### Step 41: Release readiness
 
@@ -28,7 +28,7 @@ Ends with the gates `production-released` (Step 44) and `released` (Step 46). Fo
 - `benchmark` records the performance baseline of the public pages for Step 45;
 - when the release changes the schema, the change only adds tables and nullable columns, is recorded in the schema migration log with its migration plan and rollback, and is ready for App 3's table definitions at Step 42;
 - the release notes are written, and before a first release the Privacy Policy, Terms of Service and Cookie Policy exist (DC-14);
-- for the first release of App 1, the exit export and the legal documents system are proven on the test client instance, as [[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md) section 12 sets out, and `media.mybizz.live` sets no cookie;
+- for the first release of App 1, the exit export and the legal documents system are proven on the test client instance, as [[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md) section 12 sets out, and `media.mybizz.live` sets no cookie;
 - `wizard` writes David's instructions to commit, tag the release version and push the app; the agent never commits;
 - its ledger row is `step_type = 'skill'`, `skill_family = 'claude-code'`, `synthesized = false`, `run` and `app_number` from the entry record, and `inputs_used` naming the last ticket's Step 39.
 
@@ -51,7 +51,7 @@ Ends with the gates `production-released` (Step 44) and `released` (Step 46). Fo
 
 **Testing:** [[[pdlf:app-factory/phase-f-ship-and-monitor/f41-test-spec|Step 41 Test Specification]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f41-test-spec.md).
 
-**Standards:** [[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md); [[[default:specifications-global/spec-legal-documents-and-consent|Legal Documents and Consent]]](C:/dev/project-library-global/specifications-global/spec-legal-documents-and-consent.md).
+**Standards:** [[[default:specifications-global/spec-deployment|Deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md); [[[default:shared-features/shared-f-026/specification|Legal Documents and Consent]]](C:/dev/project-library-global/shared-features/shared-f-026/specification.md).
 
 ## Why it is built this way
 

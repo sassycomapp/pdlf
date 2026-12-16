@@ -1,7 +1,7 @@
 ---
 title: "f41-config"
 doc-id: "mb-dccc0401"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 41 — Release Readiness: Configuration
 
@@ -38,7 +38,7 @@ The fixed values of Step 41. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Legal documents | Privacy Policy, Terms of Service and Cookie Policy exist (DC-14) |
 | Exit export, App 1 | The test client's data lands complete in its bucket (RL-08) |
-| Legal documents system, App 1 | `spec-legal-documents-and-consent` section 12 passes on the test client instance |
+| Legal documents system, App 1 | `shared-features/shared-f-026/specification.md` section 12 passes on the test client instance |
 | Media host | `media.mybizz.live` sets no cookie |
 
 ## Command David runs

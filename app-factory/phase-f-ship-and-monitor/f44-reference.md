@@ -1,7 +1,7 @@
 ---
 title: "f44-reference"
 doc-id: "mb-ac475804"
-updated: "2026-11-13"
+updated: "2026-12-16"
 ---
 # Step 44 — Release: Reference
 
@@ -14,8 +14,8 @@ What the agent does at Step 44, in order. Agent-facing. Fixed values: [[[pdlf:ap
 5. Run the Full BFT for the gate. Present the gate summary block. Ask David: "Release to every client? (yes/no)".
 6. On no: record the blocker, set the step's `status` to `blocked`, stop.
 7. On yes: give David the command that records his approval, `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} production-released {run}`, and wait until he confirms it ran. Never run it and never write to the `gates` table. Read the `gates` row; if it is not passed, stop. Record PR-03.
-8. For App 1: give David the instructions to run App 5's Release action. Check each stage's health check in App 5 before the next. On a failed stage: confirm it rolled back, stop and raise a deviation.
-9. For App 5: give David the instructions to publish App 5's tagged release in Anvil, and confirm the published version.
+8. For App 1: give David the instructions to run Mgmt's Release action. Check each stage's health check in Mgmt before the next. On a failed stage: confirm it rolled back, stop and raise a deviation.
+9. For Mgmt: give David the instructions to publish Mgmt's tagged release in Anvil, and confirm the published version.
 10. Write the release record. Record every test in the checks file, naming its evidence.
 11. Complete the Step 44 `steps` row with the ledger values in the configuration, and write the Full BFT record and the Step Receipt, from the [[[pdlf:pdlf-library/templates-local/step-receipt-template|Step Receipt Template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md).
 12. Explain what was done. Present the Step Receipt, stop, and ask David to run `/mb-close-out`.

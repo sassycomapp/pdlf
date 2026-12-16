@@ -1,7 +1,7 @@
 ---
 title: "c17-config"
 doc-id: "mb-536f2e3d"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 17 — Create Anvil Data Tables: Configuration
 
@@ -33,7 +33,7 @@ The fixed values of Step 17. Agent-facing. What the agent does, in order: [[[pdl
 | Domain map | `{slug}-project-library\pdlf-outputs\b16\{slug}-b16-{run}-domain-map.*` |
 | Step 16 receipt | `{slug}-project-library\pdlf-outputs\b16\{slug}-b16-{run}-receipt.md` |
 | Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
-| Schema scope of the application | `{slug}-project-library\docs-local\{slug}-schema-scope.md` |
+| Tables of the application | The `schema.md` of every feature and part the feature register gives the application: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` |
 | Schema migration log | `{slug}-project-library\docs-local\schema-migration-log.md` |
 | The app's schema | `C:\dev\dev-{slug}\{slug}-app{n}\anvil.yaml`, `db_schema` |
 | The app's test copies | `C:\dev\dev-{slug}\{slug}-app{n}\tests\ts-config.yaml` and `tests\component-inventory.yaml` |
@@ -45,7 +45,7 @@ The fixed values of Step 17. Agent-facing. What the agent does, in order: [[[pdl
 
 | Output | Where |
 |---|---|
-| Authoritative schema and schema scope, when the application has none | `project-library-global\docs-platform\authoritative-schema.md` (the application's tables added in the structure that file gives) and `docs-local\{slug}-schema-scope.md` (the tables and columns the application applies) |
+| Tables of a feature, when the application has none | The `schema.md` of the feature that owns each table, as `docstd-feature-organisation` in `project-library-global` sets out; the rules every table follows are in `project-library-global\docs-platform\authoritative-schema.md` |
 | Schema difference list | `pdlf-outputs\c17\{slug}-c17-{run}-schema-diff.md`: additions, renames and removals, table by table |
 | David's instructions | `pdlf-outputs\c17\{slug}-c17-{run}-instructions.md`, written with `wizard` |
 | App schema | `{slug}-app{n}\anvil.yaml`, `db_schema` |
@@ -106,7 +106,7 @@ A rename is taken from `schema-migration-log.md`. When a column disappears and a
 |---|---|
 | App schema, as committed | `{slug}-app{n}\anvil.yaml` |
 | Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
-| Schema scope of the application | `docs-local\{slug}-schema-scope.md` |
+| Tables of the application | The `schema.md` of every feature and part the feature register gives the application: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` |
 | Schema migration log | `docs-local\schema-migration-log.md` |
 | Step Receipt | `pdlf-outputs\c17\{slug}-c17-{run}-receipt.md` |
 

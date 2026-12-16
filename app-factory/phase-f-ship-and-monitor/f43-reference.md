@@ -1,7 +1,7 @@
 ---
 title: "f43-reference"
 doc-id: "mb-6e45109d"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 43 — Client Instance Check: Reference
 
@@ -9,7 +9,7 @@ What the agent does at Step 43, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 1. Read the entry record and the ledger row of Step 42A for this run. Check it is complete or skipped (test PR-01). If not: stop and raise a deviation.
 2. Carry forward every input notice to this step's receipt, and read every input in the configuration.
-3. For an App 5 run: record the step `skipped`, write the receipt, stop.
+3. For an Mgmt run: record the step `skipped`, write the receipt, stop.
 4. Confirm the workspace settings allow writes to `~/.gstack`: write and delete the empty file `~/.gstack/.pdlf-write-check`; if the write is refused, stop and raise a deviation ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
 5. Check the heartbeat reports the release version and schema fingerprint. Run the quick smoke test with `/qa-only`.
 6. Record the health baseline with `/canary`.

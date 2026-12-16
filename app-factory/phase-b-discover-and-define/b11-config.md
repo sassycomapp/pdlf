@@ -1,7 +1,7 @@
 ---
 title: "b11-config"
 doc-id: "mb-ea7e8074"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 11 — Init: Configuration
 
@@ -40,7 +40,7 @@ The fixed values of Step 11. Agent-facing. What the agent does, in order: [[[pdl
 | Output | Where |
 |---|---|
 | Project folder | `C:\dev\dev-{slug}\` |
-| App folders | `C:\dev\dev-{slug}\{slug}-app1`, `-app2`, `-app3`, `-deploy`; for App 5, `C:\dev\dev-mb-5-mgmt\mb-5-mgmt` |
+| App folders | `C:\dev\dev-{slug}\{slug}-app1`, `-app2`, `-app3`, `-deploy`; for Mgmt, `C:\dev\dev-mb-5-mgmt\mb-5-mgmt` |
 | App repository | `sassycomapp/{slug}-app{n}` on GitHub, created by David through Anvil; `sassycomapp/{slug}-deploy`, created by David on GitHub, only if it does not exist, in the App 3 run; `sassycomapp/mb-5-mgmt`, created by David through Anvil |
 | Test setup (App 1, App 5) | `{slug}-app{n}\tests\` and `{slug}-app{n}\.env` |
 | Project library | `C:\dev\dev-{slug}\{slug}-project-library\`, public GitHub repository `sassycomapp/{slug}-project-library` |
@@ -120,7 +120,7 @@ David sets these in the Anvil editor when he creates the app.
 |---|---|
 | Issue tracker | Local markdown files in `pdlf-tickets\` |
 | Triage labels | `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix` |
-| Domain documents | Single context, shared by all the project's apps: the glossary `docs-local\GLOSSARY.md`; decisions in `adr-local\`, one file each, `adr-{kebab-case-name}.md`; `docs\agents\domain.md` states both, as the project template holds it |
+| Domain documents | Single context, shared by all the project's apps: the glossary `docs-local\GLOSSARY.md`; decisions about the project as a whole in `adr-local\` and decisions about one feature in that feature's `decisions\`, one file each, `adr-{kebab-case-name}.md`; `docs\agents\domain.md` states both, as the project template holds it |
 | `CLAUDE.md` | Never created |
 
 ## Bringing an app's repository into its folder

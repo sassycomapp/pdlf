@@ -1,7 +1,7 @@
 ---
 title: "c22-reference"
 doc-id: "mb-56ecf085"
-updated: "2026-11-12"
+updated: "2026-12-16"
 ---
 # Step 22 — Screen Requirements: Reference
 
@@ -16,7 +16,7 @@ What the agent does at Step 22, in order. Agent-facing. Fixed values: [[[pdlf:ap
 ## 2. The screen requirements
 
 4. List every form the tickets name, by module path, in the tickets' build order. For an existing application, also list every existing form in `client_code` that no ticket names. Write the requirement index.
-5. For each ticket, write the screen requirement of each of its forms from the model, at `ui\<package path>\<FormName>\<FormName>-requirement.md`, with `status: draft`:
+5. For each ticket, write the screen requirement of each of its forms from the model `docstd-screens-model`, as the form's section in the `screens.md` of the feature that owns the form (one owning feature per form; the feature folder from the ticket), with the file's `status: draft`:
    1. Section 1: module path, purpose, screen type and width from `spec-ui-standards` section 7, layout form, route.
    2. Section 2: every element, with the component chosen by the component choice rule in the configuration, the reason it serves better than the other candidates, its role, its `wrap_on` and its tooltip phrase key. Use only properties, events and values the theme's documentation gives.
    3. Section 3: the table and column of the authoritative schema each element shows.

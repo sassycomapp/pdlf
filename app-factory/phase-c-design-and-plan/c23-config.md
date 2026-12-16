@@ -1,7 +1,7 @@
 ---
 title: "c23-config"
 doc-id: "mb-1cbe5e07"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 23 — Design Review: Configuration
 
@@ -26,7 +26,7 @@ The fixed values of Step 23. Agent-facing. What the agent does, in order: [[[pdl
 
 | Input | Where |
 |---|---|
-| Screen requirements and index | `{slug}-project-library\ui\`; `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md` |
+| Screen requirements and index | the `screens.md` files the requirement index lists; `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md` |
 | Design system | `{slug}-project-library\docs-local\DESIGN.md` |
 | Tickets and flows | `{slug}-project-library\pdlf-tickets\{run}\`; `pdlf-outputs\c19\` |
 | Theme documentation | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\` |

@@ -1,7 +1,7 @@
 ---
 title: "c17-explainer"
 doc-id: "mb-7154c13e"
-updated: "2026-11-12"
+updated: "2026-12-16"
 ---
 # Step 17 — Create Anvil Data Tables: Explainer
 
@@ -11,7 +11,7 @@ Step 17 builds the application's data tables in Anvil. It is the first step of P
 
 ## How it works
 
-The authoritative schema, `authoritative-schema.md` in the project library, lists every table and column of the application. It is the one source the tables are built from. For a new application the file is empty, so the agent writes it from the data design and David approves it. For an application that already has one, the agent checks that it agrees with the data design and stops if it does not.
+The application's schema is the `schema.md` of every feature and part the feature register gives the application, together with the tables no feature owns in `authoritative-schema.md`. It is the one source the tables are built from. A feature whose tables are not yet written gets its `schema.md` from the data design, approved by David. Every table is checked against the data design, and the step stops if one disagrees.
 
 The agent then compares the authoritative schema with the tables the app has now, which Anvil records in `anvil.yaml`. It sorts every difference into additions, renames and removals. Renames come first and are done by David, by hand, in Anvil's Data Tables view, because a rename done by hand keeps the column's data. The agent writes David numbered instructions for each one.
 

@@ -1,7 +1,7 @@
 ---
 title: "c26-config"
 doc-id: "mb-b69a9094"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 26 — Screens Approved: Configuration
 
@@ -26,7 +26,7 @@ The fixed values of Step 26. Agent-facing. What the agent does, in order: [[[pdl
 
 | Input | Where |
 |---|---|
-| Screen requirements and index | `{slug}-project-library\ui\`; `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md` |
+| Screen requirements and index | the `screens.md` files the requirement index lists; `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md` |
 | Design review | `{slug}-project-library\pdlf-outputs\c23\{slug}-c23-{run}-design-review.md` |
 | Design system | `{slug}-project-library\docs-local\DESIGN.md` |
 | Receipts of Steps 21 to 23 | `{slug}-project-library\pdlf-outputs\c21\` to `c23\` |
@@ -43,9 +43,9 @@ The fixed values of Step 26. Agent-facing. What the agent does, in order: [[[pdl
 
 | Output | Where |
 |---|---|
-| Screen requirements | `ui\<package path>\<FormName>\<FormName>-requirement.md`, `status: approved` |
+| Screen requirements | Each `screens.md` the requirement index lists, `status: approved` |
 | Finding outcomes | `pdlf-outputs\c26\{slug}-c26-{run}-findings.md`: each finding of Step 23 with its outcome and, for a declined one, David's reason |
-| Step-folder copies | `pdlf-outputs\c26\{slug}-c26-{run}-requirement-{module path}.md` for each approved requirement |
+| Step-folder copies | `pdlf-outputs\c26\{slug}-c26-{run}-{feature-folder}-screens.md` for each approved `screens.md` |
 | Test results | `pdlf-outputs\c26\{slug}-c26-{run}-checks.xml` |
 | Step Receipt | `pdlf-outputs\c26\{slug}-c26-{run}-receipt.md` |
 | Ledger | the Step 26 `steps` row; the `gates` row of `screens-approved`; its BFT record |
@@ -71,7 +71,7 @@ All paths are inside `{slug}-project-library\`.
 
 | Item | Where |
 |---|---|
-| Approved screen requirements | `ui\` |
+| Approved screen requirements | the `screens.md` of each feature the run builds (`shared-features\shared-f-nnn\`, `features\{slug}-f-nnn\` and its adaptation `-a\` folder) |
 | Requirement index | `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md` |
 | Access matrix | `docs-local\design\app{n}\access-matrix.yaml` |
 | Design system | `docs-local\DESIGN.md` |
@@ -89,6 +89,6 @@ All paths are inside `{slug}-project-library\`.
 | `app_number` | From the entry record |
 | `status` | `complete` after the gate passes; `blocked` when David says no |
 | `synthesized` | `false` |
-| `artifact_path` | `ui\` |
+| `artifact_path` | the feature folders' `screens.md` |
 | `inputs_used` | Steps 22 and 23 |
 | `gates` row | Written by David with `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} screens-approved {run}`; the agent only reads it |

@@ -1,7 +1,7 @@
 ---
 title: "e37-config"
 doc-id: "mb-c7c8ad61"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 37 — Code Review: Configuration
 
@@ -29,7 +29,7 @@ The fixed values of Step 37. Agent-facing. What the agent does, in order: [[[pdl
 | The feature's changes | `C:\dev\dev-{slug}\{slug}-app{n}`, since the previous ticket's gate commit |
 | Ticket and test plan | `{slug}-project-library\pdlf-tickets\{run}\{ticket}.md`; `docs-local\design\{run}\test-plan.md` |
 | Scaffold specification | `{slug}-project-library\docs-standard-local\scaffold-spec.md` |
-| Approved screen requirements | `{slug}-project-library\ui\`, the ticket's forms |
+| Approved screen requirements | The `screens.md` of the ticket's feature, the sections of the ticket's forms |
 
 ## Review standards
 

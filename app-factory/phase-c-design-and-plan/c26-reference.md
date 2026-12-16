@@ -1,7 +1,7 @@
 ---
 title: "c26-reference"
 doc-id: "mb-16a8e604"
-updated: "2026-11-12"
+updated: "2026-12-16"
 ---
 # Step 26 — Screens Approved: Reference
 
@@ -22,8 +22,8 @@ What the agent does at Step 26, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 ## 3. Approval
 
-8. Present each screen requirement to David, in the tickets' build order. Correct each change he asks for, and present it again until he approves it. Set its front matter to `status: approved`.
-9. Copy each approved requirement into the step folder.
+8. Present each screen requirement to David, in the tickets' build order. Correct each change he asks for, and present it again until he approves it. When every form of a feature is approved, set that feature's `screens.md` to `status: approved`.
+9. Copy each approved `screens.md` into the step folder.
 
 ## 4. Checks
 

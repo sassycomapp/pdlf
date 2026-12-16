@@ -1,7 +1,7 @@
 ---
 title: "a10-config"
 doc-id: "mb-46b8aeb3"
-updated: "2026-12-12"
+updated: "2026-12-16"
 ---
 # Step 10 — Update to App 3 or App 5: Configuration
 
@@ -42,7 +42,7 @@ The fixed values of Step 10. Agent-facing. What the agent does, in order: [[[pdl
 
 | Item | Value |
 |---|---|
-| App | App 5, when App 5 is the app worked on |
+| App | Mgmt, when Mgmt is the app worked on |
 | Commands | `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt start`; `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt run pytest tests --junitxml=/mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/pdlf-outputs/a10/mb-5-mgmt-a10-{run}-suite.xml`; `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt stop` |
 | A failure | Recorded in the checks file as a finding of the existing app; the entry continues |
 
@@ -51,7 +51,7 @@ The fixed values of Step 10. Agent-facing. What the agent does, in order: [[[pdl
 | Output | Where |
 |---|---|
 | Health check report | `{slug}-project-library\pdlf-outputs\a10\{slug}-a10-{run}-health-check.md` |
-| Baseline suite results (App 5) | `{slug}-project-library\pdlf-outputs\a10\{slug}-a10-{run}-suite.xml` |
+| Baseline suite results (Mgmt) | `{slug}-project-library\pdlf-outputs\a10\{slug}-a10-{run}-suite.xml` |
 | Diagnosis, when the update corrects a fault | `{slug}-project-library\pdlf-outputs\a10\{slug}-a10-{run}-diagnosis.md` |
 | Test results | `{slug}-project-library\pdlf-outputs\a10\{slug}-a10-{run}-checks.xml` (JUnit XML, `ts-method` section 5) |
 | Step Receipt | `{slug}-project-library\pdlf-outputs\a10\{slug}-a10-{run}-receipt.md` |

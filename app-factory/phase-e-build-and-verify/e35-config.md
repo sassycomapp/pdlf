@@ -1,7 +1,7 @@
 ---
 title: "e35-config"
 doc-id: "mb-d062d332"
-updated: "2026-12-14"
+updated: "2026-12-16"
 ---
 # Step 35 — Build: Configuration
 
@@ -28,7 +28,7 @@ The fixed values of Step 35. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Ticket | `{slug}-project-library\pdlf-tickets\{run}\{ticket}.md` |
 | Scaffold specification | `{slug}-project-library\docs-standard-local\scaffold-spec.md` |
-| Approved screen requirements | `{slug}-project-library\ui\`, the ticket's forms |
+| Approved screen requirements | The `screens.md` of the ticket's feature, the sections of the ticket's forms |
 | Authoritative schema and SRS | `{slug}-project-library\docs-standard-local\` |
 | Access matrix and threat model | `{slug}-project-library\docs-local\design\app{n}\` |
 | Test plan | `{slug}-project-library\docs-local\design\{run}\test-plan.md` |

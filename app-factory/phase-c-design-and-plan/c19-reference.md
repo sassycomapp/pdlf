@@ -1,7 +1,7 @@
 ---
 title: "c19-reference"
 doc-id: "mb-72bd1c28"
-updated: "2026-11-12"
+updated: "2026-12-16"
 ---
 # Step 19 — Tickets: Reference
 
@@ -17,7 +17,7 @@ What the agent does at Step 19, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 4. Start `to-tickets` with the reviewed plan, the test plan, the glossary and the ADRs. Give it the ticket format, the ticket contents and the build order in the configuration.
 5. Write the tickets to `pdlf-tickets\{run}\`. For a feature run, write only the feature's tickets and record the release's version on each.
-6. Name every form by module path, with its package from `ui\README.md`. Name every table as the authoritative schema names it.
+6. Name every form by module path, with its package from `spec-ui-standards` section 4. Name every table as the authoritative schema names it.
 7. Run `secure-software-engineering` on each ticket against Step 15's threat model, and write its security criteria into the ticket.
 8. Check: every feature of the plan has a ticket; every ticket belongs to a feature; the order has no cycle; every shared custom component comes before the tickets that use it. Correct each failure.
 9. Write the ticket list, in build order, with each ticket's forms.
