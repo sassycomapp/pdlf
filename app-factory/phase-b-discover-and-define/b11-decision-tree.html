@@ -21,25 +21,20 @@ flowchart TD
     Checks -->|"Yes"| Route{"Which entry?"}
 
     Route -->|"02: new project"| A1["3. Slug, name and mode from the projects row;<br/>ask David the domain"]
-    A1 --> A2["4. Copy the project template into C:\dev\dev-{slug}<br/>replace names, remove doc-ids"]
+    A1 --> A2["4. Check David's project folders against the<br/>standard folder list; stop until none is missing"]
     A2 --> A3[["5. Set up App 1 (section 5)"]]
     A3 --> A4{"6. David approves the public<br/>project library on GitHub?"}
     A4 -->|"No"| Stop1(["Stop: no project without it"])
     A4 -->|"Yes"| A5["6-7. Create and link it<br/>place blank pre-project files"]
     A5 --> Common
 
-    Route -->|"03: with context"| B1["9-10. Apps, context and reference platform<br/>from the entry record; check each app's link and anvil.yaml"]
-    B1 --> B2{"11. Context still in<br/>{slug}-project-library?"}
-    B2 -->|"Yes"| B2a{"David permits the move?"}
-    B2a -->|"No"| Dev4["Stop: deviation"]
-    B2a -->|"Yes"| B2b["wizard: David renames the GitHub repository,<br/>moves the contents to {slug}-project-context,<br/>runs the context commands"]
-    B2b --> B3
-    B2 -->|"No: already moved"| B3{"12. Context linked, in GBrain and<br/>on the commit tools; library folder empty?"}
-    B3 -->|"No"| Dev5["Stop: deviation"]
-    B3 -->|"Yes"| B4{"13. New library from the template;<br/>David approves it on GitHub?"}
-    B4 -->|"No"| Stop4(["Stop"])
-    B4 -->|"Yes"| B5["14. Add only what is missing to the project<br/>and app folders; reference material moved<br/>with permission"]
-    B5 --> B6[["15. Each app: section 5, only what is missing;<br/>PR-09 always for an app with code"]]
+    Route -->|"03: with context"| B1["9-10. Apps, documents and reference platform<br/>from the entry record; check each app's link,<br/>anvil.yaml and dependencies"]
+    B1 --> B2["11. Check the project library: GitHub link, GBrain source,<br/>commit-all list, mb-doc-check.sources; report every failure,<br/>correct one only with David's permission"]
+    B2 --> B3{"12-14. Project folder and library hold<br/>every standard folder?"}
+    B3 -->|"No"| B3a["Name each missing folder;<br/>stop until David has made it"]
+    B3a --> B3
+    B3 -->|"Yes"| B5["12-14. Write a missing .gitignore; leave every document<br/>where it is; reference material moved<br/>only with permission"]
+    B5 --> B6[["15. The run's app: section 5 from item 25,<br/>only what is missing; 31-33 always for an app with code"]]
     B6 --> B7["16-17. graphify the run's app (code only); /cso secret scan<br/>a secret is removed and rotated"]
     B7 --> B8["18-19. Report old names; David confirms data is sound"]
     B8 --> Common
@@ -69,16 +64,18 @@ flowchart TD
     Row --> Docs["38. David runs the prompt that refreshes<br/>the GBrain and mb-doc-check documents"]
     Docs --> RB{"39. Route B?"}
     RB -->|"No"| End
-    RB -->|"Yes"| M1["40. Migration map: every context file placed<br/>by the library's folder rules; David approves"]
-    M1 --> M2{"41. Map committed;<br/>check passes?"}
+    RB -->|"Yes"| M1["40. Refile map: every document not in its folder<br/>gets its new path, by the filing rules"]
+    M1 --> M1a{"David approves the map?"}
+    M1a -->|"No"| M1
+    M1a -->|"Yes"| M2{"41. Map committed;<br/>check passes?"}
     M2 -->|"No"| M1
-    M2 -->|"Yes"| M3{"42. Run and commit-all:<br/>both repositories committed and pushed?"}
+    M2 -->|"Yes"| M3{"42. Run and commit-all:<br/>project library committed and pushed?"}
     M3 -->|"No: BLOCKED"| Dev6["Stop: deviation"]
     M3 -->|"Yes"| M4{"43. Link check:<br/>no broken link?"}
     M4 -->|"No"| Dev7["Stop: deviation"]
-    M4 -->|"Yes"| M5["44. Retire the context: GBrain, commit tools,<br/>repo-organization.md, GitHub archive, folder deleted"]
-    M5 --> M6["45. David runs the refresh prompt again"]
-    M6 --> End
+    M4 -->|"Yes"| M5{"44. Every mapped file at its new path,<br/>none at its old one?"}
+    M5 -->|"No"| Dev8["Stop: deviation"]
+    M5 -->|"Yes"| End
 
     End["46. Entries 02 and 03: the entry's checks file<br/>and receipt from its entry row"] --> Sen0["47. Sentinel review, High"]
     Sen0 --> Sen{"Clear?"}

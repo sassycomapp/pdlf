@@ -1,7 +1,7 @@
 ---
 title: "pdlf-build-plan"
 doc-id: "mb-64817b10"
-updated: "2026-12-16"
+updated: "2026-12-23"
 ---
 # PDLF Build Plan
 
@@ -45,7 +45,6 @@ The credo for PDLF, and for everything in it, is: **simple, secure, robust, fit 
 
 ```
 C:\dev\dev-{slug}\
-  README.md
   {slug}-app1              code repository of App 1, the development workspace
   {slug}-app2              code repository of App 2, master_template
   {slug}-app3              code repository of App 3, blank_client_template
@@ -56,9 +55,9 @@ C:\dev\dev-{slug}\
 
 Mgmt is not in a project folder: it is the PDLF project `mb-5-mgmt`, `C:\dev\dev-mb-5-mgmt\`, holding the app `mb-5-mgmt` and the project library `mb-5-mgmt-project-library`, one app shared by every project. Each code repository of Apps 1, 2 and 3, and Mgmt's `mb-5-mgmt`, is one Anvil application and synchronises with Anvil through GitHub. `{slug}-deploy` is a GitHub repository only: it holds the release image definition, the container start script, the release checks and the image build workflow ([[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md)). The project library holds everything else for all of the project's apps: documents, decisions and PDLF records. Code and documentation are never mixed. One project library serves the whole project because its apps share one design, one vocabulary and one set of decisions; anything specific to one app has its own folder inside the library. The project library is the project's GBrain source.
 
-No project data is stored in PDLF; all project data is stored in the project folders at `C:\dev\`. Every project folder is made by Step 11 from the project template, `C:\dev\project-template\dev-(SLUG)\`, in which each folder's `README.md` states what belongs in it.
+No project data is stored in PDLF; all project data is stored in the project folders at `C:\dev\`. David makes every project folder by hand, and Step 11 checks it against the list of standard folders in [[[pdlf:app-factory/phase-b-discover-and-define/b11-config|Step 11 Configuration]]](C:/pdlf/app-factory/phase-b-discover-and-define/b11-config.md), which also states what belongs in each folder.
 
-**Step outputs.** Every project library holds a folder `pdlf-outputs\`, with one folder per step, named as in the app factory: `a01\` to `a10\`, `b11\` to `b16\`, `c17\` to `c28\`, `d29\` to `d34\`, `e35\` to `e40b\` and `f41\` to `f46\`, including `b13\`, `c24\` and `c25\`. Everything a step produces for that project is kept in its folder, whichever skill produced it: the step's receipt, a copy of every artifact a skill saved elsewhere (GStack, for example, saves in its own place), and the artifacts of skills that are told where to save (such as Archify, the Magdoub wireframe skills and Sentinel), which save there directly. Each file name begins with the slug, the step and the run (`app{n}` for a whole application, or the feature's short name), for example `mb-3-cs-b15-app1-test-plan.md`, so the step and the run that produced it are clear and a feature never overwrites the application's files. The project template holds these folders, and Step 11 copies them for a new project.
+**Step outputs.** Every project library holds a folder `pdlf-outputs\`, with one folder per step, named as in the app factory: `a01\` to `a10\`, `b11\` to `b16\`, `c17\` to `c28\`, `d29\` to `d34\`, `e35\` to `e40b\` and `f41\` to `f46\`, including `b13\`, `c24\` and `c25\`. Everything a step produces for that project is kept in its folder, whichever skill produced it: the step's receipt, a copy of every artifact a skill saved elsewhere (GStack, for example, saves in its own place), and the artifacts of skills that are told where to save (such as Archify, the Magdoub wireframe skills and Sentinel), which save there directly. Each file name begins with the slug, the step and the run (`app{n}` for a whole application, or the feature's short name), for example `mb-3-cs-b15-app1-test-plan.md`, so the step and the run that produced it are clear and a feature never overwrites the application's files. David makes these folders with the rest of the project library, and Step 11 checks them.
 
 The project slug is the project's short name as recorded at Step 11, all lowercase, with its hyphens kept. Every app folder bears the name of its Anvil app and GitHub repository: `{slug}-app{n}` in the four projects, with no descriptive word, and `mb-5-mgmt` for Mgmt. Client instances run on Mybizz's Hetzner application servers and have no folder; `{slug}-deploy` holds the image they run. Application code is never a GBrain source: agents read it directly from the app folder.
 
@@ -123,7 +122,7 @@ An address is the app's repository name followed by `.mybizz.live`. It is set up
 
 **Quality.** Every feature is built, tested and signed off by David before the next feature begins. Each feature is tested as the test suite sets out ([[[default:test-suite/ts-method|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md)), which includes the testing and quality methodology: its logic on its own, then connected to the Anvil application, then by hand in the browser, each level only after the one before passes. Every step proves itself through its own test specification. The findings of every review and every quality check are written to a file; a review that left no file did not happen.
 
-**First builds.** `mb-3-cs` (Mybizz-CS, consulting and services) is the first application pulled through PDLF, to prove it. It runs through PDLF phase by phase, as each phase is built, and resumes where it stopped each time a phase is added; it is made in a copy of the project template; and David backs it up before every run ([[[pdlf:pdlf-library/docs-local/app-factory-docs-update-method|App Factory Docs Update Method]]](C:/pdlf/pdlf-library/docs-local/app-factory-docs-update-method.md)). The other Mybizz projects follow, one at a time.
+**First builds.** `mb-3-cs` (Mybizz-CS, consulting and services) is the first application pulled through PDLF, to prove it. It runs through PDLF phase by phase, as each phase is built, and resumes where it stopped each time a phase is added; and David backs it up before every run ([[[pdlf:pdlf-library/docs-local/app-factory-docs-update-method|App Factory Docs Update Method]]](C:/pdlf/pdlf-library/docs-local/app-factory-docs-update-method.md)). The other Mybizz projects follow, one at a time.
 
 **The Mybizz projects.** PDLF builds four projects and the shared management app ([[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 3):
 
@@ -135,7 +134,7 @@ An address is the app's repository name followed by `.mybizz.live`. It is set up
 | `mb-4-ecom` | Mybizz-Ecom: e-commerce |
 | `mb-5-mgmt` | Mgmt, the Mybizz management app |
 
-At most two projects run at once. Every project is built from the project template's documents, and builds every shared feature from its one design in `project-library-global`. No project's code is placed in the project template or taken by another project.
+At most two projects run at once. Every project has the same standard folders, and builds every shared feature from its one design in `project-library-global`. No project's code is taken by another project.
 
 ### 4. Entry points
 
@@ -146,7 +145,7 @@ David starts PDLF by running `/pdlf-init` in a Claude Code session started in th
 | Step | Entry point | App worked on | Where the work joins the pipeline |
 |---|---|---|---|
 | 02 | `new-app-no-context` | App 1 | Step 11, route A. |
-| 03 | `new-app-with-context` | App 1 | Step 11, route B. The application may be partly developed but has not yet run through PDLF; the entry establishes what material the project library already holds, and Step 11 adds what the template lacks and refiles the existing documents in place. |
+| 03 | `new-app-with-context` | App 1 | Step 11, route B. The application may be partly developed but has not yet run through PDLF; the entry establishes what material the project library already holds, and Step 11 checks its folders and refiles the existing documents in place. |
 | 04 | `add-feature-main-app` | App 1 | Health check, then the feature path (below). |
 | 05 | `update-main-app` | App 1 | Health check, then the update path (below). |
 | 06 | `compile-master-template` | App 2 | Step 41, then the release in Steps 42 to 44. |

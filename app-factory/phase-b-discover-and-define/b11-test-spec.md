@@ -1,6 +1,6 @@
 ---
 title: "b11-test-spec"
-updated: "2026-12-14"
+updated: "2026-12-23"
 doc-id: "mb-ec4af50a"
 ---
 # Step 11: Init — Test Specification
@@ -11,10 +11,10 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 
 | Test | Applied here |
 |---|---|
-| PR-01 | The `projects` row and the entry record are complete; for route B, the project library holds every folder of the template, every file of the approved refile map is at its new path with its Git history, and no link is broken. |
+| PR-01 | The `projects` row and the entry record are complete; for routes A and B, the project folder and the project library hold every folder listed under Standard folders in [[[pdlf:app-factory/phase-b-discover-and-define/b11-config\|Step 11 Configuration]]](C:/pdlf/app-factory/phase-b-discover-and-define/b11-config.md); for route B, every file of the approved refile map is at its new path with its Git history, and no link is broken. |
 | ST-01 | The cloned app validates with `anvil --json validate .`. |
 | ST-12 | The app's Users service has the sign-in settings of `spec-security`. |
-| ST-10 | App 1 and App 5 depend on `m3-custom-theme` (`UGGJBAZUZ74XZ7VU`) on its `master` branch and on no other theme, and on Anvil Routing (`3PIDO5P3H4VPEMPL`) at `v0.7.0`. The app's `.gitignore` covers `.env` and caches; an app that holds code has `tests\` with `conftest.py`, `pytest.ini`, `ts-config.yaml` and `integration\test_pr09_environment.py`; App 3 holds no code, and `{slug}-deploy` holds the template's `README.md` and `.gitignore`. |
+| ST-10 | App 1 and App 5 depend on `m3-custom-theme` (`UGGJBAZUZ74XZ7VU`) on its `master` branch and on no other theme, and on Anvil Routing (`3PIDO5P3H4VPEMPL`) at `v0.7.0`. The app's `.gitignore` covers `.env` and caches; an app that holds code has `tests\` with `conftest.py`, `pytest.ini`, `ts-config.yaml` and `integration\test_pr09_environment.py`; App 3 holds no code, and `{slug}-deploy` holds a `.gitignore`. |
 | PR-09 | For an app that holds code: the local runtime starts it on an empty database, both Uplink connections work, a `TEST_` user signs in with a second factor, and the mail catcher receives an email (`test_pr09_environment.py`, run through `ts_local.sh`). |
 | PR-06 | No secret is in any repository the step created or touched; `.env` is not tracked. |
 | PR-04 | Sentinel ran at High. |

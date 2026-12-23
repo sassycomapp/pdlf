@@ -1,6 +1,6 @@
 ---
 title: "app-factory-docs-update-method"
-updated: "2026-12-14"
+updated: "2026-12-23"
 doc-id: "mb-567f5152"
 ---
 # App Factory Docs Update Method
@@ -23,7 +23,7 @@ The phases are taken in this order:
 
 1. **Phase B is built.**
 2. **Phase A is built for Phases A and B:** every entry point (Steps 2 to 10); the orchestrator (Step 1) as far as it runs Phases A and B; and the resume check, by which the orchestrator reads the ledger when it starts and offers to continue an unfinished run at the step where it stopped.
-3. **Phases A and B are proven.** `mb-3-cs` runs through them by entry point 03. Step 11 makes `mb-3-cs` in a copy of the project template, `C:\dev\project-template\`, and the existing repositories of `mb-3-cs` are the context it brings.
+3. **Phases A and B are proven.** `mb-3-cs` runs through them by entry point 03. Step 11 works in the existing project folder, `C:\dev\dev-mb-3-cs\`, and the repositories there are the context `mb-3-cs` brings.
 4. **Phases C, D, E and F follow, one at a time.** For each: the phase is built; the orchestrator is extended to run it; the `mb-3-cs` run resumes at the step where it stopped, never from the start; the phase is proven.
 
 5. **PDLF is finished.** Once `mb-3-cs` has run through every phase, PDLF is reviewed as a whole, the developer makes a full backup of `C:\pdlf\`, and then every step's module is written from its proven suite. Each step's build plan stays until its module is written.

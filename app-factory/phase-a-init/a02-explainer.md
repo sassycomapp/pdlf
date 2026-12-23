@@ -1,17 +1,17 @@
 ---
 title: "a02-explainer"
 doc-id: "mb-1f23d447"
-updated: "2026-12-14"
+updated: "2026-12-23"
 ---
 # Step 2 — New application, no context: Explainer
 
 ## What it is
 
-Step 2 is the entry point `new-app-no-context`. Its job: a new Mybizz project, with no earlier material, entered into PDLF: its project row and its entry record written, so that Step 11 can set the project up from the project template.
+Step 2 is the entry point `new-app-no-context`. Its job: a new Mybizz project, with no earlier material, entered into PDLF: its project row and its entry record written, so that Step 11 can check the project's folders and set the project up.
 
 ## How it works
 
-David creates the project folder with an empty App 1 repository and the project's workspace, starts a Claude Code session there and runs `/pdlf-init`. He chooses this entry and gives the project's name and the mode. The orchestrator writes the project's row and the entry record, and the run continues at Step 11, which copies the project template into the folder.
+David creates the project folder with its standard folders and an empty App 1 repository and the project's workspace, starts a Claude Code session there and runs `/pdlf-init`. He chooses this entry and gives the project's name and the mode. The orchestrator writes the project's row and the entry record, and the run continues at Step 11, which checks that no standard folder is missing.
 
 ## Why it works this way
 

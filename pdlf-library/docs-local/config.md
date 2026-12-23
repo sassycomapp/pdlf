@@ -1,7 +1,7 @@
 ---
 title: "config"
 doc-id: "mb-dea37a55"
-updated: "2026-12-14"
+updated: "2026-12-23"
 ---
 # PDLF System Configuration
 
@@ -20,7 +20,6 @@ Database `pdlf` on the Windows PostgreSQL 15 server, port 5433, role `pdlf_agent
 | PDLF home | `/mnt/c/pdlf/` | The app factory and the PDLF library |
 | App factory | `/mnt/c/pdlf/app-factory/` | One folder per phase; each step's set of seven |
 | Templates | `/mnt/c/pdlf/pdlf-library/templates-local/` | Step Receipt, ISA, BFT checkpoint, self-test checklist, pre-project files |
-| Project template | `/mnt/c/dev/project-template/dev-(SLUG)/` | The scaffold Step 11 copies for a new project, and compares an existing project with |
 | Global library | `/mnt/c/dev/project-library-global/` | Read directly, never copied |
 
 ## Claude Code

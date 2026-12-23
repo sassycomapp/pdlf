@@ -1,7 +1,7 @@
 ---
 title: "a02-build-plan"
 doc-id: "mb-4e1a723a"
-updated: "2026-12-14"
+updated: "2026-12-23"
 ---
 # Step 2 — New application, no context: Build Plan
 
@@ -11,7 +11,7 @@ updated: "2026-12-14"
 
 #### Step 2: Entry point `new-app-no-context`
 
-**Must achieve:** a new Mybizz project, with no earlier material, entered into PDLF: its project row and its entry record written, so that Step 11 can set the project up from the project template.
+**Must achieve:** a new Mybizz project, with no earlier material, entered into PDLF: its project row and its entry record written, so that Step 11 can check the project's folders and set the project up.
 
 **Starts from:** the project folder `C:\dev\dev-{slug}\`, holding only the empty App 1 repository; David's answers; the values in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 

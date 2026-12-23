@@ -1,7 +1,7 @@
 ---
 title: "d31-build-plan"
 doc-id: "mb-ea170848"
-updated: "2026-12-14"
+updated: "2026-12-23"
 ---
 # Step 31 — Scaffold Plan: Build Plan
 
@@ -15,7 +15,7 @@ Ends with the gate `architecture-verified` (Step 34).
 
 **Must achieve:** the structure of the app being run planned in full before any code exists: every module and every function the code needs, at clean seams, each function with its access rule, the behaviour it will hold and the test that proves it, written into the project's `scaffold-spec.md`, so that Step 32 creates exactly that structure and the build loop only fills it.
 
-**Starts from:** the reviewed plan with its architecture and data design, the glossary, the ADRs, the access matrix, the threat model and the test plan; the tickets; the approved screen requirements and the requirement index from Step 26; the authoritative schema; the project's `docs-standard-local\scaffold-spec.md`; for an existing app, its code.
+**Starts from:** the reviewed plan with its architecture and data design, the glossary, the ADRs, the access matrix, the threat model and the test plan; the tickets; the approved screen requirements and the requirement index from Step 26; the authoritative schema; the project's `docs-standard-local\scaffold-spec.md`, where it exists; for an existing app, its code.
 
 **Produces:** `docs-standard-local\scaffold-spec.md`, written or extended; the scanner settings for Step 32; for an existing app, the module disposition list; in `pdlf-outputs\d31\`: the copies, the test results and the Step Receipt; the ledger row and the BFT record.
 
@@ -58,6 +58,6 @@ Ends with the gate `architecture-verified` (Step 34).
 ## Why it is built this way
 
 - **Structure before code.** Planning every module and function first, and checking it at Step 34, stops structure from being improvised one feature at a time.
-- **One home.** `scaffold-spec.md` already exists in every project library for this purpose; writing the plan there keeps one document, not two that drift apart.
+- **One home.** `docs-standard-local\scaffold-spec.md` is the one place for this plan in every project library, and this step creates it where it is missing; writing the plan there keeps one document, not two that drift apart.
 - **The screens name the functions.** The approved screen requirements already name every server function a form calls; planning exactly those functions means the forms and the server code meet without guessing.
 - **Existing code is mapped, not judged.** Marking each existing module keep, rework or remove, against a named ticket, lets an existing app pass through PDLF without rebuilding everything at once, and without losing track of anything.
