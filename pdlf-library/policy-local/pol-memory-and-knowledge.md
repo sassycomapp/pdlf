@@ -1,7 +1,7 @@
 ---
 title: "pol-memory-and-knowledge"
 doc-id: "mb-d07a9e52"
-updated: "2026-12-14"
+updated: "2026-12-23"
 ---
 # PDLF Policy — Memory and Knowledge
 
@@ -37,7 +37,7 @@ Each fact lives in exactly one place:
 5. **Carried into every skill.** Every skill invocation is given the full text of the canonical files the step read, beside the context pack.
 6. **Cited.** Every Step Receipt lists each canonical file read and what the step applied from it. A step that cannot show this has not complied.
 
-A project's `AGENTS.md`, `CLAUDE.md` and `opencode.json` from before PDLF are tooling files, not canonical documents, and are never instructions.
+A project library's `AGENTS.md` holds the library's standing rules and applies in every step; where it and a PDLF step disagree, the step wins.
 
 ### GBrain: at every task, advisory
 

@@ -29,7 +29,7 @@ The fixed values of Step 11. Agent-facing. What the agent does, in order: [[[pdl
 | Existing project library (route B) | `C:\dev\dev-{slug}\{slug}-project-library\`, with the project's pre-development material |
 | Project folders | `C:\dev\dev-{slug}\`, made by David, as listed under Standard folders |
 | Blank pre-project files | `C:\pdlf\pdlf-library\templates-local\pre-project\` |
-| Anvil's `AGENTS.md` template and skills | `C:\mybizz\anvil-agent-references\` |
+| Anvil's skills and references | `C:\mybizz\anvil-agent-references\` |
 | Test templates | `C:\dev\project-library-global\test-suite\templates\` |
 | Local runtime tool | `/mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh` |
 | Sign-in settings | [[[default:specifications-global/spec-security\|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md), section 3 |
@@ -72,10 +72,6 @@ docs-standard-local
 features
 guides-local
 legal-local
-output-gstack
-output-matt-skills
-output-opencode
-output-staging
 pdlf-outputs
 pdlf-outputs\a01
 pdlf-outputs\a02
@@ -128,12 +124,9 @@ pdlf-outputs\f44
 pdlf-outputs\f45
 pdlf-outputs\f46
 pdlf-tickets
-pdlf-temp
-pdlf-temp\bft
 planned-work
 policy-local
 pre-project
-project-context
 prompts-local
 reference-platform-local
 reference-platform-local\notes
@@ -143,7 +136,6 @@ reports-local
 reports-local\archify
 reports-local\gstack
 reports-local\matt-pocock
-reports-local\opencode
 reports-local\security
 sessions
 specifications-local

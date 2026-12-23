@@ -49,7 +49,7 @@ flowchart TD
       direction TB
       W1["24. wizard: David creates the app in Anvil, connects GitHub,<br/>switches on the Users service, adds the role column,<br/>sets App 1 / App 5 web address"] --> W2{"25. Repository brought in: git init, fetch, checkout;<br/>holds anvil.yaml with the Users service?"}
       W2 -->|"No"| Dev2["Stop: deviation"]
-      W2 -->|"Yes"| W3["26. anvil --json validate (ST-01)<br/>27. AGENTS.md (David copies it if missing); check .gitignore"]
+      W2 -->|"Yes"| W3["26. anvil --json validate (ST-01)<br/>27. Check .gitignore"]
       W3 --> W4{"28. App 3?"}
       W4 -->|"Yes"| W9(["Done: no code, no test setup"])
       W4 -->|"No: App 1 or App 5"| W5["29. test templates into the tests folders"]

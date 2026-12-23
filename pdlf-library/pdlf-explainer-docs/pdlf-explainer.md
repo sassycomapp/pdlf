@@ -1,7 +1,7 @@
 ---
 title: "pdlf-explainer"
 doc-id: "mb-4ba5a053"
-updated: "2026-12-16"
+updated: "2026-12-23"
 ---
 # PDLF — How It Works
 
@@ -27,7 +27,7 @@ PDLF also depends on things it does not own:
 - **`project-library-global`** holds the standards every application is built to.
 - **The skill library** supplies specialised skills from GStack, Matt Pocock, Magdoub and Anvil.
 
-A PDLF run takes its rules from the skill `pdlf-init` and the step files; `C:\pdlf\AGENTS.md` governs work on PDLF itself. PDLF has no settings of its own: every run starts in the project's Claude Code workspace, under the global `CLAUDE.md` and settings and the workspace's settings.
+A PDLF run takes its rules from the skill `pdlf-init`, the step files and the project library's `AGENTS.md`, in that order; `C:\pdlf\AGENTS.md` governs work on PDLF itself. PDLF has no settings of its own: every run starts in the project's Claude Code workspace, under the global `CLAUDE.md` and settings and the workspace's settings.
 
 ## 2. How a build runs
 

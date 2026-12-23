@@ -124,7 +124,7 @@ An address is the app's repository name followed by `.mybizz.live`. It is set up
 
 **First builds.** `mb-3-cs` (Mybizz-CS, consulting and services) is the first application pulled through PDLF, to prove it. It runs through PDLF phase by phase, as each phase is built, and resumes where it stopped each time a phase is added; and David backs it up before every run ([[[pdlf:pdlf-library/docs-local/app-factory-docs-update-method|App Factory Docs Update Method]]](C:/pdlf/pdlf-library/docs-local/app-factory-docs-update-method.md)). The other Mybizz projects follow, one at a time.
 
-**The Mybizz projects.** PDLF builds four projects and the shared management app ([[[default:project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-design.md) section 3):
+**The Mybizz projects.** PDLF builds four projects and the shared management app ([[[default:docs-platform/project-suite-scope/mybizz-suite-design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md) section 3):
 
 | Slug | Project |
 |---|---|
@@ -182,7 +182,7 @@ PDLF runs inside Claude Code, in a session started in the project's workspace.
 
 **What goes to Anvil.** Everything committed to a code repository is pushed to Anvil and stored there, so `.gitignore` keeps out everything that must stay local, such as `.env`, credentials and test output. Anvil uses only `anvil.yaml`, `client_code`, `server_code` and `theme`. Two parts are public: every file in `theme/assets` can be opened by anyone with its link, and the code in `client_code` runs in the user's browser, where it can be read. Nothing secret, internal or for paying clients only ever goes in either. Client-facing documents, such as user guides, may be served from `theme/assets/docs`. Help and explainer videos are stored once per language in a Mybizz-owned Cloudflare R2 bucket at `media.mybizz.live` and played as direct video addresses, never placed in `theme/assets/`. An agent changes `anvil.yaml` only through Anvil's `anvil-yaml` skill, validates every change with `anvil --json validate anvil.yaml`, and never changes its `dependencies`; schema changes reach the live app only when David applies them in Anvil's Data Tables view. The code repository is pulled to local after every step in which work was done in the Anvil editor.
 
-**Instruction files.** `AGENTS.md` is PDLF's single instruction file; it governs work on PDLF itself. A run takes its rules from the skill `pdlf-init` and the step files. PDLF has no settings of its own: each run starts in the project's Claude Code workspace, whose settings let it write within its own project and ask David before any other write, under the global `CLAUDE.md` and settings.
+**Instruction files.** `AGENTS.md` is PDLF's single instruction file; it governs work on PDLF itself. A run takes its rules from the skill `pdlf-init`, the step files and the project library's `AGENTS.md`, in that order. PDLF has no settings of its own: each run starts in the project's Claude Code workspace, whose settings let it write within its own project and ask David before any other write, under the global `CLAUDE.md` and settings.
 
 **Artifacts.** Every artifact is written to its canonical place. Where that place is outside the project's step folder, a copy is also written to the step folder (section 1), so that each step's outputs for a project are all in one place.
 

@@ -2,7 +2,7 @@
 
 title: "pdlf-skills-scoping-strategy"
 doc-id: "mb-bf8e49f0"
-updated: "2026-12-14"
+updated: "2026-12-23"
 
 ---
 
@@ -107,7 +107,7 @@ These are settled. Every pass works within them.
 
 1. **The catalog is considered as a whole.** For each step, every skill in `C:\mybizz\mybizz-os-docs\os-reference-docs\skills-catalog.md` is considered against every layer. The catalog lists every skill, system and agent on the computer, and every skill in it is available to PDLF.
 2. **A skill is read before it is chosen.** A skill's name does not reliably say what it does. Before a skill is chosen, its own installed `SKILL.md` and its canonical documentation are read, and what it really does is recorded in the step's build plan.
-3. **A skill earns its place.** A skill is preferred over Opencode. Once chosen for a task, it is always used for that task, and the agent never improvises a task a skill covers.
+3. **A skill earns its place.** A skill is preferred over the agent working without one. Once chosen for a task, it is always used for that task, and the agent never improvises a task a skill covers.
 4. **Overlapping skills are compared, not assumed duplicates.** GStack and Matt Pocock may both offer a QA skill or a review skill; GStack's `learn` and `mb-submit-memory` both concern lessons. Studied closely, such skills are rarely identical and often serve different purposes. Each is used where it best serves the function required: one in one situation, the other in another, or both where both add value. The aim is the best use of the resources available, never a contest between them.
 5. **The reason is stated.** Every skill named in a step carries the reason it is there, and every layer a step leaves without a skill carries the reason it needs none.
 6. **A skill used by no step stays in the catalog.** Its PDLF Steps cell is blank.
@@ -132,8 +132,8 @@ The skills work draws on these sources:
 | The skills catalog and system-wide explainers                                             | `C:\mybizz\mybizz-os-docs\`                                                                                                   | The public GitHub repository `mybizz-os-docs`.                                                                        |
 | Each MyBizz-configured skill's or system's document suite                                 | `C:\mybizz\mybizz-config-docs\{system}\`                                                                                      | The public GitHub repository `mybizz-config-docs`.                                                                    |
 | Third-party skills' canonical sources and documentation                                   | Under `C:\mybizz\` (for example `anvil-agent-references`, `gstack`, `matt-pocock-skills-source`, `archify`, `minimax-skills`) | The issuer's public repository, or David passes the file.                                                             |
-| The installed skills                                                                      | `~/.config/opencode/skills/`, `~/.agents/skills/`, `~/.claude/skills/` (WSL)                                                  | Claude has no direct access. David passes the file, or Claude gives him a command or OpenCode prompt that fetches it. |
-| GBrain: the documentation mirror and stored facts                                         | WSL                                                                                                                           | Through OpenCode in the WSL terminal, using prompts or commands Claude gives David.                                   |
+| The installed skills                                                                      | `~/.config/opencode/skills/`, `~/.agents/skills/`, `~/.claude/skills/` (WSL)                                                  | Claude Code reads them directly. |
+| GBrain: the documentation mirror and stored facts                                         | WSL                                                                                                                           | Through the GBrain tools in Claude Code.                                   |
 
 Every repository the skills work needs is public. A repository that appears private to Claude means Claude has made a mistake, not that access is missing.
 
