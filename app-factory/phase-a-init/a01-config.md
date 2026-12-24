@@ -1,7 +1,7 @@
 ---
 title: "a01-config"
 doc-id: "mb-0aff45b8"
-updated: "2026-12-14"
+updated: "2026-12-25"
 ---
 # Step 1 — Orchestrator: Configuration
 
@@ -23,7 +23,7 @@ The fixed values of Step 1. Agent-facing. What the agent does, in order: [[[pdlf
 
 | Item | Value |
 |---|---|
-| Session started in | The project's Claude Code workspace, `/home/dev-p/claude-workspace/Projects-<name>` (`Projects-CS`, `Projects-FDA`, `Projects-Ecom`, `Projects-Subs`), whose `.claude/settings.local.json` fences writes to the project folder ([[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md)) |
+| Session started in | The project's Claude Code workspace, `/home/dev-p/claude-workspace/Projects-<name>` (`Projects-CS`, `Projects-FDA`, `Projects-Ecom`, `Projects-Subs`, `Projects-Mgmt`), whose `.claude/settings.local.json` fences writes to the project folder ([[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md)) |
 | The working folder | Every file of the project is written through its real path: `/mnt/c/dev/dev-{slug}/{slug}-project-library/...`, `/mnt/c/dev/dev-{slug}/{slug}-app{n}/...`. The sandbox allows writes in the project folder; a write anywhere else asks David |
 | The slug | The project folder the workspace settings add, `/mnt/c/dev/dev-{slug}`, without `dev-`: lowercase letters, digits and hyphens only |
 | A new project | David first creates the workspace `Projects-<name>` with its run settings and proves it with the governance proof test |
@@ -57,11 +57,13 @@ The orchestrator runs only the steps of these phases. A run that reaches a step 
 | 05 | `update-main-app` | 1 | the update slug | Yes | Feature, when the update changes what the app does; otherwise Update |
 | 06 | `compile-master-template` | 2 | `app2` | Yes | Release |
 | 07 | `create-client-template` | 3 | `app3` | Yes | Client template |
-| 08 | `create-management-app` | 5 | `mgmt` | Yes | Management app |
+| 08 | `create-management-app` | 5 | `mgmt` | Yes, except Mgmt's first entry | Management app |
 | 09 | `add-feature-management-app` | 3 or 5 | the feature slug | Yes | Feature |
 | 10 | `update-management-app` | 3 or 5 | the update slug | Yes | Feature, when the update changes what the app does; otherwise Update |
 
 Each entry point's questions and values are in its own configuration, `a{nn}-config.md`.
+
+**Mgmt's first entry** is entry 08 while the slug `mb-5-mgmt` has no `projects` row. David is asked the project's name and mode, the `projects` row is written, no health check runs at the entry, and Step 11 sets up the project library and runs the health check at its end.
 
 ## The routes
 
@@ -134,12 +136,20 @@ Reopening a passed gate, for the re-run of [[[pdlf:app-factory/phase-a-init/a01-
 
 | Ledger state of a run | What the orchestrator does |
 |---|---|
+| The run's name holds `-retired-` | Retired: never offered, never resumed, never re-run |
 | The entry row is `complete`, and a step of the route has no row, or a row that is not `complete` or `skipped` | Unfinished: offer to continue it at the first such step |
 | That step's row is `in_progress` | Offer to start that step again from its beginning; files an earlier attempt wrote are kept and checked, never overwritten without David's permission |
 | That step's row is `blocked` | Present its `blockers` as a deviation; David decides |
 | That step's phase is not built | Paused: report the run and the step; do not offer it |
 | The run is in Phase E | Unfinished: offer to continue at the first ticket, in build order, without `build-verified`, at its first step that is not `complete` or `skipped` |
 | Every step of the route is `complete` or `skipped` | Finished: not offered |
+
+## Retiring a run
+
+| Item | Value |
+|---|---|
+| Retired name | `{run}-retired-{id}`, where `{id}` is the `id` of the run's entry-point row |
+| Statement | `UPDATE steps SET run = '{run}-retired-{id}' WHERE project_slug = '{slug}' AND run = '{run}'` |
 
 ## The entry record
 
@@ -162,7 +172,7 @@ Written by the entry point into the `inputs_used` of its own `steps` row, as JSO
 
 | Row | Column | Value |
 |---|---|---|
-| `projects` (entries 02 and 03) | `slug`, `project_name`, `mode` | The slug from the folder; the name and the mode (`full` or `test`) from David |
+| `projects` (entries 02 and 03, and Mgmt's first entry) | `slug`, `project_name`, `mode` | The slug from the folder; the name and the mode (`full` or `test`) from David |
 | Entry-point `steps` row | `step_number` | `02` to `10` |
 | | `sort_order` | 2 to 10 |
 | | `phase` | `A` |

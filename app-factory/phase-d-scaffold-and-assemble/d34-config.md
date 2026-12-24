@@ -1,7 +1,7 @@
 ---
 title: "d34-config"
 doc-id: "mb-192abeee"
-updated: "2026-12-16"
+updated: "2026-12-25"
 ---
 # Step 34 — Architecture Audit: Configuration
 
@@ -55,7 +55,7 @@ The fixed values of Step 34. Agent-facing. What the agent does, in order: [[[pdl
 | Fault in | Handling |
 |---|---|
 | What PDLF built: tables, `scaffold-spec.md`, a stub | Corrected at its step; that step's checks run again |
-| Existing code or an existing form of an existing app | On the rework list with its ticket, and marked rework or remove in the disposition list; otherwise it blocks the gate |
+| Existing code, an existing form or an existing theme file of an existing app | On the rework list with its ticket, and marked rework or remove in the disposition list; otherwise it blocks the gate |
 
 ## Outputs
 

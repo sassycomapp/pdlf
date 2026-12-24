@@ -1,7 +1,7 @@
 ---
 title: "d34-reference"
 doc-id: "mb-b9f09cb4"
-updated: "2026-11-12"
+updated: "2026-12-25"
 ---
 # Step 34 — Architecture Audit: Reference
 
@@ -16,7 +16,7 @@ What the agent does at Step 34, in order. Agent-facing. Fixed values: [[[pdlf:ap
 ## 2. The audit
 
 4. Run every check in the configuration except Receipts, in order, with the skill each names. Write each check, its evidence and each finding into the audit report.
-5. Handle each fault as the fault handling table in the configuration sets out. For a fault in what PDLF built: correct it at its step with David, run that step's checks again, then run this check again. For a fault in existing code or an existing form: put it on the rework list with its ticket, and check that the disposition list marks its module or form rework or remove; if it does not, the fault blocks the gate and goes to David.
+5. Handle each fault as the fault handling table in the configuration sets out. For a fault in what PDLF built: correct it at its step with David, run that step's checks again, then run this check again. For a fault in existing code, an existing form or an existing theme file: put it on the rework list with its ticket, and check that the disposition list marks its module, form or theme file rework or remove; if it does not, the fault blocks the gate and goes to David.
 6. Write the verdict into the report once every check passes or every remaining fault is on the rework list.
 
 ## 3. Checks

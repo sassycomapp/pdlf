@@ -1,7 +1,7 @@
 ---
 title: "a08-config"
 doc-id: "mb-40ed67de"
-updated: "2026-12-16"
+updated: "2026-12-25"
 ---
 # Step 8 — Create Mgmt: Configuration
 
@@ -18,7 +18,7 @@ The fixed values of Step 8. Agent-facing. What the agent does, in order: [[[pdlf
 | Run | `mgmt` |
 | Route | Management app |
 | Joins the pipeline at | Step 11, route C |
-| Health check first | Yes: [[[pdlf:pdlf-library/operating-procedures/sop-health-check\|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md) |
+| Health check first | Yes, except Mgmt's first entry: [[[pdlf:pdlf-library/operating-procedures/sop-health-check\|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md) |
 | Gate | None |
 | BFT level | Light |
 | Sentinel scrutiny | None |
@@ -27,6 +27,7 @@ The fixed values of Step 8. Agent-facing. What the agent does, in order: [[[pdlf
 
 | Question | Recorded as |
 |---|---|
+| The project's name and the mode, at Mgmt's first entry only | `projects.project_name`, `projects.mode` |
 | Whether Mgmt already exists | `existing_apps` |
 
 ## The entry record
@@ -37,6 +38,6 @@ The fixed values of Step 8. Agent-facing. What the agent does, in order: [[[pdlf
 
 | Output | Where |
 |---|---|
-| Health check report | `{slug}-project-library\pdlf-outputs\a08\{slug}-a08-{run}-health-check.md` |
+| Health check report (not at Mgmt's first entry) | `{slug}-project-library\pdlf-outputs\a08\{slug}-a08-{run}-health-check.md` |
 | Test results | `{slug}-project-library\pdlf-outputs\a08\{slug}-a08-{run}-checks.xml` (JUnit XML, `ts-method` section 5) |
 | Step Receipt | `{slug}-project-library\pdlf-outputs\a08\{slug}-a08-{run}-receipt.md` |

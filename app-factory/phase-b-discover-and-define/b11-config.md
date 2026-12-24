@@ -1,7 +1,7 @@
 ---
 title: "b11-config"
 doc-id: "mb-ea7e8074"
-updated: "2026-12-23"
+updated: "2026-12-25"
 ---
 # Step 11 — Init: Configuration
 
@@ -25,14 +25,14 @@ The fixed values of Step 11. Agent-facing. What the agent does, in order: [[[pdl
 | Input | Where |
 |---|---|
 | Entry record | The `inputs_used` of the run's entry-point row ([[[pdlf:app-factory/phase-a-init/a01-config\|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md)) |
-| Project row | The `projects` row: for routes A and B, written by the orchestrator with the slug, the name and the mode |
+| Project row | The `projects` row: for routes A and B, and Mgmt's first entry, written by the orchestrator with the slug, the name and the mode |
 | Existing project library (route B) | `C:\dev\dev-{slug}\{slug}-project-library\`, with the project's pre-development material |
 | Project folders | `C:\dev\dev-{slug}\`, made by David, as listed under Standard folders |
 | Blank pre-project files | `C:\pdlf\pdlf-library\templates-local\pre-project\` |
 | Anvil's skills and references | `C:\mybizz\anvil-agent-references\` |
 | Test templates | `C:\dev\project-library-global\test-suite\templates\` |
 | Local runtime tool | `/mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh` |
-| Sign-in settings | [[[default:specifications-global/spec-security\|Security Specification]]](C:/dev/project-library-global/specifications-global/spec-security.md), section 3 |
+| Sign-in settings | [[[default:shared-features/shared-f-001/specification\|f-001 Specification]]](C:/dev/project-library-global/shared-features/shared-f-001/specification.md), section 1.1 |
 | The ledger | Database `pdlf`, port 5433, through `pdlf-sql.sh` ([[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)) |
 
 ## Outputs
@@ -194,18 +194,34 @@ What belongs in each folder:
 
 ## Users service settings
 
-David sets these in the Anvil editor when he creates the app.
+David switches the Users service on in the Anvil editor when he creates the app, allowing authenticator apps, security keys (FIDO2) and two-factor reset by email, and adds the `role` column. The agent then sets the values below in `anvil.yaml` with the `anvil-yaml` skill, with David's permission, as [[[default:shared-features/shared-f-001/specification|f-001 Specification]]](C:/dev/project-library-global/shared-features/shared-f-001/specification.md) section 1.1 sets them. It checks them on every app that holds code, whether or not the service was already on.
 
-| Setting | Value |
+| Setting in `anvil.yaml` | Value |
 |---|---|
-| Sign-in | Email and password |
-| Require 2-factor authentication | On; authenticator apps and security keys (FIDO2) allowed; "Allow 2-factor reset by email" on |
-| Require secure passwords | On |
-| Email confirmation | Required |
-| Remember-me | At most 7 days |
-| Allow visitors to sign up | Off |
-| Embedding | Off |
-| Users table | Text column `role` added in the Data Tables view |
+| `use_email` | `true` |
+| `allow_signup` | `false` |
+| `confirm_email` | `true` |
+| `allow_remember_me` | `false` |
+| `require_mfa` | `true`; authenticator apps and security keys (FIDO2); two-factor reset by email allowed |
+| `mfa_timeout_days` | `0` |
+| `require_secure_passwords` | `true` |
+| `use_token`, `use_google`, `use_facebook`, `use_microsoft`, `use_saml` | `false` |
+| `user_table` | `users` |
+| `allow_embedding` (app setting) | `false` |
+
+The Users table has the text column `role`, added by David in the Data Tables view.
+
+## Package versions
+
+Every line of `server_code\requirements.txt` in an app that holds code names an exact version (`name==version`). For a package without one, the agent shows David the package and the version it proposes, and writes it on his yes.
+
+## Sending an app change to Anvil
+
+After changing a file in an app folder, the agent gives David this command, one app folder at a time, and waits until he confirms it ran:
+
+`cd /mnt/c/dev/dev-{slug}/{slug}-app{n} && git pull && gcp`
+
+For `{slug}-deploy` and the project library, the folder in the command is that repository's.
 
 ## Theme dependency
 
@@ -226,6 +242,7 @@ David sets these in the Anvil editor when he creates the app.
 | Folders | `tests\logic\`, `tests\integration\`, `tests\security\` |
 | Copied into `tests\` | `conftest.py`, `pytest.ini`, `ts-config.yaml` (with `role: app1`); `component-inventory.yaml` from `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\` |
 | Copied into `tests\integration\` | `test_pr09_environment.py` |
+| A copy that exists and differs from its template | Replaced by the template, with David's permission, once the earlier copy is committed |
 | David's command for `.env` | `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh {app folder} init` |
 | `.env` keys | `TS_TARGET`, `TS_UPLINK_URL`, `ANVIL_UPLINK_KEY`, `ANVIL_CLIENT_KEY`, `TS_TEST_PASSWORD`, `TS_ROLE_COLUMN` |
 | Runtime address | `http://localhost:3030`; mail catcher on port 8025 |
@@ -271,7 +288,7 @@ The prompt David gives Claude Code after a project library joins GBrain:
 
 ## The `.gitignore` files
 
-Where a repository has no `.gitignore`, the agent writes the text below into it. An existing `.gitignore` is kept.
+Where a repository has no `.gitignore`, the agent writes the text below into it. Where one exists, its lines are kept and every line of the text below that it lacks is added, with David's permission.
 
 ### App folders
 

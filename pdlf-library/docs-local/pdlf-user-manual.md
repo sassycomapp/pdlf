@@ -1,6 +1,6 @@
 ---
 title: "pdlf-user-manual"
-updated: "2026-12-16"
+updated: "2026-12-25"
 doc-id: "mb-6ea8e798"
 ---
 # PDLF User Manual
@@ -18,7 +18,7 @@ How to operate PDLF, step by step. Each step says where it happens: **WSL termin
 
 ### An existing project
 
-1. The project's workspace, `Projects-CS`, `Projects-FDA`, `Projects-Ecom` or `Projects-Subs`, already exists with its settings. Nothing to do.
+1. The project's workspace, `Projects-CS`, `Projects-FDA`, `Projects-Ecom`, `Projects-Subs` or `Projects-Mgmt`, already exists with its settings. Nothing to do.
 
 ### Every run
 
@@ -37,7 +37,7 @@ How to operate PDLF, step by step. Each step says where it happens: **WSL termin
 | Your situation | Entry |
 |---|---|
 | A new project with no material yet | 02 |
-| A project with existing material in its project library, never run through PDLF | 03 |
+| A project with existing material in its project library, never run through PDLF or starting again | 03 |
 | A new feature in App 1 | 04 |
 | A change to App 1 | 05 |
 | Release App 1 into App 2 | 06 |
@@ -46,7 +46,13 @@ How to operate PDLF, step by step. Each step says where it happens: **WSL termin
 | A new feature in App 3 or App 5 | 09 |
 | A change to App 3 or App 5 | 10 |
 
-3. Answer the orchestrator's questions. For 02 and 03 it asks the project's name and the mode (`full` or `test`).
+3. Answer the orchestrator's questions. For 02, 03 and Mgmt's first entry it asks the project's name and the mode (`full` or `test`).
+
+### Start a project again
+
+1. **Claude Code:** type `/pdlf-init` and say the project starts again as a new run.
+2. The agent shows every earlier run and asks you to confirm. Nothing is deleted: the earlier runs are renamed as retired.
+3. Choose entry 03.
 
 ## 4. During the run
 
@@ -61,6 +67,7 @@ How to operate PDLF, step by step. Each step says where it happens: **WSL termin
    - switch on the app's Users service and add its `role` column;
    - set App 1's web address, `{slug}-app1.mybizz.live`, or Mgmt's, `mb-5-mgmt.mybizz.live`, in Anvil and Cloudflare;
    - write the app's `.env` with the command the agent gives;
+   - send an app change to Anvil with the command the agent gives;
    - click **Resolve** in Anvil after the agent changes a table in `anvil.yaml`.
 5. **An approval box:** if the agent needs to read a web page, the Claude app shows an approval box; writes outside the project are refused. Approve only if the agent has said why; otherwise deny and ask Claude.
 6. **A flag:** when something fails, the agent stops with a block headed `FLAG`. Paste it to Claude, do what Claude gives you, and paste Claude's instruction back to the agent. Never let the agent carry on past a flag on its own. The fault is fixed in PDLF, and the run continues from the item that failed.
@@ -76,6 +83,6 @@ How to operate PDLF, step by step. Each step says where it happens: **WSL termin
 
 - Never start a PDLF session anywhere but the project's workspace.
 - Never start a run from `/mnt/c/pdlf`. PDLF is only read during a run.
-- Never let the agent write `.env`, or change `anvil.yaml` other than a table.
+- Never let the agent write `.env`, or change `anvil.yaml` other than a table or the sign-in settings.
 - Never start a run without the backup.
 - Never run `commit-all.sh` while the agent is working.

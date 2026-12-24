@@ -1,7 +1,7 @@
 ---
 title: "a01-build-plan"
 doc-id: "mb-114d842c"
-updated: "2026-12-14"
+updated: "2026-12-25"
 ---
 # Step 1 — Orchestrator: Build Plan
 
@@ -26,8 +26,9 @@ Phase A has no gate. Its entry points join the pipeline at the steps the run ord
 - the skill `pdlf-init` is a thin launcher: it tells the agent to carry out this step's reference with this step's configuration, and, for every step the run reaches, that step's reference with its configuration and test specification under `spec-execution-discipline`; once a step's module is written, the module replaces the three; the skill's source is `C:\pdlf\pdlf-library\skills-local\pdlf-init\SKILL.md` and David installs it with one copy command;
 - PDLF has no settings of its own: the global `CLAUDE.md` and settings and the workspace's settings govern the agent, which writes freely only within its own project and asks David before any other write;
 - when it starts, it confirms the session was started in a project workspace and the ledger answers, then runs the resume check: it reads every run of the project from the ledger and, for each unfinished run, offers to continue it at the first step of its route that is not complete or skipped; David chooses to continue a run or to take a new entry point;
+- a project starts again as a new run only on David's instruction: every earlier run is renamed as retired, nothing in the ledger is deleted, and the project takes entry 03;
 - a run whose next step lies in a phase not yet built is reported as paused at that step and is not offered, so the run is never begun again from the start and is resumed when the phase is built;
-- it offers the entry points 02 to 10, and David chooses exactly one; the entry point asks its questions, checks the feature or update name is unused in the project and is never `app{n}`, runs the health check for an existing app, and writes the entry record into its own `steps` row; for entries 02 and 03 it first writes the `projects` row with the slug, the project's name and the mode, because every later row refers to it;
+- it offers the entry points 02 to 10, and David chooses exactly one; the entry point asks its questions, checks the feature or update name is unused in the project and is never `app{n}`, runs the health check for a project already in PDLF, and writes the entry record into its own `steps` row; for entries 02 and 03, and Mgmt's first entry, it first writes the `projects` row with the slug, the project's name and the mode, because every later row refers to it;
 - it runs the steps of the run's route in order, and only steps of the built phases; before each step it checks the step's dependencies are complete and every gate before it is passed for the run, and stops with a deviation when one is not;
 - every step opens its row with `status = 'in_progress'` at its start, so a run that stopped part-way through a step is resumed at that step;
 - after every step it waits for David to run `/mb-close-out` and say "continue" before the next step, so every session ends at a step boundary;

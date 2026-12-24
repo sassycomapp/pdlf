@@ -26,17 +26,26 @@ flowchart TD
     R4 --> R5{"5. David: continue a run<br/>or take a new entry?"}
     R5 -->|"Continue"| P14
     R5 -->|"New entry"| E6
+    R5 -->|"Start again"| A7
+
+    subgraph S7["Section 7: starting a project again"]
+      direction TB
+      A7["25-26. Present every run; library<br/>committed and pushed"] --> A8{"27. David confirms<br/>the retirement?"}
+      A8 -->|"No"| X9(["Stop: nothing changed"])
+      A8 -->|"Yes"| A9["28-29. Deviations row; rename every<br/>row of each run as retired"]
+    end
+    A9 -->|"30"| E6
 
     subgraph S3["Section 3: taking an entry"]
       direction TB
-      E6["6. David chooses one entry point, 02 to 10"] --> E7{"7. Entries 04 to 10:<br/>health check passes? (PR-02)"}
+      E6["6. David chooses one entry point, 02 to 10"] --> E7{"7. Entries 04 to 10, except Mgmt's<br/>first entry: health check passes? (PR-02)"}
       E7 -->|"No"| X3["Stop: each failure a deviation"]
       E7 -->|"Yes or not needed"| E8["8. Carry out the entry's own reference:<br/>its questions and actions"]
       E8 --> E9{"9. Feature or update slug valid<br/>and unused?"}
       E9 -->|"No"| E9b["Ask David for another slug"] --> E9
-      E9 -->|"Yes or not needed"| E10{"10. Entries 02 and 03:<br/>project already in PDLF?"}
+      E9 -->|"Yes or not needed"| E10{"10. Entries 02 and 03: project already<br/>in PDLF with a run not retired?"}
       E10 -->|"Yes"| X4["Stop: deviation"]
-      E10 -->|"No: projects row written<br/>or not needed"| E11["11. Entry row with the entry record (PR-01)"]
+      E10 -->|"No: projects row written (02, 03,<br/>Mgmt's first entry) or not needed"| E11["11. Entry row with the entry record (PR-01)"]
       E11 --> E12["12. Checks file and Step Receipt<br/>(02 and 03: written at Step 11)"]
       E12 --> E13(["13. Explain, stop, /mb-close-out;<br/>on continue: the route's first step"])
     end

@@ -1,7 +1,7 @@
 ---
 title: "spec-postgres-ledger"
 doc-id: "mb-dcf9c65e"
-updated: "2026-12-14"
+updated: "2026-12-25"
 ---
 # PDLF Postgres Ledger Specification
 
@@ -94,7 +94,7 @@ Primary key: `slug`. Referenced by `steps`, `gates`, `deviations`, `bft_records`
 | `step_number` | text | NO | — | Step number: `02` to `10` for an entry point, `11` to `46` for a pipeline step, plus lettered sub-steps. **Text, not integer** — text supports lettered sub-steps (e.g. `35A`) |
 | `sort_order` | numeric | NO | — | Numeric ordering value for the step |
 | `phase` | text | YES | — | Phase label |
-| `run` | text | NO | — | `app{n}` for the whole application (`app1`, `app2` or `app3`, matching `app_number`), `mgmt` for the management app `mb-5-mgmt`, or the feature's short name for a feature or an update |
+| `run` | text | NO | — | `app{n}` for the whole application (`app1`, `app2` or `app3`, matching `app_number`), `mgmt` for the management app `mb-5-mgmt`, or the feature's short name for a feature or an update; `{run}-retired-{id}` for a retired run ([[[pdlf:app-factory/phase-a-init/a01-reference\|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md) section 7) |
 | `ticket` | text | NO | `''` | The ticket's slug for a row of the Phase E build loop (Steps 35 to 40B), which runs once per ticket; empty for every other step |
 | `app_number` | smallint | NO | `1` | The app the row concerns: 1, 2, 3 or 5 (CHECK) |
 | `step_type` | text | NO | — | `skill`, `manual`, `optional`, or `gate` (CHECK; lowercase values) |
@@ -123,7 +123,7 @@ UNIQUE constraint: (`project_slug`, `step_number`, `run`, `ticket`), so the feat
 |---|---|---|---|---|
 | `id` | integer (serial) | NO | sequence | Primary key |
 | `project_slug` | text | NO | — | FK → `projects(slug)` |
-| `step_id` | integer | YES | — | FK → `steps(id)`. The step the gate follows |
+| `step_id` | integer | YES | — | FK → `steps(id)`. The step the gate follows; the gate belongs to that step's run |
 | `gate_name` | text | NO | — | Gate identifier (e.g., `domain-locked`) |
 | `passed` | boolean | NO | `false` | Whether gate was approved |
 | `approved_at` | timestamptz | YES | — | When developer approved |

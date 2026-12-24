@@ -1,7 +1,7 @@
 ---
 title: "d31-build-plan"
 doc-id: "mb-ea170848"
-updated: "2026-12-23"
+updated: "2026-12-25"
 ---
 # Step 31 — Scaffold Plan: Build Plan
 
@@ -17,7 +17,7 @@ Ends with the gate `architecture-verified` (Step 34).
 
 **Starts from:** the reviewed plan with its architecture and data design, the glossary, the ADRs, the access matrix, the threat model and the test plan; the tickets; the approved screen requirements and the requirement index from Step 26; the authoritative schema; the project's `docs-standard-local\scaffold-spec.md`, where it exists; for an existing app, its code.
 
-**Produces:** `docs-standard-local\scaffold-spec.md`, written or extended; the scanner settings for Step 32; for an existing app, the module disposition list; in `pdlf-outputs\d31\`: the copies, the test results and the Step Receipt; the ledger row and the BFT record.
+**Produces:** `docs-standard-local\scaffold-spec.md`, written or extended; the scanner settings for Step 32; for an existing app, the disposition list; in `pdlf-outputs\d31\`: the copies, the test results and the Step Receipt; the ledger row and the BFT record.
 
 **Carried out by:** Claude Code, with Matt Pocock's `codebase-design`, Anvil's `data-models`, `server-code` and `client-modules`, and `graphify` for an existing app. David approves `scaffold-spec.md`.
 
@@ -32,7 +32,7 @@ Ends with the gate `architecture-verified` (Step 34).
 - every shared custom component is a module of its own, planned before the forms that use it;
 - the section on tables points to the authoritative schema, and the section on components points to `spec-ui-standards` and `DESIGN.md`; neither is repeated in `scaffold-spec.md`;
 - the scanner settings for the app's `tests\ts-config.yaml` are planned from the structure: the access decorators, rate-limit markers, public functions and endpoints, the single-role modules (Vault, constants, outbound), the pure modules and the core tables;
-- for an existing app, `graphify` maps its code, and every existing module and server function is listed as keep (it fits the plan), rework (naming the ticket whose build reworks it) or remove (naming the ticket whose build removes it); nothing is changed in this step;
+- for an existing app, `graphify` maps its code, and every existing module, server function, form and theme file, those Anvil made with the app included, is listed as keep (it fits the plan), rework (naming the ticket whose build reworks it) or remove (naming the ticket whose build removes it); nothing is changed in this step;
 - for a feature run, `scaffold-spec.md` is extended for the feature, never rewritten;
 - David approves `scaffold-spec.md` and, for an existing app, the disposition list;
 - its ledger row is `step_type = 'skill'`, `skill_family = 'matt-skills'`, `synthesized = false`, `run` and `app_number` from the entry record, and `inputs_used` naming Step 26.
@@ -51,7 +51,7 @@ Ends with the gate `architecture-verified` (Step 34).
 
 **Layers with no skill:** security (each function's access rule comes from the access matrix; Step 34 verifies it against the threat model).
 
-**Testing:** [[[pdlf:app-factory/phase-d-scaffold-and-assemble/d31-test-spec|Step 31 Test Specification]]](C:/pdlf/app-factory/phase-d-scaffold-and-assemble/d31-test-spec.md): every screen requirement's functions and every ticket trace to planned functions, each with its access rule and test; every existing module has its disposition.
+**Testing:** [[[pdlf:app-factory/phase-d-scaffold-and-assemble/d31-test-spec|Step 31 Test Specification]]](C:/pdlf/app-factory/phase-d-scaffold-and-assemble/d31-test-spec.md): every screen requirement's functions and every ticket trace to planned functions, each with its access rule and test; every existing module, server function, form and theme file has its disposition.
 
 **Standards:** [[[default:specifications-global/spec-anvil-platform-standards|Anvil Platform Standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) sections 2, 3, 10 and 16; [[[default:adr-global/adr-common-architecture-across-mybizz-applications|Common Architecture Across Mybizz Applications]]](C:/dev/project-library-global/adr-global/adr-common-architecture-across-mybizz-applications.md); [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications|Common Aspects]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md).
 
@@ -60,4 +60,4 @@ Ends with the gate `architecture-verified` (Step 34).
 - **Structure before code.** Planning every module and function first, and checking it at Step 34, stops structure from being improvised one feature at a time.
 - **One home.** `docs-standard-local\scaffold-spec.md` is the one place for this plan in every project library, and this step creates it where it is missing; writing the plan there keeps one document, not two that drift apart.
 - **The screens name the functions.** The approved screen requirements already name every server function a form calls; planning exactly those functions means the forms and the server code meet without guessing.
-- **Existing code is mapped, not judged.** Marking each existing module keep, rework or remove, against a named ticket, lets an existing app pass through PDLF without rebuilding everything at once, and without losing track of anything.
+- **Existing code is mapped, not judged.** Marking each existing module, form and theme file keep, rework or remove, against a named ticket, lets an existing app pass through PDLF without rebuilding everything at once, and without losing track of anything.

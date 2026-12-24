@@ -1,7 +1,7 @@
 ---
 title: "d31-config"
 doc-id: "mb-d8224bb4"
-updated: "2026-12-16"
+updated: "2026-12-25"
 ---
 # Step 31 — Scaffold Plan: Configuration
 
@@ -20,7 +20,7 @@ The fixed values of Step 31. Agent-facing. What the agent does, in order: [[[pdl
 | Gate | None |
 | BFT level | Full |
 | Sentinel scrutiny | None; Step 34 reviews the structure at Very High |
-| Conditional | No; `graphify` and the disposition list only for an existing app |
+| Conditional | No; `graphify` and the disposition list only for an existing app: one that holds any module, server function, form or theme file this run did not create, the files Anvil made with the app included |
 
 ## Inputs
 
@@ -35,7 +35,7 @@ The fixed values of Step 31. Agent-facing. What the agent does, in order: [[[pdl
 | Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
 | Tables of the application | The `schema.md` of every feature and part the feature register gives the application: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` |
 | Scaffold specification | `{slug}-project-library\docs-standard-local\scaffold-spec.md` |
-| Existing app code | `C:\dev\dev-{slug}\{slug}-app{n}\client_code\`, `server_code\` |
+| Existing app code | `C:\dev\dev-{slug}\{slug}-app{n}\client_code\`, `server_code\`, `theme\` |
 | Scanner settings template | `C:\dev\project-library-global\test-suite\templates\ts-config.yaml` |
 | Context pack | [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack\|Spec: Skill Context Pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) |
 
@@ -68,7 +68,7 @@ The fixed values of Step 31. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Scaffold specification | `docs-standard-local\scaffold-spec.md` |
 | Scanner settings | `pdlf-outputs\d31\{slug}-d31-{run}-scanner-settings.yaml`: the values for `tests\ts-config.yaml` |
-| Module disposition list, existing app | `pdlf-outputs\d31\{slug}-d31-{run}-disposition.md`: every existing module and server function, keep, rework or remove, with its ticket |
+| Disposition list, existing app | `pdlf-outputs\d31\{slug}-d31-{run}-disposition.md`: every existing module, server function, form and theme file, keep, rework or remove, with its ticket |
 | Step-folder copy | `pdlf-outputs\d31\{slug}-d31-{run}-scaffold-spec.md` |
 | Test results | `pdlf-outputs\d31\{slug}-d31-{run}-checks.xml` |
 | Step Receipt | `pdlf-outputs\d31\{slug}-d31-{run}-receipt.md` |

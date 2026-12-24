@@ -1,7 +1,7 @@
 ---
 title: "d31-reference"
 doc-id: "mb-3689e5a4"
-updated: "2026-11-12"
+updated: "2026-12-25"
 ---
 # Step 31 — Scaffold Plan: Reference
 
@@ -23,7 +23,7 @@ What the agent does at Step 31, in order. Agent-facing. Fixed values: [[[pdlf:ap
 6. Apply `data-models` to decide where each table's behaviour lives. Apply `server-code` and `client-modules` to place and name every module.
 7. Plan every function, with the fields in the configuration. Every server function a screen requirement names gets its planned function, with the same name. Plan the common aspects' modules in the one structure `adr-common-architecture-across-mybizz-applications` sets. Plan every shared custom component as its own module.
 8. Write `scaffold-spec.md`, section by section, as the configuration sets out. For a feature run, extend it; never rewrite it.
-9. For an existing app: list every existing module and server function as keep, rework or remove, each rework and remove naming its ticket. Write the disposition list. Change no code.
+9. For an existing app: list every existing module, server function, form and theme file, those Anvil made with the app included, as keep, rework or remove, each rework and remove naming its ticket. Write the disposition list. Change no code.
 10. Write the scanner settings from the structure.
 
 ## 4. Approval

@@ -33,26 +33,27 @@ flowchart TD
     B2 --> B3{"12-14. Project folder and library hold<br/>every standard folder?"}
     B3 -->|"No"| B3a["Name each missing folder;<br/>stop until David has made it"]
     B3a --> B3
-    B3 -->|"Yes"| B5["12-14. Write a missing .gitignore; leave every document<br/>where it is; reference material moved<br/>only with permission"]
-    B5 --> B6[["15. The run's app: section 5 from item 25,<br/>only what is missing; 31-33 always for an app with code"]]
+    B3 -->|"Yes"| B5["12-14. Complete each .gitignore; leave every document<br/>where it is; reference material moved<br/>only with permission"]
+    B5 --> B6[["15. The run's app: section 5 from item 25,<br/>only what is missing or wrong; 31-33 always for an app with code"]]
     B6 --> B7["16-17. graphify the run's app (code only); /cso secret scan<br/>a secret is removed and rotated"]
     B7 --> B8["18-19. Report old names; David confirms data is sound"]
     B8 --> Common
 
-    Route -->|"07 or 08: new app"| C1{"21. Entry's health check<br/>report ends ALL PASS?"}
+    Route -->|"07 or 08: new app"| C1{"21. Entry's health check report ends ALL PASS?<br/>(Mgmt's first entry has none: continue)"}
     C1 -->|"No"| Stop2(["Stop"])
     C1 -->|"Yes"| C2[["22. Set up App 3 or App 5 (section 5)"]]
     C2 --> C3["23. Record the app in the projects row"]
-    C3 --> End
+    C3 -->|"Mgmt's first entry"| Common
+    C3 -->|"Otherwise"| End
 
     subgraph S5["Section 5: setting up one app"]
       direction TB
       W1["24. wizard: David creates the app in Anvil, connects GitHub,<br/>switches on the Users service, adds the role column,<br/>sets App 1 / App 5 web address"] --> W2{"25. Repository brought in: git init, fetch, checkout;<br/>holds anvil.yaml with the Users service?"}
       W2 -->|"No"| Dev2["Stop: deviation"]
-      W2 -->|"Yes"| W3["26. anvil --json validate (ST-01)<br/>27. Check .gitignore"]
+      W2 -->|"Yes"| W3["26. anvil --json validate (ST-01)<br/>27. .gitignore, sign-in settings, package versions,<br/>each change with permission"]
       W3 --> W4{"28. App 3?"}
       W4 -->|"Yes"| W9(["Done: no code, no test setup"])
-      W4 -->|"No: App 1 or App 5"| W5["29. test templates into the tests folders"]
+      W4 -->|"No: App 1 or App 5"| W5["29. test templates into the tests folders;<br/>a different copy replaced with permission"]
       W5 --> W6["30. David runs ts_local.sh init for .env<br/>and confirms"]
       W6 --> W7{"31-33. Runtime starts and<br/>PR-09 passes?"}
       W7 -->|"No"| Dev3["Stop: deviation"]

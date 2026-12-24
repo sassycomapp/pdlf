@@ -1,7 +1,7 @@
 ---
 title: "a08-explainer"
 doc-id: "mb-714f8928"
-updated: "2026-12-16"
+updated: "2026-12-25"
 ---
 # Step 8 — Create Mgmt: Explainer
 
@@ -11,7 +11,7 @@ Step 8 is the entry point `create-management-app`. Its job: Mgmt, the management
 
 ## How it works
 
-David starts a Claude Code session in the project's workspace, `Projects-<name>`, and runs `/pdlf-init`, then chooses this entry. The orchestrator runs the health check, asks its questions, and writes the entry record. The run continues at Step 11, route C.
+David starts a Claude Code session in the project's workspace, `Projects-<name>`, and runs `/pdlf-init`, then chooses this entry. At Mgmt's first entry there is nothing in PDLF yet to check: the orchestrator asks the project's name and mode and writes the project's row, and Step 11 sets up the project library and runs the health check at its end. At any later entry the orchestrator runs the health check first. It asks its questions and writes the entry record. The run continues at Step 11, route C.
 
 ## Why it works this way
 

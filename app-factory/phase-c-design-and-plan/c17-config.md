@@ -1,7 +1,7 @@
 ---
 title: "c17-config"
 doc-id: "mb-536f2e3d"
-updated: "2026-12-16"
+updated: "2026-12-25"
 ---
 # Step 17 — Create Anvil Data Tables: Configuration
 
@@ -67,7 +67,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | Every core table has `metadata` (Simple Object) | `pol-common-aspects-for-mybizz-anvil-applications`, aspect 4 |
 | No column separates clients (`tenant`, `client_id`, `org_id`, `instance_id`) | `adr-dependency-based-not-multi-tenant` |
 | No column holds a secret; credentials live only in the Vault | `spec-anvil-platform-standards` |
-| The five log and control tables exist: `health_log`, `audit_log`, `error_log`, `webhook_log`, `rate_limits` | test ST-07 |
+| The five log and control tables exist: `health_log`, `activity_log`, `error_log`, `webhook_log`, `rate_limits` | test ST-07 |
 | Table and column names are the glossary's terms | `GLOSSARY.md` |
 
 ## Difference kinds

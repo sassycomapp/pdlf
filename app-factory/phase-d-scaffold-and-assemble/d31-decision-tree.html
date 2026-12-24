@@ -27,7 +27,7 @@ flowchart TD
     CD --> F["7. Every function planned: name, module,<br/>access, rate limit, behaviour, test"]
     F --> W["8. scaffold-spec.md written or extended"]
     W --> Ex2{"9. Existing app?"}
-    Ex2 -->|"Yes"| Disp["Disposition list: keep, rework, remove,<br/>each with its ticket; no code changed"]
+    Ex2 -->|"Yes"| Disp["Disposition list of modules, functions, forms<br/>and theme files: keep, rework, remove,<br/>each with its ticket; no code changed"]
     Ex2 -->|"No"| Sc
     Disp --> Sc["10. Scanner settings"]
     Sc --> Ap{"11. David approves?"}

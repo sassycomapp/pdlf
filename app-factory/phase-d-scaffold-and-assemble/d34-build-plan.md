@@ -1,7 +1,7 @@
 ---
 title: "d34-build-plan"
 doc-id: "mb-08fb22cb"
-updated: "2026-12-14"
+updated: "2026-12-25"
 ---
 # Step 34 — Architecture Audit: Build Plan
 
@@ -29,7 +29,7 @@ Ends with the gate `architecture-verified` (this step).
 - `secure-software-engineering` verifies the skeleton against every trust boundary of the threat model (test DC-06), and `security-audit-methodology` runs the architecture part of Step 15's plan of security assessments;
 - the skeleton is checked against [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications|Common Aspects for Mybizz Anvil Applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md) (test DC-08), and App 3 is confirmed to need no code of its own;
 - a fault in what PDLF built (the tables, `scaffold-spec.md`, a stub) is corrected at its step, and that step's checks run again;
-- for an existing app, a fault in existing code or in an existing form is accepted only when it is on the rework list with the ticket whose build removes it, and that ticket's module or form is marked rework or remove in the disposition list; any other fault blocks the gate;
+- for an existing app, a fault in existing code, an existing form or an existing theme file is accepted only when it is on the rework list with the ticket whose build removes it, and that ticket's module, form or theme file is marked rework or remove in the disposition list; any other fault blocks the gate;
 - `mb-sentinel-review` runs at Very High scrutiny on the audit; a Flag or Escalate stops the step and goes to David; no finding may be open at the gate;
 - before the gate, the receipts of Steps 31 to 33 of the run match their evidence (test PR-05);
 - the gate follows `spec-gate-procedure`: Full BFT, the gate summary block, and David's explicit yes or no; on yes David records his approval with `pdlf-gate.sh`, and the agent reads the row; the agent never writes it;

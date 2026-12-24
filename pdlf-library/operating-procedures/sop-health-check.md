@@ -1,6 +1,6 @@
 ---
 title: "sop-health-check"
-updated: "2026-12-23"
+updated: "2026-12-25"
 doc-id: "mb-af372f72"
 ---
 # SOP: Health Check
@@ -9,7 +9,7 @@ The one procedure that checks a project's setup is sound before PDLF works on it
 
 ## When it runs
 
-- At the start of entry points 04 to 10, before any other work.
+- At the start of entry points 04 to 10, before any other work, except Mgmt's first entry (entry 08 while `mb-5-mgmt` has no `projects` row), where it runs at the end of Step 11.
 - At the end of Step 11, as its self-audit.
 
 Both use this procedure unchanged, so there is only one idea of what "a sound setup" means.

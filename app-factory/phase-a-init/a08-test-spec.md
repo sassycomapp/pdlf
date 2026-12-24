@@ -1,7 +1,7 @@
 ---
 title: "a08-test-spec"
 doc-id: "mb-210a9629"
-updated: "2026-12-14"
+updated: "2026-12-25"
 ---
 # Step 8: Create App 5 — Test Specification
 
@@ -12,6 +12,6 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | Test | Applied here |
 |---|---|
 | PR-01 | The entry record is complete. |
-| PR-02 | The health check passes before any work. |
+| PR-02 | The health check passes before any work; at Mgmt's first entry it runs at the end of Step 11 instead. |
 
 **On failure:** The entry stops; nothing joins the pipeline until the failure is resolved.
