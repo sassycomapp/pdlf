@@ -1,7 +1,7 @@
 ---
 title: "b15-config"
 doc-id: "mb-4401e749"
-updated: "2026-12-16"
+updated: "2026-12-25"
 ---
 # Step 15 — Engineering Review: Configuration
 
@@ -27,8 +27,8 @@ Read in full before any work, as [[[pdlf:pdlf-library/specifications-local/spec-
 
 | Body | Folders |
 |---|---|
-| `project-library-global` | `adr-global\`, `policy-global\`, `specifications-global\`, `security-global\`, `docs-standard-global\`, `anvil-docs\` |
-| The project | `{slug}-project-library\`: `docs-local\`, `docs-standard-local\`, `policy-local\`, `adr-local\`, `specifications-local\`, `standard-operating-procedures-local\` |
+| `project-library-global` | `adr-global\`, `policy-global\`, `specifications-global\`, `security-global\`, `docs-standard-global\`, `anvil-docs\`; `docs-platform\project-suite-scope\mybizz-feature-register.md`; in `shared-features\`, the folder of every feature and part the register gives the application (`scope.md`, `specification.md`, `tests.md` and `decisions\`, where it has them) |
+| The project | `{slug}-project-library\`: `docs-local\`, `docs-standard-local\`, `policy-local\`, `adr-local\`, `specifications-local\`, `standard-operating-procedures-local\`; in `features\`, every folder (`scope.md`, `specification.md`, `tests.md` and `decisions\`, where it has them) |
 
 ## Inputs
 

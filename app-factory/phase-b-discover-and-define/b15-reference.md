@@ -1,7 +1,7 @@
 ---
 title: "b15-reference"
 doc-id: "mb-cbf1cd96"
-updated: "2026-12-14"
+updated: "2026-12-25"
 ---
 # Step 15 — Engineering Review: Reference
 
@@ -42,7 +42,7 @@ What the agent does at Step 15, in order. Agent-facing. Fixed values: [[[pdlf:ap
 22. Run `security-audit-methodology` to add the plan of security assessments to the threat model.
 23. Write the Security Decisions section into `design-doc.md`, after Architecture, before the review's sections. Keep GStack's report last.
 24. Write `access-matrix.yaml` in `docs-local\design\app{n}\` from the template: every server function the architecture names, every form and settings tab the plan names, against every role, with readable and writable fields. For a feature, extend the app's matrix. Check it parses as YAML.
-25. Write `test-plan.md` in `docs-local\design\{run}\` in the shape of `spec-testing-methodology-standards` section 6, from GStack's test plan, the review's test decisions and What Must Be Tested: each critical flow with preconditions, numbered steps with expected results, performance budget and data checks; edge cases; error paths; each lifecycle's state machine; the catalogue test IDs each uses; and the conformance checks that apply.
+25. Write `test-plan.md` in `docs-local\design\{run}\` in the shape of `spec-testing-methodology-standards` section 6, from GStack's test plan, the review's test decisions and What Must Be Tested: each critical flow with preconditions, numbered steps with expected results, performance budget and data checks; edge cases; error paths; each lifecycle's state machine; the catalogue test IDs each uses; and the conformance checks that apply. The test plan carries every acceptance test in the `tests.md` of each feature the run builds, shared and own, under its feature number.
 26. Update the Common Aspects section so each of the 14 aspects names where the architecture meets it, or its ADR.
 27. List every decision in `project-library-global` that applies to this application alone in `pdlf-outputs\b15\{slug}-b15-{run}-global-proposals.md`, for David to approve moving.
 

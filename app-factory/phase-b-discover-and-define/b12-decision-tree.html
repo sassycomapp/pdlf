@@ -24,11 +24,11 @@ flowchart TD
     R1 --> Route
     Ref -->|"No"| Route{"Which route?"}
 
-    Route -->|"A: new application"| A1["5. Read the pre-project files<br/>App 5: also App 1's design doc"]
+    Route -->|"A: new application"| A1["5. Read the pre-project files"]
     A1 --> A2["6. grilling until every branch is settled<br/>David confirms"]
     A2 --> Draft
 
-    Route -->|"B: existing application"| B1["8-9. Every project document read in full from its folders,<br/>plus GBrain; code graph of the app"]
+    Route -->|"B: existing application, and Mgmt"| B1["8-9. Every project document read in full from its folders,<br/>plus GBrain; code graph of the app<br/>Mgmt: also the four App 1 design docs"]
     B1 --> B2["10-12. Documents are the specification<br/>conflicts to David; report what does not exist"]
     B2 --> B3["13. Specification section: every feature, rule, decision<br/>by source; David confirms complete"]
     B3 --> Draft

@@ -1,7 +1,7 @@
 ---
 title: "b15-build-plan"
 doc-id: "mb-9f7cd52b"
-updated: "2026-12-16"
+updated: "2026-12-25"
 ---
 # Step 15 — Engineering Review: Build Plan
 
@@ -46,7 +46,7 @@ Ends with the gate `domain-locked` (Step 16).
 - `security-audit-methodology` adds to the threat model the plan of security assessments the build receives: the static and dependency checks, the dynamic scan per release, the independent penetration test before the first public launch, and any assessment the data or payments require;
 - the agent writes the **Security Decisions** section of the plan: the sign-in and second-factor rules and session periods from `spec-security`; every secret, where it lives and its maximum age; the security events to log; the limits on expensive functions; every outbound host; every server package with its review;
 - the agent writes the app's access matrix from the template in the test suite: every server function the architecture names, and every form and settings tab the plan names, against every role (all rows, own rows, none), with the fields each role may read and change; it parses as YAML;
-- the agent writes `test-plan.md` in the shape of `spec-testing-methodology-standards` section 6, from GStack's test plan, the review's test decisions and the plan's What Must Be Tested section: each critical flow with its preconditions, its numbered steps with expected results, its performance budget and its data checks; its edge cases and error paths; each lifecycle's state machine with its allowed and forbidden transitions; the catalogue test IDs each one uses; and the conformance checks of `ts-conformance-checks` that apply to this application;
+- the agent writes `test-plan.md` in the shape of `spec-testing-methodology-standards` section 6, from GStack's test plan, the review's test decisions and the plan's What Must Be Tested section: each critical flow with its preconditions, its numbered steps with expected results, its performance budget and its data checks; its edge cases and error paths; each lifecycle's state machine with its allowed and forbidden transitions; the catalogue test IDs each one uses; and the conformance checks of `ts-conformance-checks` that apply to this application; it carries every acceptance test in the `tests.md` of each feature the run builds, shared and own, under its feature number;
 - the Common Aspects section is updated so that each of the 14 aspects names where the architecture meets it, or the ADR that records its deviation;
 - every decision in `project-library-global` found to apply to this application alone is listed in a proposal in the step folder, so that David can approve moving it into the project library, because a global document holds no application-only content;
 - the architecture and data-flow diagrams of the reviewed plan are scoped with `mb-archify-scope` and drawn with `archify` into the step folder, and the plan links to them as the approved picture;

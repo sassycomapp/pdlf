@@ -39,7 +39,7 @@ What the agent does at Step 11, in order. Agent-facing. Fixed values: [[[pdlf:ap
 ## 4. Route C — a new app in an existing project (entries 07 and 08)
 
 21. Check the entry's health check report, in `pdlf-outputs\a07\` or `pdlf-outputs\a08\`, ends `ALL PASS`. If it does not: stop. Mgmt's first entry has no report: continue.
-22. Do section 5 for the app being created: App 3 for entry 07, Mgmt for entry 08. At Mgmt's first entry, where the app already exists, do only what is missing or wrong, as item 15 does. Do not touch the project library, except at Mgmt's first entry: there, check it is linked to its GitHub repository and holds every standard folder, as items 11 and 12 do, then do item 7, for any of the three files not already there, and items 34 to 38.
+22. Do section 5 for the app being created: App 3 for entry 07, Mgmt for entry 08. At Mgmt's first entry, where the app already exists, do only what is missing or wrong, as item 15 does. Do not touch the project library, except at Mgmt's first entry: there, check it is linked to its GitHub repository and holds every standard folder, as items 11 and 12 do, then do items 34 to 38.
 23. Record the app's path and Anvil address in the `projects` row (at Mgmt's first entry, item 37 does it). Continue at section 8.
 
 ## 5. Setting up one app

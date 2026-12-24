@@ -1,7 +1,7 @@
 ---
 title: "b12-reference"
 doc-id: "mb-585a9d95"
-updated: "2026-12-23"
+updated: "2026-12-25"
 ---
 # Step 12 — Office Hours: Reference
 
@@ -16,13 +16,13 @@ What the agent does at Step 12, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 ## 2. Route A — a new application
 
-5. Read the three pre-project files. For Mgmt, also read the approved App 1 design docs of the four projects and the five-app, management-visibility and observability documents in the context pack and the common aspects.
+5. Read the three pre-project files.
 6. Run `grilling` with that material, the fixed structure of the design doc and the context pack. Look up every fact yourself; never ask David for a fact you can find. Continue until every branch of the design tree is settled and David confirms the shared understanding.
 7. Continue at section 6.
 
-## 3. Route B — an existing application
+## 3. Route B — an existing application, and Mgmt
 
-8. List every folder of the project's documents (Canonical folders in the configuration) and read every file in full. Search GBrain on the application as well, and read in full any file it points to that the folders did not hold. The project library's `AGENTS.md` holds the library's standing rules and applies in every step; where it and a PDLF step disagree, the step wins.
+8. List every folder of the project's documents (Canonical folders in the configuration) and read every file in full. Search GBrain on the application as well, and read in full any file it points to that the folders did not hold. The project library's `AGENTS.md` holds the library's standing rules and applies in every step; where it and a PDLF step disagree, the step wins. Mgmt takes this route because its design is written: its concept document and feature folders. For Mgmt, also read in full the approved App 1 design docs of the four projects, and the five-app, management-visibility and observability documents.
 9. Find what the application holds: its server and client modules from the code graph of the app folder; its forms, tables and services directly from `anvil.yaml` and the form files.
 10. The project's documents are the application's canonical specification, set by David ([[[pdlf:pdlf-library/policy-local/pol-memory-and-knowledge|Policy: Memory and Knowledge]]](C:/pdlf/pdlf-library/policy-local/pol-memory-and-knowledge.md), Canonical sources). Every statement in them is a requirement. Never treat them as prior material, never summarise them in place of carrying them, and never drop, soften or reinterpret a statement.
 11. Where the documents name their standard (for an application, its architecture reference), that document governs. List every conflict between the documents, and every place the code contradicts them, and put each to David with a recommended resolution. David decides; record each decision in the document it changes.
