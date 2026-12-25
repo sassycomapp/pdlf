@@ -52,7 +52,7 @@ Read C:\pdlf\pdlf-library\planned-work\rebuild-pdlf.md and do the next session i
 | P4 | Phase B: build plans, references, settings |
 | P5 | Phase C: build plans, references, settings |
 | P6 | Phases D and E: build plans, references, settings |
-| P7 | Phase F: the same; then the whole-chain check and the build session list |
+| P7 | Phase F: the same; then the design of Phase G (finding 2 of P1), the whole-chain check and the build session list |
 
 - Step explainers, test specifications and flowcharts are read by the building session that changes the step.
 - P1 creates the findings file. Each session adds: one verdict per step, the faults with file and line, the rules later sessions need, and any question of intent with a recommended answer.
@@ -67,7 +67,6 @@ Each session:
 
 ## Where we are
 
-- **Done:** decisions agreed; reading measured at about 170,000 words.
-- **Next:** P1.
-- **After P1:** David looks at the weekly usage before P2.
-- **Open questions:** none.
+- **Done:** decisions agreed; reading measured at about 170,000 words; P1, 2026-12-25.
+- **Next:** David looks at the weekly usage, then P2.
+- **Open questions:** Q1 to Q3 in `wip\rebuild-pdlf-findings.md`. None stops P2. Q1 is answered before P7.
