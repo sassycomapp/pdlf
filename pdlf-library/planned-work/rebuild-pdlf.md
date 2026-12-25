@@ -55,6 +55,8 @@ Read C:\pdlf\pdlf-library\planned-work\rebuild-pdlf.md and do the next session i
 - The `test` mode is dropped. Every run is a full run, and no step asks for a mode. (Q7; David, 2026-12-25)
 - `pdlf-built-report.md`, `finish-pdlf.md` and `rebuild-steps-17-to-46.md` are deleted in the building sessions. (Q8; David, 2026-12-25)
 - Each step's decision tree stays as the web page it is now. Archify stays in use for the applications' own diagrams. (Q9; David, 2026-12-25)
+- Every correction to a finished app starts at Step 35, the build step, with one ticket. A change in what the app does, or one that needs a new table or screen, is a feature and starts at Step 12. (Q10; David, 2026-12-25)
+- Where an application's features are already scoped and approved, Steps 12 and 14 keep that scope and still look for gaps, conflicts, risks and legal points. A brand-new application and a new feature keep the full challenge. (Q11; David, 2026-12-25)
 
 ## Models
 
@@ -81,9 +83,9 @@ Read C:\pdlf\pdlf-library\planned-work\rebuild-pdlf.md and do the next session i
 | P1 | `pdlf-build-plan.md`; `pdlf-explainer-docs\`; the skills catalog; `repo-organization.md`; the four `projects-*` documents | 26,000 | Done |
 | P2 | The rest of `pdlf-library\`; `C:\pdlf\AGENTS.md`; the READMEs of `C:\pdlf` and `app-factory\` | 26,000 | Done |
 | P3 | Phase A: build plans, references, settings; `system-integrity-explainer.md`, `memory-master-explainer.md`, `mybizz-os-explainer.md` (in `C:\mybizz\mybizz-os-docs\os-reference-docs\`) | 34,000 | Done |
-| P4 | Phase B: build plans, references, settings | 25,000 | Next |
-| P5 | Phase C: build plans, references, settings | 13,000 | |
-| P6 | Phases D and E: build plans, references, settings | 17,000 | |
+| P4 | Phase B: build plans, references, settings | 25,000 | Done |
+| P5 | Phase C: build plans, references, settings | 13,000 | Done |
+| P6 | Phases D and E: build plans, references, settings | 17,000 | Next |
 | P7 | Phase F: build plans, references, settings; then the design of Phase G (P1, fault 2) from `mb-5-mgmt-concept.md` and, in `project-library-global\specifications-global\`, `spec-five-app-architecture-model.md`, `spec-client-app-and-deploy.md`, `spec-client-instance-hosting.md`, `spec-client-activation-runbook.md`, `spec-deployment.md` | 20,000 | |
 | P8 | The findings file, and by script the inputs and outputs of every step: the whole-chain check, concept to launch, for a product, for App 3 and for `mb-5-mgmt`; then the building session list | Small | |
 
@@ -102,6 +104,6 @@ Each session:
 
 ## Where we are
 
-- **Done:** P1, P2 and P3, 2026-12-25. Q1 to Q9 answered by David: yes to each.
-- **Next:** P4. Opus, Medium, accept edits.
-- **Open question:** Q10, in the findings file, with a recommended answer. It does not hold up P4. David answers it before P8.
+- **Done:** P1, P2, P3, P4 and P5, 2026-12-25. Q1 to Q11 answered by David: yes to each.
+- **Next:** P6. Opus, Medium, accept edits.
+- **Open question:** Q12, in the findings file, with a recommended answer. It does not hold up P6. David answers it before P8.

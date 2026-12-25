@@ -19,7 +19,7 @@ Short names used here:
 
 ## Questions for David
 
-Q1 to Q9: David answered yes to each, 2026-12-25. The decisions are in `rebuild-pdlf.md`. Q10 (from P3) is open; it does not hold up P4.
+Q1 to Q11: David answered yes to each, 2026-12-25. The decisions are in `rebuild-pdlf.md`. Q12 (from P5) is open; it does not hold up P6.
 
 | No. | Question | Recommended answer | Why the documents do not settle it |
 |---|---|---|---|
@@ -33,6 +33,8 @@ Q1 to Q9: David answered yes to each, 2026-12-25. The decisions are in `rebuild-
 | Q8 | May these three files be deleted in the building sessions: `pdlf-built-report.md`, `finish-pdlf.md` and `rebuild-steps-17-to-46.md`? | Yes. `rebuild-pdlf.md` replaces all three. | Any removal needs David's own approval. |
 | Q9 | May each step's decision tree stay as the web page it is now, instead of being redrawn with Archify? | Yes. All 43 exist and are made from the step's own text. Archify allows about 12 boxes a drawing. It stays in use for the applications' own diagrams. | `pdlf-skills-scoping-strategy.md` line 103 says the change to Archify is very important to David. Only David can set that aside. |
 | Q10 | May every correction to a finished app start at Step 35, the build step, so that David is never asked to name a step? | Yes. A correction gets one ticket, is built, tested and passes the gate like any other. Anything that changes what the app does, or needs a new table or screen, is a feature and starts at Step 12. | Searched GBrain, BP and Steps 5 and 10. BP line 167 has David name the step, but as written no correction can start (fault 52), and naming a step is a technical choice. |
+| Q11 | For an application whose features are already scoped and approved, do Steps 12 and 14 keep that scope, instead of asking David again how far it goes? | Yes. Step 12 does not offer `/office-hours`, and Step 14 runs in its "hold scope" mode. Both still look for gaps, conflicts, risks and legal points. A brand-new application and a new feature keep the full challenge. | Searched GBrain, SD, DEC, the feature register and `scoping-operation.md`. SD section 3 has the products designed before they are built. `b12-reference.md` line 54 and `b14-reference.md` line 25 still offer to reopen the scope. No document says which one wins. |
+| Q12 | At Step 26, may David approve the screens one feature at a time, from a short plain list (each screen, what it is for, who may use it, and what the design review changed), instead of each technical document on its own? | Yes. Claude decides small design findings itself and shows them in that list. The full document stays there to open. David sees each real screen in Anvil at Step 35, before the feature is signed off. | Searched GBrain, `mo-ui-production.md` and the earlier run. `c26-build-plan.md` line 54 wants each screen approved on its own. The earlier run had 143 screens, which nobody had counted when that rule was written. Only David can change how he approves. |
 
 ## P1 — System plan, explainers, catalogue, projects documents
 
@@ -301,12 +303,12 @@ No step needs a rebuild. Each one's core (questions, entry record, checks, outpu
 | 02, 03 | 11 to 46 | No wait before Step 42 (fault 48) | 11 to 41, waits, 42 to 46 |
 | 04 | 12 to 46 | No wait (fault 48) | 12 to 41, waits, 42 to 46 |
 | 05, as a feature | 12 to 46 | No wait (fault 48) | As entry 04 |
-| 05, as a correction | From the step David names | No. The first step is refused (fault 52) | 35 to 41 with one ticket, waits, 42 to 46 (Q10) |
+| 05, as a correction | From the step David names | No. The first step is refused (fault 52) | 35 to 41 with one ticket, waits, 42 to 46 (Q10, agreed) |
 | 06 | 41 to 46 | No. Step 41 refuses it, and it works once only (fault 54) | 41, waits, 42 to 46 |
 | 07, App 3 | 11, then Phase G | No. Phase G is not designed (fault 2), and nothing says when to take the entry (fault 56) | Taken after the product's Step 41: 11, then Phase G (P7) |
 | 08, Mgmt | 11 to 46, with 42 to 43 skipped | The order is right. The entry condition is not checked (fault 49) | The same, never waits |
 | 09, Mgmt | 12 to 46 | No. Steps 42 to 43 are not skipped, and Step 12 looks for a run `app5` (fault 51) | As entry 08, from Step 12 |
-| 10, Mgmt | As 09, or from the step David names | No (faults 51 and 52) | As entry 09; a correction starts at Step 35 (Q10) |
+| 10, Mgmt | As 09, or from the step David names | No (faults 51 and 52) | As entry 09; a correction starts at Step 35 (Q10, agreed) |
 | 09 and 10, App 3 | As Mgmt | No. Step 12 never runs for App 3 (fault 50) | Removed |
 
 ### Faults that break the chain
@@ -315,7 +317,7 @@ No step needs a rebuild. Each one's core (questions, entry record, checks, outpu
 49. **Step 8 does not check when Mgmt may enter.** `a08-build-plan.md` line 14 sets a condition, but `a08-config.md` and `a08-reference.md` (items on lines 10 to 12) never check it. Fix: first check in the ledger that the `app1` run of each of the four products has Step 41 `complete`; then ask David to confirm the standards audit is done and Mgmt's scope is adjusted (`enter-pdlf.md` line 10 in the `mb-5-mgmt` project library; SD section 3). If either is missing, stop.
 50. **App 3 is offered features and updates it cannot have.** `a01-config.md` lines 61 and 62, `a09-config.md` line 17, `a10-config.md` line 17 and BP lines 154 and 155 allow them. `b12-config.md` line 17 never runs for App 3, and `a01-config.md` line 88 needs a gate App 3 never passes. `spec-client-app-and-deploy.md` line 62 settles it: App 3 changes only at a release, in Step 42. Fix: entries 09 and 10 serve Mgmt only, and the question "which app" is dropped. Both entries' names already say `management-app`.
 51. **A feature or update of Mgmt follows App 1's route.** `a01-config.md` lines 77 and 78 send it through Steps 42 to 43 on client instances Mgmt does not have. Line 88 of `a01-config.md` and line 12 of `a09-reference.md` look for a run `app{n}`, but Mgmt's run is `mgmt`. Fix: every run with `app_number` 5 skips Steps 42 to 43; those steps test `app_number`, not the words "an Mgmt run" (`f42-reference.md` line 12). Write "the app's own run: `app1` or `mgmt`".
-52. **A correction cannot start.** `a01-config.md` line 83 needs every earlier step of the run done and every earlier gate passed. A correction that starts at Step 35 has no Step 34 row and no gates, so it is refused. It also has no ticket, which Step 35 needs (`e35-config.md` line 29). `a05-reference.md` line 11 and `a10-reference.md` line 12 ask David, who is not a programmer, to name the step. Fix (Q10): every correction starts at Step 35. The entry writes one ticket from David's words and the diagnosis. For what lies before Step 35, the run relies on the app's own finished run. A correction that needs a new table, a new screen or a change in what the app does is a feature.
+52. **A correction cannot start.** `a01-config.md` line 83 needs every earlier step of the run done and every earlier gate passed. A correction that starts at Step 35 has no Step 34 row and no gates, so it is refused. It also has no ticket, which Step 35 needs (`e35-config.md` line 29). `a05-reference.md` line 11 and `a10-reference.md` line 12 ask David, who is not a programmer, to name the step. Fix (Q10, agreed): every correction starts at Step 35. The entry writes one ticket from David's words and the diagnosis. For what lies before Step 35, the run relies on the app's own finished run. A correction that needs a new table, a new screen or a change in what the app does is a feature.
 53. **Two outputs of Phase A are read by no later step** (script check of Steps 11 to 46). The diagnosis: `a05-config.md` line 54, `a10-config.md` line 55. The baseline suite results: `a04-config.md` line 50, `a05-config.md` line 53, `a09-config.md` line 51, `a10-config.md` line 54. Fix: Step 35 reads the diagnosis (P6). Step 41 compares its whole-suite run with the baseline (P7).
 54. **The release entry fails at Step 41, and works once only.** `f41-reference.md` lines 10 and 12 need a Step 39 row and passed tickets, which a Release run never has; `a01-config.md` line 113 does allow the entry instead. The run is always named `app2` (`a06-config.md` line 18), and the ledger refuses a second row with the same name (`spec-postgres-ledger.md` line 115). Fix: Step 41 accepts the entry row for a Release run (P7). Release runs are named `app2-1`, `app2-2` and so on.
 55. **Unfinished work could be released.** `a06-reference.md` lines 10 and 11 check David's yes and the test suite, not whether another run of App 1 is half built. `a01-reference.md` line 19 allows a new entry while another run is unfinished. Fix: an app has one run at a time between its entry and Step 41. A waiting run does not count. Step 1 refuses a second one.
@@ -373,7 +375,7 @@ Every entry also writes its `steps` row holding the entry record, a Light BFT re
 22. App 3 has no features or updates. It changes only in Step 42.
 23. Mgmt is recognised by `app_number` 5, never by the run's name alone.
 24. Rule 14 gains the release runs: `app2-1`, `app2-2` and so on, in place of `app2`.
-25. A correction starts at Step 35 with one ticket, if David says yes to Q10. If not, each step a correction may start from needs its own rule for the missing earlier rows.
+25. A correction to a finished app starts at Step 35 with one ticket (Q10, agreed). A change that needs a new table, a new screen or a change in what the app does is a feature and starts at Step 12.
 26. The agent works through a step without stopping, except for the reasons in Q4. Every step still ends with a stop.
 27. One ticket runs from Step 35 to Step 38A in one go and stops for David at the gate in Step 39. P6 writes this into Phase E and names what it changes in Step 1.
 28. Each step's decision tree stays the web page it is now (Q9). Archify is for the applications' own diagrams only.
@@ -384,3 +386,304 @@ Every entry also writes its `steps` row holding the entry record, a Light BFT re
 - **P6:** Step 35 reads the diagnosis (fault 53) and accepts a correction's first row (fault 52). `e35-reference.md` line 12 looks for a Step 34 row "for this ticket", but Step 34 has no ticket.
 - **P7:** faults 48, 51, 53, 54 and 56. Also: several runs of one app may be waiting when Mgmt is built. Recommended: only the last one is released, because its Step 41 tested all the work before it, and the others are recorded as released with it.
 - **P8:** the routes table above is the base for the whole-chain check. The fix to `mb-project-docs` (fault 69) must land before Mgmt enters.
+
+## P4 — Phase B (Steps 11, 12, 14, 15 and 16)
+
+Phase B files are in `C:\pdlf\app-factory\phase-b-discover-and-define\`. Step 13 is not used. Fault numbers continue from P3.
+
+### Points P1 to P3 left for P4, closed
+
+| Point | Result |
+|---|---|
+| `b12-config.md` line 162 names a feature's earlier rows `app{n}` | Confirmed, and wider: the same fault is in file paths across Phases B to F (fault 74) |
+| `b11-reference.md` line 42 handles an app that already exists only for Mgmt | Confirmed. App 3 exists in all four products, and Step 11 would stop on each one (fault 75) |
+| Nobody creates App 2 for a brand-new project | Settled in fault 76. App 2 exists in all four products today |
+| Missing tables (faults 32 and 46) | Steps 11 and 16 lack the Canonical folders table (fault 89). All five have their skill table |
+| The mode question (fault 33) | Four more lines, in fault 88 |
+| Gate wording (fault 27) | `b16-config.md` line 106 and `b16-reference.md` line 53 ask "Proceed to Phase C?". Fix as fault 27 |
+
+### Verdicts
+
+No step needs a rebuild. The order of work, the skills, the outputs and the tests are sound.
+
+| Step | Verdict | Main reason |
+|---|---|---|
+| 11, Init | Adjust, the largest | App 3 and App 2: faults 74 to 76, 88 and 89 |
+| 12, Office hours | Adjust | Faults 74, 78, 80, 84 to 88 |
+| 14, CEO review | Adjust | Faults 74, 78, 80, 85, 87 and 88 |
+| 15, Engineering review | Adjust | Faults 74, 78 to 80, 83, 86 to 88 and 90 |
+| 16, Domain modeling | Adjust | Faults 74, 77, 81, 86, 87 and 89 |
+
+### The routes, checked for every use of Phase B
+
+| Route | Steps | Does it work? | After the fixes |
+|---|---|---|---|
+| New product, no context (entry 02) | 11 A, 12 A, 14, 15, 16 | No. App 2 is never made (fault 76); the gate cannot be offered (fault 77) | The same steps |
+| Product with context (entry 03): all four products | 11 B, 12 B, 14, 15, 16 | No. The reading does not fit one session (fault 78); fault 77 | The same steps, scope held (Q11, agreed) |
+| Feature for App 1 (entry 04, and 05 as a feature) | 12 C, 14, 15, 16 | No, for fault 77. A reference platform is researched again each time (fault 84) | The same steps |
+| Correction (entries 05 and 10) | None | Phase B does not run | Starts at Step 35 (Q10, agreed) |
+| App 3 (entry 07) | 11 C only | No. Step 11 stops on every App 3 that exists (fault 75) | 11 C, then Phase G |
+| Mgmt, first entry (entry 08) | 11 C, 12 B, 14, 15, 16 | No. Wrong paths (fault 74), client-only rules (fault 80), fault 77 | The same steps |
+| Feature for Mgmt (entry 09, and 10 as a feature) | 12 C, 14, 15, 16 | No. It looks for Mgmt's plan in a folder that does not exist (fault 74) | The same steps |
+| Release into App 2 (entry 06) | None | Phase B does not run | No change |
+
+### Faults that break the chain
+
+74. **Mgmt's files are looked for in places that do not exist.** Two patterns are wrong for Mgmt:
+    - **The app folder.** Steps write `{slug}-app{n}`, which gives `mb-5-mgmt-app5`. The real folder is `mb-5-mgmt` (`b11-config.md` line 43). Places: `b11-config.md` lines 45, 222, 261 and 265; `b11-reference.md` lines 47 and 48; `b15-config.md` line 43. Line 47 also gives Mgmt the wrong web address; line 49 has the right one.
+    - **The app's own design folder.** Mgmt's run is `mgmt`, so its plan is written to `design\mgmt\`. A Mgmt feature looks for it in `design\app5\`: `b12-config.md` line 48, `b14-config.md` line 42, `b15-config.md` line 42. The access matrix and threat model go to `design\app5\` too: `b15-config.md` lines 59, 60, 146 and 147; `b15-reference.md` lines 41 and 44; `b16-config.md` lines 31, 132 and 133.
+    - The same two patterns stand on about 50 lines of Phases C to F.
+    - Fix: `a01-config.md` defines two names once. `{app}` is the app's folder and repository: `{slug}-app1`, `{slug}-app3` or `mb-5-mgmt`. `{app-run}` is the app's own run: `app1` or `mgmt`. Every step uses `{app}` and `design\{app-run}\`. `b12-config.md` line 162 becomes "the `{app-run}` rows".
+75. **App 3 stops at Step 11, and nobody sets its sign-in rules.**
+    - `b11-reference.md` line 48 stops when `anvil.yaml` has no Users service. All four App 3s exist and none has it. Line 42 allows "do only what is missing" for Mgmt alone.
+    - `b11-config.md` line 197 and `b11-reference.md` line 50 set the sign-in settings only on "an app that holds code", so never on App 3. But every client instance runs App 3, and `spec-client-app-and-deploy.md` line 41 puts the Users service settings there. A client could then run without the required second factor.
+    - All four App 3s depend directly on `m3` and Anvil Routing. BP line 285 wants App 2 only. Step 11 never checks it.
+    - Fix: Route C does only what is missing, for any app that exists. Step 11 sets and checks the sign-in settings on App 3 as on App 1. The same `wizard` instructions have David make App 2 the only dependency of App 3. ST-10 and ST-12 cover App 3 too. Tables, startup module, scheduled tasks and README stay with Phase G.
+76. **App 2 is never created.** `b11-config.md` line 230 calls it a clone of App 1, but no step clones it, and Step 42 needs its repository (`f42-config.md` line 31). BP line 92 says a release of App 1 is pushed into it. Fix: the App 3 run (entry 07) first checks App 2. If it does not exist, the `wizard` instructions have David create it in Anvil, connect it to GitHub and put its repository in place, because App 3 depends on it. Correct line 230: App 2 receives its dependencies with App 1's release.
+77. **Step 16 can never offer its own gate.** `b16-config.md` line 85 wants Step 16's row `complete` before the gate. Line 146 sets it `complete` only after the gate. `b16-reference.md` line 48 forbids offering the gate while a check fails. `b16-build-plan.md` line 37 also wants Step 16's receipt, which is written last. Fix: before the gate, the earlier Phase B steps are `complete` and Step 16 is `in_progress`, with every other output present. P5, P6 and P7 check the other six gate steps for the same fault.
+78. **The reading list does not fit in one session.** Counted by script, in words:
+    - `b15-config.md` line 30 names six folders of `project-library-global`, 313,000 words. `anvil-docs\` alone is 227,000.
+    - `b12-config.md` line 39 names three, 63,000. `b14-config.md` line 30 names four, 81,000.
+    - All three add shared features (173,000 in all) and the project's documents (11,000 to 79,000).
+    - `pol-memory-and-knowledge.md` line 37 then gives every skill the full text again.
+    - An agent that overruns its space loses the start of what it read, which defeats the rule.
+    - Fix, in three parts. (a) `anvil-docs\` is searched, never read whole. (b) The project's documents are read in full. Of the global folders, the agent lists every file and reads in full each one that bears on the step, as `spec-execution-discipline.md` line 23 already says. (c) Features are read one at a time, and each one's part of the Specification section is written before the next is read. A skill run in the same session is told what has been read, not given it twice. For a feature run, only the application's plan, that feature's folder and the files that bear on it are read.
+79. **Step 15 depends on its build plan.** `b15-reference.md` lines 21 and 22 say "as the build plan lists it". The build plans are deleted, and rule 16 forbids the link. The full list is only in `b15-build-plan.md` lines 25 to 37. Fix: move that list into `b15-config.md` before any build plan is deleted.
+80. **Mgmt is judged as if it were a client instance.** Mgmt runs on Mybizz's Anvil Business account (`mb-5-mgmt-concept.md` line 149). It is in none of f-008, f-011 and f-012 in the feature register. These would be required of it anyway: Client Exit and Plan Fit (`b14-config.md` lines 71 and 72), the client container limits (line 47), and the management endpoints and heartbeat (`b15-reference.md` line 21). Fix: one short table, "For Mgmt", in each of the three configurations:
+
+| Item | For Mgmt |
+|---|---|
+| Client Exit | Not applicable. Mgmt's own daily copy to Mybizz's R2 bucket (f-070) takes its place |
+| Plan Fit | Against the limits of Mybizz's Anvil Business account, not a client container |
+| Management endpoints and heartbeat | Mgmt is the receiving side: it takes in heartbeats and calls the endpoints |
+| Legal position | Mybizz's own duties for the client records it holds |
+| Common aspects that describe a client instance (2, 3, 8 and 9) | Marked "client instance only", with no ADR for each |
+
+Tests DC-02, DC-03 and DC-08 accept those answers for Mgmt.
+
+81. **Phase B is locked with documents that may disagree.** `b16-reference.md` line 32 brings only `design-doc.md` into line with the glossary, and lists only documents "outside the hand-over". The test plan, access matrix and threat model are in the hand-over, so they are neither corrected nor listed. The plan as locked is also not copied: `b16-config.md` line 52 copies the glossary and ADRs only. Fix: align all four documents. Copy all four, as locked, into `pdlf-outputs\b16\`.
+
+### Outputs nobody uses, and work done twice
+
+82. **The first concept is never compared.** `b12-build-plan.md` line 20 keeps it to check for concept drift. No step of Phases C to F names it (script check). Fix: Step 21, which locks the concept, compares the plan with it and shows David what changed. P5 writes it.
+83. **Proposals to move a global decision go nowhere.** `b15-reference.md` line 47 writes the file "for David to approve moving", and nothing follows. Fix: David answers each proposal at Step 15. On his yes, the step makes the move, as SD line 43 has global changes made by the build that finds them, and the receipt records it.
+84. **A reference platform is researched again for every feature.** `b12-reference.md` line 15 runs the research whenever the application has a reference platform, and line 44 writes one file for the whole project, so a feature would overwrite it. Fix: the research runs with the whole application. A feature reads it, and adds to it only for what the file does not cover.
+85. **The scope of a scoped product is opened again.** `b12-reference.md` line 54 recommends `/office-hours`, and `b14-reference.md` line 25 asks David to choose how far the scope goes. The products' features are already designed (SD section 3). Fix (Q11, agreed): where the features are already scoped and approved, Step 12 does not offer `/office-hours`, and Step 14 runs in its "hold scope" mode. Both still look for gaps, conflicts, risks and legal points. A brand-new application and a new feature keep the full challenge.
+86. **"Common" and "trade" marks are not in the settings or the tests.** `adr-common-and-trade-modules.md` line 25 has Steps 12, 15 and 16 mark every feature, table, term and decision. The three references do it (`b12-reference.md` line 49, `b15-reference.md` line 19, `b16-reference.md` lines 21 and 24). No configuration or test mentions it, and no later step reads it. Fix: add it to the three configurations and to DC-02, DC-08 and DC-09. P6 has a build check prove that no common part uses a trade part.
+
+### Order of work inside the steps
+
+87. **Two checks run at the wrong moment, in four steps.**
+    - The secret scan runs before the copies it must cover are made. Scan, then copy: `b12-reference.md` lines 68 and 72; `b14-reference.md` lines 42 and 46; `b15-reference.md` lines 58 and 62; `b16-reference.md` lines 42 and 43.
+    - Sentinel runs after David approves, so a finding changes what he approved: `b12-reference.md` lines 66 and 67; `b14-reference.md` lines 40 and 41; `b15-reference.md` lines 56 and 57.
+    - Fix, the same everywhere: document checks, Sentinel, David's approval, copies, secret scan, receipt.
+
+### Smaller faults
+
+88. **Wrong or outdated statements.**
+    - The mode (fault 33): `b11-config.md` line 28, `b11-build-plan.md` line 27, `b11-reference.md` line 17, `b12-config.md` line 24. Remove.
+    - `b15-reference.md` line 21: "within the Hobby plan". The limit is the client container's memory (`b15-build-plan.md` line 31).
+    - `b14-config.md` line 39 looks for the `/office-hours` document on a receipt; `b12-config.md` line 145 hands it over in `pdlf-outputs\b12\`. Use the second.
+    - `b11-reference.md` line 32 gives David instructions for a missing Users service or `role` column, but not for a missing web address, which line 49 then needs. Add it.
+    - `b12-reference.md` line 28 puts every place the code contradicts the documents to David, one by one. Where the code is from an earlier, retired run, show one list with one recommendation: the documents win.
+    - `b16-config.md` line 130 says Step 17 reads the GStack copy of the plan. No later configuration or reference names it. Only GStack's own reviews find it. Say so.
+    - `mb-sentinel-review.md` line 104 names `CONTEXT.md`. The file is `GLOSSARY.md`.
+89. **Missing tables and repeated rules.** Steps 11 and 16 have no Canonical folders table. Step 11 needs only f-001, the test method and the hosting documents. Step 16 needs the project's `docs-local\`, `adr-local\` and `features\`, `spec-nomenclature.md` and the common glossary. The write check on `~/.gstack` is spelled out in four references (line 12 of each: `b12`, `b14`, `b15`, `b16`), though `spec-artifact-handover.md` section 2.8 holds it. Fix: link to it. The unused step folders in `b11-config.md` (lines 88, 99, 100 and 102 to 105) are fault 8.
+90. **The data-flow diagram has no reader.** Step 15 draws two diagrams (`b15-config.md` line 63). Step 34 reads only the architecture one (`d34-config.md` line 34). Fix: Step 34 checks trust boundaries against the data-flow diagram (P6).
+
+### Inputs and outputs, for P8's chain check
+
+Every step also writes its `steps` row, BFT record, `triage_findings` row, checks file, secret-scan report and Step Receipt. The next step reads the row and receipt; Step 16 checks all of them.
+
+| Step | Inputs, and who makes them | Outputs, and who reads them |
+|---|---|---|
+| 11 | Entry record and `projects` row (1 to 3, 7, 8); the project folders (David); test templates and `ts_local.sh` (test suite) | App in its folder, with sign-in settings and test setup → 12, 15, 17 and every build step. `component-inventory.yaml` → 17, 36. Project library, registered → every step. `docs\agents\` → 16, 19, 39. Refile map → itself. PR-09 evidence → 16. App 3 and `{slug}-deploy` → Phase G, 42. App 2 → 42 (fault 76). Receipts of entries 02 and 03 → the record |
+| 12 | 11 (or, for a feature, the app's finished run); the project's documents (scoping); pre-project files (David); for Mgmt, the four products' plans (their Steps 12 to 16) | `design-doc.md` → 14, 15, 16, 17, 19, 20, 21, 31, 34. First concept → 14, 15, then 21 (fault 82). Reference research → 14, 15. `/office-hours` document → 14. GStack copy → GStack's own reviews, which find it themselves |
+| 14 | Everything 12 hands over; the app's plan, for a feature | `design-doc.md` with seven new sections → 15 and on. CEO summary → 15. Deviation ADRs → 15, 16, 17 |
+| 15 | Everything 14 hands over; `anvil.yaml` (11); test method and access-matrix template (test suite) | Architecture and Security Decisions in `design-doc.md` → 16, 17, 31, 34. `test-plan.md` → 16, 19, 21, 31, 35, 35A, 37, 38, 41, 42A. Access matrix → 16, 17, 19, 21, 22, 26, 31, 34, 35. Threat model → 16, 17, 19, 21, 31, 34, 35, 41, 42A, 45. Architecture diagram → 34. Data-flow diagram → no reader (fault 90). Global proposals → no reader (fault 83). GStack's test plan → itself |
+| 16 | Everything 15 hands over; glossary and ADRs, when they exist; every Phase B receipt | `GLOSSARY.md` and ADRs → 17, 19 and on, and every later feature run. The four documents as locked → Phase C. Domain map → 17. Close-out check → David at the gate. Gate `domain-locked` → 17 |
+
+### Rules the later sessions need
+
+29. Every step names the app's folder `{app}` and the app's own run `{app-run}`, as `a01-config.md` defines them (fault 74). No step writes `{slug}-app{n}` or `design\app{n}\`.
+30. A gate step's own row is `in_progress` when its gate is offered, never `complete`.
+31. Order at the end of every step: document checks, Sentinel, David's approval, copies, secret scan, receipt.
+32. A Canonical folders table names only what the step needs. `anvil-docs\` is searched, never read whole.
+33. A rule for client instances is not applied to Mgmt. Each step that has one says what Mgmt does instead.
+34. What a step's build plan alone holds is moved into its configuration or reference before the build plan is deleted. Each session checks its steps for this.
+35. A step that changes a word or a decision changes it in every locked document that holds it.
+
+### Left for later sessions
+
+- **P5:** fault 74's patterns in Phase C; Step 21 compares the plan with the first concept (fault 82); fault 77 at Steps 21 and 26. Data Inventory, Security Decisions and Client Exit are named by no later step. Check that Steps 17 and 19 carry them into tables and tickets, because Step 35 does not read `design-doc.md`.
+- **P6:** fault 74's patterns in Phases D and E; the common and trade check (fault 86); the data-flow diagram (fault 90); fault 77 at Steps 34 and 39.
+- **P7:** fault 74's patterns in Phase F; fault 77 at Steps 44 and 46; App 2 and App 3 as set up in faults 75 and 76. Also: `f42-config.md` line 38 makes App 2 equal App 1's release, which carries App 1's own app name and package name, while App 3's startup module imports from `master_template` (`spec-client-app-and-deploy.md` line 53). No App 1 or App 2 has that package name today. P7 settles the one name.
+- **P8:** B1 gains the two names (fault 74), the reading rule (fault 78) and the order of rule 31. The correction to `mb-sentinel-review` joins the one to `mb-project-docs`.
+
+## P5 — Phase C (Steps 17 to 23 and 26)
+
+Phase C files are in `C:\pdlf\app-factory\phase-c-design-and-plan\`. Steps 24, 25, 27 and 28 are not used. Fault numbers continue from P4. The `mb-3-cs` run of November 2026 went through Steps 17 to 22; its session pages (`C:\mybizz\mybizz-config-docs\sessions\`) and Git history are used here as evidence of how the steps behave.
+
+### Points P1 to P4 left for P5, closed
+
+| Point | Result |
+|---|---|
+| Skill gap at Step 20 (fault 23) | The catalogue is wrong, not the step. Fault 113 |
+| Concept comparison at Step 21 (fault 82) | Designed in fault 100 |
+| Fault 74's patterns in Phase C | Every line is in fault 116 |
+| Fault 77 at Steps 21 and 26 | Not present. Both ask at the gate first and complete the row afterwards (`c21-reference.md` lines 30 to 37; `c26-reference.md` lines 35 to 43), and neither demands its own row or receipt before the gate |
+| Data Inventory, Security Decisions and Client Exit | Confirmed: no configuration or reference of Phases C to F names them (script check). Fault 98 |
+| Missing tables (faults 32 and 46) | Fault 112 |
+| `test` mode (fault 33) | Every line is in fault 111 |
+| Gate wording (fault 27) | Every line is in fault 110 |
+| Faults 1 to 3 | They do not touch Phase C |
+
+### Verdicts
+
+No step needs a rebuild. The order of work, the two gates and the way each screen is described are sound. The earlier run proves it: Step 21 found 12 real contradictions, and Step 22 wrote 143 complete screens.
+
+| Step | Verdict | Main reason |
+|---|---|---|
+| 17, Data tables | Adjust | Faults 96 to 98, 102 to 104, 106, 109 |
+| 18, Pull to local | Adjust, small | Faults 104 and 108 |
+| 19, Tickets | Adjust | Faults 92 to 96, 98, 108, 109 |
+| 20, Design system | Adjust | Faults 91, 97, 105, 111 to 113 |
+| 21, Concept check | Adjust | Faults 95, 100, 101, 104 |
+| 22, Screen requirements | Adjust, the largest | Faults 91, 94, 95, 99, 104, 114 |
+| 23, Design review | Adjust | Faults 95, 105, 110, 112 |
+| 26, Screens approved | Adjust | Faults 91, 95, 101, 107 |
+
+### The routes, checked for every use of Phase C
+
+| Route | Steps | Does it work? | After the fixes |
+|---|---|---|---|
+| New product (entries 02 and 03) | 17 to 23, 26 | The first product, nearly. Later products redesign the shared screens (fault 91). User flows are missing in four of the five projects (fault 96) | The same steps; an approved shared screen is reused |
+| Feature for App 1 (entry 04, and 05 as a feature) | The same | No. A feature without tables, screens or design changes has no stated way through (fault 97). Removals are allowed after go-live (fault 102) | The same steps; a step with nothing to do says so and completes |
+| Mgmt, first entry (entry 08) | The same | No. Wrong paths (fault 116); its `clients` link is forbidden (fault 106) | The same steps |
+| Feature for Mgmt (entry 09, and 10 as a feature) | The same | No, for the reasons in the two rows above | The same steps |
+| Correction (entries 05 and 10) | None | Phase C does not run | Starts at Step 35 (Q10, agreed) |
+| App 3 (entry 07) and Release (entry 06) | None | Phase C does not run | No change. App 3 gets its tables in Phase G |
+
+### What Phase B hands over, checked against what Phase C reads
+
+The hand-over table is `b16-config.md` lines 125 to 135.
+
+| Item | Read by | Result |
+|---|---|---|
+| Glossary, ADRs | 17, 19, 21, 22 (glossary only) | Good |
+| Reviewed plan | 17, 19, 20, 21 | Good, but three of its sections are carried no further (fault 98) |
+| Test plan | 19, 21 | Good |
+| Access matrix | 17, 19, 21, 22 | Wrong path for Mgmt (fault 116) |
+| Threat model | 17, 19, 21 | Wrong path for Mgmt (fault 116) |
+| Domain map, receipt | 17 | Good |
+| GStack copy of the plan | Nobody in PDLF | As fault 88 |
+| First concept | Not on the table | Add it, for Step 21 (fault 100) |
+| "Common" and "trade" marks (fault 86) | Nobody | Step 19 puts the mark on each ticket (fault 98), so that P6's build check can read it |
+
+### Faults that break the chain
+
+91. **Every product would design the shared screens again.** `docstd-feature-organisation.md` line 94: a shared feature's forms are designed once, in its shared folder. `c22-config.md` line 53 and `c22-reference.md` line 19 write every form as `status: draft`, whether or not it exists. The second product would overwrite the first one's approved screens, and every form would go to David again. Fix:
+    - Step 22 first looks for the form in the shared `screens.md`. If it is there and approved, it is reused as it is. Step 22 adds it to this product's index and access matrix, and writes nothing else.
+    - A screen the product needs differently goes into its own adaptation folder.
+    - A change to a shared screen is a global change (SD line 43). Only the changed form goes back to David, and the receipt lists the products already built with it.
+    - Steps 23 and 26 handle only new and changed forms.
+    - Shared screens need one tone of text, but `c20-config.md` line 47 lets each product choose. Step 20 in a later product takes over the tone already recorded.
+92. **Layouts and shared components belong to no feature.** `c19-config.md` line 44 puts a feature number in every ticket's file name, and `c22-config.md` line 53 needs a feature that owns each form. The build order starts with `layouts` and `shared` (`c19-config.md` line 69), and `c19-build-plan.md` line 26 gives every shared component its own ticket. No shared feature's scope, specification or schema names the `layouts` package (script check). Fix: the feature register gives them to f-010, the design system. A component that one feature describes belongs to that feature. Their tickets carry the owner's number.
+93. **A ticket can be too big for one go.** `c19-config.md` line 44 sets one ticket per feature. Q5 has one ticket built from Step 35 to Step 38A in one session. The skill itself wants each ticket to fit one session (`to-tickets`, `SKILL.md` line 33). Feature f-023 alone has 44 parts. Fix: a ticket is a feature, or a group of its parts. A feature with more than about eight forms is split along its parts, and each piece can be tested alone. The file name gains the part. P6 confirms the size and has `mb-form-builder` take a ticket's forms, not a whole feature's.
+94. **Steps 19 and 22 do not read the features.** Their inputs (`c19-config.md` lines 29 to 38; `c22-config.md` lines 29 to 39) name the feature folders for their tables only. `docstd-feature-organisation.md` line 89 says the folder is the complete requirement. The screens would be written from a summary. Fix: for each ticket, both steps read `scope.md` and `specification.md` of its feature, with the adaptation. Step 19 also reads `tests.md` and names its acceptance tests on the ticket.
+95. **Five steps do not fit in one session, and a stop starts them again.** The earlier run, counted by script: the reviewed plan 27,000 words, 52 tickets 12,500, the screens 108,500. The theme's documents are 32,000 and the shared features 98,000. Step 22 took more than one session. `a01-config.md` line 141 restarts an unfinished step from its beginning. Fix, for Steps 19, 21, 22, 23 and 26:
+    - They work one feature at a time. The ticket list, the requirement index or the report shows what is finished.
+    - The resume check offers such a step at the first feature that is not finished. The step may take several sessions and still ends with one stop.
+    - Step 21 checks each feature's documents together, then the documents of the whole application against each other.
+    - Of the theme, `base-inventory.md` and `usage-guide.md` are read once in full. A component's own file is read when that component is chosen or compared. This changes `c22-reference.md` line 14 and `c23-reference.md` line 14.
+96. **Files the steps need are made by nobody.** Only `mb-3-cs` has `user-flows.md` and `schema-migration-log.md`. `c19-config.md` line 35 reads the first "when they exist", but `mb-form-builder.md` line 30 requires it. `c17-config.md` line 37 and Steps 41 and 42 read the second. Fix: Step 19 writes `docs-local\user-flows.md` from the features before it draws any flow, and a feature run adds to it. Step 17 creates the migration log if it is missing.
+97. **A feature with nothing to do at a step is not provided for.** `c17-config.md` line 17, `c20-config.md` line 17 and `c22-config.md` line 17 leave such features out. But the route includes every step, and each next step wants the one before it `complete` or `skipped` (`a01-config.md` line 83). Nothing sets that state. Step 17 also brings the theme copies up to date (`c17-reference.md` line 37), and a feature without tables would miss it. Fix: every step runs for every run. When there is nothing to do, it says so on its receipt and completes. Both gates are still asked.
+98. **Three parts of the plan reach nobody who builds.** Data Inventory and Client Exit (`b14-config.md` lines 68 and 71) and Security Decisions (`b15-config.md` line 79) are in the plan, which Step 35 does not read. Retention periods, session rules, secret ages and the exit export could be left unbuilt. Fix:
+    - Step 17 checks that every kind of data in the Data Inventory has its table, and that each retention period can be carried out from a date the table holds.
+    - Tickets gain one section, "From the plan": each security decision, retention rule and export duty that the ticket builds, and the common or trade mark.
+    - Step 19 fails while any row of the three sections has no ticket. DC-10 gains that check.
+99. **Server functions missing from the access matrix are never added.** `c21-config.md` line 47 lists them "for Step 22 to add". Step 22 does not read that report and adds forms only (`c22-reference.md` line 30). DC-05 covers functions, forms and settings tabs. Fix: Step 22 adds all three, from the tickets. Step 35 then confirms each function and adds nothing silently (P6).
+100. **The concept comparison (fault 82).** Step 21 gains:
+    - One more input: `docs-local\design\{run}\design-doc-first-concept.md` (`b12-config.md` line 61).
+    - One more fixed check, "Changed since the first concept": goals, users, features, what is left out, and business rules, compared section by section.
+    - For each difference, the step and the decision that made it. A difference with no recorded decision is treated as a contradiction and goes to David.
+    - The report shows David a short list in plain words. The gate block gains one line: "Changed since the first concept: {n}, each decided by you".
+    - DC-11 proves it. A feature run compares with its own first concept.
+    - Where the scope is held (Q11, agreed), the features must also be exactly those the feature register gives the application. One added or dropped is a contradiction.
+101. **What is locked is changed afterwards, with no rule for it.** Step 21 locks the access matrix and `DESIGN.md` (`c21-config.md` lines 70 and 71). Step 22 then adds to the matrix (`c22-config.md` line 54), and Step 26 corrects `DESIGN.md` (`c26-reference.md` line 18) without showing David. The ticket list and the requirement index exist only in a step's output folder, so a correction changes that step's evidence, which BP line 244 forbids. Fix:
+    - The gate text says that entries for forms and functions already on the tickets may still be added to the matrix.
+    - A correction of `DESIGN.md` at Step 26 needs David's yes and goes on the receipt.
+    - The ticket list lives in `pdlf-tickets\{run}\` and the requirement index in `docs-local\design\{run}\`. The step folders hold copies.
+    - After its corrections Step 26 runs DC-05 again, not only DC-16 (`c26-reference.md` line 21).
+102. **A feature could delete live clients' data.** `c17-reference.md` line 28 and `c17-build-plan.md` line 36 allow a rename, removal or type change in a feature run with David's yes. SD line 50 and `spec-deployment.md` line 104 forbid all three after go-live. Fix: once the gate `production-released` has passed for any run of the application, Step 17 accepts additions only, and stops on anything else.
+103. **The metadata check never runs at Step 17.** `c17-test-spec.md` line 18 counts on it. The scanner skips it while `core_tables` is empty (`ts_scan.py` line 884), and only Step 32 fills that list (`d32-reference.md` line 19). The earlier run recorded the skip. Fix: Step 17 fills `core_tables` with every table whose `schema.md` gives it `metadata`, before it runs the scanner.
+104. **"Authoritative schema" means two things.** `authoritative-schema.md` holds the rules and only the eight tables no feature owns. The rest are in the features' `schema.md` files. These lines compare or copy "the authoritative schema" as if it held them all: `c17-config.md` lines 23, 54 and 88; `c17-reference.md` lines 37 and 39; `c18-config.md` line 46; `c21-config.md` line 46; `c22-reference.md` line 22. A check done as written would fail or prove nothing. Fix: Step 17 writes one file, `docs-local\application-schema.md`, that gathers every table the application applies. It is made from the sources, never edited by hand, and written again by each run. Steps 18, 19, 21, 22, 31, 34 and 35 read that one file.
+
+### Faults of conflict
+
+105. **The two GStack skills would do things PDLF does not want.** `c20-config.md` lines 73 to 75 and `c23-config.md` lines 67 and 68 answer only three and two of their questions. `/plan-design-review` makes paid mock-up pictures without asking (its `SKILL.md` line 748) and calls a second AI (line 1055). `/design-consultation` offers web research and a preview. Fix: both tables gain the answers `b12-config.md` already gives for a web search, a second opinion, sketches, upgrades and `CLAUDE.md`: decline each. Also: review the screens, not a branch; keep `DESIGN.md` in PDLF's form; text only. Both skills stay, because the earlier run of Step 20 worked with fixed answers.
+106. **Mgmt is held to rules for client instances.** Fix: a short "For Mgmt" table in the configurations of Steps 17 and 22:
+
+| Item | For Mgmt |
+|---|---|
+| `client_id` (`c17-config.md` line 68 forbids it) | Allowed, as a link to Mgmt's own `clients` table. Test ST-06 already says so (`ts-catalogue.md` line 58) |
+| Roles (six in `docstd-screens-model.md` lines 62 to 67) | Owner and Staff only (`mb-5-mgmt-f-001-a\scope.md` line 22), and signed out. Other roles are "none" |
+| App language | English only; the register does not give Mgmt f-006.4. Texts still use phrase keys |
+| Exit export and retention (fault 98) | Mgmt's own daily copy (f-070) and its own retention rules |
+
+107. **David would approve about 140 technical documents one by one.** `c26-reference.md` line 25 presents each screen requirement on its own, and `c26-build-plan.md` line 54 refuses batches. Line 19 of the reference adds a question for every medium or low finding. Fix (Q12).
+108. **Lessons of the earlier run are not in the steps.**
+    - Scope Cards: `c19-reference.md` line 27 has David approve each one. There were 28. He approved them in one numbered list, stopping only for a card that needs his decision. Write that rule in.
+    - `c18-config.md` line 44 wants no uncommitted file. The run failed on the project configuration that Step 17's own close-out had just written. Fix: David commits after the close-out, and that file is an expected change.
+    - `c18-config.md` line 47 compares with "the receipt's recorded commit", but Step 17 never records one. Fix: Step 17's receipt records it after David's push.
+109. **Checks at the wrong moment (as fault 87).**
+    - Sentinel reviews the schema (`c17-reference.md` line 50) after David has applied it to the live tables (line 45). It reviews the tickets (`c19-reference.md` line 36) after his approval (line 31).
+    - No configuration, reference or test specification in Phase C has a secret scan (script check), although every step writes documents that are committed.
+    - Fix: the order of rule 31 in every step. At Step 17, Sentinel comes before the commit command.
+
+### Smaller faults
+
+110. **Wrong statements.** `c23-config.md` line 22 and `c26-config.md` line 22 say Step 22's Sentinel review covers their documents. Step 22 has none (`c22-config.md` line 22). Fix: "None; access is checked by DC-05, and the server code by Sentinel at Step 35". `c21-config.md` line 40 says every path is inside the project library; lines 35 and 36 are not. The gate question is worded in its own way in `c21-config.md` line 73, `c21-reference.md` line 31, `c26-config.md` line 66 and `c26-reference.md` line 37. Fix as fault 27.
+111. **`test` mode (fault 33).** `c20-config.md` lines 23 and 86; `c20-reference.md` line 13; `c20-build-plan.md` line 31; `c21-config.md` line 51; `c21-reference.md` line 12; `c21-test-spec.md` line 14. Remove.
+112. **Missing tables.** None of the eight configurations has a Canonical folders table. The skill table is missing at Steps 20, 21 and 23 (`c20-config.md` line 16 says "the skills below"). Steps 18, 22 and 26 use no skill. The write check on `~/.gstack` is spelled out in `c20-reference.md` line 14 and `c23-reference.md` line 13. Fix as fault 89. Step 23's inputs also lack the context pack its skill is given.
+113. **The catalogue is wrong about Step 20 (fault 23).** SC line 143 lists `mb-sentinel-review` at c20. The skill's own table (`mb-sentinel-review.md` lines 45 to 62) has no Step 20, and `c20-config.md` line 22 gives the reason: the design system holds no data, access rule or secret. Fix: remove c20 from SC line 143.
+114. **The help videos have no list (fault 45).** `c22-reference.md` line 27 names a video for each process, inside about 140 screens. The index (`c22-config.md` line 55) leaves them out. Fix: the index gains the video names. Step 41 hands that list to the film pipeline (P7).
+115. **Rules that stand only in a build plan (rule 34).** Move each into its step's configuration before the build plan is deleted: `c17-build-plan.md` line 35 (Anvil's agent is not used); `c18-build-plan.md` line 30 (`anvil watch` is not used); `c19-build-plan.md` line 26 (each shared component is its own ticket); `c21-build-plan.md` line 30 and `c26-build-plan.md` line 32 (what may change after the gate); `c22-build-plan.md` line 34 (every page sits on a layout).
+116. **Fault 74's patterns in Phase C.** The app folder: `c17-config.md` lines 38, 39, 51, 52, 100, 101, 107 and 124; `c18-config.md` lines 32, 38 and 71; `c22-config.md` line 38. The design folder: `c17-config.md` line 32; `c19-config.md` line 32; `c21-config.md` lines 31 and 32; `c22-config.md` lines 34 and 54; `c26-config.md` line 76. Fix as fault 74. The scanner's setting for the kind of app also has no value for Mgmt (`ts-config.yaml` line 5; `ts_scan.py` line 1202). Mgmt uses `app1`; Step 11 says so.
+
+### Inputs and outputs, for P8's chain check
+
+As the steps stand after the fixes. Every step also writes its `steps` row, checks file and Step Receipt, and every step except 18 its BFT record. Steps 17, 19 and 21 write a `triage_findings` row. The next step reads the row; Steps 21 and 26 check the receipts of Steps 17 to 20 and 21 to 23.
+
+| Step | Inputs, and who makes them | Outputs, and who reads them |
+|---|---|---|
+| 17 | Plan, access matrix, threat model (15, 16); glossary, ADRs, domain map (16); feature `schema.md` files and `authoritative-schema.md` (scoping); `anvil.yaml` and test copies (11); theme inventory (`m3-custom-theme`) | Missing `schema.md` files → itself. `application-schema.md` → 18, 19, 21, 22, 31, 34, 35 (fault 104). `anvil.yaml` with its tables → 18, 34, and every build step. Test copies and `core_tables` → 22, 32, 36. Migration log → 41, 42. Difference list and instructions → David. Recorded commit → 18 |
+| 18 | `anvil.yaml`, recorded commit, `application-schema.md` (17) | The app's folder, level with GitHub → 19 and on. Procedure → 33 |
+| 19 | Plan, test plan, threat model, access matrix (15, 16); glossary, ADRs (16); `application-schema.md` (17); feature folders (scoping); ticket format (11) | Tickets → 21, 22, 23, 31, 34, 35, 35A, 37, 39, 41. Ticket list → 20, 21, 22. User flows → 22, `mb-form-builder` at 35 (fault 96). Flow diagrams → 21, 22, 23 |
+| 20 | Plan, glossary, ticket list; brand material (David); theme documents; `DESIGN.md`, when there is one | `DESIGN.md` → 21, 22, 23, 26, 31, 36 |
+| 21 | Everything from 15 to 20 that describes the concept; the first concept (12) | Corrected documents → 22 and on. Concept check report → David at the gate. Gate `concept-locked` → 22 |
+| 22 | Tickets, list, user flows and diagrams (19); `DESIGN.md` (20); `application-schema.md` (17); access matrix (15); glossary (16); feature folders (scoping); theme documents; `approved_components` (17) | `screens.md` files → 23, 26, 31, 34, 35, 36, 37. Access matrix, extended → 26, 31, 34, 35. Requirement index → 23, 26, 31, 34; its video list → 41 (fault 114) |
+| 23 | Screens, index (22); `DESIGN.md` (20); tickets and flows (19); theme documents | Design review → 26 |
+| 26 | Screens, index (22); design review (23); `DESIGN.md` (20) | Approved screens → 31, 34, 35, 36, 37. Finding outcomes → David at the gate. Gate `screens-approved` → 31 |
+
+### Rules the later sessions need
+
+36. A shared screen is designed and approved once. A later product reuses it; its own differences go into its adaptation folder.
+37. Every step of a route runs for every run. A step with nothing to do says so on its receipt and completes.
+38. A long step works one feature at a time, records its progress, and resumes at the first unfinished feature.
+39. The feature folder is the complete requirement. A step that designs, builds or tests a feature reads its `scope.md`, `specification.md` and `tests.md`.
+40. `application-schema.md` is the one file later steps read for tables. "Authoritative schema" means only the global rules and the tables no feature owns.
+41. A ticket is a feature or a group of its parts, small enough to go from Step 35 to Step 38A in one session.
+42. A document that a later step may correct lives in the project library proper. A step's output folder holds only copies.
+43. After `production-released`, tables only grow.
+44. Every GStack skill has a complete table of fixed answers: no web search, no pictures, no second AI, no upgrades.
+
+### Left for later sessions
+
+- **P6:**
+    - A correction passes no Phase C step (Q10, agreed), so Step 35 relies on the finished run's approved screens and `application-schema.md`. If a correction turns out to need a new table or screen, Step 35 stops and David is told it becomes a feature. If it changes an existing screen, Step 35 corrects that `screens.md` with David's yes.
+    - Step 35 reads the ticket's feature folder, "From the plan" section and `application-schema.md`. `e35-config.md` line 32 looks for the schema in a folder that does not hold it, and for a requirements document (SRS) that only `mb-3-cs` has and no step makes. The feature folder takes its place, in `mb-form-builder` too.
+    - `mb-form-builder` takes a ticket's forms (fault 93). Step 35 confirms the access matrix (fault 99). The build check reads the common or trade mark (fault 98).
+    - Steps 31 to 34 for a feature with no new code structure (rule 37).
+- **P7:** the video list at Step 41 (fault 114); the migration log for a run with no table changes.
+- **P8:** B1 gains the resume rule (fault 95) and rules 37 and 42. These changes outside PDLF go on its list: `mo-ui-production.md`, `mb-form-builder`, the feature register's owner for layouts and shared components (fault 92), tests DC-05, DC-10 and DC-11, and the skills catalogue (fault 113).
