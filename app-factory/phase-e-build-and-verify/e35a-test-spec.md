@@ -1,13 +1,13 @@
 ---
 title: "e35a-test-spec"
 doc-id: "mb-c4ff5468"
-updated: "2026-11-13"
+updated: "2026-12-26"
 ---
 # Step 35A: Testing — Test Specification
 
-**Proves:** The feature passes every edge-case, integration and security test the test plan gives it, its tests are sound, and its tools and packages are checked.
+**Proves:** The ticket passes every edge-case, integration and security test the test plan gives it, its tests are sound, and its tools and packages are checked.
 
-Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) and, for the PR tests, in [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md). Evidence is saved in `{slug}-project-library\pdlf-outputs\e35a\`; every result is recorded in `{slug}-e35a-{run}-{ticket}-checks.xml`, naming its evidence, as `ts-method` section 5 sets out.
+Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) and, for the PR tests, in [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md). Evidence is saved in `{slug}-project-library\pdlf-outputs\e35a\`; every result is recorded in `{slug}-e35a-{run}-{ticket}-checks.xml`, naming its evidence, as `ts-method` section 5 sets out. For Mgmt, the client-instance tests apply as the configuration's "For Mgmt" table sets.
 
 | Test | Applied here |
 |---|---|
@@ -19,7 +19,7 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | IN-10 | Storage right. |
 | IN-12 | Heartbeat and management token. |
 | IN-13 | Vault, when touched. |
-| IN-14 | Exit export and data rights cover the feature's data. |
+| IN-14 | Exit export and data rights cover the ticket's data. |
 | IN-15 | Events logged; audit log unchangeable. |
 | IN-16 | Rate limits and safe failure. |
 | IN-17 | Volume at ten times a client. |
@@ -34,6 +34,7 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | SC-13 | Fail closed. |
 | SC-14 | Client isolation. |
 | ST-13 | Dependencies and static analysis clean, or each finding in `triage_findings`. |
-| PR-07 | No test weakened by the audit. |
+| PR-06 | No agent committed, and no secret is in what will be committed. |
+| PR-07 | No test made easier; each strengthened, merged or removed test listed for the gate. |
 
-**On failure:** A failing test returns the feature to Step 35; a finding goes to Step 39.
+**On failure:** A failing test is corrected at once, its cause found first, and recorded as resolved. A finding of `pip-audit` or `/cso` goes to Step 39.

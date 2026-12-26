@@ -1,21 +1,24 @@
 ---
 title: "e37-test-spec"
 doc-id: "mb-5a7320b0"
-updated: "2026-11-13"
+updated: "2026-12-26"
 ---
 # Step 37: Code Review — Test Specification
 
-**Proves:** The feature's changes meet Anvil's rules, the Mybizz standards and their ticket, its forms match their screen requirements, and its security has been reviewed independently.
+**Proves:** The ticket's changes meet Anvil's rules, the Mybizz standards and their ticket, its forms match their screen requirements, and its security has been reviewed independently.
 
-Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) and, for the PR tests, in [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md). Evidence is saved in `{slug}-project-library\pdlf-outputs\e37\`; every result is recorded in `{slug}-e37-{run}-{ticket}-checks.xml`, naming its evidence, as `ts-method` section 5 sets out.
+Tests are defined in [[[default:test-suite/ts-catalogue|Test Catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) and, for the PR tests, in [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests|Spec: PDLF Process Tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md). Evidence is saved in `{slug}-project-library\pdlf-outputs\e37\`; every result is recorded in `{slug}-e37-{run}-{ticket}-checks.xml`, naming its evidence, as [[[default:test-suite/ts-method|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md) section 5 sets out.
 
 | Test | Applied here |
 |---|---|
-| PR-01 | Step 36 is complete for the ticket. |
-| SC-15 | `code-review`, `/cso --diff` and Sentinel at Very High, each in its own session. |
+| PR-01 | Step 36 is complete or skipped for the ticket. |
+| SC-15 | `code-review`, `/cso --diff` and Sentinel, each in its own helper that did not write the change. |
 | ST-02 | The scanner passes on the changed code (ST-02 to ST-12). |
+| ST-15 | No common package imports a trade package; no common table links to a trade table; the financial tables depend on nothing above them. |
 | DC-13 | Each form and spec sheet matches its approved screen requirement; Anvil's agent changed only handler bodies. |
-| ST-13 | bandit and `/cso` findings decided. |
+| ST-13 | `bandit` and `/cso` findings are each recorded for decision. |
 | PR-04 | Sentinel ran at Very High; its row is recorded. |
 
-**On failure:** Each finding goes to Step 39; nothing is fixed in this step.
+For a ticket outside the app, ST-02, ST-15 and DC-13 do not apply.
+
+**On failure:** Each finding waits for the fix round at Step 39; nothing is fixed in this step.

@@ -16,13 +16,11 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["a01 item 8: entry 02"]) --> I1
-    I1["1. Ask David for the project's name<br/>and the mode, full or test"]
-    I1 --> I2
-    I2{"2. Project folder holds only<br/>the empty App 1 repository?"}
-    I2 -->|"No"| X2["Stop: deviation"]
-    I2 -->|"Yes"| I3
-    I3(["3. Return to a01 item 9:<br/>slug checks, project row, entry row, receipt, stop"])
+    Start(["Step 1 item 8: entry 02"]) --> I1
+    I1["1. Ask David for the project's name"] --> I2
+    I2{"2. App 1 holds only .git and the<br/>project library's folders are empty?"}
+    I2 -->|"No"| X2["Stop: deviation,<br/>the project is entry 03"]
+    I2 -->|"Yes"| I3(["3. Return to Step 1 item 9"])
   </div>
 </div>
 <script>

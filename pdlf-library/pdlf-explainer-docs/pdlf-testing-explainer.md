@@ -1,6 +1,6 @@
 ---
 title: "pdlf-testing-explainer"
-updated: "2026-11-12"
+updated: "2026-12-26"
 doc-id: "mb-2bb4ba8f"
 ---
 # PDLF Testing — How It Works
@@ -17,16 +17,16 @@ Every application is designed and reviewed against OWASP ASVS 5.0 Level 2 princi
 
 | Part | Where | What it does |
 |---|---|---|
-| The test suite | `project-library-global\test-suite\` | The method, the catalogue of 102 application tests, the conformance checks, the rule soundness register, two tools and four templates. It serves every Mybizz application. |
-| PDLF's process tests | [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests\|Spec: PDLF Process Tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md) | The ten PR tests that prove PDLF ran each step correctly and its records are true. |
-| Each step's test specification | `{step}-test-spec.md`, the seventh file of every step | Names the catalogue tests the step runs and what happens on failure. |
-| Each app's tests | `tests\` in each app's repository | The app's own logic, integration and security tests, built from the templates and its test plan. |
-| PDLF's testing policy | [[[pdlf:pdlf-library/policy-local/pol-testing-and-quality\|Policy: Testing and Quality]]](C:/pdlf/pdlf-library/policy-local/pol-testing-and-quality.md) | Binds the build loop, Steps 35 to 39 and the `build-verified` gate: the order of the per-feature loop, sign-off and the findings files. |
-| The evidence | `pdlf-outputs\{step}\` in the project library | The saved output of every test; receipts take their counts from it. |
+| The test suite | `project-library-global\test-suite\` | The method, the catalogue of application tests, the conformance checks, the rule soundness register, the tools and the templates. It serves every Mybizz application |
+| PDLF's process tests | [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests\|Spec: PDLF Process Tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md) | The PR tests that prove PDLF ran each step correctly and its records are true |
+| Each step's test specification | `{step}-test-spec.md` | Names the catalogue tests the step runs and what happens on failure |
+| Each app's tests | `tests\` in each app's repository | The app's own logic, integration and security tests, built from the templates and its test plan |
+| PDLF's testing policy | [[[pdlf:pdlf-library/policy-local/pol-testing-and-quality\|Policy: Testing and Quality]]](C:/pdlf/pdlf-library/policy-local/pol-testing-and-quality.md) | Binds the ticket: its order, sign-off and findings files |
+| The evidence | `pdlf-outputs\{step}\` in the project library | The saved output of every test; receipts take their counts from it |
 
 ## 3. Where tests run
 
-App 1 has one database, and Mybizz uses no test environment. Tests therefore run first on the Anvil App Server on the developer's computer, starting from an empty database each time, so nothing live is touched and attacks can be tried freely. Only what needs Anvil's hosted service (sign-up emails, real webhooks, scheduled tasks, headers) is tested on hosted App 1, with `TEST_` data that is removed afterwards. Access rules are always proven by signing in as each role through a client connection.
+App 1 has one database, and Mybizz uses no test environment. Tests therefore run first on the Anvil App Server on the developer's computer, starting from an empty database each time, so nothing live is touched and attacks can be tried freely. Only what needs Anvil's hosted service (sign-up emails, real webhooks, scheduled tasks, headers) is tested on hosted App 1, with `TEST_` data that is removed afterwards. Access rules are always proven by signing in as each role through a client connection. The release image is tested on the developer's computer and on the test client instance. Once Mgmt is live, new versions of Mgmt are tested only on the developer's computer, so a test never touches real clients' records.
 
 ## 4. How each phase is tested
 
@@ -34,16 +34,20 @@ App 1 has one database, and Mybizz uses no test environment. Tests therefore run
 - **Phase B:** the test environment works, and the plans are complete: measurable success, data and law settled, test plan, access matrix and threat model written.
 - **Phase C:** the schema matches the design and obeys the data rules; tickets carry their tests; the design system is readable, and every screen requirement is complete and makes full use of the theme.
 - **Phase D:** forms obey the UI rules; at Step 34 the skeleton passes every static check and implements the threat model before any code is written.
-- **Phase E:** each feature is built test-first and proven through logic, integration, access, attack and browser tests, reviewed independently, and signed off by the developer.
-- **Phase F:** the release is proven, backed up and reversible; every client instance is checked; health is watched; every escaped fault becomes a test.
+- **Phase E:** each ticket is built test-first and proven through logic, integration, access, attack and browser tests, reviewed by separate helpers, and signed off by the developer at the gate.
+- **Phase F:** the release is proven, backed up and reversible; the test client instance is checked; health is watched; every escaped fault becomes a test.
+- **Phase G:** the platform refuses what it should; the release image is signed; a client can be restored, rolled back and exported.
 
 ## 5. When a test fails
 
-At Step 35 a failure stops the work until it is fixed. From Step 35A on, it is recorded in the ledger, triaged at Step 39 and fixed at Step 35. Every fixed fault gets a permanent test. No gate passes while a finding is open.
+- At Steps 35, 35A and 40B, before the reviews, a failure is corrected at once, with its cause found first.
+- From Step 36 on, a finding is recorded and waits. All are fixed together in one fix round at Step 39, and each fix gets a test that fails first.
+- A failure at Step 41 or later is corrected through the build steps with a new correction ticket, never by changing a release.
+- No gate passes while a finding is open. No test is made easier to pass.
 
 ## 6. What has to happen
 
-1. The suite is proven on the first application PDLF builds, `mb-3-cs`: test PR-09 at Step 11 proves the test environment, and each later step proves its own tests. No other application relies on the suite before then.
+1. The first product that enters PDLF proves the suite: each step proves its own tests as the run reaches it. No other application relies on the suite before then.
 2. Any rule found contradictory, out of date or unsafe is entered in [[[default:test-suite/ts-rule-soundness-register]]](C:/dev/project-library-global/test-suite/ts-rule-soundness-register.md), corrected at its source with the developer's approval, and then removed from the register.
 
 ## Why it works this way

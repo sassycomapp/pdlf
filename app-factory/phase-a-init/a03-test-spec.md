@@ -1,7 +1,7 @@
 ---
 title: "a03-test-spec"
 doc-id: "mb-b544c58e"
-updated: "2026-12-14"
+updated: "2026-12-26"
 ---
 # Step 3: New application with context — Test Specification
 
@@ -11,6 +11,6 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 
 | Test | Applied here |
 |---|---|
-| PR-01 | The `projects` row holds the slug, the name and the mode; the entry record names the apps that exist, the documents already in the project library and the reference platform, each confirmed by David. |
+| PR-01 | The `projects` row holds the slug and the name; the entry record names the apps that exist, the documents already in the project library and the reference platform, each confirmed by David. |
 
 **On failure:** The entry stops; nothing joins the pipeline until the failure is resolved.

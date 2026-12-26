@@ -1,7 +1,7 @@
 ---
 title: "a04-test-spec"
 doc-id: "mb-1d584a36"
-updated: "2026-12-14"
+updated: "2026-12-26"
 ---
 # Step 4: Feature for App 1 — Test Specification
 
@@ -11,7 +11,7 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 
 | Test | Applied here |
 |---|---|
-| PR-01 | The entry record holds the statement and the unique feature slug. |
+| PR-01 | The entry record holds the statement, the unique feature slug and `start_commit`. |
 | PR-02 | The health check passes before any work. |
 | PR-08 | App 1's whole suite ran as the baseline; any failure is recorded as a finding of the existing app. |
 

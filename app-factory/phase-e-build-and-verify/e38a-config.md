@@ -1,11 +1,13 @@
 ---
 title: "e38a-config"
 doc-id: "mb-fe48d787"
-updated: "2026-12-14"
+updated: "2026-12-26"
 ---
 # Step 38A — Package Check: Configuration
 
 The fixed values of Step 38A. Agent-facing. What the agent does, in order: [[[pdlf:app-factory/phase-e-build-and-verify/e38a-reference|Step 38A Reference]]](C:/pdlf/app-factory/phase-e-build-and-verify/e38a-reference.md). What the step is and why: [[[pdlf:app-factory/phase-e-build-and-verify/e38a-explainer|Step 38A Explainer]]](C:/pdlf/app-factory/phase-e-build-and-verify/e38a-explainer.md). What it must prove: [[[pdlf:app-factory/phase-e-build-and-verify/e38a-test-spec|Step 38A Test Specification]]](C:/pdlf/app-factory/phase-e-build-and-verify/e38a-test-spec.md).
+
+`{app}`, `{app-run}`, `{run}`, `{ticket}` and "the app's documents" are as [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) defines them.
 
 ## Identity
 
@@ -14,29 +16,51 @@ The fixed values of Step 38A. Agent-facing. What the agent does, in order: [[[pd
 | Step | 38A, Package Check |
 | Phase | E, Build and Verify |
 | Carried out by | Claude Code; David copies Anvil's report |
-| Runs for | Every ticket of the run, once each, in build order |
+| Runs for | Every ticket of the run, once each, in build order; again in a fix round |
 | Previous step | 38 |
 | Next step | 39 |
+| Stops for David | One, to copy Anvil's report, only when the step runs |
 | Gate | None |
 | BFT level | None |
 | Sentinel scrutiny | None |
-| Conditional | Yes; skipped when the feature did not rebuild the server environment |
+| Conditional | Yes; `skipped` when the server packages have not changed, and for a ticket of `mb-5-mgmt-deploy` |
+
+## Canonical folders
+
+| Body | Folders |
+|---|---|
+| `project-library-global` | `test-suite\` |
+| The project | `pdlf-outputs\e35a\` |
+
+## Skills and tools
+
+No skill.
+
+| Skill or tool | Used for |
+|---|---|
+| `ts_report.py` | The evidence table, as [[[default:test-suite/ts-method\|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md) sets out |
+| `gitleaks` | The secret scan |
+
+## When it runs
+
+The step runs when `server_spec` in `C:\dev\dev-{slug}\{app}\anvil.yaml` differs from its value at the commit Step 37 compares with for this ticket, as [[[pdlf:app-factory/phase-e-build-and-verify/e37-config|Step 37 Configuration]]](C:/pdlf/app-factory/phase-e-build-and-verify/e37-config.md) sets. In a fix round, it runs when the round's commit changed `server_spec`.
 
 ## Inputs
 
 | Input | Where |
 |---|---|
-| Anvil's package report | The app's server environment settings in the Anvil editor |
-| Step 35A's `pip-audit` result | `{slug}-project-library\pdlf-outputs\e35a\` |
+| Anvil's package report | The Anvil editor, the app's server environment settings; David copies it |
+| Step 35A's `pip-audit` result | `{slug}-project-library\pdlf-outputs\e35a\{slug}-e35a-{run}-{ticket}-pip-audit.json` |
 
 ## Outputs
 
-| Output | Where |
-|---|---|
-| Package report | `pdlf-outputs\e38a\{slug}-e38a-{run}-{ticket}-packages.md` |
-| Ledger | the Step 38A `steps` row for the ticket |
-| Test results | `pdlf-outputs\e38a\{slug}-e38a-{run}-{ticket}-checks.xml` |
-| Step Receipt | `pdlf-outputs\e38a\{slug}-e38a-{run}-{ticket}-receipt.md` |
+| Output | Where | Read by |
+|---|---|---|
+| Package report, only when the step runs | `pdlf-outputs\e38a\{slug}-e38a-{run}-{ticket}-packages.md`: Anvil's report as copied, and each difference from `pip-audit` | 39 |
+| Findings rows | `triage_findings`, `source_step` `38A` | 39 |
+| Test results | `pdlf-outputs\e38a\{slug}-e38a-{run}-{ticket}-checks.xml` | 39 |
+| Step Receipt | `pdlf-outputs\e38a\{slug}-e38a-{run}-{ticket}-receipt.md` | 39 |
+| Ledger | the Step 38A `steps` row for the ticket | 39 |
 
 All paths without a repository name are inside `{slug}-project-library\`.
 
@@ -50,7 +74,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `run` | From the entry record |
 | `ticket` | The ticket's slug |
 | `app_number` | From the entry record |
-| `status` | `complete`, or `skipped` when the server environment was not rebuilt |
+| `status` | `in_progress` from the start; then `complete`, or `skipped` |
 | `synthesized` | `false` |
-| `artifact_path` | `pdlf-outputs\e38a\{slug}-e38a-{run}-{ticket}-packages.md` |
+| `artifact_path` | The package report; when skipped, the receipt |
 | `inputs_used` | Step 38 |

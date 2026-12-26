@@ -1,7 +1,7 @@
 ---
 title: "pol-testing-and-quality"
 doc-id: "mb-6296454f"
-updated: "2026-10-23"
+updated: "2026-12-26"
 ---
 # PDLF Policy — Testing and Quality
 
@@ -13,35 +13,47 @@ How every application is tested is set by the test suite, [[[default:test-suite/
 
 ## What
 
-### The per-feature loop
+### A ticket
 
-Every feature runs this loop, in this order:
+A ticket is one feature, or a group of its parts: small enough to go from Step 35 to Step 38A in one session, and testable on its own. A feature with more than about eight forms is split along its parts.
+
+### The loop for each ticket
 
 | Step | What it does |
 |---|---|
-| 35 | Build the feature test-first; Levels 1 and 2 of the test suite. |
+| 35 | Build the ticket test-first; Levels 0 to 2 of the test suite, then the browser check. |
 | 35A | Broader test coverage and supply-chain checks. |
-| 40 | Architecture scan: a read-only report. |
-| 40B | Apply the remediation the developer approved at Step 40, if any. |
+| 40 | Architecture scan: a read-only report, when the ticket added or changed a module. |
+| 40B | The clear improvements inside the planned modules. |
 | 36 | Design check against the approved screens. |
 | 37 | Code review and security review. |
 | 38 | Functional and regression testing (Level 3), report only. |
-| 38A | Pipeline results consolidated. |
-| 39 | Triage of the findings of Steps 36 to 38; the `build-verified` gate. |
+| 38A | Server-package check, when the packages changed. |
+| 39 | Triage, the fix round, and the `build-verified` gate. |
 
-### Remediation is retested
+How one ticket runs as one session, with its stops, is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Ticket Run.
 
-Remediation from Step 40B is retested by Steps 36 to 38 before the gate. The `build-verified` gate therefore sits at Step 39, after the retest.
+### Committed before it is reviewed or tested
 
-### One feature at a time
+Nothing is reviewed or tested on hosted App 1 before it is committed. Each commit message is the ticket's name: `gcp "{ticket}"`. Steps 36 to 38 begin by checking that the app is clean and level with GitHub.
 
-The next feature enters Step 35 only after the developer has signed off the current one at Step 39.
+### Reviews and corrections
+
+Reviews run in helpers, and a failure is corrected at once or in one fix round, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Reviews Run in Helpers and Corrections and the Fix Round, sets out.
+
+### Signing in
+
+The agent signs in to hosted App 1 and to a test client instance only through `ts_signin.py`, which makes the `TEST_` users and saves each signed-in session. The agent never sees a password or a code. In each step that signs in, the agent makes and removes its own `TEST_` users, and never touches David's own accounts.
+
+### Sign-off and one feature at a time
+
+David signs off each feature once, at the gate in Step 39. The next ticket enters Step 35 only after that.
 
 ---
 
 ## Why
 
-Remediation that ships without a retest can break what the reviews had just passed. Running Steps 36 to 38 after Step 40B, and placing the gate after them, means nothing reaches the gate unverified. One feature at a time keeps every signed-off feature a known-good baseline, so a later fault can be traced to what came after it.
+A fix that ships without a retest can break what the reviews had just passed. Running Steps 36 to 38 after Step 40B, retesting every fix round, and placing the gate after them means nothing reaches the gate unverified. One feature at a time keeps every signed-off feature a known-good baseline, so a later fault can be traced to what came after it.
 
 ---
 

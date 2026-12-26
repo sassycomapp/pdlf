@@ -1,7 +1,7 @@
 ---
 title: "c18-config"
 doc-id: "mb-721ae22b"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
 # Step 18 — Pull to Local: Configuration
 
@@ -13,7 +13,7 @@ The fixed values of Step 18. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 18, Pull to local |
 | Phase | C, Design and Plan |
-| Carried out by | David runs the pull; Claude Code checks it |
+| Carried out by | David runs the pull; Claude Code checks it. `anvil watch` is not used: it would send local edits to the app without David's push |
 | Runs for | Every run that reached Step 17; the same procedure runs as Step 33 |
 | Previous step | 17 |
 | Next step | 19 |
@@ -22,28 +22,43 @@ The fixed values of Step 18. Agent-facing. What the agent does, in order: [[[pdl
 | Sentinel scrutiny | None |
 | Conditional | No |
 
+## Canonical folders
+
+| Body | Folders |
+|---|---|
+| `project-library-global` | `test-suite\` |
+| The project | `docs-local\`, `pdlf-outputs\c17\`, `pdlf-outputs\c18\` |
+
+## Skills and tools
+
+| Skill or tool | Used for |
+|---|---|
+| `anvil --json validate .` | The app validates |
+| `gitleaks` | The secret scan |
+
 ## Inputs
+
+`{app}` (the app's folder) is as [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) defines it.
 
 | Input | Where |
 |---|---|
-| Step 17 receipt | `{slug}-project-library\pdlf-outputs\c17\{slug}-c17-{run}-receipt.md` |
-| Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
-| Tables of the application | The `schema.md` of every feature and part the feature register gives the application: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` |
-| The app's local repository | `C:\dev\dev-{slug}\{slug}-app{n}` |
+| Step 17 receipt, with the app's recorded commit | `{slug}-project-library\pdlf-outputs\c17\{slug}-c17-{run}-receipt.md` |
+| Application schema | `{slug}-project-library\docs-local\application-schema.md` |
+| The app's local repository | `C:\dev\dev-{slug}\{app}` |
 
 ## Command David runs
 
 | Where | Command |
 |---|---|
-| WSL terminal | `cd /mnt/c/dev/dev-{slug}/{slug}-app{n} && git pull` |
+| WSL terminal | `cd /mnt/c/dev/dev-{slug}/{app} && git pull` |
 
 ## Checks
 
 | Check | Pass when |
 |---|---|
-| Clean | `git status --short` prints nothing |
+| Clean | `git status --short` in `{app}` prints nothing. The project configuration that Step 17's close-out wrote is an expected change, which David commits after the close-out |
 | Level | `git rev-parse master` equals `git rev-parse origin/master` |
-| Expected change | Step 17: `db_schema` in `anvil.yaml` equals the authoritative schema. Step 33: the modules and functions Step 32 created |
+| Expected change | Step 17: `db_schema` in `anvil.yaml` equals `application-schema.md`. Step 33: the modules and functions Step 32 created |
 | Nothing else | `git diff --name-only` between the receipt's recorded commit and `master` lists only files the step before it expected, apart from formatting Anvil itself applies |
 | Validates | `anvil --json validate .` reports no error |
 
@@ -68,5 +83,5 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `app_number` | From the entry record |
 | `status` | `complete` when every check passes |
 | `synthesized` | `false` |
-| `artifact_path` | `{slug}-app{n}` |
+| `artifact_path` | `{app}` |
 | `inputs_used` | Step 17 |

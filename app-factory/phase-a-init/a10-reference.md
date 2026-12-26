@@ -1,15 +1,13 @@
 ---
 title: "a10-reference"
 doc-id: "mb-e1131122"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
-# Step 10 — Update to App 3 or App 5: Reference
+# Step 10 — Update to Mgmt: Reference
 
-What the orchestrator does at Step 10, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-a-init/a10-config|Step 10 Configuration]]](C:/pdlf/app-factory/phase-a-init/a10-config.md). It is carried out at item 8 of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md), after the health check at item 7; that reference then completes the entry: the slug checks, the entry row, the receipt and the stop.
+What the orchestrator does at Step 10, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-a-init/a10-config|Step 10 Configuration]]](C:/pdlf/app-factory/phase-a-init/a10-config.md). It is carried out at item 8 of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md), after item 7, which has asked the update's short name, checked the entry's condition, read the app's commit, run the health check and run the baseline suite.
 
-1. Ask David which app the update is for: App 3 or App 5.
-2. Ask David for the update in his own words and its short name.
-3. Ask whether it changes what the app does. If it does, the route is Feature and the start step is 12. Otherwise the route is Update: ask David which step to start from.
-4. Ask whether it corrects a fault. If it does, run `diagnosing-bugs` to find the root cause before any work, and save the diagnosis as `pdlf-outputs\a10\{slug}-a10-{run}-diagnosis.md`.
-5. For Mgmt: run its whole test suite once as the baseline (test PR-08), with the commands in the configuration. App 3 holds no code and has no suite.
-6. Return to item 9 of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md).
+1. Ask David for the update in his own words.
+2. Ask David one plain question: does this change what the app does, or does something work wrongly? A change in what the app does is a `feature`: continue at item 4. A fault is a `correction`. David is never asked to name a step.
+3. For a correction: read and follow `diagnosing-bugs` to find the root cause, and save the diagnosis. If the repair needs a new table, a new screen or a change in what the app does ([[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), Correction or feature), tell David in plain words: the route is `feature`.
+4. Return to item 9 of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md).

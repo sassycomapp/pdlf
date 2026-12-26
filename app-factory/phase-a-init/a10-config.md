@@ -1,11 +1,11 @@
 ---
 title: "a10-config"
 doc-id: "mb-46b8aeb3"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
-# Step 10 — Update to App 3 or App 5: Configuration
+# Step 10 — Update to Mgmt: Configuration
 
-The fixed values of Step 10. Agent-facing. What the agent does, in order: [[[pdlf:app-factory/phase-a-init/a10-reference|Step 10 Reference]]](C:/pdlf/app-factory/phase-a-init/a10-reference.md). What the step is and why: [[[pdlf:app-factory/phase-a-init/a10-explainer|Step 10 Explainer]]](C:/pdlf/app-factory/phase-a-init/a10-explainer.md). What it must prove: [[[pdlf:app-factory/phase-a-init/a10-test-spec|Step 10 Test Specification]]](C:/pdlf/app-factory/phase-a-init/a10-test-spec.md). The values every entry point shares (the entry record's fields, the ledger values, the routes) are in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
+The fixed values of Step 10. Agent-facing. What the agent does, in order: [[[pdlf:app-factory/phase-a-init/a10-reference|Step 10 Reference]]](C:/pdlf/app-factory/phase-a-init/a10-reference.md). What the step is and why: [[[pdlf:app-factory/phase-a-init/a10-explainer|Step 10 Explainer]]](C:/pdlf/app-factory/phase-a-init/a10-explainer.md). What it must prove: [[[pdlf:app-factory/phase-a-init/a10-test-spec|Step 10 Test Specification]]](C:/pdlf/app-factory/phase-a-init/a10-test-spec.md). The entry record, its conditions, the routes, the baseline suite, the outputs and the ledger values are in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 
 ## Identity
 
@@ -14,10 +14,10 @@ The fixed values of Step 10. Agent-facing. What the agent does, in order: [[[pdl
 | Step | 10, entry point `update-management-app` |
 | Phase | A, Init |
 | Carried out by | The orchestrator (Step 1) |
-| App worked on | App 3 or 5 |
-| Run | the update slug |
-| Route | Feature, when the update changes what the app does; otherwise Update |
-| Joins the pipeline at | Step 12 for a Feature run; otherwise the step David names |
+| App worked on | Mgmt, `mb-5-mgmt` |
+| Run | The update's short name |
+| Route | `feature`, or `correction` |
+| Joins the pipeline at | `feature`: Step 12, route C. `correction`: Step 35 |
 | Health check first | Yes: [[[pdlf:pdlf-library/operating-procedures/sop-health-check\|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md) |
 | Gate | None |
 | BFT level | Light |
@@ -27,31 +27,27 @@ The fixed values of Step 10. Agent-facing. What the agent does, in order: [[[pdl
 
 | Question | Recorded as |
 |---|---|
-| Which app: 3 or 5 | `app_number` |
 | The update, in David's words | `statement` |
-| The update's short name | `run` |
-| Whether it changes what the app does | `route` |
-| Whether it corrects a fault | `fault` |
-| For an Update run: the step to start from | `start_step` |
-
-## The entry record
-
-`route` `feature` or `update`, `app_number` 3 or 5, `run` the update slug, `statement`, `fault`, `start_step` `12` for a Feature run or the step David names.
-
-## The baseline suite
-
-| Item | Value |
-|---|---|
-| App | Mgmt, when Mgmt is the app worked on |
-| Commands | `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt start`; `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt run pytest tests --junitxml=/mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/pdlf-outputs/a10/mb-5-mgmt-a10-{run}-suite.xml`; `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt stop` |
-| A failure | Recorded in the checks file as a finding of the existing app; the entry continues |
+| Does this change what the app does, or does something work wrongly? | `route` |
 
 ## Outputs
 
-| Output | Where |
+Names and places: [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), Outputs of an entry point.
+
+| Output | Read by |
 |---|---|
-| Health check report | `{slug}-project-library\pdlf-outputs\a10\{slug}-a10-{run}-health-check.md` |
-| Baseline suite results (Mgmt) | `{slug}-project-library\pdlf-outputs\a10\{slug}-a10-{run}-suite.xml` |
-| Diagnosis, when the update corrects a fault | `{slug}-project-library\pdlf-outputs\a10\{slug}-a10-{run}-diagnosis.md` |
-| Test results | `{slug}-project-library\pdlf-outputs\a10\{slug}-a10-{run}-checks.xml` (JUnit XML, `ts-method` section 5) |
-| Step Receipt | `{slug}-project-library\pdlf-outputs\a10\{slug}-a10-{run}-receipt.md` |
+| Health check report | The entry itself |
+| Baseline suite results | Step 41, which compares its whole-suite run with them |
+| Diagnosis, for a correction | Step 35 |
+| The correction's ticket | Step 35 |
+| `start_commit` of the entry record | Step 35, as the first commit to compare with |
+
+## Canonical folders
+
+The one table for all entry points: [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), Canonical folders.
+
+## Skills and tools
+
+| Skill or tool | Used for |
+|---|---|
+| `diagnosing-bugs` | Finding the root cause of a fault before the correction's ticket is written |

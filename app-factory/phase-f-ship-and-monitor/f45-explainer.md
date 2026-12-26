@@ -1,22 +1,23 @@
 ---
 title: "f45-explainer"
 doc-id: "mb-b969afeb"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
 # Step 45 — Production Check: Explainer
 
 ## What it is
 
-Step 45 watches the released app in real use and finishes the release's security checks.
+Step 45 watches the released app in real use for a day and finishes the release's security checks.
 
 ## How it works
 
-GStack's `/canary` compares errors, speed and heartbeats with the baselines recorded before release. Mgmt checks every client's heartbeat and flags any client running short of memory. A serious problem triggers an immediate rollback. Magnus919's `security-audit-methodology` runs the post-release security checks and schedules the regular ones. Sentinel reviews the result.
+The released app is compared with the health and speed recorded before release. For a product, that means every client instance, or the test client at a first release; for Mgmt, its status page, error list and timed jobs. A serious problem rolls the release back at once. The post-release security checks run, and the dates of the regular checks are written down and handed to Mgmt, which reminds David of them.
 
 ## Why it works this way
 
 - **Real use finds real problems.** Watching against a baseline catches what testing missed.
+- **A day is enough to show a fault, and short enough to act on.**
 
 ## What has to happen
 
-- David runs the GStack permission command, and any rollback the agent calls for.
+- David reads screens in Mgmt, rolls back if the agent calls for it, enters the check dates, and comes back the next day.

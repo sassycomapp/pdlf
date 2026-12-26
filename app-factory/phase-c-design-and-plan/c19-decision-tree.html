@@ -19,21 +19,20 @@
 flowchart TD
     Start(["Step 18's receipt"]) --> S1{"1. Step 18 complete?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| S2["2. Carry input notices<br/>3. Read every input"]
-    S2 --> T["4-6. to-tickets: one ticket per feature, in build order;<br/>forms by module path, tables by schema name"]
-    T --> Sec["7. secure-software-engineering:<br/>security criteria per ticket"]
-    Sec --> Cov{"8. Full coverage, no cycle,<br/>shared components first?"}
+    S1 -->|"Yes"| S2["2. Carry input notices<br/>3. Read the run-wide inputs<br/>4. User flows and ticket list"]
+    S2 --> T["5-7. One feature at a time: read its folder;<br/>to-tickets; forms, tables, tests, From the plan,<br/>security criteria; mark finished"]
+    T --> More{"Unfinished feature?"}
+    More -->|"Yes"| T
+    More -->|"No"| Cov{"8. Full coverage, size, no cycle,<br/>every plan row on a ticket?"}
     Cov -->|"No"| Fix["Correct the tickets"]
     Fix --> Cov
-    Cov -->|"Yes"| List["9. Ticket list in build order"]
-    List --> Flow["10. mb-archify-scope, David approves;<br/>archify draws the flows"]
-    Flow --> Ap{"11. David approves the ticket list?"}
-    Ap -->|"Changes"| Chg["Correct, present again"]
-    Chg --> Ap
-    Ap -->|"Yes"| DC["12. DC-10 recorded"]
-    DC --> Sen{"13. Sentinel, Medium: clear?"}
+    Cov -->|"Yes"| Flow["9. Scope Cards in one list;<br/>archify draws the flows"]
+    Flow --> Sen{"10. DC-10 and Sentinel, Medium: clear?"}
     Sen -->|"Flag or Escalate"| Stop1(["Stop: David decides"])
-    Sen -->|"Clear"| End(["14. Full BFT, ledger row, Step Receipt<br/>15. Explain, stop, ask David to run /mb-close-out"])
+    Sen -->|"Clear"| Ap{"11. David approves the ticket list?"}
+    Ap -->|"Changes"| Chg["Correct the tickets"]
+    Chg --> Sen
+    Ap -->|"Yes"| End(["12. Copy the ticket list<br/>13. Secret scan<br/>14. Full BFT, ledger row, Step Receipt<br/>15. Explain, stop, ask David to run /mb-close-out"])
   </div>
 </div>
 <script>

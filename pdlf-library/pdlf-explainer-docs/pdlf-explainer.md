@@ -1,11 +1,11 @@
 ---
 title: "pdlf-explainer"
 doc-id: "mb-4ba5a053"
-updated: "2026-12-23"
+updated: "2026-12-26"
 ---
 # PDLF — How It Works
 
-This document explains how PDLF works: its parts, how a build runs, and why it runs that way. What PDLF is for, and what it must always be, is stated in [[[pdlf:app-factory/pdlf-build-plan|PDLF Build Plan]]](C:/pdlf/app-factory/pdlf-build-plan.md). Where the two seem to disagree, the build plan is right and this document is corrected.
+This document explains how PDLF works: its parts, how a run goes, and why it runs that way. What PDLF is for, and what it must always be, is stated in [[[pdlf:app-factory/pdlf-build-plan|PDLF Build Plan]]](C:/pdlf/app-factory/pdlf-build-plan.md). Where the two seem to disagree, the build plan is right and this document is corrected.
 
 ---
 
@@ -15,155 +15,176 @@ PDLF lives at `C:\pdlf`. It has four parts, and each does one job.
 
 | Part | Where | What it does |
 |---|---|---|
-| The app factory | `app-factory/` | One folder per phase. Each holds its steps' files, where each step is designed, and one module file per step: the finished step, compiled into one unit. The modules are what actually runs. |
-| The library | `pdlf-library/` | The machinery every module shares: specifications, policies, decisions (ADRs), processes, templates and these explainers. |
-| The orchestrator | Step 1 (module 01) | Runs a build. It establishes where to begin, runs the modules in order, and stops for David at every decision. |
-| The ledger | PostgreSQL database `pdlf` | PDLF's record of each build: steps done, gates passed, deviations decided. |
+| The app factory | `app-factory/` | One folder per phase. Each step has five files: configuration, reference, test specification, explainer and decision tree. A run works from the configuration, reference and test specification |
+| The library | `pdlf-library/` | What every step shares: specifications, policies, decisions (ADRs), procedures, templates and these explainers |
+| The orchestrator | Step 1 | Runs a build. It establishes where to begin, runs the steps of the route in order, and stops for David at every step and gate |
+| The ledger | PostgreSQL database `pdlf` | PDLF's record of each run: steps done, gates passed, deviations decided, findings |
 
 PDLF also depends on things it does not own:
 
-- **Claude Code** runs PDLF. Every step is carried out by Claude Code and its model, signed in with David's Claude subscription.
+- **Claude Code** runs PDLF. It is architect, engineer and worker, signed in with David's Claude subscription.
 - **mybizz-os** supplies memory (GBrain and governed memory), governance (the global `CLAUDE.md` and the Claude Code settings), documentation upkeep and close-out.
 - **`project-library-global`** holds the standards every application is built to.
-- **The skill library** supplies specialised skills from GStack, Matt Pocock, Magdoub and Anvil.
+- **The skill library** supplies specialised skills.
 
-A PDLF run takes its rules from the skill `pdlf-init`, the step files and the project library's `AGENTS.md`, in that order; `C:\pdlf\AGENTS.md` governs work on PDLF itself. PDLF has no settings of its own: every run starts in the project's Claude Code workspace, under the global `CLAUDE.md` and settings and the workspace's settings.
+A run takes its rules from the skill `pdlf-init`, the step files and the project library's `AGENTS.md`, in that order; `C:\pdlf\AGENTS.md` governs work on PDLF itself. PDLF has no settings of its own: every run starts in the project's Claude Code workspace.
 
-## 2. How a build runs
+## 2. The steps and phases
+
+PDLF has 49 steps in seven phases. A step's number is its name, not its place: only the route sets the order.
+
+| Phase | Steps | What it does |
+|---|---|---|
+| A, Init | 1 to 10 | The orchestrator and the entry points |
+| B, Discover and Define | 11, 12, 14 to 16 | Sets up the project and defines the application |
+| C, Design and Plan | 17 to 23, 26 | Tables, tickets, design system and screens |
+| D, Scaffold and Assemble | 31 to 34 | The skeleton of the application |
+| E, Build and Verify | 35 to 40B | Builds and proves one ticket at a time |
+| F, Ship and Monitor | 41 to 46 | Releases the application and learns from the run |
+| G, Platform and Launch | 47 to 52 | The client app, the release image, the platform, the test client and the launch |
+
+Each step is named and described in [[[pdlf:pdlf-library/pdlf-explainer-docs/pdlf-step-list|PDLF Step List]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/pdlf-step-list.md).
+
+## 3. How a run goes
 
 ### Starting
 
-David starts a Claude Code session in the project's workspace, `Projects-<name>`, and starts the orchestrator with `/pdlf-init`. It first offers to continue any unfinished run of the project, at the step where it stopped. Otherwise it offers the entry points, Steps 2 to 10, and David chooses exactly one:
+David starts a Claude Code session in the project's workspace, `Projects-<name>`, and types `/pdlf-init`. The orchestrator first offers to continue any unfinished run, at the point where it stopped. Otherwise it offers the entry points, Steps 2 to 10, and David chooses exactly one:
 
-| Work | Entry point |
+| Work | Entry |
 |---|---|
-| A new application with no prior context | 02 |
-| A new application with context (partly developed, not yet through PDLF) | 03 |
-| A new feature for App 1, or for App 3 or App 5 | 04, or 09 |
-| An update to App 1, or to App 3 or App 5 | 05, or 10 |
-| A release into App 2 (`master_template`) | 06 |
-| Creating App 3 (`blank_client_template`) or Mgmt (management) | 07, or 08 |
+| A new application with no material yet | 02 |
+| A new application that already has material | 03 |
+| A new feature in App 1 | 04 |
+| A change to App 1 | 05 |
+| A release of App 1 into App 2 | 06 |
+| App 3, the client app | 07 |
+| Mgmt, the management app | 08 |
+| A new feature in Mgmt | 09 |
+| A change to Mgmt | 10 |
 
-A new application with no prior context starts from three pre-project files that David fills in: a brief, scoping ideas, and constraints and notes. An existing application brings its own context, read from its repositories. Where each entry joins the pipeline is set in [[[pdlf:app-factory/pdlf-build-plan|PDLF Build Plan]]](C:/pdlf/app-factory/pdlf-build-plan.md), section 4.
+A change that repairs a fault, and needs no new table, screen or change in what the application does, is a correction: it starts at Step 35 with one ticket. Any other change is a feature and starts at Step 12.
+
+### The routes
+
+| Run | What it goes through |
+|---|---|
+| A new application | Step 11, the design steps, the tickets, the release |
+| Mgmt | Step 11, the design steps, the tickets, Mgmt's release |
+| A feature | The design steps, the tickets, the release |
+| A correction | One ticket, the release |
+| A release | The release |
+| App 3 | Step 11, then Steps 47 and 48 |
+
+The exact order of every route, what each step depends on and how runs are named are in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 
 ### The pattern of every step
 
-Every step follows the same pattern. The step's own file says *what* the step does; the orchestrator supplies *how* every step is carried out, identically:
+The step's own files say what the step does; how every step is carried out is the same everywhere:
 
-1. **Search.** The step searches GBrain for what is already known about its subject.
-2. **Read.** It reads the actual files the search points to, in full. A search result is a pointer, never the source.
-3. **Do.** It does the step's work, using the skill the step names. If the work is David's (for example, building tables in the Anvil editor), it gives him exact instructions and waits.
-4. **Verify.** It confirms the expected output really exists. If it does not, the step stops and raises a deviation (section 6).
-5. **Think.** It answers the step's thinking checkpoint (BFT, section 8) for what just happened, specifically, never generically.
-6. **Record.** It writes the step's row to the ledger and produces the Step Receipt from that row.
-7. **Explain and stop.** It explains in plain language what was done and why, and waits for David.
-8. **Close out.** It asks David to run `/mb-close-out`. Nothing is committed, pushed or written to memory without it.
+1. **Search and read.** The step searches GBrain and reads the real files it needs. A search result is a pointer, never the source.
+2. **Do.** It does the step's work, using the skill the step names. Where the work is David's, it gives exact instructions and waits.
+3. **Verify.** It checks that every expected output exists, runs the security review where the step has one, and scans for secrets.
+4. **Think.** It answers the step's thinking checkpoint (section 8).
+5. **Record.** It writes the step's row to the ledger and produces the Step Receipt from that row.
+6. **Explain and stop.** It explains in plain language what was done and why, and waits for David, who runs `/mb-close-out`.
 
-Why the same pattern everywhere: a pattern written once and enforced by the orchestrator cannot be skipped by one step and forgotten by another. David only has to learn it once.
+Within a step the agent works on without stopping. It stops only when a check still fails after one fix attempt, when a decision or a hand action is David's, or at a gate. The full sequence is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md).
 
-### Phases and gates
+Why the same pattern everywhere: a pattern written once and run by the orchestrator cannot be kept by one step and forgotten by another, and David learns it once.
 
-The pipeline runs in phases. Each phase ends at a gate: a hard stop where David approves a commitment before anything is built on it. The gates in the current step design are `domain-locked`, `concept-locked`, `screens-approved`, `architecture-verified`, `build-verified` (once per feature), `production-released` and `released`. Where each gate sits and what it locks is in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md).
+### The ticket
 
-At a gate, the orchestrator presents a gate summary and waits for David's explicit yes or no. A passed gate is never silently undone; reopening it is a recorded decision. PDLF never passes a gate without David's approval, and the ledger enforces this: only David's `pdlf_developer` sign-in can write a `gates` row. The procedure is in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md).
+The application is built one ticket at a time. One ticket runs in one session, from Step 35 to the gate of Step 39, in the order 35, 35A, 40, 40B, 36, 37, 38, 38A, 39. David has two planned stops before the gate: one list of his own actions once the ticket is built, and one commit. Every review runs in a helper, a separate agent with an empty memory, so the agent that wrote the code never reviews it. Findings from the reviews are fixed together in one fix round at Step 39.
 
-### Building features
+### Gates
 
-Features are built one at a time, in a loop. Each feature is built, tested, reviewed and passed through its own `build-verified` gate before the next feature begins. Its tests run in levels, each only after the one before passes:
+A gate is a hard stop where David approves a commitment before anything is built on it. There are seven:
 
-1. **Logic alone**: the feature's business rules, written without any Anvil code, tested on their own.
-2. **Connected**: the feature tested against the Anvil application through Anvil Uplink, first on the Anvil App Server on David's computer, then on hosted App 1 only for what needs Anvil's hosted service, with a backup before and after a hosted run.
-3. **In the browser**: the feature tested by real flows, and David signs it off.
+| Gate | At Step |
+|---|---|
+| `domain-locked` | 16 |
+| `concept-locked` | 21 |
+| `screens-approved` | 26 |
+| `architecture-verified` | 34 |
+| `build-verified` | 39, once for each ticket |
+| `production-released` | 44 |
+| `released` | 46 |
 
-Review and QA findings are always written to a file, including a statement when a review finds nothing; a claimed review that left no file did not happen. How PDLF tests is set out in the test suite ([[[default:test-suite/ts-method|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md)), the global testing policy ([[[default:policy-global/pol-testing-and-quality|Policy — Testing and Quality]]](C:/dev/project-library-global/policy-global/pol-testing-and-quality.md)) and PDLF's own [[[pdlf:pdlf-library/policy-local/pol-testing-and-quality|Policy: Testing and Quality]]](C:/pdlf/pdlf-library/policy-local/pol-testing-and-quality.md), which binds the build loop.
+PDLF never passes a gate without David's approval, and the ledger enforces this: only David's sign-in can write a gate row. A passed gate is never silently undone. The procedure is in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md).
 
-### Finishing
+### Testing
 
-PDLF builds each project's App 1, App 2, App 3 and release image, and builds Mgmt once, as the project `mb-5-mgmt`. It releases the application to `master_template`: David pushes App 1's approved, tagged release into App 2's repository, as a gated step; the release is built with App 3 into the release image, and Mgmt's Release action moves every client instance to it. It then builds the remaining apps of the set, including the release image definition in `{slug}-deploy`, the test client instance, the provisioning procedure, and the README App 3 and `{slug}-deploy` carry. The steps after Step 46 that build the remaining apps are added in steps work.
+Each ticket is tested in levels, each only after the one before passes: logic on its own, then connected to the application on David's computer, then by real use in the browser. David tries each feature and signs it off at the gate. See [[[pdlf:pdlf-library/pdlf-explainer-docs/pdlf-testing-explainer|PDLF Testing]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/pdlf-testing-explainer.md).
 
-## 3. The ledger
+### Release and launch
 
-The ledger is PDLF's own PostgreSQL database, `pdlf`. It runs on Windows (PostgreSQL 15, port 5433); Claude Code runs in WSL and reaches it through `pdlf-sql.sh`, as set out in [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md). The connection settings and passwords are in `C:\pdlf\.env`, which is never committed.
+A release copies App 1's approved, tagged release into App 2. The release is built with App 3 into the release image, and Mgmt moves the client instances to it. There is no staging environment.
 
-It holds seven tables: `projects`, `steps`, `gates`, `deviations`, `bft_records`, `isc` (the criteria for "done") and `triage_findings`.
+A product runs to Step 41 and then waits, because the release needs Mgmt and the product's own App 3 run. The order across the suite is:
 
-Why it exists: it is control, not ceremony. Because every step, gate and deviation is a row, the orchestrator can refuse to run a step whose predecessors are not done, refuse to pass a gate that was never approved, and resume a build exactly where it stopped, in any later session. Only the orchestrator, carrying out a PDLF step, writes to it.
+1. The four products are built, in number order, each to Step 41.
+2. While a product waits, its App 3 run is done.
+3. Mgmt is built, published at its Step 44 and given its platform at Step 49.
+4. The waiting products are released one at a time, in number order. The first release proves the platform.
+5. When all four are released, Mybizz opens for sale. That moment is David's.
 
-The Step Receipt that David reads after each step is produced from the ledger row that step just wrote. It is never written separately, so the report cannot differ from the record.
+"Released" means a product may be sold. "Open" means its registration is open, and only David opens it.
 
-## 4. Knowledge
+## 4. The ledger
 
-Knowledge has three homes, and each fact lives in only one of them:
+The ledger is PDLF's own PostgreSQL database, `pdlf`, on Windows. Claude Code reaches it through `pdlf-sql.sh`, as [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) sets out. It holds the projects, steps, gates, deviations, thinking checkpoints and triage findings.
+
+It is control, not ceremony. Because every step, gate and deviation is a row, the orchestrator can refuse a step whose predecessors are not done, refuse a gate that was never approved, and resume a run exactly where it stopped. The Step Receipt David reads is produced from the row just written, so the report cannot differ from the record.
+
+## 5. Knowledge
+
+Each fact lives in one of three homes:
 
 - `pdlf-library` holds how PDLF works;
 - `project-library-global` holds what a good application is, for every application;
-- each project's own `project-library`, `docs-local`, holds what is true of that application only.
+- each project's library holds what is true of that project only.
 
-Every documentation repository is a GBrain source, so one search covers all three. New knowledge enters GBrain only through close-out and `mb-submit-memory`, with David's approval.
+Every documentation repository is a GBrain source, so one search covers all of them. New knowledge enters GBrain only through `mb-submit-memory`, with David's approval. When a build teaches something, or a step fails, the lesson is written once, into the source the next build will read. The rules are in [[[pdlf:pdlf-library/policy-local/pol-memory-and-knowledge|Policy: Memory and Knowledge]]](C:/pdlf/pdlf-library/policy-local/pol-memory-and-knowledge.md).
 
-**Learning.** When a build teaches something, the lesson is written once, into the source the next build will read: an Anvil lesson into `project-library-global`, a lesson about PDLF into the module, rule or specification concerned, a lesson about one application into that application's `docs-local`.
+## 6. Skills
 
-**Self-healing.** When a step fails or David corrects something, PDLF proposes the fix to that source. David approves it, and the fact is recorded in GBrain through `mb-submit-memory`.
+The [[[mybizz-os-docs:os-reference-docs/skills-catalog|Skills Catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) is the single register of skills. Which skill each step uses is set in the step's configuration. Where a skill covers a task, the agent uses it and never improvises the task, and it reads the skill's own file first. The rules are in [[[pdlf:pdlf-library/policy-local/pol-skill-invocation|Policy: Skill Invocation]]](C:/pdlf/pdlf-library/policy-local/pol-skill-invocation.md).
 
-The rules are in [[[pdlf:pdlf-library/policy-local/pol-memory-and-knowledge|Policy: Memory and Knowledge]]](C:/pdlf/pdlf-library/policy-local/pol-memory-and-knowledge.md).
+## 7. Deviations and outputs
 
-## 5. Skills
+When a step cannot be done as written, the agent stops and sets out the options with what each costs. David decides, and the decision is recorded ([[[pdlf:pdlf-library/policy-local/pol-sequential-enforcement-and-deviation|Policy: Sequential Enforcement and Deviation]]](C:/pdlf/pdlf-library/policy-local/pol-sequential-enforcement-and-deviation.md)).
 
-PDLF uses skills from these families:
-
-| Family | Contributes |
-|---|---|
-| GStack | Structured reviews from different angles (scope, engineering, design, developer experience), QA in a real browser, code review, shipping. |
-| Matt Pocock | Domain modelling (a locked shared vocabulary and decisions), turning the plan into tickets, triage of findings, architecture health. |
-| Anvil (`anvil-agent-references`) | How Anvil itself works: server code, client forms, data models and the rest, issued by Anvil. |
-| Magnus919 | Secure software engineering and security audit methods. |
-| MyBizz | Sentinel's security review (`mb-sentinel-review`), diagram scoping (`mb-archify-scope`) with Archify, form building (`mb-form-builder`), and close-out. |
-
-The skills catalog in mybizz-os ([[[mybizz-os-docs:os-reference-docs/skills-catalog|Skills Catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md)) is the single register of which skills are installed. Which skill each step uses is decided in that step's design.
-
-When a skill in the library covers a task, the agent must use it; it never improvises the task itself. A skill joins the library only if it earns its place. Before invoking a skill, the agent reads the skill's own file, because a skill's name does not reliably say what it does. The rules are in [[[pdlf:pdlf-library/policy-local/pol-skill-invocation|Policy: Skill Invocation]]](C:/pdlf/pdlf-library/policy-local/pol-skill-invocation.md).
-
-## 6. Deviations
-
-When a step cannot be done as written, the agent never decides what to do. It stops and sets out the options, with what each one costs: an alternative action, resolving the blocker, or skipping the step with its consequence stated. David decides, and the decision is recorded in the ledger. The same applies when what the agent finds in the files disagrees with what David says is true: the disagreement is raised at once and settled as a deviation. The procedure is in [[[pdlf:pdlf-library/policy-local/pol-sequential-enforcement-and-deviation|Policy: Sequential Enforcement and Deviation]]](C:/pdlf/pdlf-library/policy-local/pol-sequential-enforcement-and-deviation.md).
-
-## 7. Artifacts
-
-Each step's outputs (plans, reviews, designs, reports) are written to their canonical place: inside the application's project library, or where a skill saves by design. Every project library has one output folder per step, `pdlf-outputs\{step}\`, and a copy of each output saved elsewhere is written there, so that everything a step produced for that application is in one place. Nothing an application produces is kept in `C:\pdlf`. The rules are in [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md).
+Everything a step produces for a project is also kept in that project library's `pdlf-outputs\{step}\` folder. Nothing an application produces is kept in `C:\pdlf` ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md)).
 
 ## 8. Thinking checkpoints (BFT)
 
-At each step the agent answers a thinking checkpoint based on Edward de Bono's BODY Frame Thinking: what the essential structure is, what does the work, how the parts connect, what is unnecessary, how the result is presented, and whether it is sound. Steps with real decisions get the full set; mechanical steps get a short one or none; every gate gets the full set. A blank, generic or copied answer counts as no answer. The place and weight of these checkpoints are settled in steps work; the current rules are in [[[pdlf:pdlf-library/policy-local/pol-bft-discipline|Policy: BFT Discipline]]](C:/pdlf/pdlf-library/policy-local/pol-bft-discipline.md).
+At each step the agent answers a thinking checkpoint based on Edward de Bono's BODY Frame Thinking: what the essential structure is, what does the work, how the parts connect, what is unnecessary, how the result is presented, and whether it is sound. Steps with real decisions get the full set, mechanical steps a short one or none, every gate the full set. A blank or generic answer counts as none ([[[pdlf:pdlf-library/policy-local/pol-bft-discipline|Policy: BFT Discipline]]](C:/pdlf/pdlf-library/policy-local/pol-bft-discipline.md)).
 
-## 9. Close-out and Git
+## 9. Git
 
-At the end of every step the agent asks David to run `/mb-close-out`, the mybizz-os close-out. It saves what must be remembered, processes the memory governor's review queue, updates the project's documents, and ends with David running `commit-all` in the WSL terminal, which commits every documentation repository, updates GBrain and pushes.
-
-Agents never commit or push. This keeps every change to the permanent record in David's hands.
+Agents never commit or push. David commits with `commit-all`. This keeps every change to the permanent record in David's hands.
 
 ## 10. Anvil
 
 PDLF builds for Anvil.works only. The rules are in [[[pdlf:pdlf-library/policy-local/pol-anvil-platform|Policy: Anvil Platform]]](C:/pdlf/pdlf-library/policy-local/pol-anvil-platform.md); the essentials are these.
 
-- **Two repositories per application.** The code repository is the Anvil app (App 1, the development workspace). The documentation repository holds everything else. They are never mixed.
-- **What goes to Anvil.** Everything committed to the code repository is pushed to Anvil; `.gitignore` keeps local-only material, such as `.env`, out. Anvil uses only `anvil.yaml`, `client_code`, `server_code` and `theme`. `theme/assets` and `client_code` are public, so nothing secret or internal goes there. Client documents may be served from `theme/assets/docs`; explainer videos are hosted on YouTube.
-- **`anvil.yaml` is changed only through Anvil's `anvil-yaml` skill**, validated with `anvil --json validate`; David applies schema changes in Anvil's Data Tables view.
-- **No multi-tenancy, ever.** Every client has its own app instance and its own database. No code shares one database between clients and separates them by filtering. AI agents reach for that pattern by default, so it is given to them as context before any code is written: [[[default:adr-global/adr-dependency-based-not-multi-tenant|ADR: Dependency-Based, Not Multi-Tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md).
-- **Each client instance runs in its own container on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud service, and each client has its own R2 bucket in its own Cloudflare account** ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)). When a client leaves, all its data is written to that bucket and Mybizz leaves the account: [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md).
-- **Mybizz applications share everything they can.** `mb-3-cs`, `mb-4-ecom` and later applications are built the same way wherever their business domains allow, in both directions: [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications|Common Aspects for Mybizz Anvil Applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md).
-- **A reference platform supplies the domain, never the technology.** An application built from a reference (for `mb-4-ecom`, Medusa) takes its business domain and workflows, analysed outside the Mybizz process, and rebuilds them in Python for Anvil.
-- **Never add forms or server modules to App 3.** Every client instance runs App 3 on `master_template`; a form or module added to App 3 overrides `master_template` for every client, and the image build stops on it: [[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md).
-- **Material 3.** Every application uses `m3-custom-theme`, the full Material 3 theme built on Anvil's own, as its only theme dependency, and David's design standards in `project-library-global`. Each form is designed as a screen requirement that David approves, then built from it by `mb-form-builder`, using the theme component that serves each element best.
+- **Two repositories per application.** The code repository is the Anvil app. The documentation repository holds everything else.
+- **What goes to Anvil.** Everything committed to a code repository is pushed to Anvil. Files in `theme/assets` and code in `client_code` are public, so nothing secret goes there. Explainer videos are served from `media.mybizz.live`.
+- **`anvil.yaml`** is changed only through Anvil's `anvil-yaml` skill, and validated; David applies schema changes in Anvil.
+- **No multi-tenancy, ever.** Every client has its own app instance and database: [[[default:adr-global/adr-dependency-based-not-multi-tenant|ADR: Dependency-Based, Not Multi-Tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md).
+- **Each client** runs in its own container on a Mybizz Hetzner server, with its own database and its own R2 bucket in its own Cloudflare account ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)).
+- **Never add forms or server modules to App 3.** They would override the master template for every client ([[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md)).
+- **Material 3.** Every application uses `m3-custom-theme` as its only theme. David approves each screen before it is built.
 
 ## 11. Where things live
 
 | Subject | Document |
 |---|---|
 | What PDLF is for | [[[pdlf:app-factory/pdlf-build-plan\|PDLF Build Plan]]](C:/pdlf/app-factory/pdlf-build-plan.md) |
-| The modules | [[[pdlf:pdlf-library/pdlf-explainer-docs/app-factory-explainer\|App Factory Explainer]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/app-factory-explainer.md) |
-| The orchestrator | [[[pdlf:app-factory/phase-a-init/a01-explainer\|Orchestrator Agent Explainer]]](C:/pdlf/app-factory/phase-a-init/a01-explainer.md) |
-| Step order | [[[pdlf:app-factory/phase-a-init/a01-build-plan\|Run Plan]]](C:/pdlf/app-factory/phase-a-init/a01-build-plan.md) |
-| What each step is | [[[pdlf:pdlf-library/docs-local/pdlf-built-report\|Step Mapping]]](C:/pdlf/pdlf-library/docs-local/pdlf-built-report.md) |
+| Each phase and step | [[[pdlf:pdlf-library/pdlf-explainer-docs/pdlf-step-list\|PDLF Step List]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/pdlf-step-list.md) |
+| The orchestrator | [[[pdlf:app-factory/phase-a-init/a01-explainer\|Step 1 Explainer]]](C:/pdlf/app-factory/phase-a-init/a01-explainer.md) |
+| Routes and the order of steps | [[[pdlf:app-factory/phase-a-init/a01-config\|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) |
 | The binding rules | [[[pdlf:pdlf-library/policy-local/pol-index\|Policy Index]]](C:/pdlf/pdlf-library/policy-local/pol-INDEX.md) |
-| The execution sequence in detail | [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline\|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) |
+| Operating PDLF | [[[pdlf:pdlf-library/docs-local/pdlf-user-manual\|PDLF User Manual]]](C:/pdlf/pdlf-library/docs-local/pdlf-user-manual.md) |
 | Configuration | [[[pdlf:pdlf-library/docs-local/config\|PDLF Configuration]]](C:/pdlf/pdlf-library/docs-local/config.md) |

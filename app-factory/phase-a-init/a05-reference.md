@@ -1,14 +1,13 @@
 ---
 title: "a05-reference"
 doc-id: "mb-beb2a975"
-updated: "2026-10-29"
+updated: "2026-12-26"
 ---
 # Step 5 — Update to App 1: Reference
 
-What the orchestrator does at Step 5, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-a-init/a05-config|Step 5 Configuration]]](C:/pdlf/app-factory/phase-a-init/a05-config.md). It is carried out at item 8 of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md), after the health check at item 7; that reference then completes the entry: the slug checks, the entry row, the receipt and the stop.
+What the orchestrator does at Step 5, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-a-init/a05-config|Step 5 Configuration]]](C:/pdlf/app-factory/phase-a-init/a05-config.md). It is carried out at item 8 of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md), after item 7, which has asked the update's short name, checked the entry's condition, read the app's commit, run the health check and run the baseline suite.
 
-1. Ask David for the update in his own words and its short name.
-2. Ask whether it changes what the app does. If it does, it is a feature: the route is Feature and the start step is 12. Otherwise the route is Update: ask David which step to start from.
-3. Ask whether it corrects a fault. If it does, run `diagnosing-bugs` to find the root cause before any work, and save the diagnosis as `pdlf-outputs\a05\{slug}-a05-{run}-diagnosis.md`.
-4. Run App 1's whole test suite once as the baseline (test PR-08), with the commands in the configuration. A failure is recorded in the checks file as a finding of the existing app.
-5. Return to item 9 of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md).
+1. Ask David for the update in his own words.
+2. Ask David one plain question: does this change what the app does, or does something work wrongly? A change in what the app does is a `feature`: continue at item 4. A fault is a `correction`. David is never asked to name a step.
+3. For a correction: read and follow `diagnosing-bugs` to find the root cause, and save the diagnosis. If the repair needs a new table, a new screen or a change in what the app does ([[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), Correction or feature), tell David in plain words: the route is `feature`.
+4. Return to item 9 of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md).

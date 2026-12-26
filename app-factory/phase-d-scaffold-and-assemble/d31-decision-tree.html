@@ -20,23 +20,20 @@ flowchart TD
     Start(["Steps 17 to 26's hand-over"]) --> S1{"1. Step 26 complete,<br/>screens-approved passed?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
     S1 -->|"Yes"| S2["2. Carry notices<br/>3. Read every input"]
-    S2 --> Ex{"4. Existing app?"}
-    Ex -->|"Yes"| G["graphify maps its code"]
+    S2 --> Ex{"4. Code beyond<br/>Anvil's own files?"}
+    Ex -->|"Yes"| G["graphify maps it"]
     Ex -->|"No"| CD
-    G --> CD["5. codebase-design: modules at clean seams<br/>6. data-models, server-code, client-modules"]
-    CD --> F["7. Every function planned: name, module,<br/>access, rate limit, behaviour, test"]
-    F --> W["8. scaffold-spec.md written or extended"]
-    W --> Ex2{"9. Existing app?"}
-    Ex2 -->|"Yes"| Disp["Disposition list of modules, functions, forms<br/>and theme files: keep, rework, remove,<br/>each with its ticket; no code changed"]
-    Ex2 -->|"No"| Sc
-    Disp --> Sc["10. Scanner settings"]
-    Sc --> Ap{"11. David approves?"}
-    Ap -->|"Changes"| Chg["Correct, present again"]
-    Chg --> Ap
-    Ap -->|"Yes"| Tr{"12. Every screen function and ticket<br/>traces to a planned function with access and test?"}
-    Tr -->|"No"| Fix["Correct scaffold-spec.md"]
+    G --> CD["5. codebase-design<br/>6. data-models, server-code, client-modules"]
+    CD --> F["7. Every function planned<br/>8. Packages common or trade; entries stub, form or outside"]
+    F --> W["9. scaffold-spec.md written or extended,<br/>or: no new structure"]
+    W --> Disp["10. Disposition list; no code changed<br/>11. Scanner settings"]
+    Disp --> Tr{"12. Functions and tickets trace;<br/>access, test and marks complete?"}
+    Tr -->|"No"| Fix["Correct"]
     Fix --> Tr
-    Tr -->|"Yes"| End(["13. Copy; 14. Full BFT, ledger row, Step Receipt<br/>15. Explain, stop, ask David to run /mb-close-out"])
+    Tr -->|"Yes"| Ap{"13. Any removal or change<br/>in what the app does?"}
+    Ap -->|"Yes"| Ask["David says yes by name;<br/>on no, change the plan and check again"]
+    Ask --> End
+    Ap -->|"No"| End(["14. Checks, copies, secret scan<br/>15. Full BFT, ledger row, Step Receipt<br/>16. Explain, stop, ask David to run /mb-close-out"])
   </div>
 </div>
 <script>

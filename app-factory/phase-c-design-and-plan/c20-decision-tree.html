@@ -19,18 +19,19 @@
 flowchart TD
     Start(["Step 19's receipt"]) --> S1{"1. Step 19 complete?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| TM{"2. Test run?"}
-    TM -->|"Skip"| End
-    TM -->|"Full, abbreviated, or not a test run"| S3["3. David runs mg-grant for GStack;<br/>carry notices; read every input,<br/>the theme guide and the whole inventory"]
-    S3 --> DC["4-5. /design-consultation: palette, mode,<br/>user choice, menu style, logo, tone;<br/>fixed statements written"]
-    DC --> Ap{"6. David approves DESIGN.md?"}
-    Ap -->|"Changes"| Chg["Correct, present again"]
-    Chg --> Ap
-    Ap -->|"Yes"| C12{"7. DC-12 passes?"}
-    C12 -->|"No"| Fix["Correct with David"]
+    S1 -->|"Yes"| S2["2. Write check; carry notices;<br/>read every input"]
+    S2 --> N{"3. Feature that changes nothing<br/>in DESIGN.md?"}
+    N -->|"Yes"| Cp
+    N -->|"No"| DC["4-6. /design-consultation: palette, mode,<br/>user choice, menu style, logo;<br/>shared tone taken over or chosen;<br/>DESIGN.md written"]
+    DC --> C12{"7. DC-12 passes?"}
+    C12 -->|"No"| Fix["Choose again with David"]
     Fix --> C12
-    C12 -->|"Yes"| Cp["8. Copy DESIGN.md into the step folder"]
-    Cp --> End(["9. Full BFT, ledger row, Step Receipt<br/>10. Explain, stop, ask David to run /mb-close-out"])
+    C12 -->|"Yes"| Ap{"8. David approves DESIGN.md?"}
+    Ap -->|"Changes"| Chg["Correct"]
+    Chg --> C12
+    Ap -->|"Yes"| Tone["9. First product only:<br/>write the shared tone"]
+    Tone --> Cp["10. Copy DESIGN.md; secret scan"]
+    Cp --> End(["11. Full BFT, ledger row, Step Receipt<br/>12. Explain, stop, ask David to run /mb-close-out"])
   </div>
 </div>
 <script>

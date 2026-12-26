@@ -1,7 +1,7 @@
 ---
 title: "a06-test-spec"
 doc-id: "mb-daa547b4"
-updated: "2026-12-14"
+updated: "2026-12-26"
 ---
 # Step 6: Release into App 2 — Test Specification
 
@@ -11,7 +11,7 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 
 | Test | Applied here |
 |---|---|
-| PR-01 | The entry record is complete. |
+| PR-01 | The entry record is complete, with `start_commit`. |
 | PR-02 | The health check passes before any work. |
 | PR-08 | App 1's whole suite passes. |
 

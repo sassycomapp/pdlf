@@ -17,14 +17,17 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["Step 40's decisions"]) --> Q{"3. Any approved fix?"}
-    Q -->|"No"| Sk(["Recorded skipped; receipt; stop"])
-    Q -->|"Yes"| F["4. Each approved fix:<br/>codebase-design and Anvil skills"]
-    F --> T{"5. Every test and the suite pass?"}
-    T -->|"No"| Dg["diagnosing-bugs, fix"]
-    Dg --> T
-    T -->|"Yes"| C["6. David commits"]
-    C --> End(["7. Light BFT, ledger row, Step Receipt<br/>8. Explain, stop"])
+    Start(["Step 40's scan report"]) --> S1{"1. Step 40 complete or skipped?"}
+    S1 -->|"No"| Dev1["Stop: deviation"]
+    S1 -->|"Yes"| Q{"2. Anything marked apply?"}
+    Q -->|"Yes"| F["3. Make only those"]
+    F --> T["4. Validate, scanner, whole suite;<br/>fix any failure at once"]
+    Q -->|"No"| C
+    T --> C["5. Checks, Light BFT, secret scan"]
+    C --> U{"6. Anything uncommitted?"}
+    U -->|"Yes"| S2["Stop 2: David commits"]
+    S2 --> End
+    U -->|"No"| End(["7. Row complete or skipped, receipt; on to 36"])
   </div>
 </div>
 <script>

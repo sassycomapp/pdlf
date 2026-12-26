@@ -16,13 +16,11 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["a01 item 8: entry 08"]) --> F{"1. Mgmt's first entry?"}
-    F -->|"Yes"| N["Ask David the project's<br/>name and mode"]
-    N --> I1
-    F -->|"No"| I1
-    I1["2. Ask David whether App 5 already<br/>exists, and confirm it against the<br/>folder C:\dev\dev-mb-5-mgmt\mb-5-mgmt."]
-    I1 --> I2
-    I2(["3. Return to a01 item 9:<br/>slug checks, projects row at first entry,<br/>entry row, receipt, stop"])
+    Start(["Step 1 item 8: entry 08, after item 7:<br/>four products built, audit confirmed"]) --> F{"1. Mgmt's first entry?"}
+    F -->|"Yes"| N["Ask David the project's name"] --> I2
+    F -->|"No"| I2
+    I2["2. Ask whether Mgmt exists,<br/>confirmed against the folder"] --> I3
+    I3(["3. Return to Step 1 item 9"])
   </div>
 </div>
 <script>

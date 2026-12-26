@@ -1,22 +1,23 @@
 ---
 title: "f42a-explainer"
 doc-id: "mb-7cffd04f"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
 # Step 42A — Release Regression: Explainer
 
 ## What it is
 
-Step 42A tests every feature of the release on the test client instance, which is running the new release image.
+Step 42A tests the whole release on the test client instance, which runs the new release image exactly as a client's instance would.
 
 ## How it works
 
-GStack's `/qa-only` runs every feature's flows in Chrome, Firefox and Safari, as each kind of user and signed out. Magnus919's `security-audit-methodology` runs the release's dynamic security scan, planned at Step 15. Any failure moves the test client back to the previous release and stops the release. For Mgmt's own release, this step is skipped.
+The agent signs in as each kind of user and goes through every flow of the app in the browser. Pages a visitor or a paying customer sees are tried in the other two browser engines as well. The release's own security checks are run. A failure stops the release, and the test client goes back to the release before.
 
 ## Why it works this way
 
-- **Test what ships.** The release image is what clients will run.
+- **Test what ships.** The release image is what clients run, so it is what is tested.
+- **Customers use any browser.** A booking or a payment page that fails in one browser fails for the customers who use it.
 
 ## What has to happen
 
-- David runs the GStack permission command, and moves the test client back if a test fails.
+- If a test fails, David stops the release in Mgmt.

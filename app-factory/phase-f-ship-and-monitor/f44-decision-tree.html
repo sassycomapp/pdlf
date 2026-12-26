@@ -17,18 +17,17 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["Results of Steps 41 to 43"]) --> O{"3. Open findings?"}
+    Start(["1-2. Step before is complete; inputs read"]) --> O{"3. Open findings?"}
     O -->|"Yes"| Dav(["Stop: David decides"])
-    O -->|"No"| R{"4. Receipts match?"}
-    R -->|"No"| RF["Correct at the source"]
-    RF --> R
-    R -->|"Yes"| Gate{"5. Full BFT; gate summary: release?"}
-    Gate -->|"No"| Bl(["6. Blocker recorded; stop"])
-    Gate -->|"Yes"| Row["7. David runs pdlf-gate.sh"]
-    Row --> App{"App 1 or App 5?"}
-    App -->|"App 1"| St["8. Release action in stages;<br/>each health check before the next"]
-    App -->|"App 5"| Pub["9. David publishes App 5's tag in Anvil"]
-    St --> End(["10. Release record, checks<br/>11. Ledger row, Step Receipt<br/>12. Explain, stop"])
+    O -->|"No"| R["4. Receipts checked against evidence<br/>5. Mgmt: videos present, tables only grow"]
+    R --> Gate{"6. Full BFT; gate summary:<br/>Pass this gate?"}
+    Gate -->|"No"| Bl(["7. Blocker recorded; stop"])
+    Gate -->|"Yes"| Row["8. David runs pdlf-gate.sh"]
+    Row --> App{"Product or Mgmt?"}
+    App -->|"Product"| St["9. David starts the rollout in Mgmt:<br/>10%, then all, each health checked"]
+    St --> W["11. Covered waiting runs completed"]
+    App -->|"Mgmt"| Pub["10. David sets the live environment to the tag;<br/>smoke test that changes nothing"]
+    W --> End(["12. Release record, checks<br/>13. Secret scan, ledger row, Step Receipt<br/>14. Explain, stop"])
     Pub --> End
   </div>
 </div>

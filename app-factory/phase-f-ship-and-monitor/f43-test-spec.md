@@ -1,7 +1,7 @@
 ---
 title: "f43-test-spec"
 doc-id: "mb-d5371799"
-updated: "2026-11-13"
+updated: "2026-12-26"
 ---
 # Step 43: Client Instance Check — Test Specification
 
@@ -16,4 +16,4 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | RL-10 | A new client starts secure, at a first release. |
 | SC-14 | Client isolation holds. |
 
-**On failure:** A failure rolls the test client instance back and stops the release.
+**On failure:** The release is stopped in Mgmt and the failure goes back to the build steps.

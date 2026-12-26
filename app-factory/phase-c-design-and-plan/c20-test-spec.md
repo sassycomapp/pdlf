@@ -1,7 +1,7 @@
 ---
 title: "c20-test-spec"
 doc-id: "mb-8714471c"
-updated: "2026-11-12"
+updated: "2026-12-26"
 ---
 # Step 20: Design system — Test Specification
 
@@ -13,5 +13,8 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 |---|---|
 | PR-01 | The entry record is complete and Step 19 is complete. |
 | DC-12 | The chosen palette reaches WCAG 2.2 AA contrast in light and dark mode; excluded components are named; no colour, font size or spacing value is defined in `DESIGN.md`. |
+| PR-06 | The secret scan of the project library's working tree finds nothing. |
+
+A run in which the step has nothing to do applies PR-01 and PR-06 only.
 
 **On failure:** `DESIGN.md` is corrected with David and checked again before the step ends.

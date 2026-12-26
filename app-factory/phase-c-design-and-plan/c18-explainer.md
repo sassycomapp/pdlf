@@ -1,7 +1,7 @@
 ---
 title: "c18-explainer"
 doc-id: "mb-481dfb07"
-updated: "2026-11-12"
+updated: "2026-12-26"
 ---
 # Step 18 — Pull to Local: Explainer
 
@@ -11,7 +11,7 @@ Step 18 brings David's local copy of the app level with Anvil after work in the 
 
 ## How it works
 
-David runs one `git pull` command in the app's folder. The agent then checks the result: nothing is left uncommitted, the local copy equals the copy on GitHub, the change the previous step made is there, nothing else changed, and Anvil's own validator accepts the app. For Step 17, the expected change is the schema in `anvil.yaml`, which must equal the authoritative schema.
+David runs one `git pull` command in the app's folder. The agent then checks the result: nothing is left uncommitted, the local copy equals the copy on GitHub, the change the previous step made is there, nothing else changed, and Anvil's own validator accepts the app. For Step 17, the expected change is the schema in `anvil.yaml`, which must equal the application schema.
 
 ## Why it works this way
 

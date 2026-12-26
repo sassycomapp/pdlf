@@ -1,23 +1,23 @@
 ---
 title: "e40b-explainer"
 doc-id: "mb-bb185d9c"
-updated: "2026-11-13"
+updated: "2026-12-26"
 ---
-# Step 40B — Approved Fixes: Explainer
+# Step 40B — Improvements: Explainer
 
 ## What it is
 
-Step 40B applies the architecture fixes David approved at Step 40, and nothing else. It is skipped when there is nothing to fix.
+Step 40B makes the clear improvements the scan of Step 40 found, and ends with the second of the ticket's two planned stops: one commit.
 
 ## How it works
 
-Each approved fix is made with Matt Pocock's `codebase-design` and Anvil's skill for the part of the code it touches. Then every test of the feature and the whole suite runs again. David commits the app.
+Each improvement is made inside the module planned for it, and the whole suite runs again. David then commits the app once. That commit holds everything since the first stop, so it is made even when there is nothing to improve.
 
 ## Why it works this way
 
-- **Only what was approved.** No unasked change slips in.
-- **Nothing broken.** A structural change is proven safe by running every test again.
+- **Nothing broken.** A change of structure is proven safe by running every test again.
+- **Committed before review.** The reviews and the hosted test look only at committed code.
 
 ## What has to happen
 
-- David commits the app with the command the agent gives him.
+- David runs the one command the agent gives him.

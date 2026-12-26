@@ -1,7 +1,7 @@
 ---
 title: "d31-explainer"
 doc-id: "mb-9ddc7703"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 # Step 31 — Scaffold Plan: Explainer
 
@@ -15,7 +15,9 @@ Matt Pocock's `codebase-design` shapes the modules from the architecture locked 
 
 The parts every Mybizz application shares (the Vault, payments, webhooks, email, storage and exit export, the heartbeat and the management endpoints) are planned in the one structure set for all applications. The step also works out the settings the test scanner needs for this app.
 
-For an app that already has code, the step maps that code and marks every existing module, function, form and theme file, those Anvil made with the app included, as keep, rework or remove, each rework and removal tied to the ticket whose build will do it. Nothing is changed yet. David approves the plan before the step ends.
+Each package is marked common or trade, so that the part every application shares never depends on the part one kind of client needs. Each entry says whether Step 32 makes a stub for it, Step 35 builds it as a form, or it lies outside the app.
+
+For an app with code PDLF did not build, the step maps that code once and marks each existing module, function, form and theme file as keep, rework or remove, each rework and removal tied to the ticket whose build will do it. Nothing is changed yet. Claude makes the technical choices. David is asked, by name, only before something made before PDLF is removed or what the app does is changed.
 
 ## Why it works this way
 
@@ -26,5 +28,5 @@ For an app that already has code, the step maps that code and marks every existi
 
 ## What has to happen
 
-- David approves `scaffold-spec.md` and, for an existing app, the disposition list.
+- David answers each question about a removal or a change in what the app does, and sees the technical choices as a short list at the gate of Step 34.
 - Only David commits the project library, with `commit-all`, after `/mb-close-out`.

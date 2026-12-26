@@ -22,7 +22,7 @@ flowchart TD
     S1 -->|"Yes"| Pull["2. David runs git pull"]
     Pull --> Chk{"3. Clean, level, expected change,<br/>nothing else, validates?"}
     Chk -->|"No"| Dev2["4. Stop: present to David, deviation"]
-    Chk -->|"Yes"| End(["5. Ledger row, Step Receipt with the commit<br/>6. Explain, stop, ask David to run /mb-close-out"])
+    Chk -->|"Yes"| End(["5. Secret scan, ledger row, Step Receipt with the commit<br/>6. Explain, stop, ask David to run /mb-close-out"])
   </div>
 </div>
 <script>

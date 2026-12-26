@@ -19,14 +19,18 @@
 flowchart TD
     Start(["Step 31's plan"]) --> S1{"1. Step 31 complete?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| S2["2. Read every input"]
-    S2 --> St["3-4. Missing modules and functions created as stubs;<br/>existing ones untouched; nothing unplanned"]
+    S1 -->|"Yes"| S2["2. Read inputs; note the app's commit"]
+    S2 --> St["3-4. Missing 'stub' entries created;<br/>no forms; nothing unplanned"]
     St --> Cfg["5. tests/ts-config.yaml filled<br/>6. Stub list"]
     Cfg --> Chk{"7-8. validate and ST-10 pass;<br/>stubs equal the plan?"}
     Chk -->|"Failure in a new file"| Fix["Correct, run again"]
     Fix --> Chk
-    Chk -->|"Pass; failures only in existing files recorded"| Push["9. David commits and pushes"]
-    Push --> End(["10. Light BFT, ledger row, Step Receipt<br/>11. Explain, stop, ask David to run /mb-close-out"])
+    Chk -->|"Pass; old-file failures recorded"| Sec["9. Secret scan"]
+    Sec --> Any{"10. Any change<br/>in the app?"}
+    Any -->|"Yes"| Push["David commits and pushes"]
+    Any -->|"No"| None["No command: nothing to push"]
+    Push --> End
+    None --> End(["11. Light BFT, ledger row, Step Receipt<br/>12. Explain, stop, ask David to run /mb-close-out"])
   </div>
 </div>
 <script>

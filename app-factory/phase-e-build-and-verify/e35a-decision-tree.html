@@ -17,14 +17,15 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["Step 35's feature"]) --> S1{"1. Step 35 complete?"}
+    Start(["Step 35's ticket"]) --> S1{"1. Step 35 complete?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| T["3. tdd: edge, integration, security tests"]
+    S1 -->|"Yes"| T["2. tdd: edge, integration, security tests;<br/>whole suite"]
     T --> P{"All pass?"}
-    P -->|"No"| Back["Back to Step 35"]
-    P -->|"Yes"| A["4. test-audit; David approves corrections"]
-    A --> C["5. pip-audit, /cso --supply-chain;<br/>findings to triage"]
-    C --> End(["6. Checks; 7. Light BFT, ledger row, Step Receipt<br/>8. Explain, stop"])
+    P -->|"No"| Fix["diagnosing-bugs, fix at once,<br/>recorded as resolved"]
+    Fix --> P
+    P -->|"Yes"| A["3. test-audit; the agent corrects weak or<br/>duplicate tests, listed for the gate"]
+    A --> C["4. pip-audit, /cso --supply-chain;<br/>findings to triage_findings"]
+    C --> End(["5. and 6. Checks, Light BFT, ledger row,<br/>Step Receipt; go on to Step 40"])
   </div>
 </div>
 <script>

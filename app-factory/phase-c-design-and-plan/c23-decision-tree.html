@@ -17,20 +17,19 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["Step 22's screen requirements"]) --> S1{"1. Step 22 complete?"}
-    S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| S2["2. David runs mg-grant for GStack; carry notices<br/>3. Read every input and the whole theme documentation"]
-    S2 --> PDR["4. /plan-design-review: ratings and gaps"]
-    PDR --> TU["5. Theme usage: each element against<br/>the whole inventory; better fit = high finding"]
-    TU --> AC["6. Accessibility and always-available controls"]
-    AC --> Sev{"7. Severity settled by the table?"}
-    Sev -->|"No"| Ask["David rates it"]
-    Ask --> Rec
-    Sev -->|"Yes"| Rec["8. No requirement changed"]
-    Rec --> Chk{"9. Every requirement reviewed?"}
-    Chk -->|"No"| More["Review the missing ones"]
-    More --> Chk
-    Chk -->|"Yes"| End(["10. Full BFT, ledger row, Step Receipt<br/>11. Explain, stop, ask David to run /mb-close-out"])
+    Start(["Step 22's hand-over"]) --> S1{"1. Step 22 complete?"}
+    S1 -->|"No"| Dev["Stop: deviation"]
+    S1 -->|"Yes"| S2["2. Prove the ~/.gstack write; carry notices<br/>3. Read the index and inputs"]
+    S2 --> N{"3. Any new or changed form?"}
+    N -->|"No"| End
+    N -->|"Yes"| R4["4. /plan-design-review on one feature,<br/>with the fixed answers"]
+    R4 --> R5["5. Theme usage against the whole inventory<br/>6. Accessibility and always-available controls"]
+    R5 --> R7["7. Each finding: severity, and whether it changes<br/>behaviour or access<br/>8. No requirement is changed"]
+    R7 --> More{"Feature not yet reviewed?"}
+    More -->|"Yes"| R4
+    More -->|"No"| C{"9. Every new or changed requirement reviewed?"}
+    C -->|"No"| R4
+    C -->|"Yes"| End(["10. Checks, secret scan<br/>11. Full BFT, ledger row, Step Receipt<br/>12. Explain, stop, ask David to run /mb-close-out"])
   </div>
 </div>
 <script>

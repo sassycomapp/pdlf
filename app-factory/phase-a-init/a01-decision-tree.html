@@ -22,53 +22,49 @@ flowchart TD
     S2 -->|"No"| X2["Stop: deviation"]
     S2 -->|"Yes"| R3{"3. projects row<br/>for the slug?"}
     R3 -->|"No"| E6
-    R3 -->|"Yes"| R4["4. Read every run;<br/>unfinished, paused or finished"]
-    R4 --> R5{"5. David: continue a run<br/>or take a new entry?"}
-    R5 -->|"Continue"| P14
+    R3 -->|"Yes"| R4["4. Read every run and place it<br/>in the resume check"]
+    R4 --> R5{"5. David: continue a run,<br/>take a new entry, or start again?"}
+    R5 -->|"Continue"| P12
+    R5 -->|"Unfinished entry"| E7
     R5 -->|"New entry"| E6
     R5 -->|"Start again"| A7
 
     subgraph S7["Section 7: starting a project again"]
       direction TB
-      A7["25-26. Present every run; library<br/>committed and pushed"] --> A8{"27. David confirms<br/>the retirement?"}
+      A7["23-24. Present every run; library<br/>committed and pushed"] --> A8{"25. David confirms<br/>the retirement?"}
       A8 -->|"No"| X9(["Stop: nothing changed"])
-      A8 -->|"Yes"| A9["28-29. Deviations row; rename every<br/>row of each run as retired"]
+      A8 -->|"Yes"| A9["26-27. Deviations row; rename every<br/>row of each run as retired"]
     end
-    A9 -->|"30"| E6
+    A9 -->|"28"| E6
 
     subgraph S3["Section 3: taking an entry"]
       direction TB
-      E6["6. David chooses one entry point, 02 to 10"] --> E7{"7. Entries 04 to 10, except Mgmt's<br/>first entry: health check passes? (PR-02)"}
-      E7 -->|"No"| X3["Stop: each failure a deviation"]
-      E7 -->|"Yes or not needed"| E8["8. Carry out the entry's own reference:<br/>its questions and actions"]
-      E8 --> E9{"9. Feature or update slug valid<br/>and unused?"}
-      E9 -->|"No"| E9b["Ask David for another slug"] --> E9
-      E9 -->|"Yes or not needed"| E10{"10. Entries 02 and 03: project already<br/>in PDLF with a run not retired?"}
-      E10 -->|"Yes"| X4["Stop: deviation"]
-      E10 -->|"No: projects row written (02, 03,<br/>Mgmt's first entry) or not needed"| E11["11. Entry row with the entry record (PR-01)"]
-      E11 --> E12["12. Checks file and Step Receipt<br/>(02 and 03: written at Step 11)"]
-      E12 --> E13(["13. Explain, stop, /mb-close-out;<br/>on continue: the route's first step"])
+      E6["6. David chooses one entry, 02 to 10"] --> E7{"7. Name free and allowed,<br/>condition met, health check passes? (PR-02)"}
+      E7 -->|"No"| X3["Stop, or ask for another name"]
+      E7 -->|"Yes: app commit read and<br/>baseline suite run where the entry has them"| E8["8. Carry out the entry's own reference"]
+      E8 --> E9["9. Correction: write its ticket.<br/>Entry row in_progress (PR-01)"]
+      E9 --> E10["10. Show the Step Receipt,<br/>then set the row complete"]
+      E10 --> E11(["11. Explain, stop, /mb-close-out;<br/>next step in a new session"])
     end
 
-    E13 --> P14
     subgraph S4["Section 4: running the run"]
       direction TB
-      P14{"14. Step's phase built?"} -->|"No"| X5(["Stop: run paused at this step"])
-      P14 -->|"Yes"| P15{"15. Dependencies complete and<br/>earlier gates passed?"}
-      P15 -->|"No"| X6["Stop: deviation"]
-      P15 -->|"Yes"| P16["16. Carry out the step's reference<br/>under the execution discipline,<br/>from substep 0 (row opened)"]
-      P16 --> P17{"17. David says continue:<br/>another step in the route?"}
-      P17 -->|"Yes"| P14
-      P17 -->|"No"| X7(["The run is finished"])
+      P12["12. Take the step the resume check gives"] --> P13{"13. Dependencies complete, gates passed,<br/>and no wait?"}
+      P13 -->|"Waiting"| X5(["Stop: report the wait"])
+      P13 -->|"No"| X6["Stop: deviation"]
+      P13 -->|"Yes"| P14["14. Carry out the step's reference<br/>under the execution discipline"]
+      P14 --> P15(["15. Stop; next step in a new session<br/>(a ticket runs on to its gate)"])
     end
 
-    P16 -. "a gate in the step" .-> G18
+    P14 -. "a gate in the step" .-> G16
     subgraph S5["Section 5: at a gate"]
       direction TB
-      G18["18. After David's yes: give him the<br/>pdlf-gate.sh command; never run it"] --> G19{"19. gates row passed<br/>for the run? (PR-03)"}
-      G19 -->|"No"| X8["Stop: tell David"]
-      G19 -->|"Yes"| G20(["The step continues past its gate"])
+      G16["16. After David's yes: give him the<br/>pdlf-gate.sh command; never run it"] --> G17{"17. gates row passed<br/>for the run? (PR-03)"}
+      G17 -->|"No"| X8["Stop: tell David"]
+      G17 -->|"Yes"| G18(["The step continues past its gate"])
     end
+
+    D["18-22. A design changes after a gate:<br/>David decides, reopens the gates,<br/>rows back to pending"] --> P12
   </div>
 </div>
 <script>

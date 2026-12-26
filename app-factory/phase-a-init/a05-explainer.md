@@ -1,21 +1,22 @@
 ---
 title: "a05-explainer"
 doc-id: "mb-7fc09dcb"
-updated: "2026-12-14"
+updated: "2026-12-26"
 ---
 # Step 5 — Update to App 1: Explainer
 
 ## What it is
 
-Step 5 is the entry point `update-main-app`. Its job: an update to App 1 entered into PDLF, after the project is shown healthy, as a feature when it changes what the app does and otherwise at the step David names, with the root cause of a fault found first, so that a correction never re-scopes the application.
+Step 5 is the entry point `update-main-app`. Its job: an update to App 1 entered into PDLF, after the project is shown healthy, as a feature when it changes what the app does, and as a correction when something works wrongly, with the root cause found and one ticket written.
 
 ## How it works
 
-David starts a Claude Code session in the project's workspace, `Projects-<name>`, and runs `/pdlf-init`, then chooses this entry. The orchestrator runs the health check, asks its questions, runs the app's whole test suite once as the baseline, and writes the entry record. The run continues at Step 12 for a Feature run; otherwise the step David names.
+David starts a Claude Code session in the project's workspace, `Projects-<name>`, and runs `/pdlf-init`, then chooses this entry and names the update. The orchestrator checks the app is finished and no other run of it is active, runs the health check and the baseline suite, asks for the update and whether it is a change or a fault, finds the root cause of a fault and writes the entry record. A feature continues at Step 12. A correction continues at Step 35 with its one ticket.
 
 ## Why it works this way
 
-- **A change of behaviour is a feature.** It needs describing and reviewing; a correction does not, and goes straight to the step that makes it.
+- **A change of behaviour is a feature.** It needs describing and reviewing; a correction only repairs what the approved design already says, so it goes straight to the build step.
+- **One plain question.** David knows what is wrong or wanted; which step comes next is PDLF's to know.
 - **The root cause first.** A fix made before the cause is found treats the symptom.
 - **It only records.** An entry point asks and writes the entry record; every change to the project is made by the steps it joins, where it is checked.
 
@@ -23,4 +24,4 @@ David starts a Claude Code session in the project's workspace, `Projects-<name>`
 
 - David starts a Claude Code session in the project's workspace, `Projects-<name>`, and runs `/pdlf-init`.
 - David answers the entry's questions.
-- David runs `/mb-close-out` when the entry stops, and says "continue".
+- David runs `/mb-close-out` when the entry stops; the next step runs in a new session, started with `/pdlf-init`.

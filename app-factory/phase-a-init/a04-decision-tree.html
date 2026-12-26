@@ -16,17 +16,9 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["a01 item 8: entry 04, after the health check"]) --> I1
-    I1["1. Ask David for the feature in his own<br/>words, or the release specification<br/>in docs-local\releases\v{n}\ that<br/>holds it."]
-    I1 --> I2
-    I2["2. Ask David for the feature's short<br/>name: lowercase, hyphens, unique in<br/>the project."]
-    I2 --> I3
-    I3{"3. Check the application run app1 has<br/>passed the gate domain-locked?"}
-    I3 -->|"No"| X3["Stop: deviation"]
-    I3 -->|"Yes"| I4
-    I4["4. Run App 1's whole test suite once as<br/>the baseline (test PR-08), with the<br/>commands in the configuration"]
-    I4 --> I5
-    I5(["5. Return to a01 item 9:<br/>slug checks, entry row, receipt, stop"])
+    Start(["Step 1 item 8: entry 04, after item 7:<br/>name, condition, commit, health check, baseline"]) --> I1
+    I1["1. Ask David for the feature,<br/>recorded as said"] --> I2
+    I2(["2. Return to Step 1 item 9"])
   </div>
 </div>
 <script>

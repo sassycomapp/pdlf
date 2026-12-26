@@ -17,13 +17,16 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["Release tag from Step 41"]) --> A5{"3. App 5 run?"}
-    A5 -->|"Yes"| Sk(["Recorded skipped; receipt; stop"])
-    A5 -->|"No"| W["4. For each item: wizard instructions,<br/>David acts, the agent checks"]
-    W --> I1["Backups; App 2 = tag; App 3 tables;<br/>image built, scanned, signed; suite on image;<br/>test client moved by digest"]
-    I1 --> Ok{"Every check passes?"}
-    Ok -->|"No"| RB["Stop: deviation; rollback when needed"]
-    Ok -->|"Yes"| End(["5. Image record, checks<br/>6. Light BFT, ledger row, Step Receipt<br/>7. Explain, stop"])
+    Start(["Release tag from Step 41; platform from Step 50"]) --> S1{"1. to 3. Step 50 complete;<br/>no App 1 package name in Python?"}
+    S1 -->|"No"| F(["Stop: A failure"])
+    S1 -->|"Yes"| P["4. to 8. App 2 copied and compared;<br/>App 3 and deploy level; secret scan"]
+    P --> T["9. to 11. David tags App 2, App 3, Resolve, deploy"]
+    T --> I{"12. to 14. Signed, scanned, suite passes<br/>on the image, Mgmt has it?"}
+    I -->|"No"| F
+    I -->|"Yes"| R{"15. First release?"}
+    R -->|"Yes"| V["v0.9.1, then v0.9.0"]
+    R -->|"No"| End
+    V --> End(["16. and 17. Image record, checks, Light BFT,<br/>ledger row, receipt; next Step 51"])
   </div>
 </div>
 <script>

@@ -1,7 +1,7 @@
 ---
 title: "spec-postgres-ledger"
 doc-id: "mb-dcf9c65e"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 # PDLF Postgres Ledger Specification
 
@@ -66,7 +66,7 @@ Either `localhost` or `127.0.0.1` works as the host.
 
 ## Schema
 
-Seven tables in schema `public`, owned by `pdlf_agent`, referentially enforced:
+Seven tables in schema `public`, owned by `pdlf_owner`, referentially enforced. `pdlf_agent` reads every table and writes every table except `gates`. The live database is the truth about columns and constraints, checked read-only through `pdlf-sql.sh`:
 
 ### `projects`
 
@@ -74,7 +74,7 @@ Seven tables in schema `public`, owned by `pdlf_agent`, referentially enforced:
 |---|---|---|---|---|
 | `slug` | text | NO | — | Primary key. The project slug, hyphens kept (e.g., `mb-3-cs`) |
 | `project_name` | text | NO | — | Human-readable name |
-| `mode` | text | NO | — | `full` or `test` (CHECK `projects_mode_check`) |
+| `mode` | text | NO | — | PDLF always writes `full`. The CHECK `projects_mode_check` also allows `test`, which PDLF never writes |
 | `library_path` | text | YES | — | Path to the project's project library repository |
 | `gbrain_source_docs` | text | YES | — | GBrain source ID for the project library (`{slug}-project-library`) |
 | `app1_path`, `app2_path`, `app3_path`, `mgmt_path` | text | YES | — | Local path of each app's code repository (`C:\dev\dev-{slug}\{slug}-app{n}`; `mgmt_path` is `C:\dev\dev-mb-5-mgmt\mb-5-mgmt`, held in the `mb-5-mgmt` row only). Client instances run on Mybizz's Hetzner application servers and have no path; `{slug}-deploy` sits beside the other app folders at `C:\dev\dev-{slug}\{slug}-deploy` |
@@ -82,7 +82,7 @@ Seven tables in schema `public`, owned by `pdlf_agent`, referentially enforced:
 | `is_active` | boolean | NO | `true` | Whether project is currently active |
 | `created_at` | timestamptz | NO | `now()` | When the project row was created |
 
-Primary key: `slug`. Referenced by `steps`, `gates`, `deviations`, `bft_records`, and
+Primary key: `slug`. Referenced by `steps`, `gates`, `deviations`, `bft_records` and
 `isc` (all via `project_slug`).
 
 ### `steps`
@@ -91,10 +91,10 @@ Primary key: `slug`. Referenced by `steps`, `gates`, `deviations`, `bft_records`
 |---|---|---|---|---|
 | `id` | integer (serial) | NO | sequence | Primary key. Target of FKs from `gates`, `deviations`, `bft_records`, `triage_findings` |
 | `project_slug` | text | NO | — | FK → `projects(slug)` |
-| `step_number` | text | NO | — | Step number: `02` to `10` for an entry point, `11` to `46` for a pipeline step, plus lettered sub-steps. **Text, not integer** — text supports lettered sub-steps (e.g. `35A`) |
-| `sort_order` | numeric | NO | — | Numeric ordering value for the step |
-| `phase` | text | YES | — | Phase label |
-| `run` | text | NO | — | `app{n}` for the whole application (`app1`, `app2` or `app3`, matching `app_number`), `mgmt` for the management app `mb-5-mgmt`, or the feature's short name for a feature or an update; `{run}-retired-{id}` for a retired run ([[[pdlf:app-factory/phase-a-init/a01-reference\|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md) section 7) |
+| `step_number` | text | NO | — | Step number: `02` to `10` for an entry point, `11` to `52` for a pipeline step, plus lettered sub-steps. **Text, not integer** — text supports lettered sub-steps (e.g. `35A`) |
+| `sort_order` | numeric | NO | — | Numeric ordering value for the step. For a Phase G step it is the step's number. It never decides the order: the run's route does |
+| `phase` | text | YES | — | Phase label; `G` for Phase G |
+| `run` | text | NO | — | The run's name, as [[[pdlf:app-factory/phase-a-init/a01-config\|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) sets it; `{run}-retired-{id}` for a retired run ([[[pdlf:app-factory/phase-a-init/a01-reference\|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md) section 7) |
 | `ticket` | text | NO | `''` | The ticket's slug for a row of the Phase E build loop (Steps 35 to 40B), which runs once per ticket; empty for every other step |
 | `app_number` | smallint | NO | `1` | The app the row concerns: 1, 2, 3 or 5 (CHECK) |
 | `step_type` | text | NO | — | `skill`, `manual`, `optional`, or `gate` (CHECK; lowercase values) |
@@ -102,7 +102,7 @@ Primary key: `slug`. Referenced by `steps`, `gates`, `deviations`, `bft_records`
 | `skill_name` | text | YES | — | The invoked skill |
 | `inputs_used` | jsonb | YES | — | Input artifacts/steps consumed by this step. On an entry point's row, the entry record (below) |
 | `artifact_path` | text | YES | — | Path to step output artifact |
-| `synthesized` | boolean | NO | `false` | Whether content was synthesized in test mode. **A separate boolean — not a status value** |
+| `synthesized` | boolean | NO | `false` | Whether the output was produced from pre-existing inputs instead of by the step's skill. **A separate boolean — not a status value** |
 | `status` | text | NO | `'pending'` | `pending`, `in_progress`, `complete`, `blocked`, `skipped` (CHECK) |
 | `next_action` | text | YES | — | Agent-facing guidance for next step |
 | `started_at` | timestamptz | YES | — | When execution started |
@@ -127,9 +127,11 @@ UNIQUE constraint: (`project_slug`, `step_number`, `run`, `ticket`), so the feat
 | `gate_name` | text | NO | — | Gate identifier (e.g., `domain-locked`) |
 | `passed` | boolean | NO | `false` | Whether gate was approved |
 | `approved_at` | timestamptz | YES | — | When developer approved |
-
-A `gates` row is written only by the developer, with `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} {gate} {run}`. the ledger's permissions stop any agent from writing a `gates` row: `pdlf_agent` may only read the table, and the script signs in as `pdlf_developer`, whose password only David holds, or writing to this table; agents only read it.
 | `notes` | text | YES | — | Free-text gate notes |
+| `reopened_at` | timestamptz | YES | — | When the developer reopened the gate |
+| `reopen_reason` | text | YES | — | Why he reopened it |
+
+A `gates` row is written only by the developer, with `pdlf-gate.sh` ([[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md)). `pdlf_agent` may only read the table; the script signs in as `pdlf_developer`, whose password only David holds. A gate is passed and open when its row has `passed` true and `reopened_at` empty.
 
 ### `deviations`
 
@@ -160,30 +162,32 @@ A `gates` row is written only by the developer, with `bash /mnt/c/mybizz/scripts
 | `health` | text | YES | — | Health question answer |
 | `recorded_at` | timestamptz | NO | `now()` | When the checkpoint was recorded |
 
-### `isc` (Ideal State Criteria)
+### `isc`
 
-| Column | Type | Nullable | Default | Notes |
-|---|---|---|---|---|
-| `id` | integer (serial) | NO | sequence | Primary key |
-| `project_slug` | text | NO | — | FK → `projects(slug)` |
-| `isc_number` | text | NO | — | Criterion identifier (from ISA). **Text, not integer** |
-| `description` | text | NO | — | What the criterion checks |
-| `verify_method` | text | YES | — | How the criterion is verified |
-| `status` | text | NO | `'pending'` | `pending`, `verified`, or `failed` (CHECK — `verified`, not `passed`) |
-| `evidence` | text | YES | — | Verification evidence |
-| `updated_at` | timestamptz | NO | `now()` | When the criterion row was last updated |
+No step writes or reads this table. It holds no row.
 
-UNIQUE constraint: (`project_slug`, `isc_number`).
+| Column | Type | Nullable | Default |
+|---|---|---|---|
+| `id` | integer (serial) | NO | sequence |
+| `project_slug` | text | NO | — |
+| `isc_number` | text | NO | — |
+| `description` | text | NO | — |
+| `verify_method` | text | YES | — |
+| `status` | text | NO | `'pending'` |
+| `evidence` | text | YES | — |
+| `updated_at` | timestamptz | NO | `now()` |
+
+`project_slug` is a foreign key to `projects(slug)`; (`project_slug`, `isc_number`) is unique; `status` allows `pending`, `verified`, `failed` (CHECK).
 
 ### `triage_findings`
 
 | Column | Type | Notes |
 |---|---|---|
 | `id` | serial | Primary key |
-| `step_id` | integer | FK → `steps(id)`. Identifies which feature-cycle execution this finding belongs to. |
-| `finding_id` | text | Stable identifier from Steps 37–38 findings; a free-standing identifier with no companion table. |
-| `source_step` | text | Which step produced this finding: `11, 12, 14, 15, 16, 17, 19, 20, 21, 34, 35, 35A, 36, 37, 38, 38A, 39, 40, 41, 42A, 43, 44, 45, 46` (CHECK). Every step that records a finding: Sentinel's steps and the steps whose test specifications record test failures |
-| `triage_label` | text | One of: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`, `clear` (CHECK includes all six) |
+| `step_id` | integer | NOT NULL. FK → `steps(id)`. The step row, and so the run and ticket, the finding belongs to. |
+| `finding_id` | text | NOT NULL. Stable identifier of the finding; free-standing, with no companion table. |
+| `source_step` | text | Which step produced this finding: `11, 12, 14, 15, 16, 17, 19, 20, 21, 34, 35, 35A, 36, 37, 38, 38A, 39, 40, 40B, 41, 42, 42A, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52`. NOT NULL. Every step that records a finding: Sentinel's steps and the steps whose test specifications record test failures. The live CHECK (`triage_findings_source_step_check`) allows these except `40B`, `42` and `47` to `52`, which the ledger refuses until David changes it |
+| `triage_label` | text | NOT NULL. One of: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`, `clear` (CHECK includes all six) |
 | `resolution_note` | text | How the finding was resolved (developer-provided) |
 | `resolved_by` | text | Who resolved it |
 | `resolved_at` | timestamptz | When it was resolved |
@@ -197,7 +201,13 @@ UNIQUE constraint: (`project_slug`, `isc_number`).
 | `recommended_control` | text | Proposed fix |
 | `verification` | text | How to confirm it's resolved |
 
-The `build-verified` gate queries this table: every row for the feature's `step_id` must have `triage_label = 'wontfix'` OR `resolved_at IS NOT NULL`. No open findings remain. The `.scratch/` triage output is transient input — the ledger row is authoritative.
+The `build-verified` gate queries this table: every row of every step row of the run and ticket (Steps 35 to 39) must have `triage_label = 'wontfix'` or `resolved_at IS NOT NULL`. No open finding remains. The `.scratch/` triage output is transient input; the ledger row is authoritative.
+
+```sql
+SELECT t.id FROM triage_findings t JOIN steps s ON s.id = t.step_id
+WHERE s.project_slug = '{slug}' AND s.run = '{run}' AND s.ticket = '{ticket}'
+  AND t.triage_label <> 'wontfix' AND t.resolved_at IS NULL;
+```
 
 ---
 

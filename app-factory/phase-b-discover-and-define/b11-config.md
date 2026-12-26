@@ -1,7 +1,7 @@
 ---
 title: "b11-config"
 doc-id: "mb-ea7e8074"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 # Step 11 — Init: Configuration
 
@@ -15,19 +15,26 @@ The fixed values of Step 11. Agent-facing. What the agent does, in order: [[[pdl
 | Phase | B, Discover and Define |
 | Carried out by | Claude Code |
 | Entry points that run it | 02 (route A), 03 (route B), 07 and 08 (route C) |
-| Next step | 12, except entry 07 (App 3), for which Steps 12 to 16 do not run |
+| Next step | 12; for entry 07 (App 3), 47 |
 | Gate | None |
 | BFT level | Full |
 | Sentinel scrutiny | High |
+
+## Names
+
+`{app}`, `{app-run}` and `{run}` are as [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), Names, sets them. `{repo}` is the repository a command works on: `{app}`, `{slug}-app2` or `{slug}-deploy` (for Mgmt, `mb-5-mgmt-deploy`).
 
 ## Inputs
 
 | Input | Where |
 |---|---|
 | Entry record | The `inputs_used` of the run's entry-point row ([[[pdlf:app-factory/phase-a-init/a01-config\|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md)) |
-| Project row | The `projects` row: for routes A and B, and Mgmt's first entry, written by the orchestrator with the slug, the name and the mode |
+| Project row | The `projects` row: for routes A and B, and Mgmt's first entry, written by the orchestrator with the slug and the name |
 | Existing project library (route B) | `C:\dev\dev-{slug}\{slug}-project-library\`, with the project's pre-development material |
 | Project folders | `C:\dev\dev-{slug}\`, made by David, as listed under Standard folders |
+| Health check report (route C) | `{slug}-project-library\pdlf-outputs\a07\` or `a08\`, written at the entry; Mgmt's first entry has none |
+| App 1's scanner settings (entry 07) | `{slug}-app1\tests\ts-config.yaml` |
+| The theme's component inventory | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\component-inventory.yaml` |
 | Blank pre-project files | `C:\pdlf\pdlf-library\templates-local\pre-project\` |
 | Anvil's skills and references | `C:\mybizz\anvil-agent-references\` |
 | Test templates | `C:\dev\project-library-global\test-suite\templates\` |
@@ -40,23 +47,26 @@ The fixed values of Step 11. Agent-facing. What the agent does, in order: [[[pdl
 | Output | Where |
 |---|---|
 | Project folder | `C:\dev\dev-{slug}\` |
-| App folders | `C:\dev\dev-{slug}\{slug}-app1`, `-app2`, `-app3`, `-deploy`; for Mgmt, `C:\dev\dev-mb-5-mgmt\mb-5-mgmt` |
-| App repository | `sassycomapp/{slug}-app{n}` on GitHub, created by David through Anvil; `sassycomapp/{slug}-deploy`, created by David on GitHub, only if it does not exist, in the App 3 run; `sassycomapp/mb-5-mgmt`, created by David through Anvil |
-| Test setup (App 1, App 5) | `{slug}-app{n}\tests\` and `{slug}-app{n}\.env` |
+| App folder | `C:\dev\dev-{slug}\{app}`, with the app's repository brought into it and its sign-in settings set |
+| App repository | `sassycomapp/{app}` on GitHub, created by David through Anvil |
+| App 2 (entry 07) | `sassycomapp/{slug}-app2` and its folder `{slug}-app2`, made only if they do not exist |
+| Release repository (entry 07) | `sassycomapp/{slug}-deploy`, created by David on GitHub only if it does not exist |
+| Runner repository (Mgmt's first entry) | `sassycomapp/mb-5-mgmt-deploy`, private, created by David on GitHub |
+| Test setup (App 1, Mgmt) | `{app}\tests\` and `{app}\.env` |
 | Project library | `C:\dev\dev-{slug}\{slug}-project-library\`, public GitHub repository `sassycomapp/{slug}-project-library` |
 | Refile map (route B) | `{slug}-project-library\wip\context-migration-map.md` |
 | Entry receipt (entries 02 and 03) | `{slug}-project-library\pdlf-outputs\a02\` or `a03\`: the entry's checks file and Step Receipt |
 | GBrain source | `{slug}-project-library`, federated |
 | Ledger | the `projects` row; the Step 11 `steps` row; its BFT record; its `triage_findings` row |
 | PR-09 evidence | `{slug}-project-library\pdlf-outputs\b11\{slug}-b11-{run}-pr09.xml` |
-| Test results | `{slug}-project-library\pdlf-outputs\b11\{slug}-b11-{run}-checks.xml` (JUnit XML, ts-method section 5); `{slug}-b11-{run}-validate.json`; `{slug}-b11-{run}-gitleaks.json` |
+| Test results | `{slug}-project-library\pdlf-outputs\b11\{slug}-b11-{run}-checks.xml` (JUnit XML, ts-method section 5); `{slug}-b11-{run}-validate.json`; `{slug}-b11-{run}-gitleaks.json`; for App 3, `{slug}-b11-{run}-scan.xml` |
 | Step Receipt | `{slug}-project-library\pdlf-outputs\b11\{slug}-b11-{run}-receipt.md` |
 
 ## Standard folders
 
 David makes every project's folders by hand. Step 11 checks them against this list and creates none of them. A missing folder is named to David, and the step stops until he has made it. A folder that is not on the list is left alone.
 
-The project folder `C:\dev\dev-{slug}\` holds `{slug}-app1`, `{slug}-app2`, `{slug}-app3`, `{slug}-deploy` and `{slug}-project-library`. For Mgmt, `C:\dev\dev-mb-5-mgmt\` holds `mb-5-mgmt` and `mb-5-mgmt-project-library`.
+The project folder `C:\dev\dev-{slug}\` holds `{slug}-app1`, `{slug}-app2`, `{slug}-app3`, `{slug}-deploy` and `{slug}-project-library`. For Mgmt, `C:\dev\dev-mb-5-mgmt\` holds `mb-5-mgmt`, `mb-5-mgmt-deploy` and `mb-5-mgmt-project-library`.
 
 The project library `{slug}-project-library` holds:
 
@@ -85,7 +95,6 @@ pdlf-outputs\a09
 pdlf-outputs\a10
 pdlf-outputs\b11
 pdlf-outputs\b12
-pdlf-outputs\b13
 pdlf-outputs\b14
 pdlf-outputs\b15
 pdlf-outputs\b16
@@ -96,13 +105,7 @@ pdlf-outputs\c20
 pdlf-outputs\c21
 pdlf-outputs\c22
 pdlf-outputs\c23
-pdlf-outputs\c24
-pdlf-outputs\c25
 pdlf-outputs\c26
-pdlf-outputs\c27
-pdlf-outputs\c28
-pdlf-outputs\d29
-pdlf-outputs\d30
 pdlf-outputs\d31
 pdlf-outputs\d32
 pdlf-outputs\d33
@@ -123,6 +126,12 @@ pdlf-outputs\f43
 pdlf-outputs\f44
 pdlf-outputs\f45
 pdlf-outputs\f46
+pdlf-outputs\g47
+pdlf-outputs\g48
+pdlf-outputs\g49
+pdlf-outputs\g50
+pdlf-outputs\g51
+pdlf-outputs\g52
 pdlf-tickets
 planned-work
 policy-local
@@ -168,15 +177,24 @@ What belongs in each folder:
 | `reports-local\` | Reports from skills run outside a PDLF step, one folder per skill family |
 | `wip\` | Work not yet in its permanent place |
 
+## Canonical folders
+
+| Body | Folders |
+|---|---|
+| `project-library-global` | `shared-features\shared-f-001\` (specification section 1.1); `test-suite\` (the method, the catalogue, `templates\`, `tools\`); the hosting documents in `specifications-global\`: [[[default:specifications-global/spec-five-app-architecture-model\|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md), [[[default:specifications-global/spec-client-app-and-deploy\|Client App and Deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md), [[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) |
+| The project | The project library's folder list and `.gitignore`; `docs\agents\`; `pre-project\`; `pdlf-outputs\a02\`, `a03\`, `a07\`, `a08\` and `b11\`; for route B, every document, to refile it |
+
 ## Skills and tools
 
 | Skill or tool | Used for |
 |---|---|
-| `wizard` | David's exact instructions for creating an app in Anvil, switching on its Users service and adding its theme dependency |
+| `wizard` | David's exact instructions for what only he can do in Anvil, GitHub and Cloudflare: creating an app, its Users service, its dependencies, its web address and an empty repository |
 | `setup-matt-pocock-skills` | The Matt Pocock configuration in `docs\agents\` |
-| `graphify` | Route B: the code graph of the run's app, from its code files only |
-| GStack `/cso` | Route B: the secret scan of the existing public repositories |
+| `graphify` | Route B: the code graph of the run's app, from its code files only, used by Steps 12 and 16 |
+| GStack `/cso` | Route B: the secret scan of the existing public repositories, read by this step's security review |
+| `anvil-yaml` | Writing the sign-in settings |
 | `ts_local.sh` | The local runtime and the PR-09 run |
+| `ts_scan.py` | Tests ST-10 and ST-12 |
 | `anvil --json validate .` | Test ST-01 on the cloned app |
 | `mb-sentinel-review` | Security review, High scrutiny |
 | [[[pdlf:pdlf-library/operating-procedures/sop-health-check\|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md) | The closing self-audit |
@@ -194,7 +212,7 @@ What belongs in each folder:
 
 ## Users service settings
 
-David switches the Users service on in the Anvil editor when he creates the app, allowing authenticator apps, security keys (FIDO2) and two-factor reset by email, and adds the `role` column. The agent then sets the values below in `anvil.yaml` with the `anvil-yaml` skill, with David's permission, as [[[default:shared-features/shared-f-001/specification|f-001 Specification]]](C:/dev/project-library-global/shared-features/shared-f-001/specification.md) section 1.1 sets them. It checks them on every app that holds code, whether or not the service was already on.
+They apply to App 1, App 3 and Mgmt. David switches the Users service on in the Anvil editor, allowing authenticator apps, security keys (FIDO2) and two-factor reset by email. The agent then sets the values below in `anvil.yaml` with the `anvil-yaml` skill, with David's permission, as [[[default:shared-features/shared-f-001/specification|f-001 Specification]]](C:/dev/project-library-global/shared-features/shared-f-001/specification.md) section 1.1 sets them and [[[pdlf:pdlf-library/policy-local/pol-anvil-platform|Policy: Anvil Platform]]](C:/pdlf/pdlf-library/policy-local/pol-anvil-platform.md) allows. It checks them whether or not the service was already on. App 3 carries them for every client instance.
 
 | Setting in `anvil.yaml` | Value |
 |---|---|
@@ -209,63 +227,101 @@ David switches the Users service on in the Anvil editor when he creates the app,
 | `user_table` | `users` |
 | `allow_embedding` (app setting) | `false` |
 
-The Users table has the text column `role`, added by David in the Data Tables view.
+On App 1 and Mgmt the Users table has the text column `role`, added by David in the Data Tables view. App 3's tables are written at Step 47.
 
 ## Package versions
 
-Every line of `server_code\requirements.txt` in an app that holds code names an exact version (`name==version`). For a package without one, the agent shows David the package and the version it proposes, and writes it on his yes.
+Every line of `server_code\requirements.txt` in the app the run sets up, App 3 included, names an exact version (`name==version`). For a package without one, the agent shows David the package and the version it proposes, and writes it on his yes.
 
 ## Sending an app change to Anvil
 
-After changing a file in an app folder, the agent gives David this command, one app folder at a time, and waits until he confirms it ran:
+After changing a file in an app folder or a release repository, the agent gives David this command, one folder at a time, and waits until he confirms it ran:
 
-`cd /mnt/c/dev/dev-{slug}/{slug}-app{n} && git pull && gcp`
+`cd /mnt/c/dev/dev-{slug}/{repo} && git pull && gcp`
 
-For `{slug}-deploy` and the project library, the folder in the command is that repository's.
+The first commit of an empty repository, for `{slug}-deploy` or `mb-5-mgmt-deploy`:
+
+`cd /mnt/c/dev/dev-{slug}/{repo} && git add .gitignore && git commit -m "gitignore" && git push -u origin main`
 
 ## Theme dependency
 
 | Item | Value |
 |---|---|
-| Apps that get it | App 1 and App 5; App 2 is a clone of App 1 and has it |
+| Apps that get it | App 1 and Mgmt. App 2 receives its dependencies with App 1's release |
 | Dependency | `m3-custom-theme`, app ID `UGGJBAZUZ74XZ7VU`, package name `m3` |
 | Version | The `master` branch, which holds only the released theme |
 | Never alongside | Anvil's Material 3 Theme, app ID `4UK6WHQ6UX7AKELK` |
 | How it is added | The theme's usage guide, section 1 (`m3-custom-theme-project-library\docs\usage-guide.md`) |
 | Second dependency | Anvil Routing, app ID `3PIDO5P3H4VPEMPL`, version tag `v0.7.0`, on the same apps |
 
+## App 3's dependency
+
+| Item | Value |
+|---|---|
+| Direct dependencies | `{slug}-app2`, on its `master` branch, and nothing else |
+| What travels with it | App 2's own dependencies |
+
+## Web addresses
+
+| App | Address |
+|---|---|
+| App 1 | `https://{slug}-app1.mybizz.live` |
+| Mgmt | `https://mb-5-mgmt.mybizz.live` |
+| App 2 | None: it is reached only as a dependency |
+| App 3 | None: it runs only inside the release image. The `projects` row holds its address in the Anvil editor, which David gives |
+
+## Release repositories
+
+| Repository | What it is | How David creates it |
+|---|---|---|
+| `{slug}-deploy` | The release image definition ([[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)); a GitHub repository only, never an Anvil app | Public and empty |
+| `mb-5-mgmt-deploy` | The provisioning runner, the server's start-up script and the Caddy settings; a GitHub repository only | Private and empty. Where the account's GitHub plan allows it on a private repository, a tag ruleset on every tag restricts updates and deletions, with no one allowed to bypass it; where the plan does not, there is none |
+
+## A ticket outside the app
+
+| Step | For a ticket of `mb-5-mgmt-deploy` |
+|---|---|
+| 11 | Mgmt's first entry: David creates the empty repository, and it is registered beside the others: a row in [[[mybizz-os-docs:os-reference-docs/repo-organization\|Repo organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) |
+
 ## Test setup
 
 | Item | Value |
 |---|---|
-| Apps that get it | App 1 and App 5; never App 3 |
+| Apps that get it | App 1 and Mgmt; never App 3 |
 | Folders | `tests\logic\`, `tests\integration\`, `tests\security\` |
-| Copied into `tests\` | `conftest.py`, `pytest.ini`, `ts-config.yaml` (with `role: app1`); `component-inventory.yaml` from `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\` |
+| Copied into `tests\` | `conftest.py`, `pytest.ini`, `ts-config.yaml` (with `role: app1`, for Mgmt too: the scanner has no setting of its own for it); `component-inventory.yaml` from `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\` |
 | Copied into `tests\integration\` | `test_pr09_environment.py` |
 | A copy that exists and differs from its template | Replaced by the template, with David's permission, once the earlier copy is committed |
 | David's command for `.env` | `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh {app folder} init` |
-| `.env` keys | `TS_TARGET`, `TS_UPLINK_URL`, `ANVIL_UPLINK_KEY`, `ANVIL_CLIENT_KEY`, `TS_TEST_PASSWORD`, `TS_ROLE_COLUMN` |
+| `.env` keys | `TS_TARGET`, `TS_UPLINK_URL`, `ANVIL_UPLINK_KEY`, `ANVIL_CLIENT_KEY`, `TS_TEST_PASSWORD`, `TS_ROLE_COLUMN`, `TS_ENCRYPTION_KEY`, `TS_MGMT_BEARER_TOKEN`, `TS_EVENT_PUSH_TOKEN` |
 | Runtime address | `http://localhost:3030`; mail catcher on port 8025 |
 
 ## Fixed answers for the Matt Pocock setup
 
 | Question | Answer |
 |---|---|
-| Issue tracker | Local markdown files in `pdlf-tickets\` |
+| Issue tracker | Local markdown files, one per ticket: `pdlf-tickets\{run}\{ticket}.md`. The run folder is named `{run}` (Mgmt's own run is `mgmt`); `docs\agents\issue-tracker.md` states this |
 | Triage labels | `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix` |
 | Domain documents | Single context, shared by all the project's apps: the glossary `docs-local\GLOSSARY.md`; decisions about the project as a whole in `adr-local\` and decisions about one feature in that feature's `decisions\`, one file each, `adr-{kebab-case-name}.md`; `docs\agents\domain.md` states both |
 | `CLAUDE.md` | Never created |
 
 ## Bringing an app's repository into its folder
 
-`git clone` works only into an empty folder, and the app folder may already hold files, so it is not used. In `{slug}-app{n}`:
+`git clone` works only into an empty folder, and the folder may already hold files, so it is not used. In `{repo}`, for a repository that holds commits:
 
 ```
 git init
-git remote add origin https://github.com/sassycomapp/{slug}-app{n}.git
+git remote add origin https://github.com/sassycomapp/{repo}.git
 git fetch origin
 git remote set-head origin -a
 git checkout -t "$(git rev-parse --abbrev-ref origin/HEAD)"
+```
+
+For an empty repository:
+
+```
+git init -b main
+git remote add origin https://github.com/sassycomapp/{repo}.git
 ```
 
 ## Refiling the project library (route B)
@@ -331,11 +387,11 @@ Thumbs.db
 archive/
 ```
 
-### `{slug}-deploy`
+### `{slug}-deploy` and `mb-5-mgmt-deploy`
 
 ```
-# This repository defines the release image. Nothing secret is ever committed:
-# every client's settings and keys are held on the Hetzner server only.
+# This repository builds what runs on the servers. Nothing secret is ever
+# committed: every setting and key is held on the Hetzner server only.
 
 # Secrets: never committed
 .env
@@ -410,5 +466,5 @@ archive/
 | `step_number` | `11` |
 | `step_type` | `skill` |
 | `skill_family` | `claude-code` |
-| `run` | `app1` for routes A and B; `app3` or `mgmt` for route C |
+| `run` | `{run}`: `app1` for routes A and B; `app3` or `mgmt` for route C |
 | `app_number` | 1 for routes A and B; 3 or 5 for route C |

@@ -17,14 +17,14 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["Test client on the release image"]) --> A5{"3. App 5 run?"}
-    A5 -->|"Yes"| Sk(["Recorded skipped; receipt; stop"])
-    A5 -->|"No"| G["4. David runs mg-grant for GStack"]
-    G --> Q["5. /qa-only: every flow, every role,<br/>Chrome, Firefox, Safari"]
-    Q --> S["6. security-audit-methodology: dynamic scan"]
-    S --> Ok{"7. Any failure?"}
-    Ok -->|"Yes"| RB(["Test client moved back; stop: deviation"])
-    Ok -->|"No"| End(["8. Checks; 9. Light BFT, ledger row, Step Receipt<br/>10. Explain, stop"])
+    Start(["Test client on the release image"]) --> P{"1. Step 51 complete?"}
+    P -->|"No"| D(["Stop: deviation"])
+    P -->|"Yes"| R["2. Inputs<br/>3. GStack write check<br/>4. TEST_ users signed in"]
+    R --> Q["5. /qa-only: every flow, every role, Chrome<br/>6. Public pages and checkout: Firefox, WebKit"]
+    Q --> S["7. Release part of the assessment plan;<br/>headers, TLS, browser storage"]
+    S --> Ok{"8. Any failure?"}
+    Ok -->|"Yes"| RB(["David stops the release in Mgmt;<br/>back to the build steps; stop"])
+    Ok -->|"No"| End(["9. Checks<br/>10. Secret scan, Light BFT, ledger row, Step Receipt<br/>11. Explain, stop"])
   </div>
 </div>
 <script>

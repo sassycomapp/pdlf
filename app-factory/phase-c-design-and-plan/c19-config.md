@@ -1,7 +1,7 @@
 ---
 title: "c19-config"
 doc-id: "mb-5e1eb893"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
 # Step 19 — Tickets: Configuration
 
@@ -13,8 +13,9 @@ The fixed values of Step 19. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 19, Tickets |
 | Phase | C, Design and Plan |
-| Carried out by | Claude Code, with the skills below; David approves the ticket list |
-| Runs for | App 1 and App 5 as a whole application; every feature |
+| Carried out by | Claude Code, with the skills below; David approves the Scope Cards and the ticket list |
+| Runs for | Every run whose route holds it |
+| Length | May take several sessions; works one feature at a time and ends with one stop |
 | Previous step | 18 |
 | Next step | 20 |
 | Gate | None |
@@ -22,18 +23,28 @@ The fixed values of Step 19. Agent-facing. What the agent does, in order: [[[pdl
 | Sentinel scrutiny | Medium |
 | Conditional | No |
 
+## Canonical folders
+
+| Body | Folders |
+|---|---|
+| `project-library-global` | `shared-features\` (the application's features), `docs-platform\` (authoritative schema, feature register, UI production method), `specifications-global\`, `adr-global\`, `docs-standard-global\`, `test-suite\` |
+| The project | `docs-local\`, `adr-local\`, `features\`, `docs\agents\`, `pdlf-tickets\{run}\`, `pdlf-outputs\b15\`, `pdlf-outputs\c19\` |
+
 ## Inputs
+
+`{app-run}` (the app's own run) is as [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) defines it, and so are the app's documents.
 
 | Input | Where |
 |---|---|
-| Reviewed plan, with the data design | `{slug}-project-library\docs-local\design\{run}\design-doc.md` |
-| Test plan | `{slug}-project-library\docs-local\design\{run}\test-plan.md` |
+| Reviewed plan, with the data design, Data Inventory, Client Exit and Security Decisions | `{slug}-project-library\docs-local\design\{run}\design-doc.md`, and the plan among the app's documents |
+| Test plan | `{slug}-project-library\docs-local\design\{run}\test-plan.md`, and the test plans among the app's documents |
 | Glossary and ADRs | `{slug}-project-library\docs-local\GLOSSARY.md`; `adr-local\` |
-| Access matrix and threat model | `{slug}-project-library\docs-local\design\app{n}\` |
-| Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
-| Tables of the application | The `schema.md` of every feature and part the feature register gives the application: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` |
-| User flows, when they exist | `{slug}-project-library\docs-local\user-flows.md` |
+| Access matrix and threat model | `{slug}-project-library\docs-local\design\{app-run}\` |
+| Application schema | `{slug}-project-library\docs-local\application-schema.md` |
+| Feature folders | `scope.md`, `specification.md` and `tests.md` of each ticket's feature, with its adaptation: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` and `-a\` |
+| Feature register | [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) |
 | Packages | `project-library-global\specifications-global\spec-ui-standards.md`, section 4 |
+| Feature order | `project-library-global\docs-platform\mo-ui-production.md`, section 3 |
 | Ticket format and labels | `{slug}-project-library\docs\agents\issue-tracker.md`; `triage-labels.md` |
 | Context pack | [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack\|Spec: Skill Context Pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) |
 
@@ -41,32 +52,43 @@ The fixed values of Step 19. Agent-facing. What the agent does, in order: [[[pdl
 
 | Output | Where |
 |---|---|
-| Tickets | `pdlf-tickets\{run}\{nn}-f-nnn-{name}.md`, one per feature: `{nn}` the build order, `f-nnn` the feature's register number, `{name}` the feature's name in kebab-case |
-| Ticket list | `pdlf-outputs\c19\{slug}-c19-{run}-ticket-list.md`: every ticket in build order, with its forms |
+| Tickets | `pdlf-tickets\{run}\{ticket}.md` |
+| Ticket list | `pdlf-tickets\{run}\ticket-list.md`: every ticket in build order, with its feature, its forms and whether it is finished. It is not a ticket. A copy: `pdlf-outputs\c19\{slug}-c19-{run}-ticket-list.md` |
+| User flows | `docs-local\user-flows.md`: written from the features; a feature run adds to it |
 | Flow diagrams | `pdlf-outputs\c19\{slug}-c19-{run}-flow-{name}.*`, written by `archify` |
 | Test results | `pdlf-outputs\c19\{slug}-c19-{run}-checks.xml` |
 | Step Receipt | `pdlf-outputs\c19\{slug}-c19-{run}-receipt.md` |
 | Ledger | the Step 19 `steps` row; its BFT record; its `triage_findings` row |
 
-All paths are inside `{slug}-project-library\`.
+All paths without a repository name are inside `{slug}-project-library\`.
+
+## Ticket names and size
+
+| Item | Value |
+|---|---|
+| Name | `{nn}-f-nnn-{name}.md`, or for a piece of a feature `{nn}-f-nnn-{part}-{name}.md`: `{nn}` the build order, `f-nnn` the feature's register number, `{name}` in kebab-case. Only small letters, digits and hyphens: part `f-003.1` is written `{nn}-f-003-1-{name}` |
+| What a ticket is | A feature, or a group of its parts, small enough to be built from Step 35 to Step 38A in one session: about eight forms at most |
+| A larger feature | Split along its parts, each piece testable alone. A group of parts takes the number of its first part |
+| Layouts and shared components | The `layouts` package and the shared components that no other feature describes belong to f-010, the design system. A component that one feature describes belongs to that feature. Each shared component is its own ticket |
 
 ## Ticket contents
 
 | Section | Holds |
 |---|---|
-| Feature | The feature the ticket builds: its register number and its folder (`shared-features\shared-f-nnn\` or `features\{slug}-f-nnn\`, and the adaptation folder `{slug}-f-nnn-a\` where there is one) |
+| Feature | The feature the ticket builds: its register number, its parts where it is a piece, and its folder (`shared-features\shared-f-nnn\` or `features\{slug}-f-nnn\`, and the adaptation folder `{slug}-f-nnn-a\` where there is one) |
 | Forms | Each form, by module path `<package path>.<FormName>` |
 | Server functions | Each server function, by name |
-| Tables | Each table read or written, by its name in the authoritative schema |
-| Acceptance tests | The test plan's IDs |
+| Tables | Each table read or written, by its name in `application-schema.md` |
+| Acceptance tests | The IDs from the feature's `tests.md` and from the test plan |
 | Security criteria | From Step 15's threat model |
+| From the plan | Each security decision, retention rule and export duty the ticket builds, and the mark common or trade |
 | Depends on | The tickets that must be built first |
 
 ## Build order
 
 | Order | Tickets |
 |---|---|
-| 1 | `layouts` and `shared`, including every shared custom component |
+| 1 | The `layouts` package and the shared components |
 | 2 | `auth` |
 | 3 | Every other feature, in the order its dependencies allow |
 
@@ -77,6 +99,7 @@ All paths are inside `{slug}-project-library\`.
 | `to-tickets` | The tickets in dependency order |
 | `secure-software-engineering` | Security acceptance criteria |
 | `mb-archify-scope`, then `archify` | The user flows and the multi-form feature flows |
+| `gitleaks` | The secret scan |
 | `mb-sentinel-review` | Security review, Medium scrutiny |
 
 ## Ledger values

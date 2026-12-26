@@ -19,42 +19,30 @@
 flowchart TD
     Start(["Entry record and Step 16's hand-over"]) --> S1{"1. Step 16 complete<br/>and domain-locked passed?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| S2["2. Carry input notices<br/>3. Read every input"]
-    S2 --> AS{"4. Authoritative schema empty?"}
-    AS -->|"Yes"| Write["Write it from the data design with data-models;<br/>David approves"]
-    AS -->|"No"| Agree{"5. Agrees with the data design?"}
+    S1 -->|"Yes"| S2["2. Carry input notices<br/>3. Read every input<br/>4. Create the migration log if missing"]
+    S2 --> Write["5. Write each missing schema.md"]
+    Write --> Agree{"6. Agrees with the data design?"}
     Agree -->|"No"| Dev2["Stop: deviation"]
-    Agree -->|"Yes"| Sec
-    Write --> Sec["6. secure-software-engineering against the threat model;<br/>findings corrected with David"]
-    Sec --> Diff["7. Difference list: additions, renames,<br/>removals, type changes"]
-    Diff --> Ren{"8. Unlogged column swap?"}
-    Ren -->|"Yes"| AskR["David says whether it is a rename"]
-    Ren -->|"No"| Feat
-    AskR --> Feat{"9. Feature run with a breaking change?"}
-    Feat -->|"Yes"| Appr["David approves each one by name"]
-    Feat -->|"No"| HasRen
-    Appr --> HasRen{"10. Renames on the list?"}
-    HasRen -->|"Yes"| Hand["wizard instructions; David renames by hand<br/>11. David pulls the app; renames present?"]
-    HasRen -->|"No"| Yaml
-    Hand -->|"No"| Dev3["Stop: deviation"]
-    Hand -->|"Yes"| Yaml["12. Test copies made current;<br/>anvil-yaml writes the whole schema<br/>into db_schema"]
-    Yaml --> Val{"13. anvil validate passes?"}
-    Val -->|"No"| ValFix["Correct, run again"]
-    ValFix --> Val
-    Val -->|"Yes"| Cmp{"14. db_schema equals the<br/>authoritative schema?"}
-    Cmp -->|"No"| CmpFix["Correct anvil.yaml"]
-    CmpFix --> Cmp
-    Cmp -->|"Yes"| Scan{"15. ts_scan ST-06 and ST-07 pass?"}
-    Scan -->|"No"| ScanFix["Correct the schema with David;<br/>back to 12"]
-    ScanFix --> Yaml
-    Scan -->|"Yes"| Apply["16. wizard instructions: commit, Resolve,<br/>each removal checked by name"]
-    Apply --> Mis{"17. Mismatch still reported?"}
-    Mis -->|"Unlisted difference"| Dev4["Stop: deviation"]
-    Mis -->|"None"| Log["18. Migration log rows"]
-    Log --> Sen{"19. Sentinel, High: clear?"}
+    Agree -->|"Yes"| App["7. Write application-schema.md<br/>8. Data Inventory and retention<br/>9. secure-software-engineering"]
+    App --> Diff["10. Difference list<br/>11. David confirms unlogged renames"]
+    Diff --> Live{"12. Released, and not additions only?"}
+    Live -->|"Yes"| Stop2(["Stop"])
+    Live -->|"No"| Sen{"13. Sentinel, High: clear?"}
     Sen -->|"Flag or Escalate"| Stop1(["Stop: David decides"])
-    Sen -->|"Clear"| Cp["20. Copies and checks file"]
-    Cp --> End(["21. Light BFT, ledger row, Step Receipt<br/>22. Explain, stop, ask David to run /mb-close-out"])
+    Sen -->|"Clear"| Appr["14. David approves, where anything changes"]
+    Appr --> HasRen{"15. Renames on the list?"}
+    HasRen -->|"Yes"| Hand["David renames by hand<br/>16. David pulls; renames present?"]
+    HasRen -->|"No"| Copies
+    Hand -->|"No"| Dev3["Stop: deviation"]
+    Hand -->|"Yes"| Copies["17. Test copies and scanner settings<br/>18. anvil-yaml writes db_schema"]
+    Copies --> Chk{"19-21. Validate, match, scan pass?"}
+    Chk -->|"No"| Fix["Correct, run again"]
+    Fix --> Chk
+    Chk -->|"Yes"| Apply["22. Secret scan<br/>23. David commits, Resolve,<br/>each removal checked by name"]
+    Apply --> Mis{"24. Unlisted difference?"}
+    Mis -->|"Yes"| Dev4["Stop: deviation"]
+    Mis -->|"No"| Log["25. Migration log rows<br/>26. Read the app's commit"]
+    Log --> End(["27. Copies and checks file<br/>28. Secret scan<br/>29. Light BFT, ledger row, Step Receipt<br/>30. Explain, stop, close-out, commit-all"])
   </div>
 </div>
 <script>

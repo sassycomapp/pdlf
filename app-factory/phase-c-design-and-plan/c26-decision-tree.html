@@ -18,31 +18,29 @@
   <div class="mermaid">
 flowchart TD
     Start(["Steps 22 and 23's outputs"]) --> S1{"1. Step 23 complete?"}
-    S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| S2["2. Carry notices<br/>3. Read every input"]
-    S2 --> Hi["4. Correct every high finding,<br/>every theme-usage finding"]
-    Hi --> ML{"5. Medium or low finding?"}
-    ML -->|"David: correct"| Cor["Correct it"]
-    ML -->|"David: decline"| Dec["Declined, with his reason"]
-    Cor --> Out
-    Dec --> Out["6. Outcomes recorded"]
-    Out --> D16{"7. DC-16 passes again?"}
-    D16 -->|"No"| Fix["Correct"]
-    Fix --> D16
-    D16 -->|"Yes"| Ap{"8. David approves each requirement?"}
-    Ap -->|"Changes"| Chg["Correct, present again"]
-    Chg --> Ap
-    Ap -->|"Yes"| Mark["status: approved<br/>9. Copies"]
-    Mark --> Rc{"10. Receipts of 21 to 23 match evidence?"}
-    Rc -->|"No"| RcFix["Correct at the source"]
-    RcFix --> Rc
-    Rc -->|"Yes"| Open{"12. Any finding open<br/>or requirement not approved?"}
-    Open -->|"Yes"| Hi
-    Open -->|"No"| BFT["13. Full BFT"]
-    BFT --> Gate{"14. Gate summary: proceed to Phase D?"}
-    Gate -->|"No"| Block(["15. Blocker recorded; status blocked; stop"])
-    Gate -->|"Yes"| Row["16. David runs pdlf-gate.sh;<br/>the agent reads the gates row"]
-    Row --> End(["17. Ledger row, Step Receipt<br/>18. Explain: Phase C closed; stop, ask David to run /mb-close-out"])
+    S1 -->|"No"| Dev["Stop: deviation"]
+    S1 -->|"Yes"| S2["2. Carry notices<br/>3. Read the inputs"]
+    S2 --> DS["4. Design system corrections, each with David's yes"]
+    DS --> N{"Any new or changed form?"}
+    N -->|"No"| Chk
+    N -->|"Yes"| Cor["5. One feature: correct its findings;<br/>access matrix too<br/>6. DC-16 again"]
+    Cor --> List["7. Show David the feature's plain list"]
+    List --> A{"8. David says yes?"}
+    A -->|"Changes"| Chg["Correct, show again"]
+    Chg --> List
+    A -->|"Yes"| Mark["9. Save the list and outcomes;<br/>status: approved; copies"]
+    Mark --> More{"Feature not yet approved?"}
+    More -->|"Yes"| Cor
+    More -->|"No"| Chk{"10-12. DC-05, DC-16 and receipts<br/>of 21 to 23 pass?"}
+    Chk -->|"No"| Fix["Correct at the source"]
+    Fix --> Chk
+    Chk -->|"Yes"| Open{"13. Nothing open,<br/>every screens.md approved?"}
+    Open -->|"No"| Cor
+    Open -->|"Yes"| BFT["14. Full BFT"]
+    BFT --> Gate{"15. Gate summary: pass this gate?"}
+    Gate -->|"No"| Block(["Blocker recorded; status blocked; stop"])
+    Gate -->|"Yes"| Row["David records the gate;<br/>the agent reads the gates row"]
+    Row --> End(["16. Ledger row, Step Receipt<br/>17. Explain: Phase C closed; stop, ask David to run /mb-close-out"])
   </div>
 </div>
 <script>

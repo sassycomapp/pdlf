@@ -1,7 +1,7 @@
 ---
 title: "chk-pdlf-self-test"
 doc-id: "mb-afcdd367"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
 # Checklist — PDLF Self-Test
 
@@ -23,13 +23,13 @@ Run per step file, or against a live step execution.
 |---|---|---|
 | 1.1 | GBrain query fires automatically at substep 1, read-only | Read the step's reference; confirm item 1 is a GBrain query with no side effects |
 | 1.2 | Step type correctly routed (SKILL / MANUAL / OPTIONAL / GATE) | Compare the step file's own type declaration against [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline\|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md)'s Step-Type Routing section |
-| 1.3 | Skill's real `SKILL.md` read before invocation, not trusted by name | Confirm the step's build plan or reference cites verification against actual skill source, not an assumed behavior |
+| 1.3 | Skill's real `SKILL.md` read before invocation, not trusted by name | Confirm the step's configuration or reference rests on the skill's own source, not an assumed behavior |
 | 1.4 | Expected output existence verified before the step is marked complete | Confirm a verification substep exists, not just an invocation substep |
 | 1.5 | BFT run at the step's assigned level, with non-boilerplate answers | Cross-check the level set in the step's config; for a live run, confirm each answer is specific to the step, not generic |
 | 1.6 | Ledger row matches [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)'s schema exactly | Compare the step's ledger-write substep against the real `steps` table columns |
 | 1.7 | Step Receipt generated from the ledger row, not composed separately | Confirm the receipt substep says "generate from the row just written," not "write a summary" |
-| 1.8 | The step ends by asking the developer to run `/mb-close-out`, and never commits, pushes or writes memory itself | Confirm the last substeps are explain, stop and the request for `/mb-close-out`, with no commit, push, memory or dream-cycle action |
-| 1.9 | The step stops and waits for "continue" | Confirm the final substep is a stop, not an automatic advance |
+| 1.8 | The step ends by asking the developer to run `/mb-close-out`, and never commits, pushes or writes memory itself | Confirm the last substeps are explain, stop and the request for `/mb-close-out` (Steps 35 to 38A go straight on), with no commit, push, memory or dream-cycle action |
+| 1.9 | The step stops and waits for "continue" | Confirm the final substep is a stop, not an automatic advance, except in Steps 35 to 38A of the ticket run |
 
 ## 2. Gate Integrity
 
@@ -52,8 +52,8 @@ Run against the live database. Items 3.1, 3.3 and 3.4 need database access and a
 | # | Check | Method |
 |---|---|---|
 | 3.1 | All seven tables exist: `projects`, `steps`, `gates`, `deviations`, `bft_records`, `isc`, `triage_findings` | `\dt` against the live database |
-| 3.2 | Step order is enforced by the orchestrator against its run order ([[[pdlf:app-factory/phase-a-init/a01-build-plan\|Run Plan]]](C:/pdlf/app-factory/phase-a-init/a01-build-plan.md)), not by the database | Confirm no step's reference writes a ledger row without first checking the run order |
-| 3.3 | The `build-verified` query on `triage_findings` returns the right pass or fail | Seed a feature's findings with `wontfix`, resolved and open rows; confirm the gate query matches [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)'s stated logic |
+| 3.2 | Step order is enforced by the orchestrator against its run order ([[[pdlf:app-factory/phase-a-init/a01-config\|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md)), not by the database | Confirm no step's reference writes a ledger row without first checking the run order |
+| 3.3 | The `build-verified` query on `triage_findings` returns the right pass or fail | Seed a ticket's findings, on more than one of its step rows, with `wontfix`, resolved and open rows; confirm the gate query matches [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)'s stated logic |
 | 3.4 | `deviations` captures the description, the options presented and the decision | Seed a deviation; confirm all three fields are populated |
 | 3.5 | No document states a table count other than seven | Search every document for another count |
 
@@ -99,7 +99,7 @@ It writes and removes test rows.
 Use `pdlf-sql.sh`, as [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md). Do not touch any real project's rows: use the dummy `project_slug` `_selftest` only.
 
 1. **Check 3.1:** run `\dt` against `pdlf`. Report which of the seven tables exist, pass or fail per table.
-2. **Check 3.3:** for `project_slug = '_selftest'`, seed three `triage_findings` rows for one feature's `step_id`: one `wontfix`, one with `resolved_at` set, one `needs-triage` with `resolved_at` empty. Run the `build-verified` query from the ledger specification; it must not pass. Resolve the third row and run it again; it must pass. Report both results.
+2. **Check 3.3:** for `project_slug = '_selftest'`, seed three `triage_findings` rows on two step rows of one run and ticket: one `wontfix`, one with `resolved_at` set, one `needs-triage` with `resolved_at` empty. Run the `build-verified` query of the ledger specification; it must not pass. Resolve the third row and run it again; it must pass. Report both results.
 3. **Check 3.4:** insert a `deviations` row with a description, an `options_presented` JSON object and a decision. Read it back. Report whether all three fields return correctly.
 4. Remove every `_selftest` row.
 

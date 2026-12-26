@@ -1,6 +1,6 @@
 ---
 title: "rebuild-pdlf-findings"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-06df98cf"
 ---
 # Rebuild PDLF — Findings
@@ -19,7 +19,7 @@ Short names used here:
 
 ## Questions for David
 
-Q1 to Q11: David answered yes to each, 2026-12-25. The decisions are in `rebuild-pdlf.md`. Q12 (from P5) is open; it does not hold up P6.
+Q1 to Q16: David answered yes to each, 2026-12-25. The decisions are in `rebuild-pdlf.md`.
 
 | No. | Question | Recommended answer | Why the documents do not settle it |
 |---|---|---|---|
@@ -35,6 +35,10 @@ Q1 to Q11: David answered yes to each, 2026-12-25. The decisions are in `rebuild
 | Q10 | May every correction to a finished app start at Step 35, the build step, so that David is never asked to name a step? | Yes. A correction gets one ticket, is built, tested and passes the gate like any other. Anything that changes what the app does, or needs a new table or screen, is a feature and starts at Step 12. | Searched GBrain, BP and Steps 5 and 10. BP line 167 has David name the step, but as written no correction can start (fault 52), and naming a step is a technical choice. |
 | Q11 | For an application whose features are already scoped and approved, do Steps 12 and 14 keep that scope, instead of asking David again how far it goes? | Yes. Step 12 does not offer `/office-hours`, and Step 14 runs in its "hold scope" mode. Both still look for gaps, conflicts, risks and legal points. A brand-new application and a new feature keep the full challenge. | Searched GBrain, SD, DEC, the feature register and `scoping-operation.md`. SD section 3 has the products designed before they are built. `b12-reference.md` line 54 and `b14-reference.md` line 25 still offer to reopen the scope. No document says which one wins. |
 | Q12 | At Step 26, may David approve the screens one feature at a time, from a short plain list (each screen, what it is for, who may use it, and what the design review changed), instead of each technical document on its own? | Yes. Claude decides small design findings itself and shows them in that list. The full document stays there to open. David sees each real screen in Anvil at Step 35, before the feature is signed off. | Searched GBrain, `mo-ui-production.md` and the earlier run. `c26-build-plan.md` line 54 wants each screen approved on its own. The earlier run had 143 screens, which nobody had counted when that rule was written. Only David can change how he approves. |
+| Q13 | In the build phase, may David try each feature in the browser and sign it off once, at the gate in Step 39, instead of at Step 35 and then again at the gate? | Yes. The agent tests every action itself first. David then tries a feature that is finished, tested and corrected, and his yes at the gate is his sign-off. He still looks at each form in Anvil at Step 35, before it is wired (Q12, agreed). | Searched GBrain, BP, `ts-method.md`, `mo-ui-production.md` and Steps 35 and 39. BP line 123 has David sign off each feature but not when. `e35-reference.md` lines 35 and 36 ask him before the reviews, and `e39-reference.md` line 30 asks again after them. Only David can change how he approves. |
+| Q14 | May Claude make the technical choices of the build phase itself, and show David a short plain list at the next gate? They are: the plan of the code (Step 31), which weak tests to strengthen or remove (Step 35A), and which code improvements to make (Step 40). | Yes. Anything that removes something made before PDLF, or changes what the app does, still waits for David's yes. No test is ever made easier to pass. | Searched GBrain, `spec-execution-discipline.md`, `ts-method.md` and Steps 31, 35A and 40. `rebuild-pdlf.md` line 74 has Claude decide technical matters. `d31-reference.md` line 31, `e35a-reference.md` line 13 and `e40-reference.md` lines 12 and 14 ask David, and `ts-method.md` line 48 wants his approval for a changed test. The documents disagree. |
+| Q15 | May the test clients use one low-cost domain, bought once, and one free Cloudflare account that belongs to Mybizz and is used for nothing else, plus a second free account for the rehearsal client? | Yes. A test client must be set up exactly like a real one, and every real client has its own Cloudflare account. The rehearsal client needs its own account because it leaves at the end. `mb-1-fda` needs no domain, so the domain is only bought before `mb-2-subs` is released. Cloudflare asks for a payment method before it switches storage on, in each account. | Searched GBrain, the hosting and activation specifications, Mgmt's features and the business setup document. They want the test client set up as a client, but none names its domain or its account. A purchase and a payment method are David's to decide. |
+| Q16 | May the outside security test be one paid test of all five apps together, done once before Mybizz opens for sale, with a price asked for while Mgmt is being built? | Yes. It is one purchase instead of five, and it checks the apps as they work together. Until it is passed, no product opens for registration. Its cost must be added to the budget by David. | Searched GBrain, the test catalogue, the business documents and the budget. SC-16 (`ts-catalogue.md` line 136) requires the test before the first public launch and every year. The budget has no line for it. Only David can approve the cost. |
 
 ## P1 — System plan, explainers, catalogue, projects documents
 
@@ -631,7 +635,12 @@ The hand-over table is `b16-config.md` lines 125 to 135.
 | App language | English only; the register does not give Mgmt f-006.4. Texts still use phrase keys |
 | Exit export and retention (fault 98) | Mgmt's own daily copy (f-070) and its own retention rules |
 
-107. **David would approve about 140 technical documents one by one.** `c26-reference.md` line 25 presents each screen requirement on its own, and `c26-build-plan.md` line 54 refuses batches. Line 19 of the reference adds a question for every medium or low finding. Fix (Q12).
+107. **David would approve about 140 technical documents one by one.** `c26-reference.md` line 25 presents each screen requirement on its own, and `c26-build-plan.md` line 54 refuses batches. `c26-reference.md` line 19 adds a question for every medium or low finding. Fix (Q12, agreed):
+    - Step 26 shows one short list for each feature, in build order: each screen, what it is for, who may use it, and what the design review changed. The full document stays there to open.
+    - David says yes to the feature's list, or names the screens to change. Those are corrected and shown again. On his yes the feature's screens become `approved`.
+    - Claude decides medium and low findings itself, and shows them in the list. A finding that changes what a screen does, or who may use it, is still David's.
+    - The list is saved in Step 26's output folder with his answers. `c26-build-plan.md` line 54 no longer applies, and `spec-gate-procedure.md` line 57 says "approved by David, feature by feature".
+    - His look at the real screen comes at Step 35 (fault 143).
 108. **Lessons of the earlier run are not in the steps.**
     - Scope Cards: `c19-reference.md` line 27 has David approve each one. There were 28. He approved them in one numbered list, stopping only for a card that needs his decision. Write that rule in.
     - `c18-config.md` line 44 wants no uncommitted file. The run failed on the project configuration that Step 17's own close-out had just written. Fix: David commits after the close-out, and that file is an expected change.
@@ -687,3 +696,837 @@ As the steps stand after the fixes. Every step also writes its `steps` row, chec
     - Steps 31 to 34 for a feature with no new code structure (rule 37).
 - **P7:** the video list at Step 41 (fault 114); the migration log for a run with no table changes.
 - **P8:** B1 gains the resume rule (fault 95) and rules 37 and 42. These changes outside PDLF go on its list: `mo-ui-production.md`, `mb-form-builder`, the feature register's owner for layouts and shared components (fault 92), tests DC-05, DC-10 and DC-11, and the skills catalogue (fault 113).
+
+## P6 — Phases D and E (Steps 31 to 34, and 35 to 40B)
+
+Phase D files are in `C:\pdlf\app-factory\phase-d-scaffold-and-assemble\`, Phase E files in `C:\pdlf\app-factory\phase-e-build-and-verify\`. Steps 29 and 30 are not used. Fault numbers continue from P5. No run has reached Step 31 under the present design, so these findings rest on the documents, the skills and the tools, not on a run.
+
+### Points P1 to P5 left for P6, closed
+
+| Point | Result |
+|---|---|
+| Skill gap at Step 35 (fault 23) | The catalogue is right. `mb-form-builder` follows `client-forms`, and `codebase-design` stands only in `e35-build-plan.md` lines 27 and 52. Both go into Step 35's skill table |
+| Skill gap at Step 40B (fault 23) | The catalogue is right. `e40b-reference.md` line 13 says "the Anvil skill" without naming one, and `tdd` stands only in `e40b-build-plan.md` line 39. All five go into Step 40B's skill table |
+| Faults 1 to 3 | They do not touch Phases D and E |
+| Step 35 reads the diagnosis (fault 53) and takes a correction's first row (fault 52) | Fault 117 |
+| `e35-reference.md` line 12 looks for a Step 34 row for the ticket | Fault 117 |
+| Fault 74's patterns in Phases D and E | Every line is in fault 142 |
+| Common and trade check (faults 86 and 98) | Fault 130 |
+| Data-flow diagram (fault 90) | Step 34 gains it as an input, for its trust boundary check (`d34-config.md` line 48) |
+| Fault 77 at Steps 34 and 39 | Not present. Both ask first and complete the row afterwards (`d34-reference.md` lines 31 to 37; `e39-reference.md` lines 30 to 36). Step 39 closes the ticket too early (fault 132) |
+| Size of a ticket (fault 93) | About eight forms is confirmed, provided the reviews run in helpers (fault 122). Counted by script: a feature's three documents hold 2,400 words at the median and 5,400 at most; eight screens about 6,000; the standards and test method 15,500; the building skills about 8,200. The review skills add 23,000 and `graphify` 5,000, which would not fit beside the work |
+| Step 35's inputs, `mb-form-builder` and the access matrix | Faults 117, 124 and 141 |
+| Steps 31 to 34 for a feature with no new structure (rule 37) | Fault 128 |
+| Missing tables (faults 32 and 46) | Fault 138 |
+
+### Verdicts
+
+No step needs a rebuild. The order of the steps, the split between building and reviewing, the two gates and the tests are sound. What fails is the way the steps join: commits, sign-in, stops and the fix round.
+
+| Step | Verdict | Main reason |
+|---|---|---|
+| 31, Scaffold plan | Adjust | Faults 125, 129, 130, 135, 141 |
+| 32, Create the scaffold | Adjust | Faults 119, 125, 128, 130 |
+| 33, Pull to local | Adjust, small | Faults 119 and 128 |
+| 34, Architecture audit | Adjust | Faults 130 to 134, 141 |
+| 35, Build | Adjust, the largest | Faults 117, 118, 122 to 124, 131, 135, 136, 143 |
+| 35A, Testing | Adjust | Faults 118, 121, 123, 133, 134 |
+| 40, Architecture scan | Adjust | Faults 123 and 134 |
+| 40B, Approved fixes | Adjust | Faults 118, 123, 137, 141 |
+| 36, Design review | Adjust | Faults 120, 122, 127 |
+| 37, Code review | Adjust | Faults 119, 122, 130 |
+| 38, Quality testing | Adjust | Faults 120, 122, 126 |
+| 38A, Package check | Adjust, small | It stops for David only when the ticket changed the app's server packages |
+| 39, Triage | Adjust | Faults 119, 121, 132, 140, 143 |
+
+One new tool is needed: the test sign-in (fault 120). Verdict: **New**.
+
+### The routes, checked for every use of Phases D and E
+
+| Route | Steps | Does it work? | After the fixes |
+|---|---|---|---|
+| New product (entries 02 and 03) | 31 to 34, then each ticket | No. The first ticket is refused (fault 117), the browser steps cannot sign in (fault 120), and code is reviewed before it is committed (fault 118) | The same steps |
+| Feature for App 1 (entry 04, and 05 as a feature) | The same | No, for the same reasons. Also: Phase D has no way through without new structure (fault 128), and earlier features are not tested again (fault 126) | The same steps; a step with nothing to do says so and completes |
+| Correction (entries 05 and 10) | One ticket, 35 to 39 | No. It has no Step 34 row, no rework list and no test plan (fault 117) | Works from the app's own finished run |
+| Mgmt, first entry (entry 08) | 31 to 34, then each ticket | No. Wrong paths (fault 142); client-only checks (fault 133) | The same steps |
+| Feature for Mgmt (entry 09, and 10 as a feature) | The same | No, for the reasons in the rows above | The same steps |
+| App 3 (entry 07) and Release (entry 06) | None | Phases D and E do not run | No change |
+
+### What Phase C hands over, checked against what Phase D and E read
+
+| Item, as P5 records it | Read by | Result |
+|---|---|---|
+| Tickets | 31, 35, 35A, 37, 39 | Good. P5 also names Step 34, but `d34-config.md` lines 29 to 37 leave them out, although its rework list needs them. Add |
+| Approved screens | 31, 34, 35, 36, 37 | Good |
+| Requirement index | 31, 34 | Read in Step 22's output folder (`d31-config.md` line 34, `d34-config.md` line 36). Read it in `docs-local\design\{run}\` (fault 101) |
+| `application-schema.md` | 31, 34, 35 | Not named yet (fault 104): `d31-config.md` lines 35 and 36, `d34-config.md` lines 32 and 33, `e35-config.md` line 32. All three read that one file |
+| Access matrix, threat model | 31, 34, 35 | Good, but the wrong path for Mgmt (fault 142) |
+| `DESIGN.md` | 36 | P5 names Step 31 as a reader too. Step 31 only points to it (`d31-config.md` line 49), so it needs no input |
+| User flows | `mb-form-builder` at 35; the browser flows at 35 and 38 | Not in either configuration. Add |
+| "From the plan" on the ticket (fault 98) | 35 | `e35-reference.md` line 19 builds "each behaviour the ticket names". Add the section by name |
+| `core_tables` | 32 | Step 17 fills it first (fault 103). Step 32 keeps it and adds the rest |
+| Gate `screens-approved` | 31 | Good |
+
+### One ticket, from Step 35 to the gate
+
+This is the run David agreed (Q4 and Q5). It also shows Step 39, where it ends. It assumes yes to Q13 and Q14; a no to either adds stops and changes nothing else.
+
+**What the agent does, and what each step writes**
+
+| Step | Work, in order | Writes | Stop for David |
+|---|---|---|---|
+| 35 | 1. Start: read the ticket, its feature folder, its screens, `application-schema.md`, the matrix, and the diagnosis of a correction. Check they agree. Open the row | Row `in_progress` | Only on a disagreement he must decide |
+| | 2. Confirm each function's rule in the access matrix. Start the local runtime. Build the server code test-first. Levels 0, 1 and 2 | Code and tests in the app; matrix | None |
+| | 3. Run `mb-form-builder` for the ticket's forms. Clear the ticket's rework items and removals. Levels 0 to 2 again | Forms, spec sheets, phrase keys | None |
+| | 4. Helper reviews the server code and the forms. Correct its findings. Secret scan | Review notes | **Stop 1** |
+| | Stop 1 is one numbered list: commit the app; look at each form in Anvil and answer for each one (fault 143); when all are right, give Anvil's agent the wiring task; run `/review-commit`; pull | David's look, in the review notes | |
+| | 5. Check that only handler bodies changed. Levels 0 to 2. Level 3 in the browser on hosted App 1, by the agent. Sentinel. Test results and Step Receipt. Row `complete` | `e35\` files; `triage_findings` row | None |
+| 35A | Added tests, test audit, package check. A failure is corrected at once | Tests; `e35a\` files | None |
+| 40 | Architecture scan, when the ticket added or changed a module | `e40\` scan report | None |
+| 40B | Clear improvements inside the planned modules. Whole suite. Secret scan. Row `complete`, or `skipped` | `e40b\` files | **Stop 2:** one commit, for everything since Stop 1 |
+| 36 | Helper: design review in the browser | `e36\` findings and pictures | None |
+| 37 | Three helpers: `code-review`, `/cso --diff`, Sentinel | `e37\` findings; `triage_findings` row | None |
+| 38 | Helper: every action, the flows, speed. Sentinel | `e38\` findings; `triage_findings` row | None |
+| 38A | Only when the server packages changed | `e38a\` report, or `skipped` | Only then: copy Anvil's report |
+| 39 | Triage. Fix round if needed (fault 121). Whole suite. Receipts check | `e39\` triage record; `triage_findings` decided | One commit for each fix round |
+| | The gate: David sees again each form changed since his look, tries the feature in the browser, answers yes or no, and runs the gate command | `gates` row, by David; ticket closed; commit recorded; row `complete` | **The gate**, then `/mb-close-out` |
+
+So a ticket without trouble has two stops and the gate. Today's text has at least twelve (fault 123).
+
+**The other stops**, as Q4 allows: a check that fails again after one correction; a disagreement between approved documents; a new table, screen or module (fault 131); a decision about what the app does.
+
+**Where a stopped run resumes**
+
+| Stopped | Resumes |
+|---|---|
+| Inside a step | At the item after the last one recorded. After each numbered item, and at each stop, the agent writes the item into the row's `notes_for_next_session`. Files already there are checked, not made again |
+| Waiting at Stop 1 or 2 | The agent asks which part of the list is done, checks it in Git, and goes on from there |
+| Between two steps | At the first step of the ticket that is not `complete` or `skipped`, as `a01-config.md` line 144 has it |
+| During a review | That review starts again. A helper keeps nothing, and its findings file is written only when it ends |
+| In a fix round | At the first step set back to `pending`. Step 39's row stays `in_progress` and names the round |
+| At the gate | Step 39 shows the gate block again. A no leaves the row `blocked` with the reason |
+
+`a01-config.md` line 141 starts an unfinished step from its beginning. For Steps 35 to 39 the table above replaces that.
+
+**How it reaches the gate**
+
+1. Steps 35 to 38A are `complete` or `skipped`, each with its receipt.
+2. Every row of `triage_findings` for the ticket is resolved, or declined with a reason.
+3. The whole suite passes, and `ts_report.py --check` passes on every receipt.
+4. Step 39's own row is `in_progress` (rule 30). `pdlf-gate.sh` line 83 needs that row to exist.
+5. The gate block shows: findings fixed and declined, functions added to the plan, tests changed, each form with David's look, and what to try in the browser.
+6. After yes: ticket closed, rework items cleared, the app's commit recorded, receipt, close-out. The next ticket starts in a new session.
+
+### Faults that break the chain
+
+117. **The first ticket is refused, and a correction has nothing to start from.** `e35-reference.md` line 12 wants a Step 34 row "for this ticket"; Step 34 has no ticket. A correction has no Step 34 row at all. `e35-config.md` lines 29 to 36 then name files a correction does not have. Fix:
+    - The start check becomes: Step 34 of the run and its gate, or Step 39 of the previous ticket and its gate; for a correction, its entry row `complete` and the app's own run finished to Step 41.
+    - One more table in `e35-config.md`, "For a correction":
+
+| Input | Where a correction finds it |
+|---|---|
+| Ticket and diagnosis | The entry writes both (faults 52 and 53): `pdlf-tickets\{run}\` and `a05-config.md` line 54 or `a10-config.md` line 55 |
+| Screens, `application-schema.md`, `scaffold-spec.md`, access matrix, threat model | The app's current ones |
+| Test plan | The app's own: `docs-local\design\{app-run}\test-plan.md`, or that of the feature the fault is in. The same for Steps 35A, 37 and 38 |
+| Rework and disposition lists | None |
+| First commit to compare with | The app's commit when the entry was taken. The entry records it |
+
+    - The first test of a correction is one that shows the fault (LG-07).
+    - If it needs a new table or screen, Step 35 stops: it becomes a feature. If it changes an existing screen, that `screens.md` is corrected with David's yes.
+118. **Code is tested and reviewed that was never committed.**
+    - `e35-reference.md` line 34 clears rework items after the last commit (line 30 only pulls). Line 35 then tests hosted App 1, which does not hold them.
+    - Step 35A adds tests and gives no commit. Step 40B gives one only when it made a fix (`e40b-reference.md` lines 12 and 15).
+    - `code-review` compares commits only (its `SKILL.md`, step 1: `git diff <fixed-point>...HEAD`), so those changes are not reviewed.
+    - Fix: rework items are cleared before Stop 1. Stop 2 always comes at the end of Step 40B, also when it is `skipped`, when anything is uncommitted. Steps 36 to 38 begin by checking that the app is clean and level with GitHub. Each commit message is the ticket's name: `gcp "{ticket}"`.
+119. **No step records the commit the next one compares with.** `e37-config.md` line 29 needs "the previous ticket's gate commit"; `e39-config.md` lines 50 to 56 do not record one. `d33-config.md` line 29 uses Step 18's check against a recorded commit (`c18-config.md` line 47); `d32-config.md` line 56 records none. Fix: the receipts of Steps 32 and 39 record the app's commit. The first ticket of a run compares with the one in Step 33's receipt (`d33-config.md` line 37).
+120. **Nobody can sign in for the browser tests.** `e36-config.md` line 32 and `e38-config.md` line 32 expect a `TEST_` user for each role on hosted App 1. No step makes them, and `e35-reference.md` line 35 removes the test data before Step 36. Every sign-in needs a second factor. GStack's browser skill never types passwords or codes, and otherwise needs David to sign in by hand (its `SKILL.md` line 240). Its first choice of browser, Aside, is not installed here. Its own hidden browser is installed, but did not start when tried inside Claude Code's sandbox on 2026-12-25: the browser needs a sandbox of its own, which cannot run inside another. Fix:
+    - One new tool in the test suite, `ts_signin.py`, run with `ts_local.sh ... run`, which loads the keys without showing them. It makes the `TEST_` users, signs each role in, and saves each signed-in session for the browser (`state save` and `state load`, `command-list.md` line 174). It also removes the users.
+    - Step 35 makes the users before Level 3. Step 38 removes them, and Step 39 checks they are gone (IN-18).
+    - The Owner signs in with a security key only. The tool uses the browser's own test key. The building session proves two things first, because they are the parts most likely to fail: that the hidden browser starts outside Claude Code's sandbox, with David's approval of the command, and this Owner sign-in.
+    - Until the sign-in ticket is built, Steps 36 and 38 look at the first tickets signed out. The sign-in ticket then checks the layouts for every role.
+121. **A finding cannot be fixed without starting over.**
+    - `e39-reference.md` line 18 makes every fix a deviation, which David must decide (BP line 239), and runs Steps 35A to 38A again in full, the question at Step 40 included. The rows are already `complete`; nothing sets them back.
+    - `e35a-reference.md` line 12 returns a failure to Step 35 at once; `ts-method.md` line 50 has it wait for Step 39.
+    - Fix, one rule:
+        - Steps 35, 35A and 40B come before the reviews. A failure there is corrected at once, with its cause found first, and recorded as resolved. `ts-method.md` line 50 changes to match.
+        - From Step 36 on, a finding is recorded and waits. All are fixed together in one **fix round** at Step 39. A fix round is part of the step, not a deviation.
+        - A fix round: rows 35, 35A, 36, 37, 38 and 38A go back to `pending`; each fix gets a test that fails first; one commit; then Step 36 looks only at the forms changed, Step 37 only at the changes since the last review, Step 38 at the ticket's actions and flows. Steps 40 and 40B do not run again.
+        - In a fix round Claude Code also corrects handler bodies itself, so Anvil's agent wires only once.
+        - Each findings file gains a section for each round. Nothing of an earlier round is overwritten.
+        - A finding still there after the second round stops for David.
+122. **David carries reviews between two Claudes.** `e35-config.md` lines 44, 47 and 51 and `e35-reference.md` lines 21, 27 and 30 have Claude Code write a package that David takes to Claude. Claude Code is both (fault 11). `e37-config.md` line 16 wants each review "in its own session", which one run cannot do. The rule behind it asks for reviewers who did not write the change (`sec-testing-independent-review.md` line 26). Fix: each review runs in a helper: a separate agent with an empty memory, given only the change, the ticket, the screens and the standards. It writes its findings file and ends. `code-review` already works this way. Steps 36, 37 and 38 and the two reviews in Step 35 use helpers, which also keeps a ticket inside one session. `sec-testing-independent-review.md` lines 14, 18, 26 and 30, SC-15 and `mo-ui-production.md` lines 39, 41, 44 and 50 say so.
+123. **At least twelve stops for each ticket.**
+    - In `e35-reference.md`: the local runtime (line 15), a review package (line 21), a commit (line 22), a review package (line 27), a commit and the forms (line 28), the wiring (line 29), a pull and a review package (line 30), the browser check (line 35) and the sign-off (line 36).
+    - After it: `e35a-reference.md` line 13 (every weak or duplicate test), `e40-reference.md` line 12 (whether the scan runs) and line 14 (every finding of it), and the gate. Every step also ends with "Present the Step Receipt and stop", for example `e35-reference.md` line 46.
+    - Sentinel stops on every Flag (`e35-reference.md` line 41, `e37-reference.md` line 16, `e38-reference.md` line 16), although Step 39 is where findings are decided.
+    - Fix: the run above. Steps 35 to 38A write their receipt and go on. A Flag or Escalate is recorded with its label, corrected in Step 35 or carried to Step 39, and shown on the gate block. Step 34 still stops for one, because its gate allows no open finding. The sign-off moves to the gate (Q13). Technical choices are Claude's (Q14). `spec-execution-discipline.md` lines 31, 40 and 41 gain the exception for Steps 35 to 38A.
+    - The two commits before wiring become one: `mb-form-builder` needs the server module in the folder, not on GitHub (its section 3). This changes `mo-ui-production.md` lines 42 and 45.
+124. **The access tests run before the access rules are written.** `e35-reference.md` line 20 runs Level 2, whose access tests are made from the access matrix (`ts-method.md` line 89). `e35-reference.md` line 21 adds the functions to the matrix afterwards. Fix: item 2 of the run confirms each function in the matrix before its first test. A function that is missing is a finding, shown at the gate, never added silently (fault 99).
+125. **Step 32 cannot pass its own check.** `d31-reference.md` line 24 plans every shared custom component as a module, and the specification names layouts and forms (`d31-config.md` lines 46, 47 and 50). `d32-reference.md` line 18 creates no form, and line 25 then wants everything planned to exist. The stub form (`d32-config.md` lines 38 to 40) covers server functions only, not client modules, model classes or pure modules. Fix: `scaffold-spec.md` marks each entry "stub" or "form, built at Step 35". Step 32 creates and checks stubs only. The stub form gains a row for each other kind.
+126. **Earlier features are tested too little and too much.** `e38-config.md` line 31 counts only the tickets of this run, so a feature or a correction never tests the finished app again. For a whole product, `e38-reference.md` line 13 runs every flow of every earlier feature in the browser for every ticket: with the 52 tickets of the earlier run, more than 1,300 repeats. Fix: at each ticket, the whole suite at Levels 0 to 2, and in the browser the flows of every feature this ticket changes or depends on, in any run, plus the test plan's critical flows. Step 41 runs every flow once before release (P7). BR-07 in the catalogue says the same.
+127. **Too many pictures.** `e36-config.md` line 38 takes two widths, two colour modes and every role: up to 160 pictures for eight forms and five roles, all kept in the project library (line 44). Fix: the four views once, in the role with the most on screen. For each other role, one check that it sees only what it may, with a picture only where the screen differs or a finding needs it.
+128. **Phase D has no way through when nothing is new (rule 37).** A feature that adds no module still gets the commit command (`d32-config.md` line 46), which fails with nothing to commit, and Step 33 expects a change (`d33-config.md` line 30). Fix: Step 31 says "no new structure" and lists what the feature touches. Step 32 then gives no command. Step 33 checks only that the app is level with GitHub. Step 34 runs in full and asks its gate.
+129. **Every feature would list the whole app again.** `d31-reference.md` line 26 gives every existing module, function, form and theme file a verdict, in every run on an existing app. After the first run PDLF built them itself. Fix: the full list is made once, for code PDLF did not build. A feature run lists only what it changes or removes. `graphify` runs only where the app holds code beyond the files Anvil made (`d31-config.md` line 23); four of the five apps hold only starter files today.
+130. **Nothing proves the common part stands alone.** `adr-common-and-trade-modules.md` lines 23 and 24 forbid a common package to import a trade one, and a common table to link to a trade table. The scanner checks only tables, from two fixed lists of names (`ts_scan.py` lines 910 to 913). Fix: Step 31 puts the ticket's mark (fault 98) on each package in `scaffold-spec.md`. The scanner settings gain two lists, common and trade packages, and take the tables' marks from `application-schema.md`. ST-15 checks imports and links from them, at Steps 34 and 37.
+131. **Nothing says what a late change to the plan needs.** `d34-reference.md` line 19 corrects a fault "at its step", which may lie behind three passed gates. `e35-reference.md` line 19 sends a missing table back to Step 17. Only `d34-build-plan.md` line 36 says the structure is locked. Fix, one table in `spec-gate-procedure.md`:
+
+| Change | What happens |
+|---|---|
+| The app is brought into line with an approved document | A repair. No gate is reopened. That step's checks run again, and the receipt records it |
+| A private helper function inside a planned module | Free |
+| A new server function in a planned module, for this ticket | Added to `scaffold-spec.md` and the access matrix, with its test. Listed on the gate block |
+| A new module, table or screen, or a change to an approved document | Stop. David decides. The gates behind it are reopened by Step 1's re-run (`a01-reference.md` section 6). In a correction it becomes a feature |
+
+132. **Evidence is changed, and the ticket is closed too soon.** `e39-reference.md` line 24 marks items cleared on Step 34's rework list, which lies in Step 34's output folder (`e39-config.md` line 32); BP line 244 forbids that. The same line closes the ticket before David answers, so a no leaves a closed ticket that did not pass. Fix: the rework and disposition lists live in `docs-local\design\{run}\`, with copies in the step folders. The ticket is closed and its items cleared after the gate.
+
+### Faults of conflict
+
+133. **Mgmt is held to checks for client instances.** Fix: a short "For Mgmt" table in the configurations of Steps 31, 34 and 35A:
+
+| Item | For Mgmt |
+|---|---|
+| App 3 needs no code (`d34-config.md` line 50) | Not applicable. For the products it reads "no code beyond its startup module" (BP line 159) |
+| Heartbeat and management token (`e35a-test-spec.md` line 20) | Tested on the receiving side |
+| Exit export and data rights (`e35a-test-spec.md` line 22) | Mgmt's own daily copy (f-070) and its own retention rules |
+| Client isolation (`e35a-test-spec.md` line 35) | Each instance's token reaches only its own record |
+| Roles in the browser | Owner, Staff and signed out |
+| Language | English screens only: `screens_english_only: true` (`ts-config.yaml` line 65) |
+
+134. **The skills would ask, wander or change things.** By rule 44 each needs its fixed answers, in its step's skill table:
+
+| Skill | Step | Fixed answers |
+|---|---|---|
+| `/cso` | 34, 35A, 37 | No second AI, no upgrade. At Step 37, compare with the recorded commit |
+| `test-audit` | 35A | The ticket's tests only. Report; change nothing itself |
+| `browse`, `/qa-only`, `benchmark` | 35, 36, 38 | GStack's own browser, not Aside. Actions on hosted App 1 with `TEST_` data are allowed. Reports go to the step's folder |
+| `improve-codebase-architecture` | 40 | A plain Markdown report, not a web page. The ticket's code only. It does not ask which one to explore |
+| `triage` | 39 | The findings files and `triage_findings` are its list. No GitHub issue is made |
+
+135. **Checks at the wrong moment (rule 31).** `d31-reference.md` presents the plan to David (line 31) before it checks it (line 35). In Step 35, Sentinel (line 41) comes after his sign-off (line 36). No configuration or reference in Phases D and E names a secret scan (script check); only `d32-test-spec.md` line 18 counts on one. Fix: rule 31 in every step, and a secret scan before every commit command.
+136. **David is asked to run what the agent runs.** `e35-config.md` line 60 and `e35-reference.md` line 15 have David start the local runtime. `ts-method.md` line 74 lets the agent run it outside its sandbox, with David's approval of the command. Fix: the agent starts and stops it. Also, `wizard` writes a program for long set-ups (its `SKILL.md`), not for one command. Fix: a plain numbered list at Stops 1 and 2; `wizard` leaves Step 35.
+
+### Smaller faults
+
+137. **The catalogue.** `diagnosing-bugs` is used at Step 40B (`e40b-reference.md` line 14), and SC line 102 leaves it out. `graphify` is used at Step 31 (`d31-reference.md` line 18), and SC line 34 leaves it out. `browse` is used at Step 35 after fault 123, and SC line 41 names only e36. `wizard` leaves e35 (SC line 130). Fix: correct the four lines.
+138. **Missing tables.** None of the 13 configurations has a Canonical folders table or a skill table (script check). Steps 33 and 38A use no skill. The write check on `~/.gstack` is spelled out in `e36-reference.md` line 12, `e37-reference.md` line 12 and `e38-reference.md` line 12; Steps 34 and 35A use GStack skills without it. Fix as fault 89: link to `spec-artifact-handover.md` section 2.8 in all five.
+139. **Rules that stand only in a build plan (rule 34).** Move each before the build plan is deleted:
+    - `e35-build-plan.md` line 29: webhooks store their raw content and act once; outbound calls try again when refused for speed; each change of state has its test. Line 58: `implement` is not used, because it commits.
+    - `e36-build-plan.md` line 44 (`/design-review`), `e37-build-plan.md` line 44 (`/review`) and `e38-build-plan.md` line 44 (`/qa`): not used, because they change or commit code.
+    - `e36-build-plan.md` line 28: the five parts of the accessibility check.
+    - `d34-build-plan.md` line 36: the structure is locked after the gate (now in the table of fault 131).
+140. **Gate wording (fault 27).** `d34-config.md` line 83 and `d34-reference.md` line 31 ask "Proceed to the build loop?"; `e39-config.md` line 44 and `e39-reference.md` line 30 ask "Lock this feature and start the next?". Fix: "Pass this gate?".
+141. **Wrong or missing statements.**
+    - `mb-form-builder.md` line 25 takes a whole feature (fault 93), line 17 names the wrong folder for the UI production method (it is in `docs-platform\`), and line 30 wants the SRS, which no step makes. Fix: a ticket's forms; the right folder; the feature folder.
+    - `e35-config.md` lines 32, 42 and 44 and `e35-reference.md` line 14 name the SRS. Fix: the feature folder (rule 39).
+    - `d34-config.md` lines 89 to 96 hand over no disposition list, access matrix, threat model, test plan or `application-schema.md`, all of which Step 35 reads. Add them.
+    - `e40-build-plan.md` line 18 starts from Step 34's code graph, which no output table names. The graph is made again whenever it is needed and is never kept (`b11-config.md` line 320 leaves it out of Git). Say so.
+    - The ledger's `source_step` (`spec-postgres-ledger.md` line 185) does not allow `40B`. A failure there is recorded under Step 40.
+142. **Fault 74's patterns in Phases D and E.**
+    - The app folder: `d31-config.md` line 38; `d32-config.md` lines 32, 46, 52, 53 and 72; `d33-config.md` line 53; `d34-config.md` lines 29 and 91; `e35-config.md` lines 36, 58, 60, 66, 67 and 87; `e35a-config.md` lines 31, 37 and 57; `e36-config.md` line 31; `e37-config.md` line 29; `e38-config.md` line 29; `e40-config.md` line 30; `e40b-config.md` lines 30, 36, 42 and 61.
+    - The design folder: `d31-config.md` line 32; `d34-config.md` line 35; `e35-config.md` lines 33 and 67.
+    - The spec sheets' folder, `theme\assets\docs\app{n}\` (`e35-config.md` line 66, `e38-config.md` line 29), is right as it is: the number is the app's own, 5 for Mgmt.
+    - Fix as fault 74.
+
+### David's look at each screen (Q12, agreed)
+
+143. **The look is there, but nothing holds it.** `e35-reference.md` line 28 has David open each form in Anvil. His answer is recorded nowhere, nothing says what happens when a form is not right, and a form changed later is never shown to him again. Test BR-04 (`ts-catalogue.md` line 149) already compares with "the form David approved in Anvil". Fix:
+    - At Stop 1 the list names every form of the ticket, with one line on what it is for. David answers "right" or "change" for each. A shared screen reused from an earlier product is on the list too.
+    - The form is not wired yet, so he judges how it looks, not what it does. He tries what it does at the gate.
+    - All right: he goes on with the wiring in the same stop. Any "change": he stops there, before the wiring. The agent corrects `screens.md` and the form, and shows that form again. A shared screen follows fault 91; a new table or screen follows fault 131.
+    - The answers go into the review notes (`e35-config.md` line 68), with the commit he looked at.
+    - A form whose look changes later, at Step 40B or in a fix round, is marked "see again". The gate block lists it, with its picture from Step 36, and David opens it before he answers.
+    - Step 39 does not offer the gate while a form of the ticket has no "right", or is marked "see again" and not listed.
+    - The same holds for a correction that touches a form. A ticket without forms has no look.
+    - This does not depend on Q13. If Q13 is no, his sign-off at Step 35 comes after the look.
+
+### Inputs and outputs, for P8's chain check
+
+As the steps stand after the fixes. Every step also writes its `steps` row, checks file and Step Receipt, and every step except 33 and 38A its BFT record. In Phase E each carries the ticket. Steps 34, 35, 37 and 38 write a `triage_findings` row. Step 34 checks the receipts of Steps 31 to 33; Step 39 those of Steps 35 to 38A.
+
+| Step | Inputs, and who makes them | Outputs, and who reads them |
+|---|---|---|
+| 31 | Plan, test plan, access matrix, threat model (15, 16, 22); glossary, ADRs (16); tickets (19); screens, index (22, 26); `application-schema.md` (17); the app (18); settings template (test suite) | `scaffold-spec.md` → 32, 34, 35, 37, 40, `mb-form-builder`. Scanner settings → 32. Disposition list → 32, 34, 35 |
+| 32 | `scaffold-spec.md`, settings, disposition list (31); the app | Stubs → 33, 34, 35. `tests\ts-config.yaml` → every scan. Stub list → 33, 34. Recorded commit → 33 |
+| 33 | Stub list, recorded commit (32); procedure (18) | The app, level with GitHub → 34. Recorded commit → 37, for the first ticket |
+| 34 | The app (33); everything from 31 and 32; `application-schema.md` (17); plan, both diagrams, access matrix, threat model (15, 16); screens, index (22, 26); tickets (19) | Audit report → David at the gate. Rework list → 35, 39. Gate `architecture-verified` → 35 |
+| 35 | Ticket (19, or the entry for a correction); feature folder (scoping); `scaffold-spec.md` (31); screens (26); `application-schema.md` (17); access matrix, threat model, test plan (15, 22); user flows (19); rework and disposition lists (34, 31); diagnosis (5, 10); the app (34, or 39 of the last ticket) | Code, forms, spec sheets, tests → 35A, 40, 36, 37, 38, then 41. Access matrix, confirmed → 36, 38, 41. Review notes, with David's look → 36, 39. `TEST_` users → 36, 38 |
+| 35A | Ticket, test plan, the app (35) | Added tests → 39, 41. Test audit → 39, at the gate. `pip-audit` result → 38A. Findings → 39 |
+| 40 | `scaffold-spec.md` (31); the app (35A) | Scan report → 40B, and 39 for what was not done |
+| 40B | Scan report (40); the app | The app, committed → 36, 37, 38 |
+| 36 | The hosted app (40B); screens (26); `DESIGN.md` (20); inventory (11); access matrix; `TEST_` users (35) | Findings → 39. Pictures → 39, for a finding |
+| 37 | The changes since the recorded commit (33, 39, or the entry); ticket, test plan, `scaffold-spec.md`, screens | Findings → 39 |
+| 38 | The hosted app; spec sheets (35); test plan (15); user flows (19); earlier tickets of the app; `TEST_` users (35) | Findings → 39. Speed results → 39; Step 41 measures its own |
+| 38A | Anvil's package report (David); `pip-audit` result (35A) | Package report → 39 |
+| 39 | Every finding of 35 to 38A; label words (11); ticket; rework list (34) | Triage record → David at the gate. Closed ticket → 41. Recorded commit → 37 of the next ticket. Gate `build-verified` → 35 of the next ticket, or 41 |
+
+### Rules the later sessions need
+
+45. One ticket runs in one session from Step 35 to the gate in Step 39, as laid out above. Only Step 39 ends with a stop and a close-out.
+46. A review runs in a helper with an empty memory. The agent that wrote the code never reviews it.
+47. Nothing is reviewed or tested on hosted App 1 before it is committed.
+48. A failure before the reviews (35, 35A, 40B) is corrected at once. A finding from Step 36 on waits for one fix round at Step 39.
+49. The receipts of Steps 17, 18, 32, 33 and 39 record the app's commit. A correction's entry does too.
+50. A long step records its last finished item in `notes_for_next_session`, and resumes after it.
+51. The agent signs in to hosted App 1 only through `ts_signin.py`, and never sees a password or code.
+52. The table of fault 131 decides what a change after a gate needs.
+53. A correction reads the app's own documents, never those of a run it does not have.
+54. No feature passes its gate until David has seen each of its screens in Anvil, as it now stands.
+
+### Left for later sessions
+
+- **P7:**
+    - Step 41 runs every flow of every feature once in the browser (fault 126), and needs the test sign-in.
+    - `f41-reference.md` lines 13 and 14 return a failure to Step 35, after every ticket is closed. Recommended: Step 41 writes one correction ticket in the same run, which goes through Steps 35 to 39.
+    - `f41-config.md` line 31 reads the threat model in `design\app{n}\` (fault 74).
+    - `f41-reference.md` line 10 wants one Step 39 row; there is one for each ticket.
+    - A correction has no migration log entry and no test plan of its own (fault 117).
+- **P8:**
+    - B1 gains rules 45 to 54, the change table (fault 131) and the resume rule.
+    - One building session makes and proves `ts_signin.py` before Phase E is rebuilt. If the Owner's sign-in cannot be done this way, David signs in as the Owner once for each ticket.
+    - Changes outside PDLF for its list: `mo-ui-production.md`, `mb-form-builder.md`, `ts-method.md`, `ts_scan.py` and `ts-config.yaml` (fault 130), `sec-testing-independent-review.md`, tests BR-07, BR-09, SC-15 and ST-15, the skills catalogue (fault 137).
+
+## P7 — Phase F (Steps 41 to 46) and the design of Phase G
+
+Phase F files are in `C:\pdlf\app-factory\phase-f-ship-and-monitor\`. Fault numbers continue from P6. No run has reached Step 41, so these findings rest on the documents, the tools and the state of the apps, checked by script.
+
+**State today:** all four App 2s and App 3s exist and hold only Anvil's starter content. All four `{slug}-deploy` repositories are empty. `mb-5-mgmt` holds only a starter form. Docker is not installed in WSL.
+
+### Points P1 to P6 left for P7, closed
+
+| Point | Result |
+|---|---|
+| Phase G is not designed (fault 2) | Designed below: Steps 47 to 52 |
+| Step 41 uses the test client instance too early (fault 3) | Fault 146. The checks move to Step 52, not to 42A or 43 |
+| Help videos (faults 45 and 114) | Step 41 hands the list over; Step 52 checks that each exists in English (fault 172) |
+| The last gate has no receipt check (fault 47) | Fault 165 |
+| The wait for Mgmt (fault 48) | The gate `production-released` alone is too early: Mgmt's platform must stand too. The wait ends when Mgmt's Step 49 is `complete`, which comes after that gate |
+| Mgmt's routes (fault 51) | Fault 154. Mgmt's route leaves the client steps out |
+| The baseline suite is never read (fault 53) | Fault 172. Step 41 compares with it |
+| The release entry fails (fault 54) | Fault 144 |
+| When App 3 enters (fault 56) | After the product's Step 41, while the product waits: Step 11 Route C, then Steps 47 and 48 |
+| App 2 is never created (fault 76) | Confirmed as P4 fixed it: the App 3 run checks App 2 first. All four exist today |
+| The one name of App 2 (from P4) | Fault 149. App 2 keeps its own name, for example `mb_1_fda_app2` |
+| Whether App 3 or Mgmt needs its own gate | No. App 3 reaches nobody before the product's gate at Step 44. Mgmt uses the seven gates |
+| Several waiting runs of one app | Fault 155 |
+| Fault 74's patterns in Phase F | Fault 171 |
+| Fault 77 at Steps 44 and 46 | Not present. Both ask first and complete the row afterwards (`f44-reference.md` lines 14 to 20; `f46-reference.md` lines 17 to 20). The row must be `in_progress` before David's command, because `pdlf-gate.sh` looks for it |
+| Every flow once at Step 41 (fault 126) | Fault 147 |
+| A failure at Step 41 (from P6) | Fault 145 |
+| No migration log entry and no test plan for a correction (fault 117) | Fault 172 |
+| `adr-no-staging-environment-five-app-isolation.md` against Phase G (from P2) | Keep. Phase G adds no staging environment. One wording: App 2 is named there `master_template`, which is its role, not its package name |
+
+### Verdicts
+
+No step needs a rebuild. The order, the two gates, the staged release and the rollback are sound. What fails is the first release, and the way back after a failure.
+
+| Step | Verdict | Main reason |
+|---|---|---|
+| 41, Release readiness | Adjust, the largest | Faults 144 to 147, 160, 162, 163, 172 |
+| 42, Release to App 2 | Adjust, large | Faults 148 to 152, 154 |
+| 42A, Release regression | Adjust | Faults 153, 154, 157, 160, 161 |
+| 43, Client instance check | Adjust | Faults 154, 157 |
+| 44, Release | Adjust | Faults 154, 158, 166 |
+| 45, Production check | Adjust | Faults 156, 164, 167 |
+| 46, Learning | Adjust, small | Faults 165, 166, 168 |
+
+### Faults that break the chain
+
+144. **Step 41 refuses a Release run and miscounts a normal one (fault 54).** `f41-reference.md` line 10 reads one Step 39 row, but there is one for each ticket. Line 12 wants every ticket passed; a Release run has none. Fix: for a run with tickets, check Step 39 and the gate `build-verified` of every ticket. For a Release run (`app2-1`, `app2-2`), check that its entry row is `complete`.
+145. **A failure has no way back.** `f41-reference.md` lines 13 and 14 return a failure to Step 35, after every ticket is closed. Steps 42 to 43 only stop. Fix, one rule for Steps 41 to 52:
+    - Step 41 writes one correction ticket in the same run. It goes through Steps 35 to 39 and its gate. Then Step 41 runs again.
+    - A failure after Step 41 does the same. The rows of Step 41 and every later step already done go back to `in_progress`, and those steps run again in order.
+    - A tag is never moved. The corrected release gets the next patch number.
+    - In Mgmt, David first presses `stop_release` on the failed release, because Mgmt allows one release under way for each product (`mb-5-mgmt-f-072`, `specification.md` line 22). The image is then never released again (`scope.md` line 40).
+    - A Release run has no approved plan of its own. Its ticket reads the app's own documents, as a correction does (rule 53).
+    - A failure in the platform or in Mgmt, not in the product: rule 62.
+146. **Step 41 needs a client instance that does not exist (fault 3).** `f41-config.md` lines 40 and 41 prove the exit export and the legal documents there. `f41-test-spec.md` lines 17 to 20 want the restore drill (RL-02), rollback (RL-07), the exit (RL-08) and the outside penetration test (SC-16). Fix: all of these go to Step 52.
+147. **Step 41 never opens the app.** Nothing in `f41-reference.md` runs a feature in the browser, so a later ticket can break an earlier feature unseen (fault 126). Fix: `/qa-only` runs every flow of every feature once on hosted App 1, signed in with `ts_signin.py`. It works one feature at a time and can resume (rule 38). The app is backed up before and after, as at Step 38.
+148. **The backup before a release has no actor.** `f42-config.md` line 37 has every client instance back up at Step 42. Mgmt already does this for each instance as it moves it (`spec-deployment.md` line 48). Fix: remove item 1 from Step 42. RL-02's evidence comes from Step 52, and from Mgmt's record at Step 44.
+149. **App 2 cannot equal App 1's tag.** `f42-config.md` line 38 pushes the tag into App 2. The two repositories have separate histories, and App 1's files carry App 1's own name. `spec-client-app-and-deploy.md` line 53 has App 3 import from `master_template`; no app has that package name. Fix:
+    - The tag's complete file tree is copied over App 2's, as one new commit. Nothing is force-pushed.
+    - Two lines of App 2's `anvil.yaml` keep App 2's own values: `name` and `package_name`.
+    - App 3 imports from App 2's real package name, written `{app2_package}`.
+    - The check: the two trees are equal except for those two lines. RL-04 and ST-10 say so.
+    - The app's own code imports its own modules relatively, never by package name. The scanner checks this at Step 35 and Step 41.
+    - The agent prepares the copy and the check; David commits it.
+150. **App 3 receives tables only.** `f42-config.md` line 39. `spec-client-app-and-deploy.md` line 62 adds new scheduled tasks and sign-in settings. Fix: Step 42 brings all three level with App 1's tag, then the packages in `{slug}-deploy` (`requirements.txt`, the pinned `m3` and Anvil Routing). App 2, App 3 and `{slug}-deploy` each carry the release's tag. At a first release Steps 47 and 48 did this work; Step 42 only brings in what changed while the product waited.
+151. **The suite cannot run on the image.** `f42-config.md` line 41 wants PR-08. `ts_local.sh` has no way to start an image, and Docker is not in WSL. Fix: a building session installs Docker Engine in WSL, with David's yes, and adds an image mode to `ts_local.sh`: it starts the image by digest with a throw-away database and test settings.
+152. **At a first release there is no test client instance to move.** `f42-config.md` line 42. Mgmt refuses with `no_test_client` (`mb-5-mgmt-f-072`, `specification.md` line 68). Fix: Step 42 ends with the signed image, reported to Mgmt. New Step 51 creates or moves the test client instance.
+153. **Nobody makes the test users.** `f42a-config.md` line 29 expects a `TEST_` user for each role on the test client instance. Fix: Step 51 makes them once, through the app's own invitations. `ts_signin.py` signs in there too.
+154. **Mgmt's skipped steps are tested by name (fault 51).** `f42-reference.md` line 12 and `f43-reference.md` line 12 look for "an Mgmt run"; `f42-config.md` line 17, `f42a-config.md` line 17 and `f43-config.md` line 17 say "App 1 and App 5 runs". Fix: Mgmt's route does not contain Steps 42, 42A, 43 and 50 to 52. No row is written for a step outside the route. Each step depends on the step before it in the run's own route. The skip lines leave these three steps.
+155. **Several finished runs may wait for one app.** Fix: only the newest is released, because its Step 41 tested everything before it. Step 1 shows the others as "released with {run}". When that run's gate `production-released` is passed, Step 44 completes their remaining rows as `skipped`, naming the release. A run with an open finding is not covered: it is finished first.
+156. **The periodic checks have no owner.** `f45-reference.md` line 14 has the agent "schedule" them and names no place. RL-11 is monthly, quarterly and yearly work. Fix: Step 45 writes them into the app's security calendar in its project library, one line each with the next date. Checks that Mgmt runs by itself (restore drill, backup check) are named as Mgmt's. The rest are reminders in Mgmt (rule 63).
+157. **A first release has nothing to go back to.** `f43-reference.md` line 17 gives rollback instructions and RL-07 moves to "the previous release image". Fix: at a first release Step 42 also builds two rehearsal versions, used only on the test clients (see "The first release, in order").
+158. **Step 44 repeats the test stage.** `f44-config.md` line 50 moves the test client instance again. Fix: the stages at Step 44 are 10% of clients, then all. At a first release there may be no clients; the release then completes and becomes the product's current release, which New client needs.
+159. **No step brings a release to the demo app.** The rule stands in `project-library-global\shared-features\shared-f-014\scope.md`, rule 9: each release reaches the demo apps at the test client stage. Fix: Step 51.
+
+### Faults of conflict
+
+160. **The dynamic scan is asked for twice.** `ts-catalogue.md` line 138 wants one ZAP scan of hosted App 1 for each release. `f42a-build-plan.md` line 26 and `f42a-test-spec.md` line 16 scan the image instead. Fix: ZAP at Step 41 only. Step 42A checks headers and TLS (SC-09) and runs the release part of the assessment plan.
+161. **Three browsers for everything.** `f42a-reference.md` line 14 runs every feature in Chrome, Firefox and Safari. RL-06 (`ts-catalogue.md` line 166) asks that only for public pages and checkout, and `/qa-only` drives one browser. Fix: every flow in Chrome; public pages and checkout also in Firefox and in WebKit, Safari's engine, through Playwright. Mgmt has no Step 42A, so its registration pages are tested this way at Step 41.
+162. **Two ways to number a release.** `f41-build-plan.md` line 25 says V1, V2. `spec-client-app-and-deploy.md` line 88 says `vMAJOR.MINOR.PATCH`. Fix: the second. The first public release is `v1.0.0`. The number follows a rule: a feature raises the middle number, a correction the last. David is not asked.
+163. **Release notes in one language.** `f41-reference.md` line 17 writes them once. Mgmt refuses a release without all five (`mb-5-mgmt-f-072`, `scope.md` line 26). Fix: Step 41 writes English, French, German, Spanish and Italian, in plain text, ready for David to paste into Mgmt.
+164. **The watch period is not set.** `f45-config.md` line 62 completes "when the watch period passes"; no document gives its length. Lines 38 and 39 point elsewhere for the rollback triggers. Fix: 24 hours. The table states the figures of `spec-deployment.md` section 9. The step stays `in_progress` meanwhile; David comes back the next day and the step resumes.
+165. **PR-05 is missing at the last gate (fault 47).** `f46-test-spec.md` lines 12 to 17. Fix: `ts_report.py --check` on the receipts of Steps 44 and 45 before the gate.
+166. **Gate wording (fault 27).** `f44-config.md` line 42 and `f44-reference.md` line 14 ask "Release to every client?", which is also wrong for Mgmt. `f46-config.md` line 51 and `f46-reference.md` line 17 ask "Close this build cycle?". Fix: "Pass this gate?", with one plain line above it saying what a yes does.
+167. **Step 45 assumes clients.** Mgmt has none, and a first release has only test clients. Fix: for Mgmt, watch its status endpoint, its own error list and its scheduled tasks; RL-05 and RL-12 do not apply. For a first release, watch the test client instance.
+168. **Lessons one at a time.** `f46-reference.md` line 14 presents each lesson singly. Fix: one numbered list with where each goes; David answers once, naming any he does not want.
+
+### Smaller faults
+
+169. **Missing tables and checks.** None of the seven configurations has a Canonical folders table. Six of the seven use skills without a skill table; Step 42's `wizard` needs one too. None scans its output for secrets. Step 41 uses GStack skills (`/cso`, `benchmark`) without the write check on `~/.gstack`. Fix as faults 32, 46 and 89.
+170. **Rules that stand only in a build plan (rule 34).** Move before deletion: `/ship` is not used (`f41-build-plan.md` line 48); `/qa` is not used (`f42a-build-plan.md` line 42); `/context-save` is not used (`f46-build-plan.md` line 43).
+171. **Fault 74's patterns in Phase F.** The app folder: `f41-config.md` lines 33 and 48. The design folder: `f41-config.md` line 31, `f42a-config.md` line 31, `f45-config.md` line 31. Fix as fault 74.
+172. **Missing work at Step 41.** Fix, each as a line of its reference:
+    - Compare the whole suite with the baseline the entry recorded (fault 53). A test that passed then and fails now is a failure of this run.
+    - Hand over the list of help videos from the requirement index (fault 114) as an output file. The film pipeline makes the videos from the finished app.
+    - A run with no table change writes one line in the migration log saying so. Step 42 reads it.
+    - A correction uses the app's own test plan (fault 117).
+    - The performance baseline of an app without public pages is its sign-in page.
+    - Mgmt runs its own release tests here, against simulated suppliers: RL-13, RL-14, RL-20, RL-21 and RL-23.
+173. **Wrong statements.**
+    - BP line 171 moves Step 46 "to the end". It keeps its number and runs last by the route.
+    - BP line 288 puts "each runner's Uplink key" in Mgmt's Vault. `spec-client-instance-hosting.md` line 152 has no Uplink key on any server; each runner has its own token.
+    - `f45-build-plan.md` line 26 is a broken sentence. It goes with the build plan.
+    - `f44-build-plan.md` line 30 sends the client notice. Mgmt sends it itself.
+    - `f41-config.md` line 48 uses `gcp` before the tag. The app must already be clean; the command is `git pull`, the tag, and the push of the tag. The receipt records the tag and its commit.
+
+### Phase G — the design
+
+Folder: `C:\pdlf\app-factory\phase-g-platform-and-launch\`. File letter `g`. Six new steps, each with a configuration, a reference, a test specification, an explainer and a decision tree, as every other step.
+
+A step's number is its name, not its place. Step 1's routes set the order.
+
+| Step | Name | Run | How often it has work | BFT | Sentinel |
+|---|---|---|---|---|---|
+| 47 | Client app (App 3) | `app3` | Once per product | Light | None |
+| 48 | Release image definition | `app3` | Once per product | Light | High |
+| 49 | Platform of Mybizz | `mgmt`, and every later Mgmt run | Once; later only when the provisioning runner changed | Full | High |
+| 50 | Platform of the product | The product's run | Once per product | Light | None |
+| 51 | Test client instance | The product's run | Every release | Light | None |
+| 52 | Launch conditions | The product's run | First release; small parts later | Full | None |
+
+**No new gate.** The seven gates stay. Steps 47 to 52 end with a stop for David, as every step does.
+
+### The order from Step 41 to launch
+
+| Run | Steps, in order |
+|---|---|
+| Product, first release | 41, waits, 50, 42, 51, 42A, 43, 52, 44, 45, 46 |
+| Product: feature, correction, Release run | The same. Steps 50 and 52 say "nothing to do" where that is so |
+| App 3 | 11 (Route C), 47, 48. Finished |
+| Mgmt: first build, feature, correction | 41, 44, 49, 45, 46 |
+
+**The order across the suite** (SD section 3):
+
+1. The four products are built, in number order, each to Step 41. Each then waits.
+2. While a product waits, its App 3 run is done.
+3. The standards audit, then Mgmt is built, published at its Step 44, and given its platform at Step 49.
+4. The waiting products are released one at a time, in number order. `mb-1-fda` is first, so it proves the platform.
+5. When all four are released, Mybizz opens for sale. That moment is David's.
+
+**Step 1's dependency table, new and changed rows:**
+
+| Step | Depends on |
+|---|---|
+| 47 | Step 11 of the `app3` run, and Step 41 `complete` in the product's `app1` run |
+| 48 | Step 47 |
+| 50 | Step 41 of the run; Step 49 `complete` in the run `mgmt` of `mb-5-mgmt`; Step 48 `complete` in the product's `app3` run |
+| 42 | Step 50 |
+| 51 | Step 42 |
+| 42A | Step 51 |
+| 43 | Step 42A |
+| 52 | Step 43 |
+| 44 | Step 52; for Mgmt, Step 41. No open finding for the run |
+| 49 | Step 44 and the gate `production-released`, in the same Mgmt run |
+| 45 | Step 44 and the gate `production-released`; for Mgmt, Step 49 |
+| 46 | Step 45 |
+
+**The wait.** Two states join the resume check. "Waiting for Mgmt": Mgmt's Step 49 is not `complete`. "Waiting for App 3": the product's Step 48 is not `complete`; Step 1 offers entry 07. Both are reported, neither is a fault.
+
+### Step 47 — Client app (App 3)
+
+- **Must achieve:** App 3 is exactly what every client runs: tables, one startup module, schedules and sign-in settings, with no form, no server module and no data.
+- **Work, in order:**
+    1. Check that App 3 depends only on App 2 (Step 11 did this) and that the sign-in settings still equal App 1's.
+    2. Write App 1's table definitions, at the tag of Step 41, into App 3's `anvil.yaml`.
+    3. Write the startup module. It imports the startup form from `{app2_package}` and opens it.
+    4. Write the scheduled tasks: those every App 3 holds and the product's own. Each calls a background task in App 2.
+    5. Write the README with the one rule: no form and no server module here.
+    6. Validate the file, then David does the Resolve step in Anvil and confirms Anvil shows no fault.
+- **App 2 is still empty here.** Anvil shows the missing form as a warning until Step 42. The configuration says so. The proof is the local trial image of Step 48.
+- **Skills:** `anvil-yaml`, `client-modules`, `wizard`.
+- **Tests:** RL-03 (tables equal App 1's), ST-10 (no code in App 3), ST-12 (sign-in settings).
+- **David by hand:** the commit; the Resolve step in Anvil.
+
+### Step 48 — Release image definition
+
+- **Must achieve:** `{slug}-deploy` can build, check, sign and scan the product's release image, proved on this computer before anything is published.
+- **It holds:**
+    - `Dockerfile`, from Anvil's official App Server image, at Mybizz's one pinned version and its digest.
+    - `requirements.txt`, equal to App 1's packages.
+    - The start script: writes the two container keys, caps Java's memory, starts the App Server.
+    - The release checks: no form or server module in App 3; no table or column removed, renamed or retyped. At a first release there is no earlier one, so the second check records "first release".
+    - `release-pins.yaml`: the exact commit of `m3` and of Anvil Routing.
+    - The build workflow (on a release tag) and the weekly scan workflow. Both sign or check the image, scan it, list software past its end of life, report to Mgmt and clean the registry.
+    - The README: no application code, no key and no client's settings here.
+- **What goes into the image:** only `anvil.yaml`, `client_code`, `server_code`, `theme` and `__init__.py` of each app. No tests, no documents, no `.git`.
+- **The trial:** a local image is built with App 1's tag in App 2's place, under App 2's package name. The suite runs on it through the image mode of `ts_local.sh`. It is never published and is deleted afterwards.
+- **Skills:** `tdd` for the release checks, `secure-software-engineering` for the workflow, `mb-sentinel-review`.
+- **Tests:** PR-08 on the trial image; each release check is shown to stop a bad example; `gitleaks` finds no secret; every GitHub action is pinned by commit.
+- **David by hand:** the commit. The report token is not needed yet: the workflow first runs at Step 42.
+
+### Step 49 — Platform of Mybizz
+
+- **Must achieve:** everything Mgmt needs to create and run client instances, once, for all products.
+- **Work, in order.** Each is a hand action for David with `wizard` instructions; the agent checks each before the next:
+    1. The provisioning runner's first version is published: David puts the version tag on `mb-5-mgmt-deploy`; its workflow signs the package.
+    2. The Ubicloud database service: Germany, `standard-2`, one standby, Sunday 06:00 UK maintenance, a firewall that lets nobody in yet, and the provisioning role that can only create databases and users.
+    3. The Ubicloud key and the role's password go into Mgmt's Vault.
+    4. Mybizz's R2 bucket for Mgmt, with its key in the Vault.
+    5. The addresses `mybizz.live/register/{product}`, `mybizz.live/r/{code}` and `connect.mybizz.live`.
+    6. Paddle in its sandbox: one product and its prices for each Mybizz product.
+    7. Amazon SES for Mybizz with its two alarms; Groq and Polly, with the spend limit and its alerts.
+    8. UptimeRobot on Mgmt's status endpoint.
+    9. The backup key pair. The private half goes into David's password manager and nowhere else.
+- **Paddle's approval takes time outside Mybizz's control.** Step 41 of Mgmt reminds David to apply for it.
+- **Later Mgmt runs:** if the runner changed, a new version is published and Mgmt's job "update runner" moves the servers, one at a time. Otherwise "nothing to do".
+- **Skills:** `wizard`, `security-audit-methodology`, `mb-sentinel-review`.
+- **Tests:** RL-16 (service, standby, maintenance window); RL-17, first part (a connection from this computer is refused); the runner package's signature verifies; each supplier answers Mgmt's own connection check; Mgmt's status endpoint is up.
+- **Cost begins here:** the database service, £116.22 a month in the budget.
+
+### Step 50 — Platform of the product
+
+- **Must achieve:** a place for the product's client instances, joined to Mgmt.
+- **Work, in order:**
+    1. David creates the product's Hetzner project, its firewall and one key for that project only. The key goes into Mgmt's Vault.
+    2. In Mgmt David makes the product's report token (`new_build_token`) and enters it in GitHub as the secret of `{slug}-deploy`.
+    3. David presses **Add server** in Mgmt. Mgmt orders the first `CPX42`, installs it, joins it and adds its address to the database firewall.
+    4. The agent checks in Mgmt that the server has joined and shows free places.
+- **Later runs:** the agent checks that the server answers and has at least 2 free places. Otherwise "nothing to do".
+- **Skills:** `wizard`.
+- **Tests:** the server joined; its firewall allows only what the hosting specification lists; the database accepts the server and refuses this computer (RL-17).
+- **Cost begins here:** one server, £69.96 a month in the budget.
+
+### Step 51 — Test client instance
+
+- **Must achieve:** a client instance like any client's runs the release, ready to be tested; the demo shows the same release.
+- **First release:**
+    1. In Mgmt David creates the test client with `create_test_client`. Mgmt's own **New client** work then makes the database, bucket, keys, address and container.
+    2. David names it with `set_test_client`.
+    3. The agent goes through the activation runbook line by line.
+    4. `TEST_` users for every role are invited through the app itself. David registers the test Owner's second factor.
+    5. The rehearsal ("The first release, in order", below).
+    6. The demo app: David creates it in Anvil as a copy of App 3, sets the demo switch, its token and its address, and the sample business is loaded. For `mb-1-fda` it is Mybizz's own front desk instead: a client instance of its own, made the same way and marked as Mybizz's own.
+- **Every release:** David pastes the five release notes into Mgmt and confirms the suite passed. He presses `start_test_release`. Mgmt moves the test client instance. The demo app's dependency on App 2 is set to the release's tag.
+- **It is never moved by hand.** Only Mgmt creates, moves or rolls back a client instance.
+- **Skills:** `wizard`, `browse`.
+- **Tests:** RL-04 and RL-19 (right image, signed, by digest), RL-05; at a first release also RL-10, RL-16 (the three limits), RL-18 (locked backups) and the address behind Cloudflare.
+
+### Step 52 — Launch conditions
+
+- **Must achieve:** proof that a real client could be served, restored, rolled back and released from Mybizz. These are the six conditions of `spec-client-instance-hosting.md` lines 209 to 214, and the checks Step 41 could not do.
+- **Work, in order.** Each ends with a smoke test:
+
+| # | Work | Test | When |
+|---|---|---|---|
+| 1 | Realistic load; memory and connections recorded | Condition 2 | First release |
+| 2 | The database connection is cut; the app reconnects by itself | RL-15 | First release |
+| 3 | A Ubicloud failover | RL-15, condition 5 | First product only |
+| 4 | A backup restored completely in a drill | RL-02 | First release |
+| 5 | The exit export, complete and usable | RL-08 | First release, and each table change |
+| 6 | The legal documents system, `shared-f-026` section 12 | Its acceptance tests | First release, and when a legal document changed |
+| 7 | The incident drill | RL-22 | First release |
+| 8 | **Rebuild server** | Condition 3 | First release |
+| 9 | **Rebuild** into a second database service | Condition 3 | First product only |
+| 10 | The rehearsal client leaves: export, then removal of everything | RL-08, and Mgmt's removal test | First product only |
+| 11 | Every video on Step 41's list exists in English | Fault 45 | Every release |
+| 12 | The opening list, below | SC-16 | Last of the four products |
+
+- **Rollback (RL-07, condition 4)** was proved at Step 51. Step 52 checks its record.
+- **Item 9 costs a second database service for a few days.** The step tells David before it starts, and reminds him to remove the old one after.
+- **Items 3 and 9 touch every client of Mybizz,** so they run only while no client pays (rule 66).
+- **After items 8 and 9** the agent runs the quick smoke test and checks the heartbeat again, so that Step 43's result still holds at the gate.
+- **Skills:** `wizard`, `security-audit-methodology`, `/qa-only`, `diagnosing-bugs` on a failure.
+- **David by hand:** every action in Mgmt and Ubicloud. The backup private key at item 8, typed by David into Mgmt only.
+
+**The opening list** (once, in the fourth product's Step 52):
+
+1. The outside penetration test covers Mgmt and all four products, with no critical or high issue open (SC-16; Q16).
+2. Paddle moves from its sandbox to live. David makes one real payment and refunds it.
+3. The registration switch of each product is ready. David opens it when he wants to start selling.
+
+Items 2 and 3 may be done after Step 44 of the fourth product. Step 46 of that run does not close until both are done or David has put a date on them in Mgmt's `planned-work` folder.
+
+### The first release, in order
+
+This settles how a first release is moved, tested and rolled back when nothing came before it. **Step 42** builds three images from the same commits. Only the version number in them differs.
+
+1. **Step 42:** `v1.0.0` is built, scanned, signed and passes the whole suite. Then `v0.9.1`, then `v0.9.0`. The last one reported is the one Mgmt uses for the test client.
+2. **Step 51:** Mgmt creates the test client instance from `v0.9.0`.
+3. **Step 51:** David runs `v0.9.0` through Mgmt's release stages. It completes and is now the current release.
+4. **Step 51, first product only:** the **rehearsal client** registers through the real registration page and pays in Paddle's sandbox. Mgmt creates its instance by itself.
+5. **Step 51:** David releases `v0.9.1`: test client, then 10%, then all. He rolls it back. Every instance is on `v0.9.0` again, with no data lost (RL-07).
+6. **Step 51:** David presses `start_test_release` for `v1.0.0`. The test client instance runs it.
+7. **Steps 42A, 43 and 52** test `v1.0.0`.
+8. **Step 44:** the gate. David presses `start_rollout`. `v1.0.0` completes and becomes the current release.
+
+- Mgmt asks for release notes and a confirmed suite for every release. A rehearsal version's note is one line in each language. The suite's result on `v1.0.0` stands for it, because the commits are the same.
+- The rehearsal versions reach only the test client and the rehearsal client. No public registration is open, so the gate at Step 44 still stands before every real client.
+- `v0.9.1` is rolled back for good. Mgmt never releases it again, which is right.
+- A second or later product does the same without the rehearsal client.
+
+### What Mgmt's scope must gain
+
+The design needs six things that no Mgmt feature holds. They go into Mgmt's scope at SD stage 6, before Mgmt enters PDLF. No Mgmt file was changed.
+
+174. **The provisioning runner has no home.** `mb-5-mgmt-f-074` designs it, but no document names a repository for its code, the server's start-up script or the Caddy settings. Fix: a new repository, `mb-5-mgmt-deploy`, created by David at Mgmt's Step 11. A ticket of f-074 builds it in Mgmt's Phase E, tested with Docker in WSL. Its workflow publishes a signed package, which the start-up script checks before it installs. The runner's list of jobs gains "update runner".
+175. **A client can only be made by a payment.** `mb-5-mgmt-f-070`, `specification.md` line 14: `create_client` runs on Paddle's `subscription.activated`. Fix: `create_test_client(product, kind)`, for the Mgmt Owner with a fresh second factor. The kind is `test` or `own` (Mybizz's own front desk). It has no Paddle customer. Billing and `reconcile_billing` leave it out. Then the normal New client work runs.
+176. **Registration cannot be closed.** Fix: a switch for each product in f-003: closed, rehearsal (only through a private link) or open. It starts closed.
+177. **The first release's edge cases.** Fix in f-072: "latest" means the last image reported; a stage with no client instance passes at once.
+178. **Several test clients share one domain (Q15).** Mgmt must find the Cloudflare zone of an address such as `test-subs.{domain}`. Fix: f-071 takes the zone from the longest matching name.
+179. **Nobody reminds David of the periodic checks (fault 156).** Fix: Mgmt's reminders (f-081) take RL-11's dates for each product.
+
+### Settled faults
+
+| Fault | How it is settled |
+|---|---|
+| 1, 2 | Phase G is designed: Steps 47 to 52, none of which waits for a later decision |
+| 3 | Step 41 uses no client instance. Everything that needs one is at Step 51 or later |
+| 48 | A product waits after Step 41 until Mgmt's Step 49 is `complete` |
+| 54 | A Release run starts at Step 41 from its entry row, and can be repeated |
+| 76 | The App 3 run makes sure App 2 exists. Step 42 fills it |
+| The first test client instance | Created by Mgmt from `v0.9.0` at Step 51, and moved to `v1.0.0` by Mgmt's `start_test_release` |
+
+### Inputs and outputs, for P8's chain check
+
+As the steps stand after the fixes. Every step also writes its `steps` row, checks file, BFT record and Step Receipt. The Sentinel steps write a `triage_findings` row. Step 44 checks the receipts of every step from 41 on; Step 46 those of 44 and 45 (and 49 for Mgmt).
+
+| Step | Inputs, and who makes them | Outputs, and who reads them |
+|---|---|---|
+| 41 | Closed tickets and gates (39), or the entry row (Release run); the app (39); test plan, access matrix, threat model (15, 22; 35); user flows (19); requirement index with videos (22); baseline suite (entries 04, 05, 09, 10); migration log (17); package list (38A); `ts_signin.py` and `TEST_` users (test suite; 35) | Readiness report → David, 44. Tag and commit → 42, 47, 48; for Mgmt 44. Release notes, five languages → 51; for Mgmt 44. Performance baseline → 45. Migration plan → 42. Video list → 52 and the film pipeline. Correction ticket, on a failure → 35 |
+| 47 | App 1 at its tag (41); App 3 with its settings (11); App 2 (exists, 11); architecture reference (project library); specification of App 3 | App 3 → 48, 42. `{app2_package}` in the startup module → 42 |
+| 48 | App 3 (47); App 1 at its tag (41); image mode of `ts_local.sh` and Docker (test suite); the empty repository (11) | `{slug}-deploy` → 42. Trial results → David |
+| 49 | Mgmt, published (44); the runner's code (Mgmt's 35 to 39); Mgmt's `planned-work` notes | Runner package → 50. Database service, keys, Paddle sandbox, addresses → 50, 51, 52. Platform record → 45, and each product's 50. Step 49 `complete` → ends the wait |
+| 50 | Platform record (49); Mgmt | Server → 51. Report token → 42. Product platform record → 51, 52 |
+| 42 | Tag, migration plan (41); App 3 (47); `{slug}-deploy` (48); report token (50) | App 2, App 3 and `{slug}-deploy`, tagged. Image record: versions, digests, scan, signature, suite on the image → 51, 44. Image report → Mgmt |
+| 51 | Image record (42); release notes (41); server (50); runbook | Test client instance and its `TEST_` users → 42A, 43, 52. Client record: address, runbook results, rehearsal results → 52, 44. Demo app → prospects |
+| 42A | Test client instance and users (51); test plan, user flows (15, 19); release part of the assessment plan (15) | Regression findings → 44; a failure → 41 |
+| 43 | Test client instance (51); its heartbeat (Mgmt) | Smoke result → 44, where David confirms it in Mgmt. Health baseline → 45 |
+| 52 | Test client instance (51); client record (51); video list (41); platform records (49, 50) | Launch record → 44, and the opening list → 46 of the last product |
+| 44 | Receipts and results of 41 to 52 in the route; open findings | Gate `production-released` → 45, 49. Release record → 45. Current release → New client in Mgmt. For Mgmt: the published version |
+| 45 | Release record (44); baselines (41, 43); assessment plan (15); for Mgmt the platform record (49) | Production report → 46. Periodic check dates → Mgmt's reminders |
+| 46 | The run's ledger rows and receipts; production report (45); for a first release also the receipts of the `app3` run | Lessons → their sources, GBrain. Gate `released` → closes the run |
+
+### Rules the later sessions need
+
+55. A step outside a run's route gets no row. Mgmt's route has no Step 42, 42A, 43, 50, 51 or 52.
+56. A step's number is its name. Only the routes in Step 1's configuration set the order.
+57. A product waits after Step 41 until Mgmt's Step 49 and its own App 3 run are complete.
+58. App 2 equals App 1's tag except for its own `name` and `package_name`. App 3 always imports from `{app2_package}`.
+59. Only Mgmt creates, moves, rolls back or removes a client instance, the test client included.
+60. Work that belongs only to a first release completes later with "nothing to do" (rule 37).
+61. Release numbers are `vMAJOR.MINOR.PATCH`. A tag is never moved or used twice. `v0.9.x` is for rehearsal only.
+62. A fault found in Mgmt or the platform during a product's release is a correction of Mgmt (entry 10). The product's row is `blocked` and names that run. It resumes when that run's Step 45 is complete.
+63. Periodic checks live in Mgmt's reminders. PDLF hands over the dates and does not wait for them.
+64. An image is proved on this computer before one is published.
+65. Every key and password is typed by David, straight into Mgmt's Vault, GitHub or his password manager. The agent never sees one and never asks for one.
+66. No test that touches every client of Mybizz (failover, Rebuild) runs once a client pays, except to deal with a real emergency.
+67. "Released" means a product may be sold. "Open" means its registration is open. Only David opens it.
+68. Every step that costs money says so, in pounds, before it starts.
+
+### Left for P8
+
+- **The chain:** the table above joins those of P3 to P6. P7 checked the order of Steps 41 to 52 for a product and for Mgmt from this table; P8 checks it against the real step files. Two outputs leave PDLF on purpose: the video list (film pipeline) and the check dates (Mgmt).
+- **B1 gains** rules 55 to 68, the routes and dependency rows above, the two waiting states and the failure rule of fault 145.
+- **A building session for the tools, before Phase F and G are built:** Docker Engine, the signing and scanning tools and the Firefox and WebKit browsers in WSL, each with David's yes; the image mode of `ts_local.sh`.
+- **Ledger and Sentinel, one change together:** `source_step` gains `42`, `47`, `48`, `49`, `50`, `51` and `52`. Sentinel's table gains 48 and 49 at High.
+- **The skills catalogue:** the PDLF steps of `anvil-yaml`, `client-modules`, `wizard`, `tdd`, `browse`, `secure-software-engineering`, `security-audit-methodology`, `diagnosing-bugs` and `mb-sentinel-review` gain the new steps.
+- **Changes outside PDLF:**
+    - `spec-client-app-and-deploy.md` line 53 and `adr-client-instance-architecture.md` line 44: `{app2_package}` in place of `master_template`.
+    - `spec-deployment.md` lines 48 to 55: the order of Steps 42 and 51, and the rehearsal versions.
+    - `spec-client-activation-runbook.md`: the test client is created without a payment.
+    - `ts-catalogue.md`: RL-04 and ST-10 (the two lines of App 2), RL-07 (the rehearsal versions).
+- **BP:** the Phase G entry (lines 281 to 290) takes this design; lines 171 and 288 as fault 173.
+- **Mgmt's scope:** faults 174 to 179, at SD stage 6. The building list must name them, because Mgmt cannot enter PDLF without them.
+- **Q13 to Q16** are agreed. Their decisions are in `rebuild-pdlf.md`.
+
+## P8 — The whole chain, and what it still lacked
+
+Fault numbers continue from P7. The chain was checked by a script that holds every step's inputs and outputs as P3 to P7 corrected them, compared with the 43 real configurations, and walks each route from its entry to its last step. The live ledger was read with read-only queries.
+
+### Result of the chain check
+
+"Missing" counts an input that no earlier step of the route, no finished run of the app and no named outside source makes, once the faults below are fixed.
+
+| Route | Steps | Missing before P8 | Missing after |
+|---|---|---|---|
+| New product, no context (02) | 11 to 34, tickets, 41, 50, 42, 51, 42A, 43, 52, 44 to 46 | Feature folders (fault 182) | None |
+| Product with context (03): the four products | The same | `TEST_` users at Step 41 (fault 184) | None |
+| Feature or update as a feature, App 1 (04, 05) | 12 to 34, tickets, then as above | Feature folders (182); the plans of features added earlier (180); `TEST_` users (184) | None |
+| Correction, App 1 (05) | Tickets, 41, then as above | The app's requirement index and test plans at Steps 38 to 42A (180); `TEST_` users (184) | None |
+| Release run (06) | 41, then as above | The same as a correction, and a commit to compare with (180) | None |
+| App 3 (07) | 11, 47, 48 | None | None |
+| Mgmt, first entry (08) | 11 to 34, tickets, 41, 44, 49, 45, 46 | A step that can build code outside the app (186); `TEST_` users (184) | None |
+| Feature or correction for Mgmt (09, 10) | As App 1's, with Mgmt's last steps | As App 1's; a safe place to test (198) | None |
+
+**Outputs no later step of the route reads, each with its purpose:** the checks file, BFT record and Step Receipt of every step (Step 46 and the gate steps read them); gate rows (the next step's start check); the `projects` row, health check and PR-09 evidence (the entry's or step's own proof); the concept check, finding outcomes, audit report, triage record and trial results (David, at the gate or stop); the schema difference list (David's instructions); the global-move proposal (David, fault 83); added tests (the whole suite, run at 39 and 41); App 2 (inside the release image); the demo app (prospects); the periodic check dates (Mgmt's reminders); the video list (the film pipeline, and Step 52 or 44); lessons (their sources and GBrain).
+
+### Contradictions between sessions, settled
+
+| Point | Said by | Settled |
+|---|---|---|
+| When the wait for Mgmt ends | Fault 48: gate `production-released` of Mgmt. Rule 57: Mgmt's Step 49 | Rule 57. Step 50, not Step 42, is the first step that waits |
+| Where the client instance checks of Step 41 go | Fault 3: Step 42A or 43. Fault 146: Step 52 | Step 52 |
+| Mgmt's client steps | Fault 51: recorded `skipped`. Fault 154 and rule 55: not in the route, no row | Rule 55 |
+| Name of the correction route | Step 1: `update`. Fault 52: a correction starts at 35 | The route is named `correction`. An update that changes what the app does takes the route `feature`. The fields `start_step` and `fault` of the entry record go |
+| Rows set back after a failure | Fault 121: `pending`. Fault 145: `in_progress` | `pending`, everywhere. Only the step now being worked on is `in_progress` |
+| Who ends with a stop | Rule 26: every step. Rule 45: Steps 35 to 38A go on | Rule 45 is the one exception |
+| A failure at Step 40B | Fault 141: recorded under Step 40, because the ledger refuses `40B` | The ledger gains `40B` (fault 190). It is recorded under 40B |
+| Release number | "The First Release" names `v1.0.0` | "The release's tag", as Step 41 set it (fault 193) |
+| Where shared rules on failure live | Fault 145 gives the rule for Steps 41 to 52, but no home | `spec-execution-discipline.md`. The steps link to it |
+
+### Faults that break the chain
+
+180. **A later run cannot find the plans of features added after launch.** The plan, test plan and requirement index are written per run (`design\{run}\`). A later run reads only those of the app's first run (`b12-config.md` line 48, `b14-config.md` line 42, `b15-config.md` line 42; faults 117 and 172 for a correction). Everything added by an earlier feature run is missed. A Release run also has no commit to compare a ticket with. Fix: Step 1's configuration defines **the app's documents** once, and every step that reads "the app's plan", "test plan" or "index" links to it:
+    - Single files, always current: access matrix and threat model in `design\{app-run}\`; `scaffold-spec.md`, `application-schema.md`, `user-flows.md`, `DESIGN.md`, `GLOSSARY.md`, the ADRs, the migration log.
+    - Files per run: `design-doc.md`, `test-plan.md` and `requirement-index.md` in `design\{app-run}\` and in `design\{run}\` of every feature run of the app that is finished to Step 41, read in the order those runs were finished. Where two disagree, the later one is right.
+    - Steps 12, 14, 15, 38, 41 and 42A read them all. A correction's ticket reads the one of the feature the fault is in.
+    - Every entry on an app that has code (04, 05, 06, 09, 10) records the app's commit in the entry record, as `start_commit`.
+181. **Two runs could change one app while it is being released.** Fault 55 lets a new run start once the first one waits. When the waiting run is released and fails, its correction ticket is built on an app that already holds half of the next feature. Fix: a run is **active** from its entry to Step 41, and again from the start of Step 50 (for Mgmt, Step 44) to the end of Step 46. An app has one active run at a time. Only a waiting run is not active. Step 1 refuses a new entry while a run is active, and does not start Step 50 while another run of the app is active. The App 3 run and the runs of other apps do not count.
+182. **Nobody writes the feature folder of a new feature.** Steps 17, 19, 22, 35 and 41 read the feature folders (rule 39). For the five applications the scoping operation wrote them. For a brand-new application (02) or a feature added later (04, 05, 09, 10), no step does: `docstd-feature-scoping.md` section 2 leaves only `screens.md` and tickets to PDLF. Fix:
+    - Step 12 asks David one thing: which products use the feature. That settles its home: shared, this project's own, or an adaptation (`docstd-feature-organisation.md` section 2).
+    - Step 15, once the plan is reviewed and before Sentinel, gives the feature its row and number in the feature register and writes `readme.md`, `scope.md`, `specification.md` and `tests.md` from the reviewed plan, to `docstd-feature-scoping.md` section 4. Step 17 writes `schema.md`, as it does today.
+    - Where the folder already exists, Step 15 only corrects it to agree with the plan.
+    - David approves the folder with the plan at Step 15. Step 16 brings its words into line with the glossary, with the other documents (fault 81).
+    - DC-08 gains: every feature in the plan has a register row and a complete folder.
+    - `docstd-feature-scoping.md` section 2 says that PDLF Step 15 does this for a feature that enters PDLF unscoped.
+183. **The tone of shared screens has no home.** Fault 91 has Step 20 of a later product take over "the tone already recorded". No input names where. Fix: `shared-features\shared-f-010\specification.md` gains a section "Tone of text on shared screens". The first product's Step 20 writes it, with David's yes to `DESIGN.md`. Every later Step 20 reads it as an input and repeats it in its own `DESIGN.md`.
+184. **Step 41 and a fix round have no test users.** Step 38 removes the `TEST_` users (fault 120), but Step 41 signs in, and a fix round at Step 39 runs Steps 36 and 38 again. Fix: Step 41 makes its own users with `ts_signin.py` and removes them at its end. A fix round makes them again before Step 36, and Step 38 removes them again. Both are proved by IN-18.
+185. **David cannot sign in at the gate.** At Step 39 David tries the feature in the browser (Q13). The `TEST_` users are gone by then, their passwords are never shown, and every sign-in needs a second factor. No step gives him a user. Fix:
+    - When the sign-in ticket reaches its gate, Step 39 gives David a numbered list to make his own accounts on hosted App 1: first an Owner with his own passkey, then one account for each other role, invited through the app itself.
+    - These are his, are never named `TEST_`, and stay. `ts_signin.py`, IN-18 and every clean-up leave them alone. They never reach App 2, App 3 or a client, because a release carries no data.
+    - The gate block says as which role he tries each action. Until the sign-in ticket has passed, he tries signed out.
+186. **No step can build code outside the app.** Fault 174 has a ticket of f-074 build the provisioning runner, the server's start-up script and the Caddy settings in the repository `mb-5-mgmt-deploy`. Steps 31 to 39 know only the Anvil app: its folder, its forms, its hosted address. Fix, one short table, "A ticket outside the app", in the configuration of each step it changes:
+
+| Step | For a ticket of `mb-5-mgmt-deploy` |
+|---|---|
+| 11 | Mgmt's first entry: David creates the empty repository, and it is registered beside the others |
+| 31 | `scaffold-spec.md` names each file of the repository under its own heading, marked "outside the app" |
+| 32, 33, 34 | No stub. Step 34 checks that the files named cover f-074's design |
+| 35 | Works in that repository. Levels 0 and 1 as usual; in place of Levels 2 and 3, the runner's jobs run against Docker on this computer. No form, no wiring. Stop 1 is the commit only |
+| 35A, 40, 40B, 37 | As usual, on that repository |
+| 36, 38A | `skipped`: no screen, no Anvil package |
+| 38 | Every job of the runner, its refusals included, runs once more from the committed code. No browser |
+| 39 | As usual. David's part at the gate is the list of jobs and their results |
+| 41 | The whole suite includes that repository's tests. It gets no tag here: Step 49 publishes its first version |
+
+187. **A failure after the release has no way back.** Fault 145 sets the rows of Step 41 and later back, but at Step 45 or 46 the gate `production-released` is already passed, and `pdlf-gate.sh` refuses to pass a gate twice. Fix: the rule of fault 145 gains two lines:
+    - A failure found after the gate: first the rollback (for clients through Mgmt; for Mgmt itself, David publishes the earlier tag in Anvil). Then David reopens the gate with `bash /mnt/c/mybizz/scripts/pdlf-gate.sh reopen {slug} production-released {run} "{reason}"`, and the correction ticket runs. Step 44 asks the gate again.
+    - Work that belongs only to a first release and has passed (the rehearsal of Step 51, items of Step 52) is not repeated, unless the correction touched it.
+188. **Two outputs of Mgmt's Step 41 have no reader.** Mgmt's route has no Step 42 or 52, so nobody reads its migration plan, and nobody checks that its help videos exist. Mgmt does have help videos (register, f-006.3, adapted). Fix: for Mgmt, Step 44 reads both before the gate: every video on the list exists in English, and every table change is an addition.
+189. **No tool makes a realistic load.** Step 52 item 1 (condition 2 of `spec-client-instance-hosting.md` section 10) needs one; none of the installed tools or the test suite has it. Fix: one small tool, `ts_load.py`, built on Playwright: it opens a set number of signed-in browser sessions on the test client instance, runs the app's critical flows for a set time, and writes response times and errors as JUnit XML. It refuses any address that is not the test client instance or the local runtime. Memory and connections are read in Mgmt. The hosting specification's figures decide the pass.
+190. **The ledger refuses findings of the new steps.** The live check allows `11, 12, 14 to 17, 19 to 21, 34 to 40, 41, 42A, 43 to 46`. Fix, one change by David: add `40B`, `42`, `47`, `48`, `49`, `50`, `51` and `52`. `spec-postgres-ledger.md` lists them once it is done. The command is in `for-david.md`. No other column or table changes: `mode` always receives `full`, and the empty `isc` table stays unused.
+191. **A brand-new project is unknown to the close-out.** `mb-project-docs.md` lines 39 to 45 and `mb-close-out.md` line 33 name the projects one by one, and `mb-project-docs` stops for any other. `b11-reference.md` line 62 has a new library added to `mb-doc-check.sources` and `commit-all.sh`, but not to these two. Fix: the same item gives the lines for both skills as well. None of the five projects is affected once fault 69 is closed.
+198. **Once Mgmt is live, PDLF would test on the live system.** The reason PDLF has no staging is that App 1 reaches no user (`no-staging-environment-five-app-isolation.md` lines 28 to 32). Mgmt is one app with one database, so this does not hold for it. A feature or correction for Mgmt after launch would make `TEST_` users in the live client records, and Step 38 would press every button, among them **Release**, **Rebuild** and **Remove**, against real clients. Fix, without a staging environment:
+    - Once the gate `production-released` has passed for the run `mgmt`, everything Steps 35, 36, 38, 39 and 41 do "on hosted App 1" is done for Mgmt on the local runtime: the whole app in the browser at `http://localhost:3030`, on an empty database, with simulated suppliers and a simulated runner. David tries the feature there too, and the agent starts it for him.
+    - Hosted Mgmt then gets only what Step 44 and Step 45 do: publish, then watch, and a smoke test that reads and changes nothing.
+    - A commit to `master` does not reach the live Mgmt, because Anvil serves the version David publishes at Step 44. Step 44's instructions set Mgmt's environment to a published version, not to `master`.
+    - Tables: additions only (rule 43). An added table or column does not disturb the version that is live.
+    - For Mgmt's first build nothing changes: hosted Mgmt is not live before that gate.
+    - One home: `ts-method.md` section 3. The ADR names it as the one exception to "App 1 only".
+
+### Smaller faults
+
+192. **A stray folder.** `app-factory\phase-c-design-and-plan\app-factory\` holds empty folders and no file. No decision names its removal, so David is asked (`for-david.md`).
+193. **The first public release is not always `v1.0.0`.** A feature finished while the product waits raises the number, and a failure adds a correction. "The first release, in order" fixes the number. Fix: read `v1.0.0` there as "the release's tag". The rehearsal versions stay `v0.9.0` and `v0.9.1`.
+194. **The test rules still ask David before a test is changed.** `ts-method.md` rule 6 and PR-07 want his recorded approval; Q14 lets Claude strengthen, merge or remove a weak or duplicate test. Fix: no test is ever made easier to pass. A test that is strengthened, merged or removed as a duplicate is listed on the gate block, and David's yes at that gate is the recorded approval.
+195. **A second pass overwrites the first pass's evidence.** Steps 35 to 38A in a fix round, and Steps 41 to 52 after a failure, write files with the same names. BP line 244 forbids changing evidence, and `ts_report.py` counts every file with the step's prefix, in subfolders too (line 80), so an old failure would be counted again. Fix: before a second pass, the step's evidence files of the earlier pass, its receipt included, move to `round-{n}\` inside the step's output folder. `ts_report.py` leaves out every folder named `round-*`. A findings file is the exception: it stays and gains a section for each round (fault 121).
+196. **A ticket named after a part would be refused at its gate.** Fault 93 puts the part in the file name, and parts are written with a point (`f-003.1`). `pdlf-gate.sh` allows only small letters, digits and hyphens. Fix: the part is written with a hyphen: `{nn}-f-003-1-{name}.md`.
+197. **A corrected skill does not run until its installed copy is refreshed.** The skills run from `~/.config/opencode/skills/{name}/SKILL.md`. `commit-all.sh` (its part "Upkeep") puts the text of each `C:\mybizz\{name}\{name}.md` into the installed file and keeps that file's own front matter; it copies `pdlf-init` whole. So the text is refreshed when David runs it, but the front matter (`name`, `description`) never is, and a source must never be copied whole over an installed `mb-*` skill. Fix: a session changes the source. Where the `description` is no longer true, as for `mb-form-builder` ("one feature's forms"), it corrects the front matter of the installed file as well.
+
+### Step 1 after all fixes
+
+The one text for Step 1's configuration. Every other step relies on these names.
+
+**Names**
+
+| Name | Value |
+|---|---|
+| `{app}` | The app's folder and repository: `{slug}-app1`, `{slug}-app3`, or `mb-5-mgmt` |
+| `{app-run}` | The app's own run: `app1`, or `mgmt` for Mgmt |
+| `{run}` | `app1`, `app3`, `mgmt`, `app2-1`, `app2-2` and so on for Release runs, or the short name of a feature or correction |
+| `{ticket}` | The ticket's file name without `.md`: `{nn}-f-nnn-{name}`, or `{nn}-f-nnn-{part}-{name}` |
+| `{app2_package}` | App 2's own package name |
+| The app's documents | As fault 180 defines them |
+
+**Entries**
+
+| Entry | Name | App | Run | Route |
+|---|---|---|---|---|
+| 02 | `new-app-no-context` | 1 | `app1` | `application` |
+| 03 | `new-app-with-context` | 1 | `app1` | `application` |
+| 04 | `add-feature-main-app` | 1 | Feature slug | `feature` |
+| 05 | `update-main-app` | 1 | Update slug | `feature`, or `correction` |
+| 06 | `compile-master-template` | 2 | `app2-{n}` | `release` |
+| 07 | `create-client-template` | 3 | `app3` | `client-template` |
+| 08 | `create-management-app` | 5 | `mgmt` | `management-app` |
+| 09 | `add-feature-management-app` | 5 | Feature slug | `feature` |
+| 10 | `update-management-app` | 5 | Update slug | `feature`, or `correction` |
+
+**Routes**
+
+| Part | Steps, in order |
+|---|---|
+| Design | 12, 14, 15, 16 (gate `domain-locked`), 17, 18, 19, 20, 21 (gate `concept-locked`), 22, 23, 26 (gate `screens-approved`), 31, 32, 33, 34 (gate `architecture-verified`) |
+| Tickets | For each ticket in build order: 35, 35A, 40, 40B, 36, 37, 38, 38A, 39 (gate `build-verified`) |
+| Product release | 41, the wait, 50, 42, 51, 42A, 43, 52, 44 (gate `production-released`), 45, 46 (gate `released`) |
+| Mgmt release | 41, 44 (gate `production-released`), 49, 45, 46 (gate `released`) |
+
+| Route | Its parts |
+|---|---|
+| `application` | 11, Design, Tickets, Product release |
+| `management-app` | 11, Design, Tickets, Mgmt release |
+| `feature` | Design, Tickets, then the release part of its app |
+| `correction` | Tickets, with one ticket, then the release part of its app |
+| `release` | Product release |
+| `client-template` | 11, 47, 48 |
+
+**Entry record.** The fields are `entry_point`, `route`, `app_number`, `run`, `statement`, `ticket` (a correction's), `start_commit` (entries 04, 05, 06, 09, 10), `existing_apps`, `library_documents` and `reference_platform`.
+
+**Conditions of the entries, checked in the ledger**
+
+| Entry | Condition |
+|---|---|
+| 04, 05, 06 | The run `app1` has Step 41 `complete`; no active run of App 1 |
+| 07 | The run `app1` has Step 41 `complete` |
+| 08, first | The `app1` run of each of the four products has Step 41 `complete`; David confirms the audit is done and Mgmt's scope adjusted |
+| 09, 10 | The run `mgmt` has Step 41 `complete`; no active run of Mgmt |
+
+**Dependencies.** Steps 12 to 40B as today, with the names above; Step 35 as fault 117; Steps 41 to 52 as "The order from Step 41 to launch". For a `correction`, Step 35 depends on the entry row. For a `release` run, Step 41 depends on the entry row.
+
+**The resume check**
+
+| State of a run | What Step 1 does |
+|---|---|
+| Its name holds `-retired-` | Never offered |
+| Its entry row is not `complete` | Offers the entry again |
+| Waiting for Mgmt: Step 41 `complete`, Mgmt's Step 49 not | Reports it, offers nothing |
+| Waiting for App 3: Step 41 and Mgmt's Step 49 `complete`, the product's Step 48 not | Reports it, and offers entry 07 |
+| Waiting, and a newer run of the same app also waits | Reports "released with {newer run}" (fault 155) |
+| Waiting, and another run of the app is active | Reports which run must finish first (fault 181) |
+| Between Steps 35 and 39 | Continues at the first ticket without `build-verified`, by the table "Where a stopped run resumes" |
+| A step that works by feature (19, 21, 22, 23, 26, 41) is `in_progress` | Continues at the first unfinished feature |
+| Another step is `in_progress` or `pending` | Offers that step from its beginning; files already there are checked, not made again |
+| A step is `blocked` | Presents its blocker; David decides |
+| Every step of the route is `complete` or `skipped` | Finished: not offered |
+
+### Rules the building sessions need
+
+69. "The app's documents" means the set fault 180 defines. No step reads only the first run's plan.
+70. An app has one active run: from its entry to Step 41, and from Step 50 (Mgmt: Step 44) to Step 46.
+71. No feature reaches Step 17 without a register row and a complete feature folder.
+72. Rows set back for another pass are `pending`. The earlier pass's evidence moves to `round-{n}\`.
+73. Once Mgmt is live, it is tested only on the local runtime.
+74. A skill is changed at its source. `commit-all.sh` refreshes the installed text. An installed `mb-*` file's front matter is corrected by hand, and is never overwritten by the source's.
+75. The agent makes and removes its own `TEST_` users in each step that signs in, and never touches David's own accounts.

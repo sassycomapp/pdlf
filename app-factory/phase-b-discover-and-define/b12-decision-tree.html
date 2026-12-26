@@ -16,52 +16,55 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["Entry record and earlier ledger rows"]) --> S1{"1. Step 11 complete<br/>for the app worked on?"}
+    Start(["Entry record and earlier ledger rows"]) --> S1{"1. Every step and gate<br/>it depends on complete?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| S2["2. Choose the route<br/>3. Create docs-local\design\{run}\<br/>keep an existing first concept"]
+    S1 -->|"Yes"| S2["2. Choose the route; scoped application?<br/>3. Create docs-local\design\{run}\<br/>keep an existing first concept"]
     S2 --> Ref{"4. Reference platform?"}
-    Ref -->|"Yes"| R1["19-21. research against primary sources,<br/>reference-platform-local first<br/>network grant from David for other domains<br/>write reference-platform-research.md"]
+    Ref -->|"Yes"| R1["19-22. A feature reads the research file first.<br/>research what is not covered;<br/>David approves each web read"]
     R1 --> Route
     Ref -->|"No"| Route{"Which route?"}
 
     Route -->|"A: new application"| A1["5. Read the pre-project files"]
     A1 --> A2["6. grilling until every branch is settled<br/>David confirms"]
-    A2 --> Draft
+    A2 --> Prod
 
-    Route -->|"B: existing application, and Mgmt"| B1["8-9. Every project document read in full from its folders,<br/>plus GBrain; code graph of the app<br/>Mgmt: also the four App 1 design docs"]
+    Route -->|"B: existing application, and Mgmt"| B1["8-9. Project documents in full, features one at a time,<br/>global files that bear on them, GBrain, code graph<br/>Mgmt: also its design sources"]
     B1 --> B2["10-12. Documents are the specification<br/>conflicts to David; report what does not exist"]
-    B2 --> B3["13. Specification section: every feature, rule, decision<br/>by source; David confirms complete"]
-    B3 --> Draft
+    B2 --> B3["13-14. Specification complete, David confirms;<br/>gaps, conflicts, risks, legal points"]
+    B3 --> Prod
 
-    Route -->|"C: feature"| C1["15-16. Statement, design doc, CONTEXT.md,<br/>ADRs; code graph of what it touches"]
+    Route -->|"C: feature"| C1["15-16. Statement, the app's documents,<br/>the feature's folder; code graph of what it touches"]
     C1 --> C2["17. grilling until the feature is described<br/>David confirms"]
-    C2 --> Draft
+    C2 --> Prod
 
-    Draft["23. Draft in the fixed structure:<br/>platform facts, 14 common aspects,<br/>measurable success, homed open questions,<br/>Specification, Canonical Sources"] --> Save["24. Save first concept and working copy"]
-    Save --> OH{"25. David: run /office-hours?<br/>recommended yes"}
+    Prod["23. Feature without a folder:<br/>David says which products use it"] --> Draft["24. Draft in the fixed structure:<br/>platform facts, 14 common aspects,<br/>common or trade, measurable success"]
+    Draft --> Save["25. Save first concept and working copy"]
+    Save --> Scoped{"26. Scoped application?"}
+    Scoped -->|"Yes"| Check
+    Scoped -->|"No"| OH{"David: run /office-hours?<br/>recommended yes"}
     OH -->|"No"| Check
-    OH -->|"Yes"| O1["27. Start from the project library<br/>paste draft, material, context pack, fixed answers"]
-    O1 --> O2["28. David answers premises and approaches"]
-    O2 --> O3{"29. Reported design doc exists?"}
+    OH -->|"Yes"| O1["28. Start from the project library<br/>draft, material, context pack, fixed answers"]
+    O1 --> O2["29. David answers premises and approaches"]
+    O2 --> O3{"30. Reported design doc exists?"}
     O3 -->|"No"| Dev2["Stop: deviation"]
-    O3 -->|"Yes"| O4{"30. Repo copy in docs\designs?"}
+    O3 -->|"Yes"| O4{"31. Repo copy in docs\designs?"}
     O4 -->|"Withheld by its scan"| Dev3["Stop: deviation"]
-    O4 -->|"Yes"| O5["30. Move it to pdlf-outputs\b12<br/>31. Rewrite design-doc.md in the fixed structure<br/>32. Note whether its spec review ran"]
+    O4 -->|"Yes"| O5["31. Move it to pdlf-outputs\b12<br/>32. Rewrite design-doc.md in the fixed structure<br/>33. Record that its spec review is replaced"]
     O5 --> Check
 
-    Check{"33. DC-01 and DC-02 pass?<br/>results to dc-checks"} -->|"No"| Fix["Correct with David"]
+    Check{"34. Outputs exist;<br/>DC-01 and DC-02 pass?"} -->|"No"| Fix["Correct with David"]
     Fix --> Check
-    Check -->|"Yes"| Appr{"34. David approves<br/>the design doc?"}
-    Appr -->|"Correction"| Fix
-    Appr -->|"Approved"| Sen{"35. Sentinel, Medium: clear?"}
+    Check -->|"Yes"| Sen{"35. Sentinel, Medium: clear?"}
     Sen -->|"Flag or Escalate"| Stop1(["Stop: David decides"])
-    Sen -->|"Clear"| GL{"36. gitleaks finds a secret?"}
+    Sen -->|"Clear"| Appr{"36. David approves<br/>the design doc?"}
+    Appr -->|"Correction"| Fix
+    Appr -->|"Approved"| Copies{"37. Copies in pdlf-outputs\b12<br/>and the GStack copy exist?"}
+    Copies -->|"No"| Dev4["Stop: deviation"]
+    Copies -->|"Yes"| GL{"38. gitleaks finds a secret?"}
     GL -->|"Yes"| GLfix["Remove it, run again"]
     GLfix --> GL
-    GL -->|"No"| Copies{"37. Copies in pdlf-outputs\b12<br/>and every expected file exist?"}
-    Copies -->|"No"| Dev4["Stop: deviation"]
-    Copies -->|"Yes"| Rec["38. Ledger row, Step Receipt, Full BFT<br/>synthesized = true when /office-hours did not run"]
-    Rec --> Close(["39. Explain, stop, ask David to run /mb-close-out"])
+    GL -->|"No"| Rec["39. Ledger row, Step Receipt, Full BFT<br/>synthesized = true when /office-hours did not run"]
+    Rec --> Close(["40. Explain, stop, ask David to run /mb-close-out"])
   </div>
 </div>
 <script>

@@ -16,11 +16,10 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["a01 item 8: entry 06, after the health check"]) --> I1
-    I1["1. David confirms App 1's approved work<br/>is to be released into App 2"] --> I2
-    I2{"2. App 1's whole suite passes? (PR-08)"}
-    I2 -->|"No"| X2["Stop: a release starts only<br/>from a passing App 1"]
-    I2 -->|"Yes"| I3(["3. Return to a01 item 9:<br/>entry row, receipt, stop"])
+    Start(["Step 1 item 8: entry 06, after item 7:<br/>condition, commit, health check, passing suite"]) --> I1
+    I1{"1. David confirms the release<br/>into App 2?"}
+    I1 -->|"No"| X1["Stop"]
+    I1 -->|"Yes"| I2(["2. Return to Step 1 item 9"])
   </div>
 </div>
 <script>

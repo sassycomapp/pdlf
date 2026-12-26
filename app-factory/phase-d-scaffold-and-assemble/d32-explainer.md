@@ -1,13 +1,13 @@
 ---
 title: "d32-explainer"
 doc-id: "mb-640a6cc7"
-updated: "2026-11-12"
+updated: "2026-12-26"
 ---
 # Step 32 — Create the Scaffold: Explainer
 
 ## What it is
 
-Step 32 creates, in the app, every module and function the scaffold plan names, as empty stubs. It adds nothing else. David then commits and pushes the app, so the stubs reach Anvil.
+Step 32 creates, in the app, every module and function the scaffold plan marks as a stub. Forms are built later, at Step 35. It adds nothing else. David then commits and pushes the app, so the stubs reach Anvil.
 
 ## How it works
 
@@ -23,5 +23,5 @@ In an app that already has code, existing modules are left alone. Their rework o
 
 ## What has to happen
 
-- David commits and pushes the app with the command the agent gives him.
+- David commits and pushes the app with the command the agent gives him. When there is nothing new, he is given no command.
 - Only David commits the project library, with `commit-all`, after `/mb-close-out`.

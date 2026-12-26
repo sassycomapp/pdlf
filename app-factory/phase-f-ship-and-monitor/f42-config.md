@@ -1,11 +1,13 @@
 ---
 title: "f42-config"
 doc-id: "mb-ae23ef5b"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
 # Step 42 — Release to App 2: Configuration
 
 The fixed values of Step 42. Agent-facing. What the agent does, in order: [[[pdlf:app-factory/phase-f-ship-and-monitor/f42-reference|Step 42 Reference]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f42-reference.md). What the step is and why: [[[pdlf:app-factory/phase-f-ship-and-monitor/f42-explainer|Step 42 Explainer]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f42-explainer.md). What it must prove: [[[pdlf:app-factory/phase-f-ship-and-monitor/f42-test-spec|Step 42 Test Specification]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f42-test-spec.md).
+
+`{run}` and `{app}` are as [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) defines them; `{app2_package}` is App 2's `package_name`, and `{app1_package}` App 1's at the tag. `{tag}` is the release's tag.
 
 ## Identity
 
@@ -13,42 +15,112 @@ The fixed values of Step 42. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 42, Release to App 2 |
 | Phase | F, Ship and Monitor |
-| Carried out by | David, with `wizard` instructions; Claude Code checks |
-| Runs for | App 1 and App 5 runs, and every release |
-| Previous step | 41 |
-| Next step | 42A |
+| Carried out by | Claude Code prepares and checks; David commits, tags, pushes and does the Resolve step |
+| Runs for | A product's releases: its first run, each feature and correction run, each Release run. Not in Mgmt's route |
+| Previous step | 50 |
+| Next step | 51 |
+| Stops for David | Each repository's commit and tag; the Resolve step; making the image package public, the first time; the Mgmt release screen; the end |
 | Gate | None |
 | BFT level | Light |
 | Sentinel scrutiny | None |
-| Conditional | Skipped for an Mgmt run |
+| Conditional | No. The rehearsal versions only at a first release |
+
+A **first release** of a product is one where `{slug}-deploy` holds no tag `v0.9.0`.
+
+## Canonical folders
+
+| Body | Folders |
+|---|---|
+| `project-library-global` | `specifications-global\` (deployment; client app and deploy); `test-suite\` |
+| The project | `docs-local\schema-migration-log.md`, `docs-local\platform-record.md`; `pdlf-outputs\f41\` |
+
+## Skills and tools
+
+| Skill or tool | Used for |
+|---|---|
+| The App 3 script | Bringing App 3's `anvil.yaml` level with App 1's at the tag, and checking it: [[[pdlf:app-factory/phase-g-platform-and-launch/g47-reference\|Step 47 Reference]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g47-reference.md), The App 3 script |
+| `anvil-yaml` | A new scheduled task in App 3's `anvil.yaml`, which the script leaves to App 3. It ends with `anvil --json validate` |
+| `wizard` | David's numbered hand actions, written as steps in the conversation, never a script that asks for a key |
+| `ts_scan.py`, `ts_local.sh`, `ts_report.py` | As [[[default:test-suite/ts-method\|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md) sets out |
+| `docker`, `trivy`, `cosign` | The image's digest, scan and signature; run outside the sandbox, with David's approval |
+| `gitleaks` | The secret scan |
 
 ## Inputs
 
 | Input | Where |
 |---|---|
-| Release tag | App 1's tag from Step 41 |
-| Migration plan | `{slug}-project-library\docs-local\schema-migration-log.md` |
-| App 2, App 3, `{slug}-deploy` | `C:\dev\dev-{slug}\{slug}-app2`, `{slug}-app3`, `{slug}-deploy` |
+| Release tag and commit | Lines `Release tag:` and `Release commit:` of `pdlf-outputs\f41\{slug}-f41-{run}-receipt.md` |
+| Migration plan | `docs-local\schema-migration-log.md`, section `## Release {tag}` |
+| Server packages | `## Server packages` of `pdlf-outputs\f41\{slug}-f41-{run}-readiness.md` |
+| App 1, App 2 | `C:\dev\dev-{slug}\{slug}-app1`, `{slug}-app2` |
+| App 3 | `C:\dev\dev-{slug}\{slug}-app3`, from Step 47 |
+| Deployment repository | `C:\dev\dev-{slug}\{slug}-deploy`, from Step 48: `requirements.txt`, `release-pins.yaml`, the build workflow `.github\workflows\build.yml` |
+| Report token | A GitHub Actions secret of `{slug}-deploy`, set at Step 50; `docs-local\platform-record.md` records it. The agent never sees it |
 
-## Order of work
+## The three repositories
 
-| # | Work | Check |
-|---|---|---|
-| 1 | Every client instance backs up to its own bucket | RL-02 |
-| 2 | App 1's tag pushed into App 2 | App 2 equals the tag |
-| 3 | Table changes written into App 3 | RL-03 |
-| 4 | The image built, scanned and signed by the `{slug}-deploy` workflow | No end-of-life software; no high or critical finding older than 14 days |
-| 5 | The suite runs on the image | PR-08 |
-| 6 | Mgmt moves the test client instance to the image by digest | RL-04, RL-05, RL-19 |
+| Repository | Brought level with App 1's tag |
+|---|---|
+| App 2 | The tag's complete file tree, copied over App 2's as one new change. App 2 keeps its own `name` and `package_name`; form templates name `{app2_package}` where the tag names `{app1_package}`. Nothing is force-pushed |
+| App 3 | Its `anvil.yaml` equals App 1's at the tag but for App 3's own keys, so tables and sign-in settings come across; new scheduled tasks added. No form, no server module, no data |
+| `{slug}-deploy` | `requirements.txt` holds the server packages at the versions App 1 uses; `release-pins.yaml` (`m3`, `routing`) holds the commits the tag uses. The App Server version is not changed |
+
+The copy, in `{slug}-app2`, after its own `name` and `package_name` lines are noted:
+
+```bash
+git rm -r -q --ignore-unmatch . && git -C ../{slug}-app1 archive {tag} | tar -x
+find . -name form_template.html -exec sed -i -E 's/((layout|container|type|prop:item_template)=")({app1_package})\./\1{app2_package}./g' {} +
+```
+
+Then the two noted lines are put back in `anvil.yaml`.
+
+## Order of the three tags
+
+App 2, then App 3, then `{slug}-deploy`. The push of the `{slug}-deploy` tag starts the build workflow, so it is last.
+
+| Repository | David's command |
+|---|---|
+| Changed | `cd /mnt/c/dev/dev-{slug}/{repository} && git pull && gcp "{tag}" && git tag {tag} && git push origin {tag}` |
+| Unchanged | `cd /mnt/c/dev/dev-{slug}/{repository} && git pull && git tag {tag} && git push origin {tag}` |
+| A rehearsal version | `cd /mnt/c/dev/dev-{slug}/{repository} && git tag {version} {tag}^{commit} && git push origin {version}` |
+
+## The image
+
+| Item | Value |
+|---|---|
+| Name | `ghcr.io/sassycomapp/{slug}:{tag}` |
+| Public | The registry's first image is private. David makes the package public once: GitHub, **Packages**, `{slug}`, **Package settings**, **Change visibility**, **Public**. Without it Mgmt's servers cannot pull the image |
+| Digest | `docker buildx imagetools inspect ghcr.io/sassycomapp/{slug}:{tag}` |
+| Signature | `~/mybizz-test-tools/bin/cosign verify` on the image by digest, with the certificate identity and issuer of the build workflow at `{tag}`, as Step 48's configuration (`g48-config.md`) sets out |
+| Scan | `~/mybizz-test-tools/bin/trivy image --severity HIGH,CRITICAL --exit-on-eol 1 --format json --output OUT.json ghcr.io/sassycomapp/{slug}@sha256:...`. The workflow's scan judges: no end-of-life software; no High or Critical finding whose fix is more than 14 days old |
+| Suite on the image | `bash ts_local.sh APP1_FOLDER image-start ghcr.io/sassycomapp/{slug}@sha256:...`, then `... run pytest tests --junitxml=OUT.xml`, then `... image-stop` |
+| Reported to Mgmt | The workflow reports it. David confirms Mgmt's release screen shows the tag and digest, with no finding past its date |
+
+## The versions of a first release
+
+After `{tag}` has passed every check, `v0.9.1` is built from the same commits, then `v0.9.0`. Each is checked for its digest, its signature and its report before the next is tagged; `v0.9.0` is reported last. The suite's result on `{tag}` stands for them.
+
+## A failure
+
+| Found | What happens |
+|---|---|
+| Before a tag is pushed, in what this step prepared | Corrected in this step, then checked again |
+| A fault in the app's own code, its package name in Python included | [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline\|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), A Failure at Step 41 or Later |
+| After a tag is pushed, in App 3 or `{slug}-deploy` only | No tag is moved. The rows of Step 41 and of this step go back to `pending`; Step 41 runs again and tags the next patch number; the fix is made here |
+| The workflow failed for a reason outside the repositories | David re-runs the workflow on the same tag |
+| A fault in Mgmt or the platform | The same rule, item 8 |
 
 ## Outputs
 
-| Output | Where |
-|---|---|
-| Image record | `pdlf-outputs\f42\{slug}-f42-{run}-image.md`: the tag, digest, scan result and signature |
-| Ledger | the Step 42 `steps` row; its BFT record |
-| Test results | `pdlf-outputs\f42\{slug}-f42-{run}-checks.xml` |
-| Step Receipt | `pdlf-outputs\f42\{slug}-f42-{run}-receipt.md` |
+| Output | Where | Read by |
+|---|---|---|
+| App 2, App 3, `{slug}-deploy`, tagged `{tag}` | The three repositories | 48, 51 |
+| Image record | `pdlf-outputs\f42\{slug}-f42-{run}-image.md`: table `Images` (version, digest, signature, scan, suite on the image, reported to Mgmt) and a line `Release image:` | 42A, 51, 44 |
+| Image report | Mgmt | 51, 44 |
+| Scan reports and suite results | `…-trivy.json`, `…-suite.xml` in the same folder | 44 |
+| Test results | `…-checks.xml` | 44 |
+| Step Receipt | `…-receipt.md` | 51 |
+| Ledger | the Step 42 `steps` row; its BFT record | 51 |
 
 All paths without a repository name are inside `{slug}-project-library\`.
 
@@ -62,7 +134,8 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `run` | From the entry record |
 | `ticket` | Empty |
 | `app_number` | From the entry record |
-| `status` | `complete` when the test client instance runs the image; `skipped` for Mgmt |
+| `status` | `complete` when the signed image of `{tag}` has passed the suite and is reported to Mgmt, and at a first release the rehearsal versions are reported |
+| `notes_for_next_session` | The last finished item |
 | `synthesized` | `false` |
 | `artifact_path` | `pdlf-outputs\f42\{slug}-f42-{run}-image.md` |
-| `inputs_used` | Step 41 |
+| `inputs_used` | Steps 41 and 50 |

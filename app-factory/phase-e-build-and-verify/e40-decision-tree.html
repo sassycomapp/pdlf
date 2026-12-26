@@ -17,13 +17,14 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["Step 35A's feature"]) --> S1{"1. Step 35A complete?"}
+    Start(["Step 35A's code"]) --> S1{"1. Step 35A complete or skipped?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| Q{"3. David: run the scan?"}
-    Q -->|"No"| Sk(["Recorded skipped; receipt; stop"])
-    Q -->|"Yes"| G["4. graphify; improve-codebase-architecture, read-only"]
-    G --> D["5. David decides each finding"]
-    D --> End(["6. Light BFT, ledger row, Step Receipt<br/>7. Explain, stop"])
+    S1 -->|"Yes"| M{"2. A module added or changed?"}
+    M -->|"No"| Sk(["Row skipped; receipt; on to 40B"])
+    M -->|"Yes"| G["3. graphify; improve-codebase-architecture, changing nothing"]
+    G --> D["4. Agent decides each finding; scan report"]
+    D --> C["5. No file changed; checks; Light BFT"]
+    C --> End(["6. Row complete, receipt; on to 40B"])
   </div>
 </div>
 <script>

@@ -1,7 +1,7 @@
 ---
 title: "c22-config"
 doc-id: "mb-6f917d23"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
 # Step 22 — Screen Requirements: Configuration
 
@@ -14,7 +14,7 @@ The fixed values of Step 22. Agent-facing. What the agent does, in order: [[[pdl
 | Step | 22, Screen requirements |
 | Phase | C, Design and Plan |
 | Carried out by | Claude Code; David answers what the documents do not settle |
-| Runs for | App 1 and App 5 as a whole application; every feature with forms |
+| Runs for | Every run whose route includes it; a run whose tickets name no form, server function or settings tab has nothing to do |
 | Previous step | 21 |
 | Next step | 23 |
 | Gate | None |
@@ -22,21 +22,56 @@ The fixed values of Step 22. Agent-facing. What the agent does, in order: [[[pdl
 | Sentinel scrutiny | None; access is checked by DC-05, and the server code by Sentinel at Step 35 |
 | Conditional | No |
 
+`{app}` (the app's folder) and `{app-run}` (the app's own run) are as [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) defines them.
+
 ## Inputs
 
 | Input | Where |
 |---|---|
-| Tickets and ticket list | `{slug}-project-library\pdlf-tickets\{run}\`; `pdlf-outputs\c19\{slug}-c19-{run}-ticket-list.md` |
-| Flows | `{slug}-project-library\pdlf-outputs\c19\` |
+| Tickets and ticket list | `{slug}-project-library\pdlf-tickets\{run}\`, with `ticket-list.md` |
+| Feature folders | `scope.md`, `specification.md` and `tests.md` of each ticket's feature, with its adaptation: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` and `-a\` |
+| Screens already written | The `screens.md` of each of those folders, where it exists |
+| User flows and flow diagrams | `{slug}-project-library\docs-local\user-flows.md`; `pdlf-outputs\c19\` |
 | Design system | `{slug}-project-library\docs-local\DESIGN.md` |
-| Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
-| Tables of the application | The `schema.md` of every feature and part the feature register gives the application: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` |
-| Access matrix | `{slug}-project-library\docs-local\design\app{n}\access-matrix.yaml` |
+| Application schema | `{slug}-project-library\docs-local\application-schema.md` |
+| Access matrix | `{slug}-project-library\docs-local\design\{app-run}\access-matrix.yaml` |
 | Glossary | `{slug}-project-library\docs-local\GLOSSARY.md` |
+| Feature register | [[[default:docs-platform/project-suite-scope/mybizz-feature-register\|Feature Register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) |
 | Model screens file | `project-library-global\docs-standard-global\docstd-screens-model.md` |
-| Theme documentation | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\`: `base-inventory.md`, `components\`, `usage-guide.md` |
-| Allowed standard components | `approved_components` in `C:\dev\dev-{slug}\{slug}-app{n}\tests\ts-config.yaml` |
-| UI rules | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:docs-platform/mo-ui-production\|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) |
+| Theme documentation | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\`: `base-inventory.md`, `usage-guide.md`, `components\` |
+| Allowed standard components | `approved_components` in `C:\dev\dev-{slug}\{app}\tests\ts-config.yaml` |
+| UI rules | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) sections 3 to 14; [[[default:docs-platform/mo-ui-production\|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) |
+| Names, translation and properties | [[[default:specifications-global/spec-nomenclature\|Nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md) section 1.6; [[[default:specifications-global/spec-translation\|Translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md); [[[default:specifications-global/spec-component-properties\|Component Properties]]](C:/dev/project-library-global/specifications-global/spec-component-properties.md) |
+
+## Which forms are written
+
+| The form | What Step 22 does | State in the index |
+|---|---|---|
+| Has no screen requirement, or only an unapproved one | Writes it in the `screens.md` of the feature that owns the form | `new` |
+| Shared, approved in the shared `screens.md`, and fits this product | Reuses it as it is: adds it to the requirement index and the access matrix, and writes nothing else | `reused` |
+| Shared, but this product needs it differently | Writes the difference in the `screens.md` of the product's adaptation folder `{slug}-f-nnn-a\`; the shared file is not touched | `new` |
+| Approved, and this run changes what it holds | Changes that form's section only. A change to a shared screen is a global change: the receipt lists the applications the feature register gives the feature that are already built | `changed` |
+| Approved in the product's own `screens.md`, and unchanged | Adds it to the index and the access matrix | `reused` |
+
+A `screens.md` that gains or changes a form is `status: draft` until Step 26 approves it. Only forms with state `new` or `changed` go to Steps 23 and 26.
+
+## Rules for the screens
+
+| Item | Rule |
+|---|---|
+| Layout | Every page form sits on a layout form of the `layouts` package |
+| Tables and columns | As `application-schema.md` names them |
+| Event handlers | `<component name>_<event>`, with the component prefix from the nomenclature |
+| One owner | Each form belongs to exactly one feature; the forms of a ticket are written together, in the tickets' build order |
+| Theme reading | `base-inventory.md` and `usage-guide.md` are read once in full; a component's own file is read when that component is chosen or compared |
+| Access matrix after `concept-locked` | Entries for the forms, server functions and settings tabs the tickets and their feature folders name may still be added |
+
+## For Mgmt
+
+| Item | For Mgmt |
+|---|---|
+| Roles | Owner and Staff only, and SignedOut. Every other role has the scope `none` |
+| App language | English only, help videos included. Texts still use phrase keys |
 
 ## Component choice
 
@@ -50,14 +85,36 @@ The fixed values of Step 22. Agent-facing. What the agent does, in order: [[[pdl
 
 | Output | Where |
 |---|---|
-| Screen requirements | One section per form in the `screens.md` of the feature that owns the form, `status: draft` |
-| Access matrix | `docs-local\design\app{n}\access-matrix.yaml`, `forms` entries added |
-| Requirement index | `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md`: every form by module path, its ticket, the feature that owns it and the path of that feature's `screens.md`; and every existing form no ticket names |
+| Screen requirements | One section per `new` or `changed` form in the `screens.md` that holds it, `status: draft` |
+| Access matrix | `docs-local\design\{app-run}\access-matrix.yaml`, entries added for server functions, forms and settings tabs |
+| Requirement index | `docs-local\design\{run}\requirement-index.md`; a copy: `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md` |
 | Test results | `pdlf-outputs\c22\{slug}-c22-{run}-checks.xml` |
 | Step Receipt | `pdlf-outputs\c22\{slug}-c22-{run}-receipt.md` |
 | Ledger | the Step 22 `steps` row; its BFT record |
 
 All paths without a repository name are inside `{slug}-project-library\`.
+
+## The requirement index
+
+| Column | Holds |
+|---|---|
+| Order | The tickets' build order |
+| Form | The module path |
+| Ticket | The ticket that names the form |
+| Feature | The feature that owns the form |
+| Screens file | The path of the `screens.md` that holds the form's section |
+| State | `new`, `changed` or `reused` |
+| Help videos | The name of every help video the form's section 8 lists |
+| Written | Yes once the form's section, or its reuse, is complete |
+
+Below the table: every existing form in `client_code` that no ticket names.
+
+## Canonical folders
+
+| Body | Folders |
+|---|---|
+| `project-library-global` | `shared-features\shared-f-nnn\` of the tickets' features; `docs-standard-global\docstd-screens-model.md`; `docs-platform\project-suite-scope\`, the feature register; `docs-platform\mo-ui-production.md`; `specifications-global\`, the four specifications in Inputs |
+| The project | `pdlf-tickets\{run}\`; `features\` of the tickets' features; `docs-local\`; `pdlf-outputs\c19\` |
 
 ## Ledger values
 
@@ -68,7 +125,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `skill_family` | `claude-code` |
 | `run` | From the entry record |
 | `app_number` | From the entry record |
-| `status` | `complete` when every form the tickets name has its screen requirement |
+| `status` | `complete` when every form the tickets name has its screen requirement or is reused, or when there is nothing to do |
 | `synthesized` | `false` |
-| `artifact_path` | the feature folders' `screens.md` |
+| `artifact_path` | `docs-local\design\{run}\requirement-index.md` |
 | `inputs_used` | Steps 19 to 21 |

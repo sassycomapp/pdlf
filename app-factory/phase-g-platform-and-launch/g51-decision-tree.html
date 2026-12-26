@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Step 51 — Test Client Instance Decision Tree</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: #f5f5f4; padding: 32px; margin: 0; }
+  h1 { font-size: 19px; color: #1a1a1a; margin: 0 0 20px 0; }
+  .diagram-wrap { background: white; border-radius: 10px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); overflow-x: auto; }
+  .mermaid { display: flex; justify-content: center; }
+</style>
+</head>
+<body>
+<h1>Step 51 — Test Client Instance Decision Tree (matches g51-reference)</h1>
+<div class="diagram-wrap">
+  <div class="mermaid">
+flowchart TD
+    Start(["Step 42 complete"]) --> A["1. PR-01; read inputs"]
+    A --> Q{"2. First release?"}
+    Q -->|"Yes"| C["3. Tell the cost; David's yes<br/>4. Test domain and account<br/>5. Test client from v0.9.0<br/>6. TEST_ users<br/>7. Activation runbook<br/>8. Release v0.9.0"]
+    C --> R{"9. mb-1-fda?"}
+    R -->|"Yes"| RC["9. Rehearsal client registers and pays"]
+    R -->|"No"| B
+    RC --> B["10. Record a TEST_ row<br/>11. Release v0.9.1 and roll it back"]
+    B --> F{"12. mb-1-fda?"}
+    F -->|"Yes"| FD["12. Front desk"]
+    F -->|"No"| T
+    FD --> T["14. Release the tag to the test client; smoke test"]
+    Q -->|"No"| L["13. Check the test client and sign-ins"]
+    L --> T
+    T --> D{"15. mb-1-fda?"}
+    D -->|"No"| DM["15. Demo app on the tag"]
+    D -->|"Yes"| W
+    DM --> W["16. Checks, client record, results"]
+    W --> E(["17. Light BFT, ledger row, Step Receipt<br/>18. Explain, stop"])
+  </div>
+</div>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { curve: 'basis' } });
+</script>
+</body>
+</html>

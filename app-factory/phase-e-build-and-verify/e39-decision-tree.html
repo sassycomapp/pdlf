@@ -17,22 +17,21 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["Findings of 35A to 38A"]) --> S1{"1. Step 38A complete or skipped?"}
-    S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| T["3. triage: every finding labelled and decided"]
-    T --> Fx{"4. Any fix?"}
-    Fx -->|"Yes"| Back["Back to Step 35: diagnosing-bugs, fix, test;<br/>35A to 38A again"]
-    Fx -->|"No"| Open{"5. Any finding open?"}
-    Open -->|"Yes"| T
-    Open -->|"No"| Su{"6. Suite passes; receipts match?"}
-    Su -->|"No"| SuFix["Correct at the source"]
-    SuFix --> Su
-    Su -->|"Yes"| Cl["7. Ticket closed; rework items cleared"]
-    Cl --> BFT["9. Full BFT"]
-    BFT --> Gate{"10. Gate summary: lock and start the next?"}
-    Gate -->|"No"| Bl(["11. Blocker recorded; status blocked; stop"])
-    Gate -->|"Yes"| Row["12. David runs pdlf-gate.sh with the ticket;<br/>the agent reads the gates row"]
-    Row --> End(["13. Ledger row, Step Receipt<br/>14. Explain, next ticket or Step 41; ask David to run /mb-close-out"])
+    Start(["Ticket after Step 38A"]) --> S1{"1. Step 38A complete<br/>or skipped?"}
+    S1 -->|"No"| Dev(["Stop"])
+    S1 -->|"Yes"| T["2. triage: every finding labelled and decided;<br/>David decides what is his"]
+    T --> Fx{"3. Anything to fix?"}
+    Fx -->|"Yes"| R["4. to 6. Cause found; evidence moved; rows pending;<br/>Steps 35 and 35A"]
+    R --> Cm["7. David commits once"]
+    Cm --> Rv["8. and 9. Steps 36, 37, 38, 38A;<br/>gone findings resolved"]
+    Rv --> T
+    Fx -->|"No"| Ch["10. to 15. Findings closed; whole suite; tests;<br/>receipts; TEST_ users; forms"]
+    Ch -->|"Something fails"| T
+    Ch --> B["16. and 17. Full BFT; gate block"]
+    B --> G{"Pass this gate?"}
+    G -->|"No"| Bl(["18. Row blocked; ticket stays open"])
+    G -->|"Yes"| P["19. David runs pdlf-gate.sh with the ticket;<br/>the agent reads the row"]
+    P --> End(["20. to 22. Ticket closed; rework cleared; commit recorded;<br/>receipt; /mb-close-out"])
   </div>
 </div>
 <script>

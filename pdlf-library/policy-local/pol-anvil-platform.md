@@ -1,7 +1,7 @@
 ---
 title: "pol-anvil-platform"
 doc-id: "mb-f219a912"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
 # PDLF Policy — Anvil Platform
 
@@ -13,7 +13,7 @@ updated: "2026-12-16"
 
 ### `anvil.yaml` is changed only through Anvil's skill
 
-The agent changes `anvil.yaml` only through Anvil's `anvil-yaml` skill, which Anvil issues for that purpose, and validates every change with `anvil --json validate anvil.yaml`. It never changes `dependencies`; David changes them in the Anvil editor. A schema change reaches the live app only when David applies it in Anvil's Data Tables view.
+The agent changes `anvil.yaml` only through Anvil's `anvil-yaml` skill, which Anvil issues for that purpose, and validates every change with `anvil --json validate anvil.yaml`. It writes the file only for a table change or the sign-in settings; every other change, `dependencies` above all, is made by David in the Anvil editor. A schema change reaches the live app only when David applies it in Anvil's Data Tables view.
 
 ### Code and documents are kept apart
 
@@ -45,7 +45,7 @@ Nothing secret, internal or for paying clients only ever goes in either. Materia
 Every application follows [[[default:specifications-global/spec-five-app-architecture-model|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md):
 
 - All development happens in App 1.
-- Release is App 1's approved, tagged release, pushed into App 2's repository (`master_template`) by David at Step 42, built with App 3 into the release image, and moved to every client instance by Mgmt's Release action at Step 44. There is no separate staging or production environment.
+- Release is App 1's approved, tagged release, copied into App 2's repository (`master_template`) and committed by David at Step 42, built with App 3 into the release image, and moved to every client instance by Mgmt's Release action at Step 44. There is no separate staging or production environment.
 - Client instances (App 4) run the release image: App 3 (`blank_client_template`) on `master_template`, on the Anvil App Server ([[[default:specifications-global/spec-client-instance-hosting|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)). The agent never adds a form or server module to App 3: one added there overrides `master_template` for every client, and the image build stops on it.
 
 ### No multi-tenancy
@@ -58,8 +58,14 @@ The code repository is pulled to local after every step where work was done in t
 
 | Pull | After |
 |---|---|
-| Each step that works in the Anvil editor | The pull named in that step's own build plan. |
-| Each feature cycle | The feature's connected test, run against Anvil. |
+| Each step that works in the Anvil editor | The pull named in that step's reference. |
+| Each ticket | The ticket's connected test, run against Anvil. |
+
+### Keys, money and periodic checks
+
+- Every key and password is typed by David, straight into Mgmt's Vault, GitHub or his password manager. The agent never sees one and never asks for one.
+- Every step that costs money says so, in pounds, before it starts.
+- The periodic checks of a released application are reminders in Mgmt. PDLF hands over the dates and does not wait for them.
 
 ---
 

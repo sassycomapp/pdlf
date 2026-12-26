@@ -19,17 +19,21 @@
 flowchart TD
     Start(["Steps 19 to 21's hand-over"]) --> S1{"1. Step 21 complete,<br/>concept-locked passed?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| S2["2. Carry notices<br/>3. Read every input and the whole theme documentation"]
-    S2 --> Idx["4. Every form by module path, in build order;<br/>existing forms no ticket names; requirement index"]
-    Idx --> W["5. Per ticket, per form: the nine sections,<br/>each element's best theme component and its reason"]
+    S1 -->|"Yes"| S2["2. Carry notices<br/>3. Read the shared inputs"]
+    S2 --> Idx["4. Requirement index: every form in build order,<br/>new, changed or reused; forms no ticket names"]
+    Idx --> N{"4. Anything to do?"}
+    N -->|"No"| DC
+    N -->|"Yes"| W["5. One feature at a time: read its folder;<br/>write each new or changed form's nine sections"]
     W --> Q{"6. Point not settled by the documents?"}
     Q -->|"Yes"| Ask["Ask David, with a recommended answer"]
     Ask --> W
-    Q -->|"No"| AM["7. Missing forms added to the access matrix"]
-    AM --> DC{"8. DC-16 and DC-05 pass?"}
-    DC -->|"No"| Fix["Correct the requirement"]
+    Q -->|"No"| AM["7. Forms, server functions and settings tabs<br/>added to the access matrix<br/>8. Help video names in the index"]
+    AM --> More{"Feature not yet finished?"}
+    More -->|"Yes"| W
+    More -->|"No"| DC{"9. DC-16 and DC-05 pass?"}
+    DC -->|"No"| Fix["Correct"]
     Fix --> DC
-    DC -->|"Yes"| End(["9. Full BFT, ledger row, Step Receipt<br/>10. Explain, stop, ask David to run /mb-close-out"])
+    DC -->|"Yes"| End(["10. Checks, copy, secret scan<br/>11. Full BFT, ledger row, Step Receipt<br/>12. Explain, stop, ask David to run /mb-close-out"])
   </div>
 </div>
 <script>

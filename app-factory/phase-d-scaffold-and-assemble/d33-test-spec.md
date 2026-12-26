@@ -1,7 +1,7 @@
 ---
 title: "d33-test-spec"
 doc-id: "mb-9089d388"
-updated: "2026-11-12"
+updated: "2026-12-26"
 ---
 # Step 33: Pull to local — Test Specification
 
@@ -12,6 +12,6 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | Test | Applied here |
 |---|---|
 | PR-01 | The entry record is complete and Step 32 is complete. |
-| PR-10 | Only the stubs and `tests\ts-config.yaml` changed, apart from Anvil's formatting, and the app validates. |
+| PR-10 | Since the commit in Step 32's receipt, only the stubs and `tests\ts-config.yaml` changed, apart from Anvil's formatting, and the app validates. When Step 32 pushed nothing, the app is clean and level with GitHub. |
 
 **On failure:** The step stops with a deviation; the app is never corrected in this step.

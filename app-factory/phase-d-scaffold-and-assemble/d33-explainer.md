@@ -1,7 +1,7 @@
 ---
 title: "d33-explainer"
 doc-id: "mb-20bd6c13"
-updated: "2026-11-12"
+updated: "2026-12-26"
 ---
 # Step 33 — Pull to Local: Explainer
 
@@ -11,7 +11,7 @@ Step 33 brings David's local copy of the app level with Anvil after the scaffold
 
 ## How it works
 
-David runs one `git pull`. The agent checks that nothing is left uncommitted, that the local copy equals GitHub's, that every stub Step 32 created has arrived, that nothing else changed apart from Anvil's own formatting, and that Anvil's validator accepts the app.
+David runs one `git pull`. The agent checks that nothing is left uncommitted, that the local copy equals GitHub's, that every stub Step 32 created has arrived, that nothing else changed apart from Anvil's own formatting, and that Anvil's validator accepts the app. When Step 32 had nothing to push, the agent checks only that the local copy is level with GitHub.
 
 ## Why it works this way
 

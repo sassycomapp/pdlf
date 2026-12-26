@@ -1,7 +1,7 @@
 ---
 title: "step-receipt-template"
 doc-id: "mb-c0c99119"
-updated: "2026-11-03"
+updated: "2026-12-26"
 ---
 # PDLF Step Receipt Template
 
@@ -11,9 +11,11 @@ separately by the agent. If a value doesn't appear in the ledger row, it doesn't
 receipt.
 
 **Where it's shown:** Inline, in the conversation, at the end of every step — this is what you
-review before deciding whether to say "continue."
+review before deciding whether to say "continue." In the ticket run, Steps 35 to 38A save their
+receipts and go straight on.
 
-**Where it's also saved:** As a file, `{slug}-project-library\pdlf-outputs\{step}\{slug}-{step}-{run}-receipt.md`, so
+**Where it's also saved:** As a file in the step's output folder, under the name set in
+[[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) section 4, so
 the full run has a readable, git-tracked history alongside the queryable ledger.
 
 **How it is filled:** every section of the template appears in the receipt, in order, filled
@@ -25,7 +27,7 @@ ledger row. A step adds its own sections after Tests.
 ## Template
 
 ```markdown
-# Step Receipt — {project_slug} — Step {step_number} — {run}
+# Step Receipt — {project_slug} — Step {step_number} — {run}{ticket_suffix}   <!-- " — {ticket}" for Steps 35 to 40B; otherwise empty -->
 
 Phase: {phase}   |   Type: {step_type}   |   Status: {status}
 Started: {started_at}   |   Completed: {completed_at}
@@ -36,15 +38,28 @@ Skill family: {skill_family}
 Skill: {skill_name}
 Inputs used: {inputs_used}
 
+<!-- INPUT NOTICE lines, one for each input that was synthesized or skipped, in the wording of
+     spec-execution-discipline; "None" when there is none -->
+{input_notices}
+
+## Canonical files read
+
+<!-- every canonical file the step read, with what the step applied from it -->
+| File | Applied |
+|---|---|
+| {canonical_file} | {what_was_applied} |
+
 ## Output
 
 Artifact: {artifact_path}
-Synthesized (test-mode shortcut): {synthesized}   <!-- only rendered if TRUE, and rendered
-                                                        prominently — never silently omitted -->
+Synthesized: {synthesized}   <!-- only rendered if TRUE, and rendered prominently — never
+                                  silently omitted -->
+App commit: {app_commit}   <!-- only rendered at Steps 17, 18, 32, 33 and 39, and on the entry
+                                of a correction -->
 
 ## Tests
 
-<!-- the table printed by `ts_report.py {step output folder} --prefix {slug}-{step}-{run}-`, pasted unchanged; its Total
+<!-- the table printed by `ts_report.py {step output folder} --prefix {slug}-{step}-{run}-` (with `{ticket}-` after the run in Steps 35 to 40B), pasted unchanged; its Total
      row is what test PR-05 checks against the evidence -->
 {ts_report table}
 
@@ -109,25 +124,32 @@ Type "continue" to proceed to the next step, or raise anything you want changed 
 
 ## Worked example
 
-This is what a real receipt would look like for a gate step (Step 16, `domain-modeling`, in `full`
-mode) — filled in with plausible values, so you can see the shape before it's wired up for real.
+This is what a real receipt would look like for a gate step (Step 16, `domain-modeling`) — filled in with plausible values, so you can see the shape before it's wired up for real.
 
 ```markdown
-# Step Receipt — mb-3-cs — Step 16
+# Step Receipt — mb-3-cs — Step 16 — app1
 
-Phase: B   |   Type: skill   |   Status: complete
+Phase: B   |   Type: gate   |   Status: complete
 Started: 2026-07-04 14:02:11+00   |   Completed: 2026-07-04 14:09:47+00
 
 ## What was invoked
 
 Skill family: matt-skills
 Skill: /grill-with-docs (using domain-modeling internally)
-Inputs used: {"plan_file": "ceo-plans/checkout-flow-2026-07-04.md", "glossary": "GLOSSARY.md"}
+Inputs used: {"plan_file": "design-doc.md", "steps": ["12", "14", "15"]}
+
+None
+
+## Canonical files read
+
+| File | Applied |
+|---|---|
+| specifications-global/spec-nomenclature.md | Naming of every glossary term |
 
 ## Output
 
 Artifact: dev-{slug}\{slug}-project-library\GLOSSARY.md, adr-local/0004-checkout-session-model.md
-Synthesized (test-mode shortcut): false
+Synthesized: false
 
 ## Tests
 
@@ -141,7 +163,7 @@ Level applied: full
 Bones:   Domain terms locked: Session, Cart, Reservation Hold
 Muscle:  Logic — glossary terms had to necessarily follow from the reviewed plan, not invented
 Nerves:  Analyzing — decomposed the plan into discrete named concepts
-Fat:     Cut "Wishlist" as out-of-scope per ISA section 3
+Fat:     Cut "Wishlist" as out of scope per the plan's scope section
 Skin:    Presented as glossary + ADR pair, conclusion-first
 Health:  Good in itself — terms are consistent with existing GLOSSARY.md; good for project — unblocks step 17/19
 

@@ -1,7 +1,7 @@
 ---
 title: "d31-reference"
 doc-id: "mb-3689e5a4"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 # Step 31 — Scaffold Plan: Reference
 
@@ -15,27 +15,28 @@ What the agent does at Step 31, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 ## 2. Existing app
 
-4. For an existing app: build the code graph of `client_code` and `server_code` with `graphify`. Keep it for step 9.
+4. Where the app holds code beyond the files Anvil made: build the code graph of `client_code` and `server_code` with `graphify`. It is made again whenever it is needed and is never kept.
 
 ## 3. The structure
 
 5. Run `codebase-design` on the reviewed plan's architecture to shape the modules: deep modules at clean seams, business logic in pure modules apart from Anvil code.
 6. Apply `data-models` to decide where each table's behaviour lives. Apply `server-code` and `client-modules` to place and name every module.
-7. Plan every function, with the fields in the configuration. Every server function a screen requirement names gets its planned function, with the same name. Plan the common aspects' modules in the one structure `adr-common-architecture-across-mybizz-applications` sets. Plan every shared custom component as its own module.
-8. Write `scaffold-spec.md`, section by section, as the configuration sets out. For a feature run, extend it; never rewrite it.
-9. For an existing app: list every existing module, server function, form and theme file, those Anvil made with the app included, as keep, rework or remove, each rework and remove naming its ticket. Write the disposition list. Change no code.
-10. Write the scanner settings from the structure.
+7. Plan every function, with the fields in the configuration. Every server function a screen requirement names gets its planned function, under the same name. Plan the common aspects' modules in the one structure the common architecture ADR sets. Plan every shared custom component as its own module, before the forms that use it.
+8. Mark each package common or trade, from the ticket's mark; a common package imports no trade package. Mark each entry "stub", "form, built at Step 35" or "outside the app".
+9. Write `scaffold-spec.md`, section by section, as the configuration sets out. For a feature run, extend it; never rewrite it. A feature that adds no module: write "no new structure" in the receipt and list what the feature touches.
+10. Write the disposition list. For code PDLF did not build, list every existing module, server function, form and theme file once, those Anvil made with the app included. A feature run lists only what it changes or removes. Each rework and removal names its ticket. Change no code.
+11. Write the scanner settings from the structure.
 
-## 4. Approval
+## 4. Checks
 
-11. Present `scaffold-spec.md` and, for an existing app, the disposition list to David. Correct each change he asks for, and present them again until he approves them.
+12. Check every screen requirement's server functions and every ticket against the planned functions, every planned function for its access rule and test ID, and every package and entry for its mark. Record the results in the checks file (test DC-10). On a failure: correct and check again.
 
-## 5. Checks
+## 5. David's yes
 
-12. Check every screen requirement's server functions and every ticket against the planned functions, and every planned function for its access rule and test ID. Record the results in the checks file (test DC-10). On a failure: correct `scaffold-spec.md` and check again.
-13. Copy `scaffold-spec.md` into the step folder.
+13. Make the technical choices without asking. Ask David by name, in plain words, for each removal of something made before PDLF and each change in what the app does. On a no: change the plan and check again (item 12).
 
 ## 6. The end
 
-14. Run the Full BFT. Complete the Step 31 `steps` row with the ledger values in the configuration, and write the BFT record and the Step Receipt, from the [[[pdlf:pdlf-library/templates-local/step-receipt-template|Step Receipt Template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md).
-15. Explain what was done. Present the Step Receipt, stop, and ask David to run `/mb-close-out`.
+14. In the order of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Execution Sequence, item 6: the document checks, David's yes where item 13 asked for it, the step-folder copies, then the secret scan of everything the step wrote.
+15. Run the Full BFT. Complete the Step 31 `steps` row with the ledger values in the configuration, and write the BFT record and the Step Receipt, from the [[[pdlf:pdlf-library/templates-local/step-receipt-template|Step Receipt Template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md).
+16. Explain what was done. Present the Step Receipt, stop, and ask David to run `/mb-close-out`.

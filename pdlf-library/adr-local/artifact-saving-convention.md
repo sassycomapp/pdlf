@@ -1,7 +1,7 @@
 ---
 title: "pdlf-adr-artifact-saving-convention"
 doc-id: "mb-353516c1"
-updated: "2026-12-14"
+updated: "2026-12-26"
 ---
 # PDLF — Artifact-Saving Convention
 
@@ -15,13 +15,13 @@ GStack skills chain by file: each skill saves its output under a per-project fol
 
 ## Decision
 
-1. **Skills save where they natively save.** No third-party skill is modified to change where it writes. GStack, Matt Pocock and Magdoub skills keep their own save behaviour; PDLF adapts around it.
+1. **Skills save where they natively save.** No third-party skill is modified to change where it writes. GStack and Matt Pocock skills keep their own save behaviour; PDLF adapts around it.
 
 2. **The orchestrator owns the handoff: paste, capture, verify, record.** The orchestrator pastes the full text of prior artifacts into each skill invocation, so a later skill never depends on finding an earlier skill's file by searching. It captures the output path the skill reports, verifies the artifact exists on disk, and records the location in the ledger (`artifact_path`). If an expected artifact is missing, the step stops with a deviation; it never proceeds silently.
 
 3. **Every artifact is also copied to the step's output folder,** `{slug}-project-library\pdlf-outputs\{step}\`, so all of a step's outputs for a project are in one place. Skills that can be told where to save (Archify, Sentinel) save there directly.
 
-4. **Copy naming.** Every file in a step's output folder is named `{slug}-{step}-{run}-{name}`, where `{slug}` is the project slug recorded at Step 11 and `{run}` is `app{n}` for a whole application (`app1`, `app2` or `app3`), `mgmt` for the management app `mb-5-mgmt` or the feature's short name, so the step and the run that produced it are clear and a feature never overwrites the application's files.
+4. **Copy naming.** Every file in a step's output folder is named `{slug}-{step}-{run}-{name}`, where `{slug}` is the project slug recorded at Step 11 and `{run}` is the run's name, so the step and the run that produced it are clear and a feature never overwrites the application's files. A file of the ticket loop also carries its ticket ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 4).
 
 5. **The naming invariant.** PDLF creates each project library's GitHub repository as `{slug}-project-library` and each code repository as `{slug}-app{n}`, in the `sassycomapp` account. GStack's project name is therefore predictable: `sassycomapp-{slug}-project-library` for a skill run in the project library, and `sassycomapp-{slug}-app{n}` in a code repository. When GStack's cached name differs from the name the remote gives, the remote's name is written into the cache, with the developer's permission.
 

@@ -1,6 +1,6 @@
 ---
 title: "b11-test-spec"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-ec4af50a"
 ---
 # Step 11: Init — Test Specification
@@ -11,11 +11,11 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 
 | Test | Applied here |
 |---|---|
-| PR-01 | The `projects` row and the entry record are complete; for routes A and B, and Mgmt's first entry, the project folder and the project library hold every folder listed under Standard folders in [[[pdlf:app-factory/phase-b-discover-and-define/b11-config\|Step 11 Configuration]]](C:/pdlf/app-factory/phase-b-discover-and-define/b11-config.md); for route B, every file of the approved refile map is at its new path with its Git history, and no link is broken. |
-| ST-01 | The cloned app validates with `anvil --json validate .`. |
-| ST-12 | An app that holds code has the sign-in settings of f-001 specification section 1.1, as the Step 11 configuration lists them. |
-| ST-10 | App 1 and App 5 depend on `m3-custom-theme` (`UGGJBAZUZ74XZ7VU`) on its `master` branch and on no other theme, and on Anvil Routing (`3PIDO5P3H4VPEMPL`) at `v0.7.0`. Every app's `.gitignore` holds every line of the configuration's text; every package of an app that holds code has an exact version; an app that holds code has `tests\` with `conftest.py`, `pytest.ini`, `ts-config.yaml` and `integration\test_pr09_environment.py`; App 3 holds no code, and `{slug}-deploy` holds a `.gitignore`. |
-| PR-09 | For an app that holds code: the local runtime starts it on an empty database, both Uplink connections work, a `TEST_` user signs in with a second factor, and the mail catcher receives an email (`test_pr09_environment.py`, run through `ts_local.sh`). |
+| PR-01 | The `projects` row and the entry record are complete; the project folder and the project library hold every folder listed under Standard folders in [[[pdlf:app-factory/phase-b-discover-and-define/b11-config\|Step 11 Configuration]]](C:/pdlf/app-factory/phase-b-discover-and-define/b11-config.md); for route B, every file of the approved refile map is at its new path with its Git history, and no link is broken. |
+| ST-01 | The app set up validates with `anvil --json validate .`. |
+| ST-12 | App 1, App 3 and Mgmt have the sign-in settings of f-001 specification section 1.1, as the Step 11 configuration lists them. On App 3, which the scanner skips for this test, the agent compares `anvil.yaml` with the table. |
+| ST-10 | App 1 and Mgmt depend on `m3-custom-theme` (`UGGJBAZUZ74XZ7VU`) on its `master` branch and on no other theme, and on Anvil Routing (`3PIDO5P3H4VPEMPL`) at `v0.7.0`. App 3's only direct dependency is `{slug}-app2`, and App 3 holds no form and no server module. The app set up has every line of the configuration's `.gitignore` text, and every package in it has an exact version. App 1 and Mgmt have `tests\` with `conftest.py`, `pytest.ini`, `ts-config.yaml` and `integration\test_pr09_environment.py`. A release repository the step set up holds its `.gitignore`. |
+| PR-09 | For App 1 and Mgmt: the local runtime starts the app on an empty database, both Uplink connections work, a `TEST_` user signs in with a second factor, and the mail catcher receives an email (`test_pr09_environment.py`, run through `ts_local.sh`). |
 | PR-06 | No secret is in any repository the step created or touched; `.env` is not tracked. |
 | PR-04 | Sentinel ran at High. |
 | PR-02 | The health check passes as the step's self-audit. |

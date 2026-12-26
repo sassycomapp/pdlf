@@ -17,13 +17,20 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["Feature after Step 40B"]) --> S1{"1. Previous step complete or skipped?"}
+    Start(["Step 40B done"]) --> S1{"1. Step 40B complete or skipped?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| G["3. David runs mg-grant for GStack"]
-    G --> B["4. browse: each form, every width, mode, role;<br/>screenshots"]
-    B --> C["5. Against the screen requirement, theme,<br/>accessibility, controls, sensitive data"]
-    C --> F["6. Findings or clean pass; no form changed"]
-    F --> End(["7. Checks; 8. Full BFT, ledger row, Step Receipt<br/>9. Explain, stop"])
+    S1 -->|"Yes"| O{"A ticket outside the app?"}
+    O -->|"Yes"| Sk(["Row skipped; receipt; on to 37"])
+    O -->|"No"| C{"2. App clean and level with GitHub?"}
+    C -->|"No"| H["Stop: David commits or pulls"]
+    H --> C
+    C -->|"Yes"| F{"Any form?"}
+    F -->|"No"| R
+    F -->|"Yes"| U["3. TEST_ users and sessions"]
+    U --> B["4. Helper reviews each form in the browser"]
+    B --> X["5. Remove the TEST_ users"]
+    X --> R["6. Findings recorded; checks; Full BFT"]
+    R --> End(["7. Row complete, receipt; on to 37"])
   </div>
 </div>
 <script>

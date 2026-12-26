@@ -17,14 +17,20 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["Release record of Step 44"]) --> G["3. David runs mg-grant for GStack"]
-    G --> C{"4. /canary and heartbeats: rollback trigger?"}
-    C -->|"Yes"| RB(["Rollback at once; stop: deviation"])
-    C -->|"No"| S["5. Post-release assessment; periodic checks scheduled"]
-    S --> Rep["6. Production report"]
-    Rep --> Sen{"Sentinel, Medium: clear?"}
-    Sen -->|"Flag or Escalate"| Stop1(["Stop: David decides"])
-    Sen -->|"Clear"| End(["7. Checks; 8. Full BFT, ledger row, Step Receipt<br/>9. Explain, stop"])
+    Start(["1-2. Step before is complete; watch end time recorded"]) --> G["3. GStack write check"]
+    G --> W["4. Watch: /canary and heartbeats,<br/>or Mgmt's status, errors and tasks"]
+    W --> T{"5. Over a threshold?"}
+    T -->|"Roll back at once"| RB(["6. David rolls back; gate reopened;<br/>back to the build steps; stop"])
+    T -->|"Investigate"| I["David decides"]
+    I --> S
+    T -->|"No"| S["7. Post-release assessment<br/>8. Security calendar; David enters the dates"]
+    S --> H{"9. 24 hours passed?"}
+    H -->|"No"| Back(["Stop: come back after the time given"])
+    Back --> W
+    H -->|"Yes"| A["10. Check once more<br/>11. Production report; Sentinel"]
+    A --> Sen{"Clear?"}
+    Sen -->|"Flag or Escalate"| St(["Stop: David decides"])
+    Sen -->|"Clear"| End(["12. Checks<br/>13. Secret scan, Full BFT, ledger row, Step Receipt<br/>14. Explain, stop"])
   </div>
 </div>
 <script>

@@ -16,17 +16,14 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["a01 item 8: entry 10, after the health check"]) --> I0
-    I0["1. Ask which app: 3 or 5"] --> I1
-    I1["2. Ask the update in David's words<br/>and its short name"] --> I2
-    I2{"3. Does it change<br/>what the app does?"}
-    I2 -->|"Yes"| F["Route Feature, start step 12"] --> I3
-    I2 -->|"No"| U["Route Update: David names<br/>the step to start from"] --> I3
-    I3{"4. Does it correct a fault?"}
-    I3 -->|"Yes"| DB["diagnosing-bugs: the root cause,<br/>saved as the diagnosis"] --> I4
-    I3 -->|"No"| I4
-    I4["5. App 5's whole suite once as the<br/>baseline (PR-08); App 3 has none"] --> I5
-    I5(["6. Return to a01 item 9:<br/>slug checks, entry row, receipt, stop"])
+    Start(["Step 1 item 8: entry 10, after item 7:<br/>name, condition, commit, health check, baseline"]) --> I1
+    I1["1. Ask David for the update in his words"] --> I2
+    I2{"2. Does this change what the app does,<br/>or does something work wrongly?"}
+    I2 -->|"Changes it"| F["Route feature"] --> I4
+    I2 -->|"Works wrongly"| I3{"3. diagnosing-bugs, diagnosis saved.<br/>Repair needs a new table, screen<br/>or behaviour?"}
+    I3 -->|"Yes"| F
+    I3 -->|"No"| U["Route correction"] --> I4
+    I4(["4. Return to Step 1 item 9:<br/>a correction's ticket first"])
   </div>
 </div>
 <script>

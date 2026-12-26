@@ -38,26 +38,28 @@ flowchart TD
     OQ --> DM{"14. data-models: glossary and<br/>data design agree?"}
     DM -->|"No"| DMfix["15. Correct with David in the glossary<br/>or the plan; report stays last"]
     DMfix --> DM
-    DM -->|"Yes"| Align["15. Align the whole plan's wording with the glossary;<br/>list documents outside the hand-over to align"]
+    DM -->|"Yes"| Align["15. Align plan, test plan, access matrix, threat model<br/>and feature folders; change locked documents;<br/>list the others"]
     Align --> Map["16. mb-archify-scope: David approves<br/>archify draws the domain map"]
-    Map --> DC{"17. DC-09 passes?"}
+    Map --> DC{"17. DC-09 and the link check pass?"}
     DC -->|"No"| DCfix["Correct with David"]
     DCfix --> DC
     DC -->|"Yes"| Sen{"18. Sentinel, Low/Medium: clear?"}
     Sen -->|"Flag or Escalate"| Stop1(["Stop: David decides"])
-    Sen -->|"Clear"| GL{"19. gitleaks finds a secret?"}
-    GL -->|"Yes"| GLfix["Remove it, run again"]
+    Sen -->|"Clear"| Appr{"19. David approves glossary, ADRs<br/>and the changes?"}
+    Appr -->|"Correction"| DCfix
+    Appr -->|"Approved"| Cp["20. Copies in pdlf-outputs\b16, as locked"]
+    Cp --> GL{"21. gitleaks finds a secret?"}
+    GL -->|"Yes"| GLfix["Remove it, copy again, run again"]
     GLfix --> GL
-    GL -->|"No"| Cp["20. Copies in pdlf-outputs\b16"]
-    Cp --> Close{"21. Phase B close-out check passes?<br/>steps, receipts, tests, findings,<br/>questions, hand-over, notices"}
-    Close -->|"No"| CloseFix["22. Correct at its source with David;<br/>check again"]
+    GL -->|"No"| Close{"22. Phase B close-out check passes?<br/>steps, receipts, tests, findings,<br/>questions, hand-over, notices"}
+    Close -->|"No"| CloseFix["23. Correct at its source with David;<br/>check again"]
     CloseFix --> Close
-    Close -->|"Yes"| BFT["23. Full BFT for the gate"]
-    BFT --> Gate{"24. Gate summary: proceed to Phase C?"}
-    Gate -->|"No"| Block(["25. Record the blocker; status blocked; stop"])
-    Gate -->|"Yes"| Row["26. David runs pdlf-gate.sh;<br/>the agent reads the gates row"]
-    Row --> Rcp["27. Ledger row, Step Receipt, Full BFT record"]
-    Rcp --> End(["28. Explain: Phase B closed, Phase C begins at Step 17;<br/>stop, ask David to run /mb-close-out"])
+    Close -->|"Yes"| BFT["24. Full BFT for the gate; row in_progress"]
+    BFT --> Gate{"25. Gate summary: pass this gate?"}
+    Gate -->|"No"| Block(["26. Record the blocker; status blocked; stop"])
+    Gate -->|"Yes"| Row["27. David runs pdlf-gate.sh;<br/>the agent reads the gates row"]
+    Row --> Rcp["28. Ledger row, Step Receipt, Full BFT record"]
+    Rcp --> End(["29. Explain: Phase B closed, Phase C begins at Step 17;<br/>stop, ask David to run /mb-close-out"])
   </div>
 </div>
 <script>

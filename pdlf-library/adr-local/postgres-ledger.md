@@ -1,7 +1,7 @@
 ---
 title: "postgres-ledger"
 doc-id: "mb-bca36603"
-updated: "2026-10-23"
+updated: "2026-12-26"
 ---
 # ADR — The PostgreSQL Ledger Is PDLF's Only Register
 
@@ -15,7 +15,7 @@ PDLF must track every project's progress, step completions, gate approvals, devi
 
 ## Decision
 
-All PDLF progress is recorded in one PostgreSQL database, `pdlf`, reached through the role `pdlf_agent`, with seven tables: `projects`, `steps`, `gates`, `deviations`, `bft_records`, `isc` (Ideal State Criteria) and `triage_findings`. There is no other register: no dev log, no state file, no judgement trail. The Step Receipt is generated from the ledger row just written; it is that row, formatted for reading. Detail: [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md).
+All PDLF progress is recorded in one PostgreSQL database, `pdlf`, reached through the role `pdlf_agent`, with seven tables: `projects`, `steps`, `gates`, `deviations`, `bft_records`, `triage_findings` and `isc`, which no step uses. There is no other register: no dev log, no state file, no judgement trail. The Step Receipt is generated from the ledger row just written; it is that row, formatted for reading. Detail: [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md).
 
 ## Consequences
 

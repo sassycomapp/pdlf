@@ -1,11 +1,11 @@
 ---
 title: "a08-config"
 doc-id: "mb-40ed67de"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 # Step 8 — Create Mgmt: Configuration
 
-The fixed values of Step 8. Agent-facing. What the agent does, in order: [[[pdlf:app-factory/phase-a-init/a08-reference|Step 8 Reference]]](C:/pdlf/app-factory/phase-a-init/a08-reference.md). What the step is and why: [[[pdlf:app-factory/phase-a-init/a08-explainer|Step 8 Explainer]]](C:/pdlf/app-factory/phase-a-init/a08-explainer.md). What it must prove: [[[pdlf:app-factory/phase-a-init/a08-test-spec|Step 8 Test Specification]]](C:/pdlf/app-factory/phase-a-init/a08-test-spec.md). The values every entry point shares (the entry record's fields, the ledger values, the routes) are in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
+The fixed values of Step 8. Agent-facing. What the agent does, in order: [[[pdlf:app-factory/phase-a-init/a08-reference|Step 8 Reference]]](C:/pdlf/app-factory/phase-a-init/a08-reference.md). What the step is and why: [[[pdlf:app-factory/phase-a-init/a08-explainer|Step 8 Explainer]]](C:/pdlf/app-factory/phase-a-init/a08-explainer.md). What it must prove: [[[pdlf:app-factory/phase-a-init/a08-test-spec|Step 8 Test Specification]]](C:/pdlf/app-factory/phase-a-init/a08-test-spec.md). The entry record, its conditions, the routes, the baseline suite, the outputs and the ledger values are in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 
 ## Identity
 
@@ -16,8 +16,8 @@ The fixed values of Step 8. Agent-facing. What the agent does, in order: [[[pdlf
 | Carried out by | The orchestrator (Step 1) |
 | App worked on | Mgmt, `mb-5-mgmt`, in the project `mb-5-mgmt` (`C:\dev\dev-mb-5-mgmt\mb-5-mgmt`); the slug is always `mb-5-mgmt` |
 | Run | `mgmt` |
-| Route | Management app |
-| Joins the pipeline at | Step 11, route C |
+| Route | `management-app` |
+| Joins the pipeline at | Step 11, route C; then Step 12, route B |
 | Health check first | Yes, except Mgmt's first entry: [[[pdlf:pdlf-library/operating-procedures/sop-health-check\|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md) |
 | Gate | None |
 | BFT level | Light |
@@ -27,17 +27,38 @@ The fixed values of Step 8. Agent-facing. What the agent does, in order: [[[pdlf
 
 | Question | Recorded as |
 |---|---|
-| The project's name and the mode, at Mgmt's first entry only | `projects.project_name`, `projects.mode` |
+| The project's name, at Mgmt's first entry only | `projects.project_name` |
 | Whether Mgmt already exists | `existing_apps` |
 
-## The entry record
+## Condition
 
-`route` `management-app`, `app_number` 5, `run` `mgmt`, `start_step` `11`, `existing_apps`.
+Mgmt's first entry is taken only when the four products are built, each `app1` run having Step 41 `complete` in the ledger, and David confirms the standards audit is done and Mgmt's scope adjusted ([[[mb-5-mgmt-project-library:planned-work/enter-pdlf|Mgmt enters PDLF]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/planned-work/enter-pdlf.md)). If either is missing, the entry stops ([[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), Conditions of the entries).
+
+## What Mgmt is designed from
+
+Steps 12 to 16 design Mgmt from these.
+
+| Source | What it gives the design |
+|---|---|
+| [[[mb-5-mgmt-project-library:docs-local/mb-5-mgmt-concept\|Mgmt concept]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/docs-local/mb-5-mgmt-concept.md) and the feature folders of `mb-5-mgmt-project-library` | Mgmt's scope |
+| The approved App 1 design documents of the four products | What Mgmt manages |
+| [[[default:specifications-global/spec-five-app-architecture-model\|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) | Mgmt's place among the apps |
+| [[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) | The New client, Release and Remove actions through each application server's provisioning runner |
+| [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility\|Mybizz Management Visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) | Monitoring and operations automation |
+| [[[default:shared-features/shared-f-011/decisions/adr-automatic-resizing\|Automatic Resizing]]](C:/dev/project-library-global/shared-features/shared-f-011/decisions/adr-automatic-resizing.md) | Both resizes |
+| [[[default:adr-global/adr-fair-use-limits\|Fair-Use Limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) | The limits Mgmt enforces |
+| [[[default:shared-features/shared-f-013/specification\|Client Billing]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md) | Billing notifications, suspension and unsuspension |
+| [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover\|Client R2 Storage and Exit Handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md) | The client exit handover |
+| [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration\|FreeAgent Integration]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/decisions/adr-freeagent-integration.md) | The read-only FreeAgent connection |
 
 ## Outputs
 
-| Output | Where |
+Names and places: [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), Outputs of an entry point.
+
+| Output | Read by |
 |---|---|
-| Health check report (not at Mgmt's first entry) | `{slug}-project-library\pdlf-outputs\a08\{slug}-a08-{run}-health-check.md` |
-| Test results | `{slug}-project-library\pdlf-outputs\a08\{slug}-a08-{run}-checks.xml` (JUnit XML, `ts-method` section 5) |
-| Step Receipt | `{slug}-project-library\pdlf-outputs\a08\{slug}-a08-{run}-receipt.md` |
+| Health check report, not at Mgmt's first entry | The entry itself |
+
+## Canonical folders
+
+The one table for all entry points: [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), Canonical folders.

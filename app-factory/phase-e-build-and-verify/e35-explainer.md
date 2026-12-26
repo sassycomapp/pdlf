@@ -1,30 +1,27 @@
 ---
 title: "e35-explainer"
 doc-id: "mb-7febe5a3"
-updated: "2026-12-14"
+updated: "2026-12-26"
 ---
 # Step 35 — Build: Explainer
 
 ## What it is
 
-Step 35 builds one feature of the application, from its ticket, and proves it works. It runs once for every ticket, in build order.
+Step 35 builds one ticket of an application and proves it works. It is the first step of the ticket run that ends at David's gate in Step 39. It runs once for every ticket, in build order.
 
 ## How it works
 
-The step follows the UI production method. First, the server code: each behaviour the ticket names is built test-first, using Matt Pocock's `tdd` and Anvil's own skills for server code, client modules and data, into the empty functions planned at Step 31. It is tested on its own, then together with the app on the local runtime. Claude reviews it, and David commits it.
-
-Then the forms: `mb-form-builder` builds each of the ticket's forms exactly as its approved screen requirement says, following Anvil's `client-forms` skill, and removes the old forms it replaces. Claude reviews them, and David opens each form in Anvil to see it is right. Anvil's own agent then fills in only the empty event handlers, as each form's spec sheet says, and checks its own work. Claude confirms that nothing else changed.
-
-Finally, any old code this ticket was due to replace is cleared, and David tries every flow in the browser, on desktop and phone, with test data only. He signs the feature off. Sentinel reviews the feature's code for security.
+The agent checks that the ticket and its approved documents agree, builds the server code test-first, then the forms exactly as David approved them, and has a helper review both. David then does one list of hand actions: commit the app, look at each form, and have Anvil's own agent connect the forms to the server code. The agent checks that only that connecting work changed, tries every flow in the browser, and has the security review run.
 
 ## Why it works this way
 
-- **Code first, forms second.** A form is wired to server code that already works, so a fault is found in one place.
-- **Built as approved.** Each form comes straight from the screen requirement David approved.
-- **No agent judges itself.** Claude Code builds, Anvil's agent wires, a separate Claude review checks and David signs off.
+- **Server first, then forms.** A form is wired to code that already works, so a fault is found in one place.
+- **Built as approved.** Each form comes from the screen requirement David approved, and David sees it in Anvil before it is wired.
+- **One list, one stop.** David's time is taken once, for the things only he can do.
+- **No agent judges its own work.** A helper with an empty memory reviews what the agent wrote.
+- **The sign-off is last.** David signs off once, at the gate, after the reviews, so what he approves is what ships.
 
 ## What has to happen
 
-- David passes each review package to Claude and returns Claude's findings.
-- David commits, opens each form in Anvil, gives Anvil's agent its wiring task, runs the browser check and signs the feature off.
-- Only David commits, with `commit-all` and `gcp`.
+- David does the one list the agent gives him, in order.
+- David answers only what the documents do not settle: a change to an approved screen, or to what the app does.

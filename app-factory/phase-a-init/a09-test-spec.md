@@ -1,9 +1,9 @@
 ---
 title: "a09-test-spec"
 doc-id: "mb-1de3b3eb"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
-# Step 9: Feature for App 3 or App 5 — Test Specification
+# Step 9: Feature for Mgmt — Test Specification
 
 **Proves:** The entry record is complete and true, the project is healthy, and the run joins its route at Step 12, route C.
 
@@ -11,8 +11,8 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 
 | Test | Applied here |
 |---|---|
-| PR-01 | The entry record holds the app, the statement and the unique feature slug. |
+| PR-01 | The entry record holds the statement, the unique feature slug and `start_commit`. |
 | PR-02 | The health check passes before any work. |
-| PR-08 | For Mgmt: its whole suite ran as the baseline; any failure is recorded as a finding of the existing app. |
+| PR-08 | Mgmt's whole suite ran as the baseline; any failure is recorded as a finding of the existing app. |
 
 **On failure:** The entry stops; nothing joins the pipeline until the failure is resolved.

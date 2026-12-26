@@ -1,7 +1,7 @@
 ---
 title: "pdlf-spec-artifact-handover"
 doc-id: "mb-f1745959"
-updated: "2026-12-14"
+updated: "2026-12-26"
 ---
 # PDLF — Artifact and Handover Specification
 
@@ -61,13 +61,16 @@ pointing at the approved design doc.
 - `to-tickets`, `triage` → `.scratch/` by default; PDLF overrides as each
   step prescribes.
 - Agent-native outputs save to the path each step file prescribes
-  (receipts: `{slug}-project-library\pdlf-outputs\{step}\{slug}-{step}-{run}-receipt.md`).
+  (receipts: section 4).
 
 ## 2. The handoff contract
 
-2.1 **Paste-in-full.** The orchestrator assembles the full text of every
-incoming artifact directly into the skill's invocation prompt. A later step
-never depends on a skill locating a prior skill's file on disk.
+2.1 **Paste-in-full.** The orchestrator puts the full text of every
+incoming artifact into the skill's invocation prompt. A later step
+never depends on a skill locating a prior skill's file on disk. A skill run in
+the same session as the step is told which files have already been read in full,
+by name, and is not given their text a second time; a skill run in a separate
+agent is given the full text.
 
 2.2 **State what exists, explicitly.** Where a skill runs its own
 file-existence check regardless of what is pasted (the plan reviews glob
@@ -93,7 +96,7 @@ Why: Phase B produces documents, not code, and the project library is where
 those documents belong.
 
 2.6 **The context pack.** Every skill invocation also receives, after the step's
-own handoff material, the full text of the files listed in
+own handoff material, the files listed in
 [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack|Spec: Skill Context Pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md).
 
 2.7 **The GStack copy of the design doc.** GStack's plan reviews find their
@@ -120,6 +123,9 @@ fixed answers besides its step's own: its upgrade prompt is declined, because
 tools never change during a run and every upgrade is David's decision, made
 outside a run; and its offer to write routing rules into a project `CLAUDE.md`
 is declined, because PDLF uses no project `CLAUDE.md` and agents never commit.
+Every GStack skill also has, in its step's skill table, a fixed answer to each
+question it can ask; a web search, pictures or mock-ups, a second AI and an
+upgrade are always declined.
 
 ## 3. Capture–verify–record procedure (every step, in order)
 
@@ -127,25 +133,27 @@ is declined, because PDLF uses no project `CLAUDE.md` and agents never commit.
 2. Capture the artifact path the skill reports, or the working file the step
    named for it (§6).
 3. Verify the artifact exists on disk at the captured path.
-4. Write the ledger `steps` row with `artifact_path` = the captured path.
-5. Generate and save the Step Receipt at
-   `{slug}-project-library\pdlf-outputs\{step}\{slug}-{step}-{run}-receipt.md`.
-6. Make the step-folder copy (§4) of every artifact saved outside the step folder.
-7. Verify every copy exists.
-8. If any expected artifact is missing: STOP and raise a deviation request
+4. Make the step-folder copy (§4) of every artifact saved outside the step folder, and verify every copy exists.
+5. Record `artifact_path` = the captured path on the ledger `steps` row.
+6. Generate and save the Step Receipt under the name in §4.
+7. If any expected artifact is missing: STOP and raise a deviation request
    per the execution discipline. Never proceed silently.
 
 ## 4. The step output folder
 
-Every project library holds `pdlf-outputs\`, with one folder per step (`a01\` to `f46\`, named as in the app factory). Everything a step produces for that project is kept in its step folder:
+Every project library holds `pdlf-outputs\`, with one folder per step, named as in the app factory: `a01\` to `a10\`, `b11\`, `b12\`, `b14\` to `b16\`, `c17\` to `c23\`, `c26\`, `d31\` to `d34\`, `e35\`, `e35a\`, `e36\` to `e38\`, `e38a\`, `e39\`, `e40\`, `e40b\`, `f41\`, `f42\`, `f42a\`, `f43\` to `f46\` and `g47\` to `g52\`. Everything a step produces for that project is kept in its step folder:
 
 - the Step Receipt, `{slug}-{step}-{run}-receipt.md`;
 - a copy of every artifact a skill saved elsewhere (for example in GStack's own save location), named `{slug}-{step}-{run}-{name}`;
 - the artifacts of skills that are told where to save (such as Archify and Sentinel), which save into the step folder directly.
 
-**The run.** `{run}` is `app{n}` when the work is a whole application (`app1`, `app2` or `app3`), `mgmt` for the management app `mb-5-mgmt`, or the feature's short name (the feature slug from the entry record) when the work is a feature or an update. For example `mb-3-cs-b14-app1-ceo-plan.md`, `mb-5-mgmt-b14-mgmt-ceo-plan.md` and `mb-3-cs-b14-reminders-ceo-plan.md`. Why: App 1 and App 5 each run Steps 11 to 16 as a whole application, and the feature path runs Steps 12 to 16 again for every feature, so a name without the run would be overwritten, and each run's outputs stay beside the others.
+**The run.** `{run}` is the run's name, as [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) sets it. For example `mb-3-cs-b14-app1-ceo-plan.md`, `mb-5-mgmt-b14-mgmt-ceo-plan.md` and `mb-3-cs-b14-reminders-ceo-plan.md`. Why: the whole-application path and every feature run the same steps, so a name without the run would be overwritten.
 
-The step-folder copy is the copy a later step reads when a skill's own save location is unavailable or depends on the skill's mode. It is a snapshot of that step's state; a later step that appends to a skill's own file updates the copy after its append.
+**The ticket.** Steps 35 to 40B run once for each ticket, so every file, receipt, ledger row and gate of those steps also carries the ticket: `{slug}-{step}-{run}-{ticket}-{name}`, and `{slug}-{step}-{run}-{ticket}-receipt.md`. No other step's files carry one.
+
+**The app's commit.** The receipts of Steps 17, 18, 32, 33 and 39 record the app's commit, and so does the entry of a correction. A later step compares with that record.
+
+**Copies and originals.** A document that a later step may correct lives in the project library proper (`docs-local\`, `pdlf-tickets\`), and the step folder holds only a copy. A step-folder copy is a snapshot of that step's state: a later step never changes it, except that a step which appends to a skill's own file updates the copy after its append. It is the copy a later step reads when a skill's own save location is unavailable or depends on the skill's mode.
 
 ## 5. No outputs in PDLF
 

@@ -1,7 +1,7 @@
 ---
 title: "a06-explainer"
 doc-id: "mb-2becc3e4"
-updated: "2026-12-14"
+updated: "2026-12-26"
 ---
 # Step 6 — Release into App 2: Explainer
 
@@ -11,15 +11,16 @@ Step 6 is the entry point `compile-master-template`. Its job: a release of App 1
 
 ## How it works
 
-David starts a Claude Code session in the project's workspace, `Projects-<name>`, and runs `/pdlf-init`, then chooses this entry. The orchestrator runs the health check, asks its questions, runs the app's whole test suite once as the baseline, and writes the entry record. The run continues at Step 41.
+David starts a Claude Code session in the project's workspace, `Projects-<name>`, and runs `/pdlf-init`, then chooses this entry. The orchestrator checks App 1 is finished and has no active run, runs the health check and App 1's whole test suite, asks David to confirm the release and writes the entry record. The run continues at Step 41.
 
 ## Why it works this way
 
 - **A passing App 1 only.** App 2 is built into the release image every client instance runs; a fault released into it reaches every client.
+- **Finished work only.** A release taken while another run of App 1 is half built would carry that half to every client.
 - **It only records.** An entry point asks and writes the entry record; every change to the project is made by the steps it joins, where it is checked.
 
 ## What has to happen
 
 - David starts a Claude Code session in the project's workspace, `Projects-<name>`, and runs `/pdlf-init`.
 - David answers the entry's questions.
-- David runs `/mb-close-out` when the entry stops, and says "continue".
+- David runs `/mb-close-out` when the entry stops; the next step runs in a new session, started with `/pdlf-init`.

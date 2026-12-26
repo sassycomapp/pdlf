@@ -20,9 +20,9 @@ flowchart TD
     Start(["The app as pulled at Step 33"]) --> S1{"1. Step 33 complete?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
     S1 -->|"Yes"| S2["2. Carry notices<br/>3. Read every input"]
-    S2 --> A["4. validate; ts_scan ST-02 to ST-13 with /cso;<br/>data-models; graphify; screens;<br/>trust boundaries; assessment; common aspects"]
+    S2 --> A["4. validate; ts_scan ST-02 to ST-13 and ST-15, /cso;<br/>data-models; graphify; screens;<br/>trust boundaries; assessment; common aspects"]
     A --> F{"Fault?"}
-    F -->|"In what PDLF built"| Fix["5. Correct at its step with David;<br/>run its checks and this check again"]
+    F -->|"In what PDLF built"| Fix["5. Table: A Change After a Gate;<br/>a repair is corrected and checked again"]
     Fix --> A
     F -->|"In existing code or form"| RW{"On a ticket, marked<br/>rework or remove?"}
     RW -->|"No"| Block1["Blocks the gate: David decides"]
@@ -35,10 +35,10 @@ flowchart TD
     Rc -->|"Yes"| Sen{"9. Sentinel, Very High: clear?"}
     Sen -->|"Flag or Escalate"| Stop1(["Stop: David decides"])
     Sen -->|"Clear"| BFT["10. Full BFT"]
-    BFT --> Gate{"11. Gate summary: proceed?"}
+    BFT --> Gate{"11. Gate summary and choices:<br/>pass this gate?"}
     Gate -->|"No"| Bl(["12. Blocker recorded; status blocked; stop"])
     Gate -->|"Yes"| Row["13. David runs pdlf-gate.sh;<br/>the agent reads the gates row"]
-    Row --> End(["14. Ledger row, Step Receipt<br/>15. Explain: Phase D closed; stop, ask David to run /mb-close-out"])
+    Row --> End(["14. Copy, secret scan, ledger row, Step Receipt<br/>15. Explain: Phase D closed; stop, ask David to run /mb-close-out"])
   </div>
 </div>
 <script>

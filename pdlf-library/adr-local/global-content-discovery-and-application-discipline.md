@@ -1,7 +1,7 @@
 ---
 title: "adr-global-content-discovery-and-application-discipline"
 doc-id: "mb-c0174316"
-updated: "2026-12-14"
+updated: "2026-12-26"
 ---
 # ADR — Canonical Sources: Discovery and Application Discipline
 
@@ -28,7 +28,7 @@ PDLF's steps and skills are how a building agent meets these documents. Two fail
 **Discovery is the canonical folders, read in full, plus GBrain.**
 
 1. Each step's configuration names its canonical folders: the `project-library-global` folders and the project's folders its subject touches. The configuration names folders, never a list of files, so nothing needs to be kept in step when a document is added.
-2. The agent lists those folders itself and reads in full each file that bears on the step.
+2. The agent lists those folders itself and reads in full each file that bears on the step. The reading fits one session, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Reading Canonical Sources, sets out.
 3. GBrain is searched at every task across the federated sources. Its results are advisory pointers: each file it points to is read in full, and anything it finds outside the canonical folders is read as well.
 
 **Application follows read → apply, never read → paraphrase.**
@@ -37,7 +37,7 @@ PDLF's steps and skills are how a building agent meets these documents. Two fail
 2. A canonical document is never summarised in place of being carried. A step's output names the document and section it applies, and the document stays the authority.
 3. A conflict between canonical documents, or between a canonical document and anything else, is put to David with a recommended resolution. Only David changes what a canonical document says, and he changes it in that document.
 
-**Enforcement, not just instruction.** Every Step Receipt lists each canonical file read and what the step applied from it, and every skill invocation is given the full text of those files. A claim of compliance is trusted only once it can be checked.
+**Enforcement, not just instruction.** Every Step Receipt lists each canonical file read and what the step applied from it, and every skill invocation carries those files. A claim of compliance is trusted only once it can be checked.
 
 ## Consequences
 

@@ -1,13 +1,13 @@
 ---
 title: "README"
 doc-id: "mb-eba493f3"
-updated: "2026-12-23"
+updated: "2026-12-26"
 ---
 # PDLF
 
-PDLF (Project Development Lifecycle Framework) is an implemented system, not a project. It builds Anvil applications. The developer chooses an application and starts PDLF's orchestrator in Claude Code; the orchestrator then runs the modules in order, one per pipeline step, from the application's definition to its release. The applications PDLF builds are the projects. PDLF itself has no code repository.
+PDLF (Project Development Lifecycle Framework) is a system, not a project. It builds Anvil applications. The developer starts its orchestrator in Claude Code, in the project's workspace, with `/pdlf-init`; the orchestrator then runs the steps of the chosen route, one at a time, from the application's definition to its release. The applications PDLF builds are the projects. PDLF itself has no code repository.
 
-PDLF draws its knowledge and standards, Anvil knowledge included, from `project-library-global`, a separate and permanent repository. This repository holds only how PDLF itself works.
+PDLF has 49 steps in seven phases. It draws its knowledge and standards, Anvil knowledge included, from `project-library-global`, a separate and permanent repository. This repository holds only how PDLF itself works.
 
 ## Connections
 
@@ -21,14 +21,14 @@ PDLF draws its knowledge and standards, Anvil knowledge included, from `project-
 
 | Folder | What it holds |
 |---|---|
-| `app-factory/` | The build, one folder per phase (`phase-a-init` to `phase-f-ship-and-monitor`). Each holds the set of seven for every step (for example `b11-build-plan.md`, `b11-test-spec.md`, `b11-config.md`, `b11-reference.md`, `b11-explainer.md`, `b11-decision-tree.html` and `b11-module.md`); `pdlf-build-plan.md` sits at the top. See `app-factory/README.md`. |
-| `pdlf-library/` | The shared machinery every module relies on: ADRs, specifications, policies, templates, explainers and supporting documents. See `pdlf-library/README.md`. |
+| `app-factory/` | The steps, one folder per phase. Each step has five files (configuration, reference, test specification, explainer and decision tree); `pdlf-build-plan.md` sits at the top. See `app-factory/README.md` |
+| `pdlf-library/` | What every step shares: ADRs, specifications, policies, templates, explainers and working documents. See `pdlf-library/README.md` |
 
 ## Files at the top
 
 | File | Purpose |
 |---|---|
-| `AGENTS.md` | Standing rules for any agent working here. Read it before starting. |
-| `.env` | Connection settings and passwords for the PDLF ledger. Never committed. |
-| `.gitignore` | Keeps `.env` and compiled Python files out of Git. |
-| `.gbrain-source` | Names this repository's GBrain source (`pdlf`). |
+| `AGENTS.md` | Standing rules for any agent working here. Read it before starting |
+| `.env` | Connection settings for the PDLF ledger. Never committed, and no agent reads it |
+| `.gitignore` | Keeps `.env` and compiled Python files out of Git |
+| `.gbrain-source` | Names this repository's GBrain source (`pdlf`) |

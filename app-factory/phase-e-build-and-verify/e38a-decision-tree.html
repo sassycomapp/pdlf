@@ -17,11 +17,13 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["Feature after Step 38"]) --> Q{"3. Server environment rebuilt?"}
-    Q -->|"No"| Sk(["Recorded skipped; receipt; stop"])
-    Q -->|"Yes"| C["4. David copies Anvil's package report"]
-    C --> D["5. Compared with pip-audit; findings to triage"]
-    D --> End(["6. Ledger row, Step Receipt<br/>7. Explain, stop"])
+    Start(["Ticket after Step 38"]) --> S1{"1. Step 38 complete?"}
+    S1 -->|"No"| Dev(["Stop"])
+    S1 -->|"Yes"| Q{"2. Server packages changed?"}
+    Q -->|"No"| Sk(["Recorded skipped; receipt; on to Step 39"])
+    Q -->|"Yes"| C["3. David pastes Anvil's package report"]
+    C --> D["4. Compared with pip-audit; findings recorded"]
+    D --> End(["5. Checks<br/>6. Ledger row, Step Receipt; on to Step 39"])
   </div>
 </div>
 <script>

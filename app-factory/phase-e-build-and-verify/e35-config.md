@@ -1,11 +1,13 @@
 ---
 title: "e35-config"
 doc-id: "mb-d062d332"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
 # Step 35 — Build: Configuration
 
 The fixed values of Step 35. Agent-facing. What the agent does, in order: [[[pdlf:app-factory/phase-e-build-and-verify/e35-reference|Step 35 Reference]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-reference.md). What the step is and why: [[[pdlf:app-factory/phase-e-build-and-verify/e35-explainer|Step 35 Explainer]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-explainer.md). What it must prove: [[[pdlf:app-factory/phase-e-build-and-verify/e35-test-spec|Step 35 Test Specification]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-test-spec.md).
+
+`{app}` (the app's folder), `{app-run}` (the app's own run), `{run}`, `{ticket}` and "the app's documents" are as [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) defines them.
 
 ## Identity
 
@@ -13,64 +15,153 @@ The fixed values of Step 35. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 35, Build |
 | Phase | E, Build and Verify |
-| Carried out by | Claude Code, with the skills below; Anvil's agent wires; Claude reviews through David; David commits and signs off |
+| Carried out by | Claude Code, with the skills below; helpers review; Anvil's agent wires; David does Stop 1 |
 | Runs for | Every ticket of the run, once each, in build order |
-| Previous step | 34 (gate `architecture-verified`), or 39 of the previous ticket |
+| Previous step | As "The dependencies" of Step 1 Configuration sets |
 | Next step | 35A |
 | Gate | None |
 | BFT level | Full |
 | Sentinel scrutiny | High |
-| Conditional | No; old forms and rework items only where the ticket has them |
+| Conditional | No. Forms, wiring, rework items and removals only where the ticket has them |
+
+## Start check
+
+| Ticket | Must be true |
+|---|---|
+| The first ticket of a run | Step 34 of the run is `complete`, and its gate `architecture-verified` is passed |
+| A later ticket, also a ticket Step 41 writes | Step 39 of the previous ticket is `complete`, and its gate `build-verified` is passed |
+| A correction's ticket | The run's entry row is `complete`, and the app's own run is `complete` to Step 41 |
+| The correction ticket of a `release` run | The run's entry row is `complete` |
+
+## Canonical folders
+
+| Body | Folders |
+|---|---|
+| `project-library-global` | `shared-features\` (the ticket's feature); `docs-platform\` (`mo-ui-production`, the authoritative schema's global rules); `specifications-global\`; `test-suite\` |
+| The project | `pdlf-tickets\{run}\`; `features\`; `docs-local\`; `docs-standard-local\`; `adr-local\`; `pdlf-outputs\a05\` or `a10\` (a correction) |
+| `m3-custom-theme-project-library` | `docs\` |
+
+## Skills and tools
+
+| Skill or tool | Used for, with its fixed answers |
+|---|---|
+| `tdd` | Every behaviour test-first. Seams: those `scaffold-spec.md` sets. Behaviours: those of the ticket and the test plan. No question goes to David |
+| `server-code`, `client-modules`, `data-models` | Server code, client modules and data flow. The ticket's files only; the architecture `scaffold-spec.md` sets |
+| `anvil-yaml` | An app setting the ticket needs. Never `db_schema`: tables are Step 17's |
+| `codebase-design` | The code inside its planned modules. No new module |
+| `secure-software-engineering` | The ticket's security criteria, built and tested |
+| `diagnosing-bugs` | The root cause of every failing test, before its fix |
+| `mb-form-builder`, which follows `client-forms` | The ticket's forms and no others. When its gate stops it, the step stops |
+| `browse` | Level 3. GStack's own browser, not Aside (`GSTACK_SKIP_ASIDE=1`). Actions on hosted App 1 with `TEST_` data are allowed. Signs in only with a session `ts_signin.py` saved; never types a password or code. Reports go to `pdlf-outputs\e35\`. No web search, no mock-ups, no second AI, no upgrade, no project `CLAUDE.md` rules ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover\|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8) |
+| `mb-sentinel-review` | The security review, High, as `/mb-sentinel-review 35` with the ticket. A Flag or Escalate is recorded and the run goes on |
+| `ts_local.sh`, `ts_scan.py`, `ts_signin.py`, `ts_report.py` | As [[[default:test-suite/ts-method\|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md) sets out |
+| `gitleaks` | The secret scan |
+
+Not used: Matt Pocock's `implement`, because it commits its own work.
 
 ## Inputs
 
 | Input | Where |
 |---|---|
-| Ticket | `{slug}-project-library\pdlf-tickets\{run}\{ticket}.md` |
+| Ticket | `{slug}-project-library\pdlf-tickets\{run}\{ticket}.md`. `ticket-list.md` in the same folder is not a ticket |
+| Entry record | The `inputs_used` of the run's entry `steps` row |
+| Feature folder | `scope.md`, `specification.md` and `tests.md` of the ticket's feature, with its adaptation: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` and `-a\` |
+| Screens | The `screens.md` of the ticket's feature and its adaptation: the sections of the ticket's forms |
 | Scaffold specification | `{slug}-project-library\docs-standard-local\scaffold-spec.md` |
-| Approved screen requirements | The `screens.md` of the ticket's feature, the sections of the ticket's forms |
-| Authoritative schema and SRS | `{slug}-project-library\docs-standard-local\` |
-| Access matrix and threat model | `{slug}-project-library\docs-local\design\app{n}\` |
+| Application schema | `{slug}-project-library\docs-local\application-schema.md` |
+| Access matrix and threat model | `{slug}-project-library\docs-local\design\{app-run}\` |
 | Test plan | `{slug}-project-library\docs-local\design\{run}\test-plan.md` |
-| Rework and disposition lists | `{slug}-project-library\pdlf-outputs\d34\`; `pdlf-outputs\d31\` |
-| The app | `C:\dev\dev-{slug}\{slug}-app{n}` |
+| User flows | `{slug}-project-library\docs-local\user-flows.md` |
+| Rework and disposition lists | `{slug}-project-library\docs-local\design\{run}\rework.md` and `disposition.md`, where the run has them |
+| The app and its test settings | `C:\dev\dev-{slug}\{app}`; `tests\ts-config.yaml`, `tests\component-inventory.yaml` |
+| Theme components | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\` |
+| Method | [[[default:docs-platform/mo-ui-production\|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md), section 4 |
+| Standards, also given to helpers | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:specifications-global/spec-anvil-platform-standards\|Anvil Platform Standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) sections 2, 3, 6 and 9; [[[default:specifications-global/spec-testing-methodology-standards\|Testing Methodology Standards]]](C:/dev/project-library-global/specifications-global/spec-testing-methodology-standards.md) |
 
-## Order of work
+## For a correction
 
-| # | Who | Work | `mo-ui-production` section 4 |
+| Input | Where a correction finds it |
+|---|---|
+| Ticket and diagnosis | The entry writes both: `pdlf-tickets\{run}\{ticket}.md` and `pdlf-outputs\a05\` or `a10\{slug}-a{nn}-{run}-diagnosis.md` |
+| Screens, application schema, scaffold specification, access matrix, threat model | The app's current ones |
+| Test plan | The test plan of the feature the fault is in, among the app's documents. Steps 35A, 37 and 38 read the same one |
+| Rework and disposition lists | None |
+| First commit to compare with | `start_commit` of the entry record |
+
+A new table, screen or module makes the correction a feature: the step stops. A change to an existing screen is made in its `screens.md` after David's yes.
+
+## For Mgmt
+
+Mgmt (`app_number` 5) is not a client instance.
+
+| Item | For Mgmt |
+|---|---|
+| Roles in the browser | Owner, Staff and signed out |
+| Language | English screens only: `screens_english_only: true` |
+| Level 3 once `production-released` is passed for the run `mgmt` | On the local runtime, as `ts-method` section 3, "Mgmt after launch", sets out |
+
+## A ticket outside the app
+
+For a ticket of `mb-5-mgmt-deploy`, in `C:\dev\dev-mb-5-mgmt\mb-5-mgmt-deploy`:
+
+| Item | For that repository |
+|---|---|
+| Level 0 | `bandit` on its Python, `pip-audit` on its requirements, `gitleaks`. No Anvil checks |
+| Level 1 | Its `pytest` tests |
+| Levels 2 and 3 | The runner's jobs, its refusals included, run against Docker on this computer |
+| Forms, wiring, `TEST_` users | None |
+| Stop 1 | Items 1 and 6 only, with the repository's folder |
+
+## Stop 1
+
+One numbered list, given whole in one message. The agent fills in every name before giving it. A ticket without forms has items 1 and 6 only. A ticket whose forms have no event handler has items 1, 2 and 6, and no wiring review.
+
+| # | Where | What David does | Exact command or words |
 |---|---|---|---|
-| 1 | Claude Code | Check the ticket, its screen requirements, the schema and the SRS agree | step 1 |
-| 2 | Claude Code | Server code test-first into the stubs; Levels 0, 1 and 2 | step 2 |
-| 3 | Claude, through David | Review the server code against the screen requirements and the SRS | step 3 |
-| 4 | David | Commit the documentation repositories and the app | step 4 |
-| 5 | Claude Code | `mb-form-builder` for the ticket's forms; old forms removed | step 5 |
-| 6 | Claude, through David | Review each form and spec sheet | step 6 |
-| 7 | David | Commit; open each form in Anvil | steps 7 and 8 |
-| 8 | David, Anvil's agent | Wiring task; `/review-commit` | steps 9 and 10 |
-| 9 | David, Claude Code | Pull; `anvil --json validate`, `ts_scan.py` | step 11 |
-| 10 | Claude, through David | Confirm only handler bodies changed | step 12 |
-| 11 | Claude Code, David | Rework items cleared; Level 3 in the browser; sign-off | steps 13 and 14 |
+| 1 | WSL terminal | Commits the app | `cd /mnt/c/dev/dev-{slug}/{app} && gcp "{ticket}"` |
+| 2 | Anvil editor, `{app}` | Opens each form of the ticket, a shared one included, and answers "right" or "change" for each | The list gives each form's module path and one line on what it is for. Right means: every component shows, nothing is reported missing, and it looks as its screen requirement describes. The form is not wired yet, so he judges how it looks, not what it does. On any "change": he stops here and sends his answers |
+| 3 | Anvil editor, Agent chat | Gives Anvil's agent the wiring task | The whole task, ready to paste: the words of `mo-ui-production` section 4, step 8, followed by the forms by module path |
+| 4 | Anvil editor, Agent chat | Has the agent check its own work | `/review-commit` |
+| 5 | WSL terminal | Pulls the agent's commit | `cd /mnt/c/dev/dev-{slug}/{app} && git pull` |
+| 6 | Claude Code | Says it is done | "done", with his answer for each form |
 
-## Commands David runs
+## Where a stopped ticket resumes
 
-| When | Where | Command |
-|---|---|---|
-| Each commit of the app | WSL terminal | `cd /mnt/c/dev/dev-{slug}/{slug}-app{n} && git pull && gcp` |
-| Each commit of the documentation | WSL terminal | `cd /mnt/c/mybizz/scripts && bash commit-all.sh "{message}"` |
-| Before Level 2 | WSL terminal | `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-{slug}/{slug}-app{n} start` |
+By [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Long Steps and Resuming. The last finished item of the reference is in the row's `notes_for_next_session`. For Stop 1 the checks in Git are:
+
+| Part of Stop 1 | Done when |
+|---|---|
+| Commit (item 1) | The app is clean and level with GitHub, and its last commit is named `{ticket}` |
+| The look (item 2) | The answers are in the review notes, with the commit looked at |
+| Wiring (items 3 to 5) | The local folder holds Anvil's agent's commit after that one |
 
 ## Outputs
 
-| Output | Where |
-|---|---|
-| Feature code, forms, spec sheets, tests | `{slug}-app{n}\client_code\`, `server_code\`, `theme\assets\docs\app{n}\`, `tests\` |
-| Access matrix and phrase keys | `docs-local\design\app{n}\access-matrix.yaml`; `{slug}-app{n}\client_code\shared\translations\en.py` |
-| Review notes | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-reviews.md`: each of Claude's three reviews and its outcome |
-| Ledger | the Step 35 `steps` row for the ticket; its BFT record; its `triage_findings` row |
-| Test results | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-checks.xml` |
-| Step Receipt | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-receipt.md` |
+| Output | Where | Read by |
+|---|---|---|
+| Server code, client modules, forms, tests | `{app}\server_code\`, `client_code\`, `tests\` | 35A, 40, 36, 37, 38, 41 |
+| Spec sheets | `{app}\theme\assets\docs\app{n}\`, `{n}` being the app's own number | 36, 38 |
+| Phrase keys | `{app}\client_code\shared\translations\en.py` | 36, 38 |
+| Access matrix, confirmed | `docs-local\design\{app-run}\access-matrix.yaml` | 36, 38, 41 |
+| Scaffold specification, when a planned module gains a function | `docs-standard-local\scaffold-spec.md` | 37, 40 |
+| Review notes | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-reviews.md` | 36, 39 |
+| Browser report | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-browser.md` | 39 |
+| Test results | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-checks.xml`; `…-suite.xml`; `…-ts-scan.xml` | 39, 41 |
+| Step Receipt | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-receipt.md` | 39 |
+| Ledger | the Step 35 `steps` row for the ticket; its BFT record; its `triage_findings` rows | 39 |
 
 All paths without a repository name are inside `{slug}-project-library\`.
+
+The review notes have these headings:
+
+| Heading | Holds |
+|---|---|
+| `## Start check` | The start-check helper's findings, and what was corrected |
+| `## Code and forms review` | The helper's findings and each outcome |
+| `## Wiring review` | The helper's findings and each outcome |
+| `## The look` | A table: Form, David's answer, Commit looked at, See again (yes or no) |
+| `## Choices` | The technical choices to show at the gate |
+| `## For the gate block` | New server functions, functions missing from the access matrix, Sentinel findings carried to Step 39 |
 
 ## Ledger values
 
@@ -82,7 +173,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `run` | From the entry record |
 | `ticket` | The ticket's slug |
 | `app_number` | From the entry record |
-| `status` | `complete` after David signs the feature off |
+| `status` | `in_progress` from the start; `complete` when every check passes |
 | `synthesized` | `false` |
-| `artifact_path` | `{slug}-app{n}` |
-| `inputs_used` | Step 34, or Step 39 of the previous ticket |
+| `artifact_path` | `{app}`, or `mb-5-mgmt-deploy` for a ticket outside the app |
+| `inputs_used` | Step 34; Step 39 of the previous ticket; or the entry row |

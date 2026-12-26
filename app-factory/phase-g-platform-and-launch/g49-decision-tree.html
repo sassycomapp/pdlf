@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Step 49 — Platform of Mybizz Decision Tree</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: #f5f5f4; padding: 32px; margin: 0; }
+  h1 { font-size: 19px; color: #1a1a1a; margin: 0 0 20px 0; }
+  .diagram-wrap { background: white; border-radius: 10px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); overflow-x: auto; }
+  .mermaid { display: flex; justify-content: center; }
+</style>
+</head>
+<body>
+<h1>Step 49 — Platform of Mybizz Decision Tree (matches g49-reference)</h1>
+<div class="diagram-wrap">
+  <div class="mermaid">
+flowchart TD
+    Start(["Mgmt run past production-released"]) --> A["1. PR-01; 2. read inputs"]
+    A --> Q{"3. Platform record exists?"}
+    Q -->|"Yes"| R{"18. Runner changed?"}
+    R -->|"No"| N["Nothing to do"]
+    R -->|"Yes"| U["18. New version; name it; Update runner"]
+    Q -->|"No"| C{"4. Every value Mgmt reads is listed?"}
+    C -->|"No"| F(["Flag: correct Mgmt"])
+    C -->|"Yes"| Y["5. Tell the cost; David's yes<br/>6. Vault open"]
+    Y --> H["7. Runner v1.0.0<br/>8. Database; 9. its key and password<br/>10. R2 and Cloudflare<br/>11. Addresses and Google<br/>12. Paddle sandbox<br/>13. SES<br/>14. Groq and Polly<br/>15. UptimeRobot<br/>16. Backup key and server access<br/>17. Next-day checks"]
+    H --> P["19. Platform record"]
+    U --> P
+    P --> S["20. Security audit"]
+    N --> T["21. Checks and results"]
+    S --> T
+    T --> E(["22. Sentinel; 23. Full BFT, ledger row, Step Receipt<br/>24. Explain, stop"])
+  </div>
+</div>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { curve: 'basis' } });
+</script>
+</body>
+</html>

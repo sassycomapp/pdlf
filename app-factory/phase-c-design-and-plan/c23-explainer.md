@@ -1,17 +1,17 @@
 ---
 title: "c23-explainer"
 doc-id: "mb-2c1488ad"
-updated: "2026-11-12"
+updated: "2026-12-26"
 ---
 # Step 23 — Design Review: Explainer
 
 ## What it is
 
-Step 23 reviews every screen requirement and `DESIGN.md` before David approves them. It records every finding with its severity; it changes nothing. Step 26 makes the corrections.
+Step 23 reviews every new or changed screen requirement, and `DESIGN.md`, before David approves them. A shared screen reused as approved is not reviewed again. It records every finding with its severity; it changes nothing. Step 26 makes the corrections.
 
 ## How it works
 
-GStack's `/plan-design-review` rates the screen designs on usability and lists each gap it finds. The agent then runs three checks of its own on every screen requirement. The theme-usage check compares each element with the whole of `m3-custom-theme`'s component set: wherever a better-fitting component exists, that is a high-severity finding, naming the better component. The accessibility check applies the rules for keyboard use, contrast, names and touch targets. The controls check confirms the tooltips switch, the help videos menu and the dashboard button are available.
+GStack's `/plan-design-review` rates the screen designs on usability and lists each gap it finds. The agent then runs three checks of its own on each of those requirements, one feature at a time. The theme-usage check compares each element with the whole of `m3-custom-theme`'s component set: wherever a better-fitting component exists, that is a high-severity finding, naming the better component. The accessibility check applies the rules for keyboard use, contrast, names and touch targets. The controls check confirms the tooltips switch, the help videos menu and the dashboard button are available.
 
 Every finding names its screen, its element, the proposed correction and its severity: high, medium or low.
 

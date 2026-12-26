@@ -54,20 +54,21 @@ flowchart TD
     AM --> TP["25. Test plan: flows, edges, errors, state machines,<br/>catalogue IDs, conformance checks"]
     TP --> CA["26. Common aspects: where each is met, or its ADR<br/>27. Global-move proposal"]
     CA --> Dia["28. mb-archify-scope: David approves each Scope Card<br/>archify draws architecture and data flow"]
-    Dia --> Check{"29. DC-04 to DC-08 and DC-01 pass?<br/>results to dc-checks"}
+    Dia --> Fold["29. Feature folders: register row and four files,<br/>or correct the folder; tests into the test plan"]
+    Fold --> Check{"30. DC-04 to DC-08, DC-01<br/>and the link check pass?"}
     Check -->|"No"| Fix["Correct with David"]
     Fix --> Check
-    Check -->|"Yes"| Appr{"30. David approves plan, test plan,<br/>access matrix and threat model?"}
-    Appr -->|"Correction"| Fix
-    Appr -->|"Approved"| Sen{"31. Sentinel, High: clear?"}
+    Check -->|"Yes"| Sen{"31. Sentinel, High: clear?"}
     Sen -->|"Flag or Escalate"| Stop1(["Stop: David decides"])
-    Sen -->|"Clear"| GL{"32. gitleaks finds a secret?"}
-    GL -->|"Yes"| GLfix["Remove it, run again"]
-    GLfix --> GL
-    GL -->|"No"| Copies{"33. Copies in pdlf-outputs\b15<br/>and every expected file exist?"}
+    Sen -->|"Clear"| Appr{"32. David approves plan, test plan, matrix,<br/>threat model, folders; answers each proposal"}
+    Appr -->|"Correction"| Fix
+    Appr -->|"Approved; moves made"| Copies{"33. Copies in pdlf-outputs\b15<br/>and every expected file exist?"}
     Copies -->|"No"| Dev3["Stop: deviation"]
-    Copies -->|"Yes"| Rec["34. Ledger row, Step Receipt, Full BFT"]
-    Rec --> Close(["35. Explain, stop, ask David to run /mb-close-out"])
+    Copies -->|"Yes"| GL{"34. gitleaks finds a secret?"}
+    GL -->|"Yes"| GLfix["Remove it, copy again, run again"]
+    GLfix --> GL
+    GL -->|"No"| Rec["35. Ledger row, Step Receipt, Full BFT"]
+    Rec --> Close(["36. Explain, stop, ask David to run /mb-close-out"])
   </div>
 </div>
 <script>

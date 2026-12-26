@@ -1,7 +1,7 @@
 ---
 title: "a02-test-spec"
 doc-id: "mb-f267b498"
-updated: "2026-10-29"
+updated: "2026-12-26"
 ---
 # Step 2: New application, no context — Test Specification
 
@@ -11,6 +11,6 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 
 | Test | Applied here |
 |---|---|
-| PR-01 | The `projects` row holds the slug, the name and the mode, and the entry row holds the entry record. |
+| PR-01 | The `projects` row holds the slug and the name, and the entry row holds the entry record. |
 
 **On failure:** The entry stops; nothing joins the pipeline until the failure is resolved.

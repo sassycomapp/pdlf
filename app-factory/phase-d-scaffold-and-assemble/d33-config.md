@@ -1,7 +1,7 @@
 ---
 title: "d33-config"
 doc-id: "mb-273c04d9"
-updated: "2026-12-14"
+updated: "2026-12-26"
 ---
 # Step 33 — Pull to Local: Configuration
 
@@ -14,7 +14,7 @@ The fixed values of Step 33. Agent-facing. What the agent does, in order: [[[pdl
 | Step | 33, Pull to local |
 | Phase | D, Scaffold and Assemble |
 | Carried out by | David runs the pull; Claude Code checks it |
-| Runs for | Every run that reached Step 32 |
+| Runs for | Every run that reached Step 32. When Step 32 pushed nothing, it checks only that the app is level with GitHub |
 | Previous step | 32 |
 | Next step | 34 |
 | Gate | None |
@@ -22,12 +22,34 @@ The fixed values of Step 33. Agent-facing. What the agent does, in order: [[[pdl
 | Sentinel scrutiny | None |
 | Conditional | No |
 
+## Canonical folders
+
+| Body | Folders |
+|---|---|
+| `project-library-global` | `test-suite\` |
+| The project | `pdlf-outputs\d32\`, `pdlf-outputs\d33\` |
+
+## Inputs
+
+`{app}` (the app's folder) and `{app-run}` (the app's own run) are as [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) defines them.
+
+| Input | Where |
+|---|---|
+| Stub list and Step 32 receipt | `{slug}-project-library\pdlf-outputs\d32\` |
+| The app | `C:\dev\dev-{slug}\{app}` |
+
 ## The procedure
 
 | Item | Value |
 |---|---|
 | Procedure, command and checks | Step 18's, in [[[pdlf:app-factory/phase-c-design-and-plan/c18-config\|Step 18 Configuration]]](C:/pdlf/app-factory/phase-c-design-and-plan/c18-config.md) |
-| Expected change | Every module and function on `pdlf-outputs\d32\{slug}-d32-{run}-stubs.md`, and `tests\ts-config.yaml` |
+| Recorded commit compared with | The one in Step 32's receipt |
+| Expected change | Every module and function on the stub list, and `tests\ts-config.yaml` |
+| Nothing pushed at Step 32 | Only the Clean and Level checks |
+
+## A ticket outside the app
+
+For a ticket of `mb-5-mgmt-deploy`: no stub, so nothing of that repository is pulled here.
 
 ## Outputs
 
@@ -37,7 +59,7 @@ The fixed values of Step 33. Agent-facing. What the agent does, in order: [[[pdl
 | Step Receipt | `pdlf-outputs\d33\{slug}-d33-{run}-receipt.md`, recording the commit `master` now points to |
 | Ledger | the Step 33 `steps` row |
 
-All paths are inside `{slug}-project-library\`.
+All paths without a repository name are inside `{slug}-project-library\`.
 
 ## Ledger values
 
@@ -50,5 +72,5 @@ All paths are inside `{slug}-project-library\`.
 | `app_number` | From the entry record |
 | `status` | `complete` when every check passes |
 | `synthesized` | `false` |
-| `artifact_path` | `{slug}-app{n}` |
+| `artifact_path` | `{app}` |
 | `inputs_used` | Step 32 |

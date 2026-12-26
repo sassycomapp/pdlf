@@ -1,25 +1,25 @@
 ---
 title: "config"
 doc-id: "mb-dea37a55"
-updated: "2026-12-23"
+updated: "2026-12-26"
 ---
 # PDLF System Configuration
 
-The non-secret configuration of PDLF. Secrets live in `C:\pdlf\.env`, which Git never tracks.
+The non-secret configuration of PDLF. No secret is written in any PDLF document.
 
 ---
 
 ## PostgreSQL Ledger
 
-Database `pdlf` on the Windows PostgreSQL 15 server, port 5433, role `pdlf_agent`, password in `.env`. Its connection method, the WSL bridge and its seven tables are set in [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md).
+Database `pdlf` on the Windows PostgreSQL 15 server, port 5433, role `pdlf_agent`. Where the password is held (no agent reads it), the connection method, the WSL bridge and the tables are set in [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md).
 
 ## Paths
 
 | Setting | Path | Notes |
 |---|---|---|
 | PDLF home | `/mnt/c/pdlf/` | The app factory and the PDLF library |
-| App factory | `/mnt/c/pdlf/app-factory/` | One folder per phase; each step's set of seven |
-| Templates | `/mnt/c/pdlf/pdlf-library/templates-local/` | Step Receipt, ISA, BFT checkpoint, self-test checklist, pre-project files |
+| App factory | `/mnt/c/pdlf/app-factory/` | One folder per phase; each step's five files |
+| Templates | `/mnt/c/pdlf/pdlf-library/templates-local/` | Step Receipt, self-test checklist, pre-project files |
 | Global library | `/mnt/c/dev/project-library-global/` | Read directly, never copied |
 
 ## Claude Code

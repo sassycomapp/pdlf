@@ -1,14 +1,11 @@
 ---
 title: "a09-reference"
 doc-id: "mb-5f062048"
-updated: "2026-12-16"
+updated: "2026-12-26"
 ---
-# Step 9 — Feature for App 3 or App 5: Reference
+# Step 9 — Feature for Mgmt: Reference
 
-What the orchestrator does at Step 9, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-a-init/a09-config|Step 9 Configuration]]](C:/pdlf/app-factory/phase-a-init/a09-config.md). It is carried out at item 8 of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md), after the health check at item 7; that reference then completes the entry: the slug checks, the entry row, the receipt and the stop.
+What the orchestrator does at Step 9, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-a-init/a09-config|Step 9 Configuration]]](C:/pdlf/app-factory/phase-a-init/a09-config.md). It is carried out at item 8 of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md), after item 7, which has asked the feature's short name, checked the entry's condition, read the app's commit, run the health check and run the baseline suite.
 
-1. Ask David which app the feature is for: App 3 or App 5.
-2. Ask David for the feature in his own words, and its short name.
-3. Check the app's run `app{n}` has passed the gate `domain-locked`, for Mgmt, or is complete at Step 11, for App 3. If not: stop and raise a deviation.
-4. For Mgmt: run its whole test suite once as the baseline (test PR-08), with the commands in the configuration. A failure is recorded as a finding of the existing app. App 3 holds no code and has no suite.
-5. Return to item 9 of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md).
+1. Ask David for the feature in his own words. Record the words as they are; Step 12 asks the rest.
+2. Return to item 9 of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md).

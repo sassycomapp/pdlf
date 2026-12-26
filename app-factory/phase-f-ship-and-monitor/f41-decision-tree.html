@@ -17,20 +17,18 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["The run's verified tickets"]) --> S1{"1. Last ticket complete?"}
-    S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| G{"3. Every ticket build-verified?"}
-    G -->|"No"| Dev2["Stop: deviation"]
-    G -->|"Yes"| T{"4. Suite and release tests pass?"}
-    T -->|"No"| B1["Feature back to Step 35"]
-    T -->|"Yes"| Sec{"5. Assessment and /cso clean?"}
-    Sec -->|"No"| B1
-    Sec -->|"Yes"| Bm["6. benchmark baseline<br/>7. Schema additive; migration plan<br/>8. Release notes"]
-    Bm --> F{"9. First release?"}
-    F -->|"Yes"| FR["Legal documents, exit export,<br/>consent system, media host"]
-    F -->|"No"| Rep
-    FR --> Rep["10. Report; David commits, tags, pushes"]
-    Rep --> End(["11. Checks; 12. Full BFT, ledger row, Step Receipt<br/>13. Explain, stop, ask David to run /mb-close-out"])
+    Start(["Run after its last ticket, or a Release run"]) --> S1{"1. to 3. Tickets and gates passed,<br/>or entry row complete?"}
+    S1 -->|"No"| Dev(["Stop: deviation"])
+    S1 -->|"Yes"| U["4. and 5. TEST_ users; backup before"]
+    U --> T["6. and 7. Scan, whole suite, baseline comparison"]
+    T --> F["8. to 10. Every flow of every feature;<br/>Mgmt other browsers; backup after"]
+    F --> Sec["11. to 13. Assessment, /cso, ZAP, baseline speed"]
+    Sec --> R["14. to 17. Migration plan, notes in five languages,<br/>video list, first-release checks"]
+    R --> V{"18. Any failure or<br/>finding to fix?"}
+    V -->|"Yes"| C(["19. One correction ticket; row pending;<br/>Steps 35 to 39, then Step 41 again"])
+    V -->|"No"| Cl["20. to 22. Findings closed; TEST_ users removed;<br/>readiness report"]
+    Cl --> Tg["23. David tags and pushes"]
+    Tg --> End(["24. and 25. Full BFT, ledger, receipt; wait, or Step 44 for Mgmt"])
   </div>
 </div>
 <script>

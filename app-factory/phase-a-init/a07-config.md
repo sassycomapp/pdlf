@@ -1,11 +1,11 @@
 ---
 title: "a07-config"
 doc-id: "mb-0b4e0294"
-updated: "2026-10-29"
+updated: "2026-12-26"
 ---
 # Step 7 — Create App 3: Configuration
 
-The fixed values of Step 7. Agent-facing. What the agent does, in order: [[[pdlf:app-factory/phase-a-init/a07-reference|Step 7 Reference]]](C:/pdlf/app-factory/phase-a-init/a07-reference.md). What the step is and why: [[[pdlf:app-factory/phase-a-init/a07-explainer|Step 7 Explainer]]](C:/pdlf/app-factory/phase-a-init/a07-explainer.md). What it must prove: [[[pdlf:app-factory/phase-a-init/a07-test-spec|Step 7 Test Specification]]](C:/pdlf/app-factory/phase-a-init/a07-test-spec.md). The values every entry point shares (the entry record's fields, the ledger values, the routes) are in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
+The fixed values of Step 7. Agent-facing. What the agent does, in order: [[[pdlf:app-factory/phase-a-init/a07-reference|Step 7 Reference]]](C:/pdlf/app-factory/phase-a-init/a07-reference.md). What the step is and why: [[[pdlf:app-factory/phase-a-init/a07-explainer|Step 7 Explainer]]](C:/pdlf/app-factory/phase-a-init/a07-explainer.md). What it must prove: [[[pdlf:app-factory/phase-a-init/a07-test-spec|Step 7 Test Specification]]](C:/pdlf/app-factory/phase-a-init/a07-test-spec.md). The entry record, its conditions, the routes, the baseline suite, the outputs and the ledger values are in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 
 ## Identity
 
@@ -16,7 +16,7 @@ The fixed values of Step 7. Agent-facing. What the agent does, in order: [[[pdlf
 | Carried out by | The orchestrator (Step 1) |
 | App worked on | App 3 |
 | Run | `app3` |
-| Route | Client template |
+| Route | `client-template` |
 | Joins the pipeline at | Step 11, route C |
 | Health check first | Yes: [[[pdlf:pdlf-library/operating-procedures/sop-health-check\|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md) |
 | Gate | None |
@@ -29,14 +29,18 @@ The fixed values of Step 7. Agent-facing. What the agent does, in order: [[[pdlf
 |---|---|
 | Whether App 3 already exists | `existing_apps` |
 
-## The entry record
+## Condition
 
-`route` `client-template`, `app_number` 3, `run` `app3`, `start_step` `11`, `existing_apps`.
+The entry is taken once the product's `app1` run has Step 41 `complete`, while the product waits for its release, because App 3 holds App 1's tables ([[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), Conditions of the entries).
 
 ## Outputs
 
-| Output | Where |
+Names and places: [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), Outputs of an entry point.
+
+| Output | Read by |
 |---|---|
-| Health check report | `{slug}-project-library\pdlf-outputs\a07\{slug}-a07-{run}-health-check.md` |
-| Test results | `{slug}-project-library\pdlf-outputs\a07\{slug}-a07-{run}-checks.xml` (JUnit XML, `ts-method` section 5) |
-| Step Receipt | `{slug}-project-library\pdlf-outputs\a07\{slug}-a07-{run}-receipt.md` |
+| Health check report | The entry itself |
+
+## Canonical folders
+
+The one table for all entry points: [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), Canonical folders.

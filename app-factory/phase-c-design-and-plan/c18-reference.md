@@ -1,7 +1,7 @@
 ---
 title: "c18-reference"
 doc-id: "mb-f52c6985"
-updated: "2026-11-12"
+updated: "2026-12-26"
 ---
 # Step 18 — Pull to Local: Reference
 
@@ -22,5 +22,5 @@ What the agent does at Step 18, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 ## 4. The end
 
-5. Complete the Step 18 `steps` row with the ledger values in the configuration, and write the Step Receipt, from the [[[pdlf:pdlf-library/templates-local/step-receipt-template|Step Receipt Template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md), recording the commit `master` now points to.
+5. Scan what the step wrote that will be committed with `gitleaks`. Remove any secret found and scan again. Then complete the Step 18 `steps` row with the ledger values in the configuration, and write the Step Receipt, from the [[[pdlf:pdlf-library/templates-local/step-receipt-template|Step Receipt Template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md), recording the commit `master` now points to.
 6. Explain what was done. Present the Step Receipt, stop, and ask David to run `/mb-close-out`.

@@ -17,14 +17,15 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["The run's history"]) --> G["3. David runs mg-grant for GStack"]
-    G --> R["4. /retro and /learn"]
-    R --> L["5. Each lesson sorted: app to project library,<br/>machine to PDLF, global library or skill;<br/>David approves; written with its test"]
-    L --> M["6. mb-submit-memory to GBrain"]
-    M --> Gate{"8. Full BFT; gate summary: close?"}
-    Gate -->|"No"| Bl(["9. Blocker recorded; stop"])
-    Gate -->|"Yes"| Row["10. David runs pdlf-gate.sh"]
-    Row --> End(["11. Ledger row, Step Receipt<br/>12. Explain: cycle closed; stop"])
+    Start(["1-2. Step 45 complete; inputs read"]) --> O{"3. Opening list, where this run has it:<br/>done or dated?"}
+    O -->|"No"| Op(["Stop: tell David what is open"])
+    O -->|"Yes, or not this run"| R["4. GStack write check<br/>5. /retro and /learn export"]
+    R --> L["6. One numbered list of lessons; David answers once<br/>7. Written into their sources, with tests<br/>8. mb-submit-memory to GBrain"]
+    L --> C["9. Retrospective, checks<br/>10. Receipts of Steps 44 and 45 checked"]
+    C --> Gate{"11. Secret scan, Full BFT, gate summary:<br/>Pass this gate?"}
+    Gate -->|"No"| Bl(["12. Blocker recorded; stop"])
+    Gate -->|"Yes"| Row["13. David runs pdlf-gate.sh"]
+    Row --> End(["14. Ledger row, Step Receipt<br/>15. Explain: run closed; stop"])
   </div>
 </div>
 <script>

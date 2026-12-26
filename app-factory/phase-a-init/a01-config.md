@@ -1,11 +1,11 @@
 ---
 title: "a01-config"
 doc-id: "mb-0aff45b8"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 # Step 1 — Orchestrator: Configuration
 
-The fixed values of Step 1. Agent-facing. What the agent does, in order: [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md). What the step is and why: [[[pdlf:app-factory/phase-a-init/a01-explainer|Step 1 Explainer]]](C:/pdlf/app-factory/phase-a-init/a01-explainer.md). What it must prove: [[[pdlf:app-factory/phase-a-init/a01-test-spec|Step 1 Test Specification]]](C:/pdlf/app-factory/phase-a-init/a01-test-spec.md).
+The fixed values of Step 1, and the one home of the names, routes, dependencies, waits, resume check and entry record that every step relies on. Agent-facing. What the agent does, in order: [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md). What the step is and why: [[[pdlf:app-factory/phase-a-init/a01-explainer|Step 1 Explainer]]](C:/pdlf/app-factory/phase-a-init/a01-explainer.md). What it must prove: [[[pdlf:app-factory/phase-a-init/a01-test-spec|Step 1 Test Specification]]](C:/pdlf/app-factory/phase-a-init/a01-test-spec.md).
 
 ## Identity
 
@@ -24,68 +24,113 @@ The fixed values of Step 1. Agent-facing. What the agent does, in order: [[[pdlf
 | Item | Value |
 |---|---|
 | Session started in | The project's Claude Code workspace, `/home/dev-p/claude-workspace/Projects-<name>` (`Projects-CS`, `Projects-FDA`, `Projects-Ecom`, `Projects-Subs`, `Projects-Mgmt`), whose `.claude/settings.local.json` fences writes to the project folder ([[[mybizz-config-docs:claude-code/claude-code-config]]](C:/mybizz/mybizz-config-docs/claude-code/claude-code-config.md)) |
-| The working folder | Every file of the project is written through its real path: `/mnt/c/dev/dev-{slug}/{slug}-project-library/...`, `/mnt/c/dev/dev-{slug}/{slug}-app{n}/...`. The sandbox allows writes in the project folder; a write anywhere else asks David |
+| The working folder | Every file of the project is written through its real path: `/mnt/c/dev/dev-{slug}/{slug}-project-library/...`, `/mnt/c/dev/dev-{slug}/{app}/...`. The sandbox allows writes in the project folder; a write anywhere else asks David |
 | The slug | The project folder the workspace settings add, `/mnt/c/dev/dev-{slug}`, without `dev-`: lowercase letters, digits and hyphens only |
-| A new project | David first creates the workspace `Projects-<name>` with its run settings and proves it with the governance proof test |
+| A new project | David first creates `C:\dev\dev-{slug}\{slug}-app1\`, runs `git init` in it, creates the workspace `Projects-<name>` with its run settings and proves it with the governance proof test |
 | PDLF | `/mnt/c/pdlf`, read only |
-| Claude Code session | One new session per step: the run resumes from the ledger, so a session never carries an earlier step's history |
+| Claude Code session | One new session per step: the run resumes from the ledger, so a session never carries an earlier step's history. The one exception is the ticket run, from Step 35 to the gate of Step 39 ([[[pdlf:pdlf-library/specifications-local/spec-execution-discipline\|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Ticket Run) |
 | Claude Code controls | `~/.claude/settings.json`, the workspace's `settings.local.json`, and `~/.claude/CLAUDE.md`; PDLF has no settings of its own |
 | Skill source | `C:\pdlf\pdlf-library\skills-local\pdlf-init\SKILL.md` |
 | Skill installed | `~/.config/opencode/skills/pdlf-init/SKILL.md`, reached by Claude Code through the link `~/.claude/skills/pdlf-init`; `commit-all.sh` copies the source over it when they differ |
 | Ledger | Database `pdlf`, port 5433, always through `bash /mnt/c/mybizz/scripts/pdlf-sql.sh "<SQL>"`, which signs in as `pdlf_agent` and runs outside the sandbox ([[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)). No other method; no password is ever looked for |
+| The apps | [[[default:specifications-global/spec-five-app-architecture-model\|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md): the app each entry works on |
 
-## The built phases
+## Names
 
-The orchestrator runs only the steps of these phases. A run that reaches a step of any other phase pauses there.
+| Name | Value |
+|---|---|
+| `{app}` | The app's folder and repository: `{slug}-app1`, `{slug}-app3`, or `mb-5-mgmt` |
+| `{app-run}` | The app's own run: `app1`, or `mgmt` for Mgmt |
+| `{run}` | `app1`, `app3`, `mgmt`, `app2-1`, `app2-2` and so on for Release runs, or the short name of a feature or correction |
+| `{ticket}` | The ticket's file name without `.md`: `{nn}-f-nnn-{name}`, or `{nn}-f-nnn-{part}-{name}` |
+| `{app2_package}` | App 2's own package name |
+| The app's documents | As "The app's documents", below |
 
-| Phase | Steps | Built |
-|---|---|---|
-| A, Init | 1 to 10 | Yes |
-| B, Discover and Define | 11, 12, 14, 15, 16 | Yes |
-| C, Design and Plan | 17 to 23, 26 | Yes |
-| D, Scaffold and Assemble | 31 to 34 | Yes |
-| E, Build and Verify | 35, 35A, 40, 40B, 36, 37, 38, 38A, 39 | Yes |
-| F, Ship and Monitor | 41, 42, 42A, 43 to 46 | Yes |
+Mgmt is recognised by `app_number` 5, never by the run's name alone.
 
-## The entry points
+## Run names
 
-| Entry | Name | App | Run | Health check first | Route |
-|---|---|---|---|---|---|
-| 02 | `new-app-no-context` | 1 | `app1` | No | Application |
-| 03 | `new-app-with-context` | 1 | `app1` | No | Application |
-| 04 | `add-feature-main-app` | 1 | the feature slug | Yes | Feature |
-| 05 | `update-main-app` | 1 | the update slug | Yes | Feature, when the update changes what the app does; otherwise Update |
-| 06 | `compile-master-template` | 2 | `app2` | Yes | Release |
-| 07 | `create-client-template` | 3 | `app3` | Yes | Client template |
-| 08 | `create-management-app` | 5 | `mgmt` | Yes, except Mgmt's first entry | Management app |
-| 09 | `add-feature-management-app` | 3 or 5 | the feature slug | Yes | Feature |
-| 10 | `update-management-app` | 3 or 5 | the update slug | Yes | Feature, when the update changes what the app does; otherwise Update |
+| Run | How it is named |
+|---|---|
+| Fixed | `app1` (entries 02 and 03), `app3` (entry 07), `mgmt` (entry 08) |
+| Release | `app2-{n}`: `{n}` is the next number no `steps` row of the project has used, retired rows included |
+| Feature or correction | The short name David gives: lowercase letters, digits and hyphens. Refused: `mgmt`, any name that starts with `app` and a digit, and any name that holds `-retired-` |
 
-Each entry point's questions and values are in its own configuration, `a{nn}-config.md`.
+Every run's name is free: no `steps` row of the project holds it, the rows of this entry's own unfinished attempt aside.
 
-**Mgmt's first entry** is entry 08 while the slug `mb-5-mgmt` has no `projects` row. David is asked the project's name and mode, the `projects` row is written, no health check runs at the entry, and Step 11 sets up the project library and runs the health check at its end.
+## The entries
+
+| Entry | Name | App | Run | Route |
+|---|---|---|---|---|
+| 02 | `new-app-no-context` | 1 | `app1` | `application` |
+| 03 | `new-app-with-context` | 1 | `app1` | `application` |
+| 04 | `add-feature-main-app` | 1 | Feature slug | `feature` |
+| 05 | `update-main-app` | 1 | Update slug | `feature`, or `correction` |
+| 06 | `compile-master-template` | 2 | `app2-{n}` | `release` |
+| 07 | `create-client-template` | 3 | `app3` | `client-template` |
+| 08 | `create-management-app` | 5 | `mgmt` | `management-app` |
+| 09 | `add-feature-management-app` | 5 | Feature slug | `feature` |
+| 10 | `update-management-app` | 5 | Update slug | `feature`, or `correction` |
+
+Each entry's own questions and values are in its configuration, `a{nn}-config.md`.
+
+**Correction or feature.** A change is a correction when it repairs a fault and needs no new table, no new screen and no change in what the app does. Any other change is a feature.
+
+**Mgmt's first entry** is entry 08 while the slug `mb-5-mgmt` has no `projects` row. David is asked the project's name, no health check runs at the entry, and Step 11 sets up the project library and runs the health check at its end.
+
+## Conditions of the entries
+
+Checked in the ledger before anything is written for the entry.
+
+| Entry | Condition |
+|---|---|
+| 04, 05, 06 | The run `app1` has Step 41 `complete`; no active run of App 1 |
+| 07 | The run `app1` has Step 41 `complete` |
+| 08, first | The `app1` run of each of the four products has Step 41 `complete`; David confirms the audit is done and Mgmt's scope adjusted |
+| 09, 10 | The run `mgmt` has Step 41 `complete`; no active run of Mgmt |
+
+The four products are `mb-1-fda`, `mb-2-subs`, `mb-3-cs` and `mb-4-ecom`.
+
+## Active and waiting runs
+
+| Term | Meaning |
+|---|---|
+| A run of the app | For a product, a run of its project with `app_number` 1 or 2; for Mgmt, a run with `app_number` 5. The `app3` run and the runs of other apps do not count. Retired runs never count |
+| Active | From the entry to Step 41 `complete`, and again from the start of Step 50 (for Mgmt, Step 44) to the end of Step 46 |
+| Waiting | A product's run with Step 41 `complete` and Step 50 not started. It is not active |
+
+An app has one active run at a time. Step 1 refuses a new entry while a run of the app is active, and does not start Step 50 while another run of the app is active.
 
 ## The routes
 
-Every run follows one route: its steps, in this order. A phase not yet built is listed by its name only; its steps are added here when it is built.
+A step's number is its name; only the routes set the order.
 
-| Route | Steps, in order |
+| Part | Steps, in order |
 |---|---|
-| Application | 11, 12, 14, 15, 16 (gate `domain-locked`), 17, 18, 19, 20, 21 (gate `concept-locked`), 22, 23, 26 (gate `screens-approved`), 31, 32, 33, 34 (gate `architecture-verified`), then for each ticket in build order 35, 35A, 40, 40B, 36, 37, 38, 38A, 39 (gate `build-verified` for the ticket), then 41, 42, 42A, 43, 44 (gate `production-released`), 45, 46 (gate `released`) |
-| Management app | 11, 12, 14, 15, 16 (gate `domain-locked`), 17, 18, 19, 20, 21 (gate `concept-locked`), 22, 23, 26 (gate `screens-approved`), 31, 32, 33, 34 (gate `architecture-verified`), then for each ticket in build order 35, 35A, 40, 40B, 36, 37, 38, 38A, 39 (gate `build-verified` for the ticket), then 41, 42, 42A, 43 (each of 42 to 43 recorded `skipped`), 44 (gate `production-released`), 45, 46 (gate `released`) |
-| Client template | 11, then Phase G |
-| Feature | 12, 14, 15, 16 (gate `domain-locked`), 17, 18, 19, 20, 21 (gate `concept-locked`), 22, 23, 26 (gate `screens-approved`), 31, 32, 33, 34 (gate `architecture-verified`), then for each ticket in build order 35, 35A, 40, 40B, 36, 37, 38, 38A, 39 (gate `build-verified` for the ticket), then 41, 42, 42A, 43, 44 (gate `production-released`), 45, 46 (gate `released`) |
-| Update | The step David names at the entry, then every later step of the Application route |
-| Release | 41, 42, 42A, 43, 44 (gate `production-released`), 45, 46 (gate `released`) |
+| Design | 12, 14, 15, 16 (gate `domain-locked`), 17, 18, 19, 20, 21 (gate `concept-locked`), 22, 23, 26 (gate `screens-approved`), 31, 32, 33, 34 (gate `architecture-verified`) |
+| Tickets | For each ticket in build order: 35, 35A, 40, 40B, 36, 37, 38, 38A, 39 (gate `build-verified`) |
+| Product release | 41, the wait, 50, 42, 51, 42A, 43, 52, 44 (gate `production-released`), 45, 46 (gate `released`) |
+| Mgmt release | 41, 44 (gate `production-released`), 49, 45, 46 (gate `released`) |
+
+| Route | Its parts |
+|---|---|
+| `application` | 11, Design, Tickets, Product release |
+| `management-app` | 11, Design, Tickets, Mgmt release |
+| `feature` | Design, Tickets, then the release part of its app |
+| `correction` | Tickets, with one ticket, then the release part of its app |
+| `release` | Product release |
+| `client-template` | 11, 47, 48 |
+
+Every step of a run's route runs for every run; a step outside the route gets no row ([[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Steps With Nothing to Do).
 
 ## The dependencies
 
-A step runs only when every step it depends on is `complete` or `skipped`, and every gate before it in the route is passed for the run.
+A step runs only when every step it depends on is `complete` or `skipped`, and every gate before it in the run's route is passed for the run.
 
 | Step | Depends on |
 |---|---|
-| 11 | The run's entry-point row |
-| 12 | Step 11 of the app worked on (run `app{n}`); for a Feature or Update run, also the gate `domain-locked` passed for that app's run `app{n}` |
+| 11 | The run's entry row |
+| 12 | Step 11 of the run `{app-run}`; for a `feature` run, also the gate `domain-locked` passed for the run `{app-run}` |
 | 14 | Step 12 of the run |
 | 15 | Steps 12 and 14 of the run |
 | 16 | Step 15 of the run |
@@ -101,7 +146,7 @@ A step runs only when every step it depends on is `complete` or `skipped`, and e
 | 32 | Step 31 of the run |
 | 33 | Step 32 of the run |
 | 34 | Step 33 of the run |
-| 35 | Step 34 of the run and the gate `architecture-verified` passed; for every ticket after the first, Step 39 of the previous ticket and its gate `build-verified` passed |
+| 35 | Step 34 of the run and its gate `architecture-verified`; for a later ticket, Step 39 of the previous ticket and its gate `build-verified`; for a `correction`, and for the correction ticket of a `release` run, the entry row |
 | 35A | Step 35 of the ticket |
 | 40 | Step 35A of the ticket |
 | 40B | Step 40 of the ticket |
@@ -110,15 +155,40 @@ A step runs only when every step it depends on is `complete` or `skipped`, and e
 | 38 | Step 37 of the ticket |
 | 38A | Step 38 of the ticket |
 | 39 | Step 38A of the ticket |
-| 41 | Step 39 of the run's last ticket and its gate `build-verified` passed; for the Release route, the entry |
-| 42 | Step 41 |
-| 42A | Step 42 |
+| 41 | Step 39 of the run's last ticket and its gate `build-verified`; for a `release` run, the entry row |
+| 47 | Step 11 of the `app3` run, and Step 41 `complete` in the product's `app1` run |
+| 48 | Step 47 |
+| 50 | Step 41 of the run; Step 49 `complete` in the run `mgmt` of `mb-5-mgmt`; Step 48 `complete` in the product's `app3` run |
+| 42 | Step 50 |
+| 51 | Step 42 |
+| 42A | Step 51 |
 | 43 | Step 42A |
-| 44 | Step 43, and no open finding in `triage_findings` for the run |
-| 45 | Step 44 and the gate `production-released` passed |
+| 52 | Step 43 |
+| 44 | Step 52; for Mgmt, Step 41. No open finding in `triage_findings` for the run |
+| 49 | Step 44 and the gate `production-released`, in the same Mgmt run |
+| 45 | Step 44 and the gate `production-released`; for Mgmt, Step 49 |
 | 46 | Step 45 |
 
-## The gates in the built phases
+## The wait
+
+A product waits after Step 41 until Mgmt's Step 49 and its own App 3 run are complete. Both waits are reported; neither is a fault.
+
+| Run | Steps, in order |
+|---|---|
+| Product, first release | 41, waits, 50, 42, 51, 42A, 43, 52, 44, 45, 46 |
+| Product: feature, correction, Release run | The same. Steps 50 and 52 say "nothing to do" where that is so |
+| App 3 | 11 (Route C), 47, 48. Finished |
+| Mgmt: first build, feature, correction | 41, 44, 49, 45, 46 |
+
+The order across the suite:
+
+1. The four products are built, in number order, each to Step 41. Each then waits.
+2. While a product waits, its App 3 run is done.
+3. The standards audit, then Mgmt is built, published at its Step 44, and given its platform at Step 49.
+4. The waiting products are released one at a time, in number order. `mb-1-fda` is first, so it proves the platform.
+5. When all four are released, Mybizz opens for sale. That moment is David's.
+
+## The gates
 
 | Gate | At step | David's command |
 |---|---|---|
@@ -130,50 +200,98 @@ A step runs only when every step it depends on is `complete` or `skipped`, and e
 | `production-released` | 44 | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} production-released {run}` |
 | `released` | 46 | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} released {run}` |
 
-Reopening a passed gate, for the re-run of [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md) section 6: `bash /mnt/c/mybizz/scripts/pdlf-gate.sh reopen {slug} {gate} {run} "{reason}"` (for `build-verified`, the ticket follows the run).
+Reopening a passed gate: `bash /mnt/c/mybizz/scripts/pdlf-gate.sh reopen {slug} {gate} {run} "{reason}"` (for `build-verified`, the ticket follows the run). When a gate is reopened is set in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) and, for a failure from Step 41 on, in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md).
 
 ## The resume check
 
-| Ledger state of a run | What the orchestrator does |
+A step with no row counts as `pending`. For a waiting run, the rows on a newer waiting run and on another active run are read before the other waiting rows.
+
+| State of a run | What Step 1 does |
 |---|---|
-| The run's name holds `-retired-` | Retired: never offered, never resumed, never re-run |
-| The entry row is `complete`, and a step of the route has no row, or a row that is not `complete` or `skipped` | Unfinished: offer to continue it at the first such step |
-| That step's row is `in_progress` | Offer to start that step again from its beginning; files an earlier attempt wrote are kept and checked, never overwritten without David's permission |
-| That step's row is `blocked` | Present its `blockers` as a deviation; David decides |
-| That step's phase is not built | Paused: report the run and the step; do not offer it |
-| The run is in Phase E | Unfinished: offer to continue at the first ticket, in build order, without `build-verified`, at its first step that is not `complete` or `skipped` |
+| Its name holds `-retired-` | Never offered |
+| Its entry row is not `complete` | Offers the entry again |
+| Waiting for Mgmt: Step 41 `complete`, Mgmt's Step 49 not | Reports it, offers nothing |
+| Waiting for App 3: Step 41 and Mgmt's Step 49 `complete`, the product's Step 48 not | Reports it, and offers entry 07, or the run `app3` where it exists |
+| Waiting, and a newer run of the same app also waits | Reports "released with {newer run}" |
+| Waiting, and another run of the app is active | Reports which run must finish first |
+| Between Steps 35 and 39 | Continues at the first ticket without `build-verified`, by the table "Where a stopped run resumes" |
+| A step that works by feature (19, 21, 22, 23, 26, 41) is `in_progress` | Continues at the first unfinished feature |
+| Another step is `in_progress` or `pending` | Offers that step from its beginning; files already there are checked, not made again |
+| A step is `blocked` | Presents its blocker; David decides |
 | Every step of the route is `complete` or `skipped` | Finished: not offered |
 
-## Retiring a run
+The table "Where a stopped run resumes" is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Long Steps and Resuming.
 
-| Item | Value |
-|---|---|
-| Retired name | `{run}-retired-{id}`, where `{id}` is the `id` of the run's entry-point row |
-| Statement | `UPDATE steps SET run = '{run}-retired-{id}' WHERE project_slug = '{slug}' AND run = '{run}'` |
+**Several waiting runs.** Only the newest is released, because its Step 41 tested everything before it. A run with an open finding is not covered: it is finished first.
 
 ## The entry record
 
-Written by the entry point into the `inputs_used` of its own `steps` row, as JSON. Every step of the run reads it from there.
+Written by the entry into the `inputs_used` of its own `steps` row, as JSON. Every step of the run reads it from there.
 
 | Field | Value |
 |---|---|
 | `entry_point` | `02` to `10` |
-| `route` | `application`, `management-app`, `client-template`, `feature`, `update` or `release` |
+| `route` | `application`, `management-app`, `client-template`, `feature`, `correction` or `release` |
 | `app_number` | 1, 2, 3 or 5 |
-| `run` | `app1`, `app2`, `app3`, `mgmt`, or the feature or update slug |
-| `statement` | For a feature or an update: David's statement of it, in his words; otherwise `null` |
-| `start_step` | For an Update run: the step David names; otherwise the route's first step |
-| `fault` | For an update: `true` when it corrects a fault; otherwise `false` |
+| `run` | `{run}` |
+| `statement` | For entries 04, 05, 09 and 10: David's statement, in his words; otherwise `null` |
+| `ticket` | A correction's `{ticket}`; otherwise `null` |
+| `start_commit` | For entries 04, 05, 06, 09 and 10: the app's commit when the entry was taken; otherwise `null` |
 | `existing_apps` | For entries 03, 07 and 08: the app numbers that already exist; otherwise `null` |
 | `library_documents` | For entry 03: the documents already in `{slug}-project-library`, as David confirmed them; otherwise `null` |
 | `reference_platform` | For entry 03: the reference platform's name and where its material is kept now; otherwise `null` |
+
+## A correction's ticket
+
+The entry writes a correction's one ticket, `pdlf-tickets\{run}\{ticket}.md`, from David's words and the diagnosis. `{nn}` is `01`; `f-nnn` and `{name}` are those of the feature the fault is in. Its sections are those of "Ticket contents" in [[[pdlf:app-factory/phase-c-design-and-plan/c19-config|Step 19 Configuration]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md).
+
+## The app's documents
+
+What a step means by "the app's plan", "test plan" or "index". All are in `{slug}-project-library\`.
+
+| Documents | Where | How they are read |
+|---|---|---|
+| Access matrix and threat model | `docs-local\design\{app-run}\` | Single files, always current |
+| Scaffold specification | `docs-standard-local\scaffold-spec.md` | Single file, always current |
+| Application schema, user flows, design system, glossary, migration log | `docs-local\application-schema.md`, `user-flows.md`, `DESIGN.md`, `GLOSSARY.md`, `schema-migration-log.md` | Single files, always current |
+| ADRs | `adr-local\` | Always current |
+| `design-doc.md`, `test-plan.md`, `requirement-index.md` | `docs-local\design\{app-run}\`, and `docs-local\design\{run}\` of every feature run of the app that is finished to Step 41 | In the order those runs were finished. Where two disagree, the later one is right |
+
+A correction's ticket reads the plan, test plan and index of the feature the fault is in.
+
+## The baseline suite
+
+The app's whole test suite, run once at entries 04, 05, 06, 09 and 10, before the app is changed. `{app}` is the app worked on: `{slug}-app1` for entries 04, 05 and 06, `mb-5-mgmt` for entries 09 and 10.
+
+| Item | Value |
+|---|---|
+| Start | `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-{slug}/{app} start` |
+| Run | `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-{slug}/{app} run pytest tests --junitxml=/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/a{nn}/{slug}-a{nn}-{run}-suite.xml` |
+| Stop | `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-{slug}/{app} stop` |
+| A failure at entry 06 | Stops the entry: a release starts only from a passing app |
+| A failure at entries 04, 05, 09, 10 | Recorded in the checks file as a finding of the existing app; the entry continues |
+
+## Outputs of an entry point
+
+All are in `{slug}-project-library\pdlf-outputs\a{nn}\`, except the ticket.
+
+| Output | Name | Entries |
+|---|---|---|
+| Health check report | `{slug}-a{nn}-{run}-health-check.md` | 04 to 10, except Mgmt's first entry |
+| Baseline suite results | `{slug}-a{nn}-{run}-suite.xml` | 04, 05, 06, 09, 10 |
+| Diagnosis of a fault | `{slug}-a{nn}-{run}-diagnosis.md` | A correction |
+| The correction's ticket | `{slug}-project-library\pdlf-tickets\{run}\{ticket}.md` | A correction |
+| Test results | `{slug}-a{nn}-{run}-checks.xml` (JUnit XML, [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) section 5) | All |
+| Step Receipt | `{slug}-a{nn}-{run}-receipt.md` | All |
+
+For entries 02 and 03, Step 11 writes the receipt and test results from the entry row, because at the entry the project library has not yet been made or checked by Step 11.
 
 ## Ledger values
 
 | Row | Column | Value |
 |---|---|---|
-| `projects` (entries 02 and 03, and Mgmt's first entry) | `slug`, `project_name`, `mode` | The slug from the folder; the name and the mode (`full` or `test`) from David |
-| Entry-point `steps` row | `step_number` | `02` to `10` |
+| `projects` (entries 02 and 03, and Mgmt's first entry) | `slug`, `project_name`, `mode` | The slug from the folder; the name from David; `mode` always `full` |
+| Entry `steps` row | `step_number` | `02` to `10` |
 | | `sort_order` | 2 to 10 |
 | | `phase` | `A` |
 | | `run`, `app_number` | From the entry record |
@@ -181,18 +299,24 @@ Written by the entry point into the `inputs_used` of its own `steps` row, as JSO
 | | `skill_family` | `claude-code` |
 | | `skill_name` | `pdlf-init` |
 | | `inputs_used` | The entry record |
-| | `status` | `complete` |
+| | `status` | `in_progress` when written; `complete` after the receipt is shown |
 | | `artifact_path` | `pdlf-outputs\a{nn}\{slug}-a{nn}-{run}-receipt.md` |
 
-## Outputs of an entry point
+## Retiring a run
 
-| Output | Where |
+| Item | Value |
 |---|---|
-| Health check report (entries 04 to 10) | `{slug}-project-library\pdlf-outputs\a{nn}\{slug}-a{nn}-{run}-health-check.md` |
-| Test results | `{slug}-project-library\pdlf-outputs\a{nn}\{slug}-a{nn}-{run}-checks.xml` (JUnit XML, `ts-method` section 5) |
-| Step Receipt | `{slug}-project-library\pdlf-outputs\a{nn}\{slug}-a{nn}-{run}-receipt.md` |
+| Retired name | `{run}-retired-{id}`, where `{id}` is the `id` of the run's entry row |
+| Statement | `UPDATE steps SET run = '{run}-retired-{id}' WHERE project_slug = '{slug}' AND run = '{run}'` |
 
-For entries 02 and 03 the project library does not exist yet when the entry is taken: Step 11 writes their receipt and test results from the entry row once it has made the library.
+## Canonical folders
+
+For every entry, 02 to 10.
+
+| Body | Folders |
+|---|---|
+| `project-library-global` | None |
+| The project | `planned-work\`; the concept document `docs-local\{slug}-concept.md`, where it exists |
 
 ## Skills and tools
 
@@ -200,5 +324,6 @@ For entries 02 and 03 the project library does not exist yet when the entry is t
 |---|---|
 | `pdlf-init` | Starting the orchestrator |
 | [[[pdlf:pdlf-library/operating-procedures/sop-health-check\|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md) | The health check of entries 04 to 10 |
+| `ts_local.sh` | The baseline suite |
 | `writing-for-agents` | Writing or changing `pdlf-init`'s `SKILL.md` |
 | `pdlf-gate.sh` | David's record of a gate's approval; never run by the agent |

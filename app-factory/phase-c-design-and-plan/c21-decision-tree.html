@@ -17,25 +17,26 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["Steps 16 to 20's hand-over"]) --> S1{"1. Step 20 complete or skipped?"}
+    Start(["Steps 15 to 20's documents, and the first concept"]) --> S1{"1. Step 20 complete?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| S2["2. Carry notices<br/>3. Read every concept document"]
-    S2 --> Pairs["4. Every pair and every fixed check"]
-    Pairs --> Con{"Contradiction?"}
-    Con -->|"Yes"| Fix["5. David decides; correct the source;<br/>check the pair again"]
-    Fix --> Pairs
-    Con -->|"No"| Verdict["6. Verdict in the report"]
-    Verdict --> Rc{"7. Receipts of 17 to 20 match evidence?"}
+    S1 -->|"Yes"| S2["2. Carry notices<br/>3. Read the whole-run documents"]
+    S2 --> Feat["4. One feature at a time;<br/>mark it finished"]
+    Feat --> Whole["5. Whole application; changes since<br/>the first concept; scope held"]
+    Whole --> Con{"6. Contradiction?<br/>(at items 4 and 5)"}
+    Con -->|"Yes"| Fix["David decides; correct the source;<br/>check the pair again"]
+    Fix --> Con
+    Con -->|"No"| Verdict["7. Verdict in the report"]
+    Verdict --> Rc{"8. Receipts of 17 to 20 match evidence?"}
     Rc -->|"No"| RcFix["Correct at the source"]
     RcFix --> Rc
-    Rc -->|"Yes"| Rec["8. DC-11 and PR-05 recorded"]
-    Rec --> Sen{"9. Sentinel, Medium: clear?"}
+    Rc -->|"Yes"| Rec["9. DC-11 and PR-05 recorded"]
+    Rec --> Sen{"10. Sentinel, Medium: clear?"}
     Sen -->|"Flag or Escalate"| Stop1(["Stop: David decides"])
-    Sen -->|"Clear"| BFT["10. Full BFT"]
-    BFT --> Gate{"11. Gate summary: proceed?"}
-    Gate -->|"No"| Block(["12. Blocker recorded; status blocked; stop"])
-    Gate -->|"Yes"| Row["13. David runs pdlf-gate.sh;<br/>the agent reads the gates row"]
-    Row --> End(["14. Ledger row, Step Receipt<br/>15. Explain, stop, ask David to run /mb-close-out"])
+    Sen -->|"Clear"| Scan["11. Secret scan<br/>12. Full BFT<br/>13. Show the changes since the first concept"]
+    Scan --> Gate{"14. Pass this gate?"}
+    Gate -->|"No"| Block(["15. Blocker recorded; status blocked; stop"])
+    Gate -->|"Yes"| Row["16. David runs pdlf-gate.sh;<br/>the agent reads the gates row"]
+    Row --> End(["17. Ledger row, Step Receipt<br/>18. Explain, stop, ask David to run /mb-close-out"])
   </div>
 </div>
 <script>

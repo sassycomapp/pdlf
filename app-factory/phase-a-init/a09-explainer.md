@@ -1,25 +1,28 @@
 ---
 title: "a09-explainer"
 doc-id: "mb-37bd0ef7"
-updated: "2026-12-14"
+updated: "2026-12-26"
 ---
-# Step 9 — Feature for App 3 or App 5: Explainer
+# Step 9 — Feature for Mgmt: Explainer
 
 ## What it is
 
-Step 9 is the entry point `add-feature-management-app`. Its job: a new feature for App 3 or App 5 entered into PDLF with its statement and its own short name, after the project is shown healthy, so that Step 12 describes it against that app's approved design.
+Step 9 is the entry point `add-feature-management-app`. Its job: a new feature for Mgmt entered into PDLF with its statement and its own short name, after the project is shown healthy, so that Step 12 describes the feature against the app's approved design without re-scoping the app.
 
 ## How it works
 
-David starts a Claude Code session in the project's workspace, `Projects-<name>`, and runs `/pdlf-init`, then chooses this entry. The orchestrator runs the health check, asks its questions, runs the app's whole test suite once as the baseline, and writes the entry record. The run continues at Step 12, route C.
+David starts a Claude Code session in the project's workspace, `Projects-<name>`, and runs `/pdlf-init`, then chooses this entry and names the feature. The orchestrator checks the app is finished and no other run of it is active, runs the health check and the app's whole test suite as the baseline, asks for the feature in David's words and writes the entry record. The run continues at Step 12, route C.
 
 ## Why it works this way
 
-- **The same feature path for every app.** A feature is described, reviewed and modelled the same way whichever app it belongs to.
+- **A feature, not a new application.** The app is already defined; the feature path describes only the feature, against the approved design.
+- **A finished app only.** A feature is designed against what is built, not against a design still under way.
+- **A baseline first.** A failure found after the feature is built is only the feature's if the suite passed before it.
+- **Mgmt only.** App 3 has no features of its own: it changes only at a release, in Step 42.
 - **It only records.** An entry point asks and writes the entry record; every change to the project is made by the steps it joins, where it is checked.
 
 ## What has to happen
 
 - David starts a Claude Code session in the project's workspace, `Projects-<name>`, and runs `/pdlf-init`.
 - David answers the entry's questions.
-- David runs `/mb-close-out` when the entry stops, and says "continue".
+- David runs `/mb-close-out` when the entry stops; the next step runs in a new session, started with `/pdlf-init`.

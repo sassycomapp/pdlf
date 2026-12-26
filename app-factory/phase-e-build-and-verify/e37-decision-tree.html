@@ -17,16 +17,18 @@
 <div class="diagram-wrap">
   <div class="mermaid">
 flowchart TD
-    Start(["Feature's changes"]) --> S1{"1. Step 36 complete?"}
+    Start(["Step 36 done"]) --> S1{"1. Step 36 complete or skipped?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| G["3. David runs mg-grant for GStack"]
-    G --> CR["4. code-review: Anvil skills' rules, standards, ticket;<br/>forms against screen requirements"]
-    CR --> Sc["5. ts_scan"]
-    Sc --> Cso["6. /cso --diff, own session"]
-    Cso --> Sen{"7. Sentinel, Very High: clear?"}
-    Sen -->|"Flag or Escalate"| Stop1(["Stop: David decides"])
-    Sen -->|"Clear"| F["8. Findings or clean pass; nothing fixed"]
-    F --> End(["9. Checks; 10. Full BFT, ledger row, Step Receipt<br/>11. Explain, stop"])
+    S1 -->|"Yes"| C{"App clean and level with GitHub?"}
+    C -->|"No"| H["Stop: David commits or pulls"]
+    H --> C
+    C -->|"Yes"| I["2. Inputs and the commit to compare with<br/>3. ~/.gstack check"]
+    I --> R["4. code-review, in two helpers"]
+    R --> S["5. Scanner and bandit"]
+    S --> K["6. /cso --diff, in a helper"]
+    K --> M["7. Sentinel, in a helper"]
+    M --> F["8. Findings recorded for Step 39<br/>9. Checks; Full BFT"]
+    F --> End(["10. Row complete, receipt; on to 38"])
   </div>
 </div>
 <script>

@@ -1,7 +1,7 @@
 ---
 title: "d31-config"
 doc-id: "mb-d8224bb4"
-updated: "2026-12-25"
+updated: "2026-12-26"
 ---
 # Step 31 — Scaffold Plan: Configuration
 
@@ -13,43 +13,66 @@ The fixed values of Step 31. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 31, Scaffold plan |
 | Phase | D, Scaffold and Assemble; the first step of the phase |
-| Carried out by | Claude Code, with the skills below; David approves `scaffold-spec.md` |
-| Runs for | App 1 and App 5 as a whole application; every feature |
+| Carried out by | Claude Code, with the skills below; Claude makes the technical choices; David says yes by name to each removal and each change in what the app does |
+| Runs for | Every run of a route that holds it: App 1 and Mgmt as a whole application; every feature. A run with no new module records "no new structure" |
 | Previous step | 26 (Steps 27 to 30 are not used) |
 | Next step | 32 |
 | Gate | None |
 | BFT level | Full |
 | Sentinel scrutiny | None; Step 34 reviews the structure at Very High |
-| Conditional | No; `graphify` and the disposition list only for an existing app: one that holds any module, server function, form or theme file this run did not create, the files Anvil made with the app included |
+| Conditional | No. `graphify` runs only where the app holds code beyond the files Anvil made. The full disposition list is made once, for code PDLF did not build |
+
+## Canonical folders
+
+| Body | Folders |
+|---|---|
+| `project-library-global` | `shared-features\` (the application's features), `specifications-global\`, `adr-global\`, `policy-global\`, `test-suite\` |
+| The project | `docs-local\`, `adr-local\`, `features\`, `docs-standard-local\`, `pdlf-tickets\{run}\`, `pdlf-outputs\d31\` |
+
+## Skills and tools
+
+| Skill or tool | Used for |
+|---|---|
+| `codebase-design` | The modules: deep modules at clean seams |
+| `data-models` | Where each table's behaviour lives |
+| `server-code`, `client-modules` | Where each module lives, its name and its rules |
+| `graphify` | Only where the app holds code beyond the files Anvil made: its code mapped for the disposition list |
 
 ## Inputs
+
+`{app}` (the app's folder) and `{app-run}` (the app's own run) are as [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) defines them.
 
 | Input | Where |
 |---|---|
 | Reviewed plan, with architecture and data design | `{slug}-project-library\docs-local\design\{run}\design-doc.md` |
 | Test plan | `{slug}-project-library\docs-local\design\{run}\test-plan.md` |
 | Glossary and ADRs | `{slug}-project-library\docs-local\GLOSSARY.md`; `adr-local\` |
-| Access matrix and threat model | `{slug}-project-library\docs-local\design\app{n}\` |
-| Tickets | `{slug}-project-library\pdlf-tickets\{run}\` |
-| Approved screen requirements and index | the `screens.md` files the requirement index lists; `pdlf-outputs\c22\{slug}-c22-{run}-requirement-index.md` |
-| Authoritative schema | `project-library-global\docs-platform\authoritative-schema.md` |
-| Tables of the application | The `schema.md` of every feature and part the feature register gives the application: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` |
-| Scaffold specification | `{slug}-project-library\docs-standard-local\scaffold-spec.md` |
-| Existing app code | `C:\dev\dev-{slug}\{slug}-app{n}\client_code\`, `server_code\`, `theme\` |
+| Access matrix and threat model | `{slug}-project-library\docs-local\design\{app-run}\` |
+| Tickets, with their "From the plan" section | `{slug}-project-library\pdlf-tickets\{run}\` |
+| Feature folders | `scope.md`, `specification.md` and `tests.md` of each feature the run builds: `shared-features\shared-f-nnn\`, `features\{slug}-f-nnn\` |
+| Approved screen requirements and index | the `screens.md` files the requirement index lists; `docs-local\design\{run}\requirement-index.md` |
+| Tables of the application | `{slug}-project-library\docs-local\application-schema.md` |
+| The app's own structure document | `{slug}-project-library\docs-standard-local\scaffold-spec.md`, where it exists |
+| Existing app code | `C:\dev\dev-{slug}\{app}\client_code\`, `server_code\`, `theme\` |
 | Scanner settings template | `C:\dev\project-library-global\test-suite\templates\ts-config.yaml` |
+| Standards | [[[default:specifications-global/spec-anvil-platform-standards\|Anvil Platform Standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) sections 2, 3, 10 and 16; [[[default:adr-global/adr-common-architecture-across-mybizz-applications\|Common Architecture Across Mybizz Applications]]](C:/dev/project-library-global/adr-global/adr-common-architecture-across-mybizz-applications.md); [[[default:adr-global/adr-common-and-trade-modules\|Common and Trade Modules]]](C:/dev/project-library-global/adr-global/adr-common-and-trade-modules.md); [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications\|Common Aspects]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md) |
 | Context pack | [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack\|Spec: Skill Context Pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) |
 
 ## `scaffold-spec.md` sections
 
 | Section | Holds |
 |---|---|
-| Package Structure | Every client and server module, by package, with its role and its functions |
+| Package Structure | Every client and server package, marked common or trade; every module in it, with its role, its functions and its mark: "stub", "form, built at Step 35" or "outside the app" |
 | Custom Component Conventions | Every shared custom component, its module and the forms that use it |
-| Database Schema | A pointer to `authoritative-schema.md`, and which behaviour lives on model classes, server methods or plain functions |
+| Database Schema | A pointer to `application-schema.md`, and which behaviour lives on model classes, server methods or plain functions |
 | M3 Component Standards | A pointer to `spec-ui-standards` and `DESIGN.md` |
 | Navigation Architecture | The layouts, their menus and the forms each opens; public routes |
 | Startup Configuration | The startup form or module, and the app's service settings |
 | Dependencies | `m3-custom-theme` and Routing, by app ID |
+
+## Scanner settings
+
+The values Step 32 writes into the app's `tests\ts-config.yaml`: the access decorators; the rate-limit markers; the public functions and endpoints; the single-role modules (Vault, constants, outbound); the pure modules; the core tables; `common_packages` and `trade_packages`. A package is listed by its folder name under `client_code` or `server_code` (`auth`, `server_auth`), in one of the two lists. Every folder that holds code is listed.
 
 ## Planned function
 
@@ -62,16 +85,32 @@ The fixed values of Step 31. Agent-facing. What the agent does, in order: [[[pdl
 | Behaviour | One sentence |
 | Test | The test plan's ID that proves it |
 
+## For Mgmt
+
+Mgmt (`app_number` 5) is not a client instance. Where the plan would apply a client-instance rule:
+
+| Item | For Mgmt |
+|---|---|
+| Heartbeat and management token | Planned on the receiving side |
+| Exit export and data rights | Mgmt's own daily copy (f-070) and its own retention rules |
+| Client isolation | Each instance's token reaches only its own record |
+| Roles in the browser | Owner, Staff and signed out |
+| Language | English screens only: `screens_english_only: true` |
+
+## A ticket outside the app
+
+For a ticket of `mb-5-mgmt-deploy`: `scaffold-spec.md` names each file of the repository under its own heading, marked "outside the app".
+
 ## Outputs
 
 | Output | Where |
 |---|---|
 | Scaffold specification | `docs-standard-local\scaffold-spec.md` |
-| Scanner settings | `pdlf-outputs\d31\{slug}-d31-{run}-scanner-settings.yaml`: the values for `tests\ts-config.yaml` |
-| Disposition list, existing app | `pdlf-outputs\d31\{slug}-d31-{run}-disposition.md`: every existing module, server function, form and theme file, keep, rework or remove, with its ticket |
-| Step-folder copy | `pdlf-outputs\d31\{slug}-d31-{run}-scaffold-spec.md` |
+| Scanner settings | `pdlf-outputs\d31\{slug}-d31-{run}-scanner-settings.yaml` |
+| Disposition list, existing app | `docs-local\design\{run}\disposition.md`: each listed module, server function, form and theme file as keep, rework or remove, with its ticket |
+| Step-folder copies | `pdlf-outputs\d31\{slug}-d31-{run}-scaffold-spec.md`; `{slug}-d31-{run}-disposition.md` |
 | Test results | `pdlf-outputs\d31\{slug}-d31-{run}-checks.xml` |
-| Step Receipt | `pdlf-outputs\d31\{slug}-d31-{run}-receipt.md` |
+| Step Receipt | `pdlf-outputs\d31\{slug}-d31-{run}-receipt.md`, with the short plain list of technical choices for the gate of Step 34 |
 | Ledger | the Step 31 `steps` row; its BFT record |
 
 All paths without a repository name are inside `{slug}-project-library\`.
@@ -85,7 +124,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `skill_family` | `matt-skills` |
 | `run` | From the entry record |
 | `app_number` | From the entry record |
-| `status` | `complete` after David approves `scaffold-spec.md` |
+| `status` | `complete` when the checks pass and David has said yes to each removal and each change in what the app does |
 | `synthesized` | `false` |
 | `artifact_path` | `docs-standard-local\scaffold-spec.md` |
 | `inputs_used` | Step 26 |
