@@ -24,5 +24,5 @@ The recipe lives in its own repository, with no application code in it. When a r
 ## What has to happen
 
 - App 3 is ready (Step 47).
-- David commits the repository. He makes a read-only GitHub token only if a source repository is private.
+- David makes a read-only GitHub token only if a source repository is private.
 - The token for Mgmt's report is entered at Step 50; the first real build is at Step 42.

@@ -11,7 +11,7 @@ Step 33 brings David's local copy of the app level with Anvil after the scaffold
 
 ## How it works
 
-David runs one `git pull`. The agent checks that nothing is left uncommitted, that the local copy equals GitHub's, that every stub Step 32 created has arrived, that nothing else changed apart from Anvil's own formatting, and that Anvil's validator accepts the app. When Step 32 had nothing to push, the agent checks only that the local copy is level with GitHub.
+The agent pulls the app from GitHub, then checks that nothing is left uncommitted, that the local copy equals GitHub's, that every stub Step 32 created has arrived, that nothing else changed apart from Anvil's own formatting, and that Anvil's validator accepts the app. When Step 32 had nothing to push, the agent checks only that the local copy is level with GitHub.
 
 ## Why it works this way
 
@@ -20,5 +20,4 @@ David runs one `git pull`. The agent checks that nothing is left uncommitted, th
 
 ## What has to happen
 
-- David runs the pull command the agent gives him.
-- Only David commits the project library, with `commit-all`, after `/mb-close-out`.
+- Nothing from David, unless something changed that nobody planned.

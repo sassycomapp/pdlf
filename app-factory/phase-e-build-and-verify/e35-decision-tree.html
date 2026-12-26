@@ -23,18 +23,18 @@ flowchart TD
     Dav --> S1
     S1 -->|"Yes"| S2["2. Access matrix confirmed; runtime started;<br/>server code test-first"]
     S2 --> L12{"Levels 0, 1, 2 pass?"}
-    L12 -->|"No"| Dg["diagnosing-bugs, fix"]
+    L12 -->|"No"| Dg["Find the cause, fix it"]
     Dg --> L12
     L12 -->|"Yes"| F["3. mb-form-builder; rework and removals"]
-    F --> R["4. Helper reviews code and forms; secret scan"]
-    R --> Stop1["Stop 1: David commits, looks at each form,<br/>wiring, /review-commit, pull"]
-    Stop1 --> Look{"Every form right?"}
-    Look -->|"Change"| F
-    Look -->|"Yes, or no forms"| W{"5. Only handler bodies changed?"}
-    W -->|"No"| Stop1
-    W -->|"Yes"| L3["Levels 0 to 2; Level 3 with TEST_ users;<br/>TEST_ data removed"]
-    L3 --> Sen["Sentinel: Flag or Escalate recorded,<br/>the run goes on"]
-    Sen --> End(["6. and 7. Checks, Full BFT, ledger row,<br/>Step Receipt; go on to Step 35A"])
+    F --> R["4. Helper reviews code and forms;<br/>corrected; secret scan; app saved"]
+    R --> W1["5. The event handlers filled<br/>as the spec sheets state"]
+    W1 --> W{"6. Helper: only handler bodies changed,<br/>each as its spec sheet states?"}
+    W -->|"No"| W1
+    W -->|"Yes: app saved"| L3{"7. Level 3 on hosted App 1:<br/>every form, every flow?"}
+    L3 -->|"No"| Dg3["Find the cause, fix it, save the app"]
+    Dg3 --> L3
+    L3 -->|"Yes: TEST_ data removed"| Sen["Sentinel: Flag or Escalate<br/>recorded with its label"]
+    Sen --> End(["8. and 9. App saved; checks, Full BFT, ledger row,<br/>Step Receipt; go on to Step 35A"])
   </div>
 </div>
 <script>

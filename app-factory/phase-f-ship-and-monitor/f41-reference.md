@@ -5,7 +5,7 @@ updated: "2026-12-26"
 ---
 # Step 41 — Release Readiness: Reference
 
-What the agent does at Step 41, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-f-ship-and-monitor/f41-config|Step 41 Configuration]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f41-config.md). The pattern every step follows (search, read, verify, BFT, ledger row, receipt, explain, stop, close-out) is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and is not repeated here. Every skill is invoked with the handover material and the context pack, in full ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2).
+What the agent does at Step 41, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-f-ship-and-monitor/f41-config|Step 41 Configuration]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f41-config.md). The pattern every step follows (search, read, verify, BFT, ledger row, receipt, close, step report) is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and is not repeated here. Every skill is invoked with the handover material and the context pack, in full ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2).
 
 This step works one feature at a time and resumes where it stopped (Long Steps and Resuming). A second pass after a failure runs every item again, after the earlier pass's evidence has moved to `round-{n}\` (A Second Pass).
 
@@ -17,9 +17,9 @@ This step works one feature at a time and resumes where it stopped (Long Steps a
 
 ## 2. The suite
 
-4. Make the `TEST_` users of the roles of the access matrix and sign each in, as [[[pdlf:pdlf-library/policy-local/pol-testing-and-quality|Policy: Testing and Quality]]](C:/pdlf/pdlf-library/policy-local/pol-testing-and-quality.md), Signing in, sets out: `bash ts_local.sh APP_FOLDER run-hosted ts_signin.py make ROLE...`, then `login`, outside the sandbox, with David's approval. Where the hosted keys file is missing, first give David the `init-hosted` command of `ts-method` section 3 and wait. Where the app is tested locally, use `run` after the runtime starts.
+4. Make the `TEST_` users of the roles of the access matrix and sign each in, as [[[pdlf:pdlf-library/policy-local/pol-testing-and-quality|Policy: Testing and Quality]]](C:/pdlf/pdlf-library/policy-local/pol-testing-and-quality.md), Signing in, sets out: `bash ts_local.sh APP_FOLDER run-hosted ts_signin.py make ROLE...`, then `login`. Where the hosted keys file is missing, first give David the `init-hosted` command of `ts-method` section 3 and wait. Where the app is tested locally, use `run` after the runtime starts.
 5. Unless the app is tested locally: name the tables to back up and give David the downloads into `before\`, and wait (configuration, Backups).
-6. Run `ts_scan.py` on the app (ST-10). Start the local runtime, outside the sandbox, with David's approval, and check its connections (PR-09); with `tdd`, run the whole suite at Levels 1 and 2 and every release test the test plans name; for Mgmt, its own release tests too; stop the runtime unless the next items use it.
+6. Run `ts_scan.py` on the app (ST-10). Start the local runtime and check its connections (PR-09); with `tdd`, run the whole suite at Levels 1 and 2 and every release test the test plans name; for Mgmt, its own release tests too; stop the runtime unless the next items use it.
 7. Compare the suite with the entry's baseline results, test by test, and write `…-compare.md`. A test that passed then and fails or is missing now is a failure of this run, unless a gate block approved its removal. A test that failed then and fails now still fails the step, and the report says it was there before. A run of entry 02, 03 or 08 has no baseline; say so.
 
 ## 3. The app in the browser
@@ -44,7 +44,7 @@ This step works one feature at a time and resumes where it stopped (Long Steps a
 ## 6. Verdict
 
 18. Write each failure and finding to `triage_findings`, `source_step` `41`, and to `…-findings.md`. A High or Critical finding, a failing test or a ZAP high or medium alert is a failure. For every other finding, put them to David in one numbered list, each with a recommendation: fix, or leave with his reason (`wontfix`).
-19. On a failure, or a finding David says to fix: remove the `TEST_` users and check none remains; write the one correction ticket; move this pass's evidence to `round-{n}\` (the findings file stays); set the Step 41 row `pending`. Where the failure rule's items 5 or 6 apply, carry them out with David first. Say what comes next: Step 35 for the ticket, in a new session, then Step 41 again. Stop.
+19. On a failure, or a finding David says to fix: remove the `TEST_` users and check none remains; write the one correction ticket; move this pass's evidence to `round-{n}\` (the findings file stays); set the Step 41 row `pending`. Where the failure rule's items 5 or 6 apply, carry them out with David first. Say what comes next: Step 35 for the ticket, a group of its own, then Step 41 again.
 20. When the pass is clean, mark the findings of earlier rounds resolved.
 21. Remove the `TEST_` users and check none remains (`ts_signin.py remove`, then `check`) (IN-18). Stop the local runtime if it runs.
 22. Write the readiness report, with the server packages under `## Server packages`. Scan everything the step wrote for secrets.
@@ -53,4 +53,4 @@ This step works one feature at a time and resumes where it stopped (Long Steps a
 ## 7. The end
 
 24. Record every test in the checks file, naming its evidence. Run the Full BFT. Complete the Step 41 `steps` row, write the BFT record and the Step Receipt from the [[[pdlf:pdlf-library/templates-local/step-receipt-template|Step Receipt Template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md), with `Release tag:` and `Release commit:`.
-25. Explain what was done and what comes next: a product waits for Mgmt's Step 49 and its App 3 run, unless both are done; Mgmt goes to Step 44. Show the receipt, stop, and ask David to run `/mb-close-out`.
+25. Explain what was done and what comes next: a product waits for Mgmt's Step 49 and its App 3 run, unless both are done; Mgmt goes to Step 44. Close the step, then end the planned stop, as Closing a Step and At a Planned Stop of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) set out.

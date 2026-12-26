@@ -23,4 +23,4 @@ David starts a Claude Code session in the project's workspace, `Projects-<name>`
 
 - David starts a Claude Code session in the project's workspace, `Projects-<name>`, and runs `/pdlf-init`.
 - David answers the entry's questions.
-- David runs `/mb-close-out` when the entry stops; the next step runs in a new session, started with `/pdlf-init`.
+- After the entry the run goes on by itself, step by step, to its first planned stop.

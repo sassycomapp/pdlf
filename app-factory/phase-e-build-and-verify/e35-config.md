@@ -15,7 +15,7 @@ The fixed values of Step 35. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 35, Build |
 | Phase | E, Build and Verify |
-| Carried out by | Claude Code, with the skills below; helpers review; Anvil's agent wires; David does Stop 1 |
+| Carried out by | Claude Code, with the skills below; helpers review |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | As "The dependencies" of Step 1 Configuration sets |
 | Next step | 35A |
@@ -29,7 +29,8 @@ The fixed values of Step 35. Agent-facing. What the agent does, in order: [[[pdl
 | Ticket | Must be true |
 |---|---|
 | The first ticket of a run | Step 34 of the run is `complete`, and its gate `architecture-verified` is passed |
-| A later ticket, also a ticket Step 41 writes | Step 39 of the previous ticket is `complete`, and its gate `build-verified` is passed |
+| A later ticket of the same group | Step 39 of the previous ticket is `complete`, or ready for the group review |
+| The first ticket of a later group, also a ticket Step 41 writes | Step 39 of every ticket before it is `complete`, and its gate `build-verified` is passed |
 | A correction's ticket | The run's entry row is `complete`, and the app's own run is `complete` to Step 41 |
 | The correction ticket of a `release` run | The run's entry row is `complete` |
 
@@ -52,6 +53,7 @@ The fixed values of Step 35. Agent-facing. What the agent does, in order: [[[pdl
 | `secure-software-engineering` | The ticket's security criteria, built and tested |
 | `diagnosing-bugs` | The root cause of every failing test, before its fix |
 | `mb-form-builder`, which follows `client-forms` | The ticket's forms and no others. When its gate stops it, the step stops |
+| `client-forms` | The wiring: filling the empty event handlers, each as the form's spec sheet states. Handler bodies only; no component, layout, name or style of a form is changed |
 | `browse` | Level 3. GStack's own browser, not Aside (`GSTACK_SKIP_ASIDE=1`). Actions on hosted App 1 with `TEST_` data are allowed. Signs in only with a session `ts_signin.py` saved; never types a password or code. Reports go to `pdlf-outputs\e35\`. No web search, no mock-ups, no second AI, no upgrade, no project `CLAUDE.md` rules ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover\|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8) |
 | `mb-sentinel-review` | The security review, High, as `/mb-sentinel-review 35` with the ticket. A Flag or Escalate is recorded and the run goes on |
 | `ts_local.sh`, `ts_scan.py`, `ts_signin.py`, `ts_report.py` | As [[[default:test-suite/ts-method\|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md) sets out |
@@ -111,30 +113,23 @@ For a ticket of `mb-5-mgmt-deploy`, in `C:\dev\dev-mb-5-mgmt\mb-5-mgmt-deploy`:
 | Level 1 | Its `pytest` tests |
 | Levels 2 and 3 | The runner's jobs, its refusals included, run against Docker on this computer |
 | Forms, wiring, `TEST_` users | None |
-| Stop 1 | Items 1 and 6 only, with the repository's folder |
+| Saving | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh mb-5-mgmt mb-5-mgmt-deploy "{ticket}"` |
 
-## Stop 1
+## Saving the app
 
-One numbered list, given whole in one message. The agent fills in every name before giving it. A ticket without forms has items 1 and 6 only. A ticket whose forms have no event handler has items 1, 2 and 6, and no wiring review.
+Each with `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {app} "{ticket}"` (for Mgmt, `{app}` is `mb-5-mgmt`). The code reaches GitHub, and from there Anvil.
 
-| # | Where | What David does | Exact command or words |
-|---|---|---|---|
-| 1 | WSL terminal | Commits the app | `cd /mnt/c/dev/dev-{slug}/{app} && gcp "{ticket}"` |
-| 2 | Anvil editor, `{app}` | Opens each form of the ticket, a shared one included, and answers "right" or "change" for each | The list gives each form's module path and one line on what it is for. Right means: every component shows, nothing is reported missing, and it looks as its screen requirement describes. The form is not wired yet, so he judges how it looks, not what it does. On any "change": he stops here and sends his answers |
-| 3 | Anvil editor, Agent chat | Gives Anvil's agent the wiring task | The whole task, ready to paste: the words of `mo-ui-production` section 4, step 8, followed by the forms by module path |
-| 4 | Anvil editor, Agent chat | Has the agent check its own work | `/review-commit` |
-| 5 | WSL terminal | Pulls the agent's commit | `cd /mnt/c/dev/dev-{slug}/{app} && git pull` |
-| 6 | Claude Code | Says it is done | "done", with his answer for each form |
+| When | Why |
+|---|---|
+| After the forms pass their checks, before the wiring | The wiring review compares with this commit |
+| After the wiring review is corrected, before Level 3 | Hosted App 1 is tested only from saved code |
+| After a correction at Level 3 or by Sentinel | The corrected flow is run again on hosted App 1 |
+
+Saving says `SAVED` when the app is level with GitHub. Where hosted App 1 does not yet show the saved code, wait a minute and read it again. Where Anvil reports that the app and GitHub are out of step, David chooses **Merge changes** in the Anvil editor, never **Discard the remote changes**: a hand action only he can do.
 
 ## Where a stopped ticket resumes
 
-By [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Long Steps and Resuming. The last finished item of the reference is in the row's `notes_for_next_session`. For Stop 1 the checks in Git are:
-
-| Part of Stop 1 | Done when |
-|---|---|
-| Commit (item 1) | The app is clean and level with GitHub, and its last commit is named `{ticket}` |
-| The look (item 2) | The answers are in the review notes, with the commit looked at |
-| Wiring (items 3 to 5) | The local folder holds Anvil's agent's commit after that one |
+By [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Long Steps and Resuming. The last finished item of the reference is in the row's `notes_for_next_session`.
 
 ## Outputs
 
@@ -145,7 +140,7 @@ By [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Exe
 | Phrase keys | `{app}\client_code\shared\translations\en.py` | 36, 38 |
 | Access matrix, confirmed | `docs-local\design\{app-run}\access-matrix.yaml` | 36, 38, 41 |
 | Scaffold specification, when a planned module gains a function | `docs-standard-local\scaffold-spec.md` | 37, 40 |
-| Review notes | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-reviews.md` | 36, 39 |
+| Review notes | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-reviews.md` | 39 |
 | Browser report | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-browser.md` | 39 |
 | Test results | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-checks.xml`; `…-suite.xml`; `…-ts-scan.xml` | 39, 41 |
 | Step Receipt | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-receipt.md` | 39 |
@@ -160,8 +155,7 @@ The review notes have these headings:
 | `## Start check` | The start-check helper's findings, and what was corrected |
 | `## Code and forms review` | The helper's findings and each outcome |
 | `## Wiring review` | The helper's findings and each outcome |
-| `## The look` | A table: Form, David's answer, Commit looked at, See again (yes or no) |
-| `## Choices` | The technical choices to show at the gate |
+| `## Choices` | The technical choices to show at the group review |
 | `## For the gate block` | New server functions, functions missing from the access matrix, Sentinel findings carried to Step 39 |
 
 ## Ledger values

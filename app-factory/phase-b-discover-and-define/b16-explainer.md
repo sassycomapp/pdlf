@@ -37,4 +37,3 @@ Finally the step closes Phase B. It checks every step of the phase for this run:
 - David approves the glossary and every change to the other documents.
 - David aligns the unlocked documents outside the hand-over that the receipt lists.
 - David answers the gate: yes to pass it and start Phase C, or no to stop. On yes, he runs the `pdlf-gate.sh` command the agent gives him, which records his approval.
-- Only David commits, with `commit-all`, after `/mb-close-out`.

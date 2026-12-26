@@ -87,15 +87,21 @@ The step's own files say what the step does; how every step is carried out is th
 3. **Verify.** It checks that every expected output exists, runs the security review where the step has one, and scans for secrets.
 4. **Think.** It answers the step's thinking checkpoint (section 8).
 5. **Record.** It writes the step's row to the ledger and produces the Step Receipt from that row.
-6. **Explain and stop.** It explains in plain language what was done and why, and waits for David, who runs `/mb-close-out`.
+6. **Close and report.** It saves its work, updates the devlog and gives David a report of five lines: done, fixed, open, you, next.
 
-Within a step the agent works on without stopping. It stops only when a check still fails after one fix attempt, when a decision or a hand action is David's, or at a gate. The full sequence is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md).
+No step ends with a technical matter open: the agent finds the cause of a problem and corrects it until the check passes. The full sequence is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md).
 
 Why the same pattern everywhere: a pattern written once and run by the orchestrator cannot be kept by one step and forgotten by another, and David learns it once.
 
+### Sessions and planned stops
+
+David starts a session and types `/pdlf-init`. That leading session starts a session for each step, with the model and effort the step needs, checks its result and starts the next. It goes on until a planned stop: a gate, the end of a group of tickets, or a point in a release where David acts. In between, David is asked only about intent, or for something only he can do. After each planned stop he starts a new leading session. The stops are listed in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), and `planned-work\devlog.md` in the project library shows how far the run is.
+
+Why: David always knows what was done without having to steer it, and no session grows so long that it forgets.
+
 ### The ticket
 
-The application is built one ticket at a time. One ticket runs in one session, from Step 35 to the gate of Step 39, in the order 35, 35A, 40, 40B, 36, 37, 38, 38A, 39. David has two planned stops before the gate: one list of his own actions once the ticket is built, and one commit. Every review runs in a helper, a separate agent with an empty memory, so the agent that wrote the code never reviews it. Findings from the reviews are fixed together in one fix round at Step 39.
+The application is built one ticket at a time. One ticket runs in one session, from Step 35 to Step 39, in the order 35, 35A, 40, 40B, 36, 37, 38, 38A, 39. The agent builds the server code and the forms and connects them itself. About six tickets that follow each other form a group; when all of them are ready, David tries their features in the browser and signs them off at one gate. Every review runs in a helper, a separate agent with an empty memory, so the agent that wrote the code never reviews it. Findings from the reviews are fixed together at Step 39.
 
 ### Gates
 
@@ -107,7 +113,7 @@ A gate is a hard stop where David approves a commitment before anything is built
 | `concept-locked` | 21 |
 | `screens-approved` | 26 |
 | `architecture-verified` | 34 |
-| `build-verified` | 39, once for each ticket |
+| `build-verified` | 39, for each ticket, asked once for a group |
 | `production-released` | 44 |
 | `released` | 46 |
 
@@ -163,7 +169,7 @@ At each step the agent answers a thinking checkpoint based on Edward de Bono's B
 
 ## 9. Git
 
-Agents never commit or push. David commits with `commit-all`. This keeps every change to the permanent record in David's hands.
+The agent saves the project's own repositories with one script, `pdlf-commit.sh`, after its tests and a scan for secrets. The script refuses App 2 and everything outside the project. David commits App 2, makes every release tag, and commits shared repositories with `commit-all`. So work is never left unsaved, and whatever reaches a client passes through David's hands.
 
 ## 10. Anvil
 

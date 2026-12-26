@@ -5,7 +5,7 @@ updated: "2026-12-26"
 ---
 # Step 17 — Create Anvil Data Tables: Reference
 
-What the agent does at Step 17, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-c-design-and-plan/c17-config|Step 17 Configuration]]](C:/pdlf/app-factory/phase-c-design-and-plan/c17-config.md). The pattern every step follows (search, read, verify, BFT, ledger row, receipt, explain, stop, close-out) is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and is not repeated here. Every skill is invoked with the handover material and the context pack, in full ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2). How a schema change reaches the tables: [[[default:anvil-docs/ai-agent/anvil-ai-agent|The Anvil AI Agent]]](C:/dev/project-library-global/anvil-docs/ai-agent/anvil-ai-agent.md).
+What the agent does at Step 17, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-c-design-and-plan/c17-config|Step 17 Configuration]]](C:/pdlf/app-factory/phase-c-design-and-plan/c17-config.md). The pattern every step follows (search, read, verify, BFT, ledger row, receipt, close, step report) is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and is not repeated here. Every skill is invoked with the handover material and the context pack, in full ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2). How a schema change reaches the tables: [[[default:anvil-docs/ai-agent/anvil-ai-agent|The Anvil AI Agent]]](C:/dev/project-library-global/anvil-docs/ai-agent/anvil-ai-agent.md).
 
 ## 1. Start
 
@@ -36,7 +36,7 @@ What the agent does at Step 17, in order. Agent-facing. Fixed values: [[[pdlf:ap
 ## 5. Renames, by hand
 
 15. If the list has renames: write David's numbered rename instructions with `wizard`, one rename per instruction, each naming the table, the old name and the new name, in the Data Tables view. Wait until David confirms every rename is done.
-16. Give David the pull command in the configuration and wait until he confirms it ran. Check that `anvil.yaml` now shows every rename. If not: stop and raise a deviation.
+16. Pull the app with the command in the configuration. Check that `anvil.yaml` now shows every rename. If not: stop and raise a deviation.
 
 ## 6. The app
 
@@ -49,14 +49,14 @@ What the agent does at Step 17, in order. Agent-facing. Fixed values: [[[pdlf:ap
 ## 7. Applying the schema
 
 22. Secret scan: run `gitleaks` on everything the step wrote that will be committed, the app's changes included. Remove any secret found and scan again.
-23. Where the app changed: write David's numbered instructions with `wizard`: the commit command in the configuration; open the app in the Anvil editor; click Resolve in the Data Tables view; apply each addition; check each removal and type change by name against the difference list before applying it. List every removal and type change by name in the instructions. Where `db_schema` did not change, the instructions hold the commit command only.
+23. Where the app changed: save it with the command in the configuration. Where `db_schema` changed, write David's numbered instructions with `wizard`: open the app in the Anvil editor; click Resolve in the Data Tables view; apply each addition; check each removal and type change by name against the difference list before applying it. List every removal and type change by name in the instructions.
 24. Where `db_schema` changed: wait until David confirms the Data Tables view no longer reports a schema mismatch. If he reports a difference the list does not hold: stop and raise a deviation.
 25. Add one row per change to `schema-migration-log.md`, with its migration plan.
-26. Read the app's commit David pushed (`git rev-parse origin/master`) for the receipt.
+26. Read the app's saved commit (`git rev-parse origin/master`) for the receipt.
 
 ## 8. The end
 
 27. Copy `application-schema.md` and the `db_schema` section into `pdlf-outputs\c17\` under the names in the configuration. Record every test result in the checks file, naming its evidence.
 28. Run the secret scan again on what was written since item 22.
 29. Run the Light BFT. Complete the Step 17 `steps` row with the ledger values in the configuration, and write the BFT record and the Step Receipt, from the [[[pdlf:pdlf-library/templates-local/step-receipt-template|Step Receipt Template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md), recording the app's commit. Where there was no table change, the receipt says so.
-30. Explain what was done and why. Present the Step Receipt, stop, and ask David to run `/mb-close-out`, then to commit with `commit-all`.
+30. Explain what was done and why. Close the step and end with the step report, as Closing a Step of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) sets out.

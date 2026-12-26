@@ -54,7 +54,7 @@ No application is ever multi-tenant. Every client has its own app instance and i
 
 ### Pull to local
 
-The code repository is pulled to local after every step where work was done in the Anvil editor, before local work continues:
+The agent pulls the code repository to local, with `pdlf-commit.sh`, after every step where work was done in the Anvil editor, before local work continues:
 
 | Pull | After |
 |---|---|

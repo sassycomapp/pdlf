@@ -15,12 +15,12 @@ The fixed values of Step 39. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 39, Triage |
 | Phase | E, Build and Verify |
-| Carried out by | Claude Code, with the skills below; David commits, looks, tries and answers the gate |
+| Carried out by | Claude Code, with the skills below. Items 1 to 16 of the reference in the ticket's step session; the group review, the gate and the closing in the leading session. David tries the features and answers the gate |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | 38A |
-| Next step | 35 of the next ticket, in a new session; after the last ticket, 41 |
-| Stops for David | One commit for each fix round; a decision only he may make; the gate |
-| Gate | `build-verified`, for this ticket ([[[pdlf:pdlf-library/specifications-local/spec-gate-procedure\|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md)) |
+| Next step | 35 of the next ticket of the group, in a new step session; after the last ticket of the group, the group review; after the last group, 41 |
+| Stops for David | A decision only he may make; the group review |
+| Gate | `build-verified`, for this ticket, asked once for the whole group ([[[pdlf:pdlf-library/specifications-local/spec-gate-procedure\|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md)) |
 | BFT level | Full (gate) |
 | Sentinel scrutiny | None. The findings of its earlier reviews are triaged here |
 | Conditional | No. A fix round only when a finding is to be fixed |
@@ -48,7 +48,7 @@ The fixed values of Step 39. Agent-facing. What the agent does, in order: [[[pdl
 | Input | Where |
 |---|---|
 | Findings | `triage_findings`: every row of the step rows of this run and ticket. Findings files: `{slug}-project-library\pdlf-outputs\` `e36\`, `e37\`, `e38\` `…-findings.md`; `e35a\` `…-test-audit.md` and `…-cso.md`; `e38a\` `…-packages.md` |
-| Review notes | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-reviews.md`: `## The look`, `## Choices`, `## For the gate block` |
+| Review notes | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-reviews.md`: `## Choices`, `## For the gate block` |
 | Test audit | `## For the gate block` of the `e35a` test audit |
 | Pictures of forms | `pdlf-outputs\e36\{slug}-e36-{run}-{ticket}-{form}-{width}-{mode}-{role}.png`; the newest of a form, in `e36\` or a `round-{n}\` folder of it |
 | Improvement report | `pdlf-outputs\e40b\{slug}-e40b-{run}-{ticket}-improvements.md` |
@@ -69,11 +69,11 @@ The fixed values of Step 39. Agent-facing. What the agent does, in order: [[[pdl
 | Shown by evidence to be no fault | The agent declines it, with that evidence as the reason; it is listed on the gate block |
 | A change to what the app does, or removal of something made before PDLF | David |
 | A new module, table or screen, or a change to an approved document | David, as [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure\|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md), A Change After a Gate, sets |
-| Still there after the second fix round | David: declined with his reason, or one more round |
+| Still there after a fix round | Another round, by rule 1 of Failure and Flag Rules of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline\|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) |
 
 ## The fix round
 
-The rule is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Ticket Run, Corrections and the Fix Round, and A Second Pass. The passes of a ticket are numbered: the first run of Steps 35 to 38A is pass 1, the first fix round pass 2, the second pass 3. Before a pass, the files of the ticket's earlier pass move to `round-{n}\` in their step folder:
+The rule is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Ticket Run, Corrections and the Fix Round, and A Second Pass. The passes of a ticket are numbered: the first run of Steps 35 to 38A is pass 1, the first fix round pass 2, and so on. Before a pass, the files of the ticket's earlier pass move to `round-{n}\` in their step folder:
 
 | Step folder | Stays in place and gains a section; everything else of the ticket moves |
 |---|---|
@@ -86,37 +86,42 @@ The round's one commit:
 
 | Ticket | Command |
 |---|---|
-| Of the app | `cd /mnt/c/dev/dev-{slug}/{app} && gcp "{ticket}"` |
-| Of `mb-5-mgmt-deploy` | `cd /mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt-deploy && gcp "{ticket}"` |
+| Of the app | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {app} "{ticket}"` |
+| Of `mb-5-mgmt-deploy` | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh mb-5-mgmt mb-5-mgmt-deploy "{ticket}"` |
 
 ## Gate summary block
 
+One block for the whole group, shown at the group review:
+
 ```
 ██████████████████████████████████████████████
-█  GATE — build-verified
+█  GATE — build-verified, group {n} of {m}
 █
-█  Step: 39   Run: {run}   Ticket: {ticket}   BFT: Full — all six passed
-█  Suite passing. Receipts of Steps 35 to 38A match their evidence.
+█  Step: 39   Run: {run}   Tickets: {first} to {last}   BFT: Full — all six passed for each
+█  Whole suite passing. No finding open. Receipts of Steps 35 to 38A match their evidence.
 █
-█  A yes signs off this ticket's work and lets the next ticket start.
+█  A yes signs off these tickets and lets the next group start.
 █
-█  1. Findings fixed: {list}
+█  TRY IN THE BROWSER, at {address}:
+█  {for each ticket: its name in plain words, then numbered actions, each with its role and what
+█   counts as right; every screen of the ticket is opened by one of them}
+█
+█  FOR YOUR INFORMATION, for each ticket:
+█  1. Problems found and fixed: {number, and the ones that matter in one line each}
 █     Findings declined, each with its reason: {list}
 █  2. Functions added to the plan: {list}
 █  3. Tests strengthened, merged or removed: {list}
 █  4. Technical choices made: {list}
-█  5. Forms: {each form: your look "right", or "see again" with its picture}
-█  6. Try in the browser, at {address}: {numbered actions, each with its role}
 █
-█  Pass this gate? (yes/no)
+█  Pass this gate? (yes / no / yes except ticket {nn})
 ██████████████████████████████████████████████
 ```
 
-The address is `signin_addresses.hosted_app1` of `ts-config.yaml`. An empty list says "none". Item 6 covers the ticket's acceptance tests in the browser; until the ticket that builds the sign-in form has passed its gate, he tries them signed out.
+The address is `signin_addresses.hosted_app1` of `ts-config.yaml`. An empty list says "none". The actions cover each ticket's acceptance tests in the browser, in one order David can follow from top to bottom across the group; until the sign-in form exists, he tries them signed out.
 
 ## David's own accounts
 
-At the gate of the ticket that builds the sign-in form of f-001, the list below stands above the gate block, filled in for the app. The accounts are his: no name starts with `TEST_`, they stay, and neither `ts_signin.py`, test IN-18 nor any clean-up touches them. A release carries no data, so they never reach App 2, App 3 or a client.
+At the group review of the group that builds the sign-in form of f-001, the list below stands above the gate block, filled in for the app. The accounts are his: no name starts with `TEST_`, they stay, and neither `ts_signin.py`, test IN-18 nor any clean-up touches them. A release carries no data, so they never reach App 2, App 3 or a client.
 
 | # | Where | What David does |
 |---|---|---|
@@ -126,7 +131,7 @@ At the gate of the ticket that builds the sign-in form of f-001, the list below 
 | 4 | His email and the browser | Accepts each invitation and enrols its second factor |
 | 5 | The app, or the Server console | Creates one Customer the way the app offers; where no screen does yet, with the line the agent gives him |
 
-A role the app cannot yet make is added to the gate of the ticket that builds the screen for it. For Mgmt the roles are Owner and Staff.
+A role the app cannot yet make is added to the review of the group that builds the screen for it. For Mgmt the roles are Owner and Staff.
 
 ## For Mgmt
 
@@ -146,7 +151,7 @@ For a ticket of `mb-5-mgmt-deploy`:
 |---|---|
 | Fix round | Rows go back as for any ticket; Steps 36 and 38A are `skipped` again |
 | Whole suite | Includes that repository's tests |
-| Gate block | Item 5 says "no form". Item 6 is the list of the runner's jobs and their results from Step 38, in place of the browser |
+| Gate block | In place of what to try, the list of the runner's jobs and their results from Step 38 |
 
 ## Outputs
 
@@ -170,7 +175,7 @@ The triage record has these headings:
 |---|---|
 | `## Findings` | A table: finding, step, severity, category, label, decision, reason, pass in which it was fixed |
 | `## Fix round {n}` | For each fix: root cause, the test that fails first, the change, the commit |
-| `## Gate block` | The block as shown |
+| `## Gate block` | This ticket's part of the block |
 | `## David's answer` | His answer, and on a no his words |
 
 ## Ledger values
@@ -183,10 +188,10 @@ The triage record has these headings:
 | `run` | From the entry record |
 | `ticket` | The ticket's slug |
 | `app_number` | From the entry record |
-| `status` | `in_progress` from the start and while the gate is offered; `complete` after the gate passes; `blocked` when David says no |
+| `status` | `in_progress` from the start, while the ticket waits for its group and while the gate is offered; `complete` after the gate passes; `blocked` when David says no |
 | `blockers` | On a no, his reason |
-| `notes_for_next_session` | The last finished item, and `fix round, pass {n}` while one runs |
+| `notes_for_next_session` | The last finished item, and `fix round, pass {n}` while one runs. First line `Ready for the group review` once only the gate is left |
 | `synthesized` | `false` |
 | `artifact_path` | `pdlf-outputs\e39\{slug}-e39-{run}-{ticket}-triage.md` |
 | `inputs_used` | Steps 35 to 38A |
-| `gates` row | Written by David with `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} build-verified {run} {ticket}`; the agent only reads it |
+| `gates` row | Written by David with `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} build-verified {run} {ticket} {ticket} ...`; the agent only reads it |

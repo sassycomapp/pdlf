@@ -27,5 +27,4 @@ A fault is never fixed here. It goes into one correction ticket, through the bui
 - David downloads the few tables the agent names, before and after the browser tests, on hosted App 1.
 - David decides any finding the agent cannot decide, and answers if a legal text is missing.
 - David tags and pushes the app with the command the agent gives him.
-- After the step David runs `/mb-close-out`; only David commits the project library, with `commit-all`.
 - A product then waits until Mgmt is built and its App 3 is ready.

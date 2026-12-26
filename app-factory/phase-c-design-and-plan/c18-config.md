@@ -46,17 +46,15 @@ The fixed values of Step 18. Agent-facing. What the agent does, in order: [[[pdl
 | Application schema | `{slug}-project-library\docs-local\application-schema.md` |
 | The app's local repository | `C:\dev\dev-{slug}\{app}` |
 
-## Command David runs
+## Command
 
-| Where | Command |
-|---|---|
-| WSL terminal | `cd /mnt/c/dev/dev-{slug}/{app} && git pull` |
+`bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {app} --pull`, run by the agent. It ends `PULLED`.
 
 ## Checks
 
 | Check | Pass when |
 |---|---|
-| Clean | `git status --short` in `{app}` prints nothing. The project configuration that Step 17's close-out wrote is an expected change, which David commits after the close-out |
+| Clean | `git status --short` in `{app}` prints nothing. |
 | Level | `git rev-parse master` equals `git rev-parse origin/master` |
 | Expected change | Step 17: `db_schema` in `anvil.yaml` equals `application-schema.md`. Step 33: the modules and functions Step 32 created |
 | Nothing else | `git diff --name-only` between the receipt's recorded commit and `master` lists only files the step before it expected, apart from formatting Anvil itself applies |

@@ -5,7 +5,7 @@ updated: "2026-12-26"
 ---
 # Step 32 — Create the Scaffold: Reference
 
-What the agent does at Step 32, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-d-scaffold-and-assemble/d32-config|Step 32 Configuration]]](C:/pdlf/app-factory/phase-d-scaffold-and-assemble/d32-config.md). The pattern every step follows (search, read, verify, BFT, ledger row, receipt, explain, stop, close-out) is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and is not repeated here. Every skill is invoked with the handover material and the context pack, in full ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2).
+What the agent does at Step 32, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-d-scaffold-and-assemble/d32-config|Step 32 Configuration]]](C:/pdlf/app-factory/phase-d-scaffold-and-assemble/d32-config.md). The pattern every step follows (search, read, verify, BFT, ledger row, receipt, close, step report) is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and is not repeated here. Every skill is invoked with the handover material and the context pack, in full ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2).
 
 ## 1. Start
 
@@ -27,9 +27,9 @@ What the agent does at Step 32, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 ## 4. The push
 
-10. Where `git status --short` lists a change: give David the command in the configuration and wait until he confirms it ran (test PR-06). Where it lists none: give no command and record "nothing to push".
+10. Where `git status --short` lists a change: run the command in the configuration (test PR-06). Where it lists none: record "nothing to push".
 
 ## 5. The end
 
 11. Run the Light BFT. Complete the Step 32 `steps` row with the ledger values in the configuration, and write the BFT record and the Step Receipt, from the [[[pdlf:pdlf-library/templates-local/step-receipt-template|Step Receipt Template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md).
-12. Explain what was done. Present the Step Receipt, stop, and ask David to run `/mb-close-out`.
+12. Explain what was done. Close the step and end with the step report, as Closing a Step of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) sets out.

@@ -5,7 +5,7 @@ updated: "2026-12-26"
 ---
 # Step 42 — Release to App 2: Reference
 
-What the agent does at Step 42, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-f-ship-and-monitor/f42-config|Step 42 Configuration]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f42-config.md). The pattern every step follows (search, read, verify, BFT, ledger row, receipt, explain, stop, close-out) is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and is not repeated here. Every skill is invoked with the handover material and the context pack, in full ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2).
+What the agent does at Step 42, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-f-ship-and-monitor/f42-config|Step 42 Configuration]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f42-config.md). The pattern every step follows (search, read, verify, BFT, ledger row, receipt, close, step report) is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and is not repeated here. Every skill is invoked with the handover material and the context pack, in full ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2).
 
 On a second pass, the earlier pass's evidence first moves to `round-{n}\` (A Second Pass). The step resumes at the first unfinished item.
 
@@ -21,7 +21,7 @@ On a second pass, the earlier pass's evidence first moves to `round-{n}\` (A Sec
 5. Compare: `python3 ts_scan.py APP1_FOLDER --compare APP2_FOLDER --tag {tag} --junit …-compare.xml`. Any finding is corrected before going on (RL-04, ST-10).
 6. In App 3, run the App 3 script with `apply`, then add any new scheduled task with `anvil-yaml`. Run the script with `check` (RL-03). Check the tables only add tables and nullable columns over the previous release, as the migration log records. Run `python3 ts_scan.py APP3_FOLDER --role app3 --config APP1_FOLDER/tests/ts-config.yaml --junit …-app3.xml` (ST-10, ST-12).
 7. In `{slug}-deploy`, bring `requirements.txt` and the pins level.
-8. Scan everything written for secrets.
+8. Scan everything written for secrets, then save App 3 and `{slug}-deploy` where they changed.
 
 ## 3. Tag
 
@@ -39,4 +39,4 @@ On a second pass, the earlier pass's evidence first moves to `round-{n}\` (A Sec
 ## 5. The end
 
 16. Write the image record. Record every test in the checks file, naming its evidence. Run the Light BFT. Complete the Step 42 `steps` row, write the BFT record and the Step Receipt from the [[[pdlf:pdlf-library/templates-local/step-receipt-template|Step Receipt Template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md).
-17. Explain what was done, name Step 51 as next, show the receipt, stop, and ask David to run `/mb-close-out`.
+17. Explain what was done, name Step 51 as next. Close the step and end with the step report, as Closing a Step of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) sets out.

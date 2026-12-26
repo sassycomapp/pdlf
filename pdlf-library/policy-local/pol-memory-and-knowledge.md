@@ -48,7 +48,7 @@ Every task, not only the start of a step, begins with a GBrain search on its sub
 3. Read the actual files in full, together with the canonical files rule 1 requires.
 4. Apply what those files say.
 
-Where a GBrain result differs from the file it points to, the file is followed and the difference is reported, so GBrain is synced at the next `commit-all`.
+Where a GBrain result differs from the file it points to, the file is followed and the difference is reported, so GBrain is synced at the next save.
 
 The search covers the federated documentation sources (one search covers the project library `{slug}-project-library`, `default`, which is `project-library-global`, and `pdlf`). A step that needs Anvil knowledge also names `anvil-agent-references-code`. Application code is never a GBrain source; the agent reads it directly from the app folder.
 
@@ -56,7 +56,7 @@ A claim of compliance that cannot be checked is not compliance (rule 6). The rea
 
 ### Writing to memory
 
-New knowledge enters GBrain only through close-out (`/mb-close-out`) and `mb-submit-memory`, with David's approval. No step writes to GBrain directly, sends facts by itself or syncs GBrain; David's `commit-all` updates GBrain.
+New knowledge enters GBrain only at a planned stop, by the rules of `mb-close-out` and `mb-submit-memory`, with David's approval. No step writes to GBrain directly or sends facts by itself. `pdlf-commit.sh` and David's `commit-all` bring GBrain level with the saved documents.
 
 ### Learning
 
@@ -70,7 +70,7 @@ A lesson that belongs to one application never goes into `project-library-global
 
 ### Self-healing
 
-When a step fails, or David corrects something, the agent proposes the fix to the source that caused the problem, before the step stops. It names the lesson and its home (`project-library-global`, the PDLF step, rule or specification concerned, or the application's `docs-local`). David approves or rejects it. An approved fix is made in that source, and the fact is recorded in GBrain through `mb-submit-memory` at close-out.
+When a step fails, or David corrects something, the agent prepares the fix to the source that caused the problem, and proposes it at the next planned stop. It names the lesson and its home (`project-library-global`, the PDLF step, rule or specification concerned, or the application's `docs-local`). David approves or rejects it. An approved fix is made in that source, and the fact is recorded in GBrain through `mb-submit-memory` at that stop.
 
 ### Other projects
 

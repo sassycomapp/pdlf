@@ -7,11 +7,11 @@ updated: "2026-12-26"
 
 ## What it is
 
-Step 40B makes the clear improvements the scan of Step 40 found, and ends with the second of the ticket's two planned stops: one commit.
+Step 40B makes the clear improvements the scan of Step 40 found, and saves the app before the reviews.
 
 ## How it works
 
-Each improvement is made inside the module planned for it, and the whole suite runs again. David then commits the app once. That commit holds everything since the first stop, so it is made even when there is nothing to improve.
+Each improvement is made inside the module planned for it, and the whole suite runs again. The agent then saves the app. That commit holds everything of the ticket since the last save, so it is made even when there is nothing to improve.
 
 ## Why it works this way
 
@@ -20,4 +20,4 @@ Each improvement is made inside the module planned for it, and the whole suite r
 
 ## What has to happen
 
-- David runs the one command the agent gives him.
+- Nothing from David.

@@ -12,7 +12,7 @@ The helpers run one after another ([[[pdlf:pdlf-library/specifications-local/spe
 1. Check Step 36 of the ticket is `complete` or `skipped` (PR-01). If not: stop and raise a deviation. Open the row. Pass the start check of the configuration.
 2. Read the ticket and every input in the configuration. Take the commit to compare with, and write it and the commit reviewed at the head of the findings file.
 3. Prove `~/.gstack` can be written ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8).
-4. Run `code-review` with its fixed answers. Ask its specification helper to check also that each form and spec sheet matches its screen requirement, and that the wiring commit of Anvil's agent changed only handler bodies (DC-13). Copy both reports into the findings file as returned.
+4. Run `code-review` with its fixed answers. Ask its specification helper to check also that each form and spec sheet matches its screen requirement, and that the wiring commit changed only handler bodies (DC-13). Copy both reports into the findings file as returned.
 5. Run `ts_scan.py` on the app (ST-02 to ST-12, ST-15) and `bandit`.
 6. Start a helper for `/cso --diff`. It is given only the change, the ticket, the screens and the standards. It writes the audit report and ends. An audit that is not complete is a failed check.
 7. Start a helper for `mb-sentinel-review`, given the same. Record its result and label, and check its `triage_findings` row exists (PR-04).

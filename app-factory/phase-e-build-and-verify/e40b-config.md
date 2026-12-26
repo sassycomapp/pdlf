@@ -15,14 +15,14 @@ The fixed values of Step 40B. Agent-facing. What the agent does, in order: [[[pd
 |---|---|
 | Step | 40B, Improvements |
 | Phase | E, Build and Verify |
-| Carried out by | Claude Code, with the skills below; David commits at Stop 2 |
+| Carried out by | Claude Code, with the skills below |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | 40 |
 | Next step | 36 |
 | Gate | None |
 | BFT level | Light |
 | Sentinel scrutiny | None |
-| Conditional | Yes; `skipped` when the scan report marks nothing `apply`. Stop 2 stands either way |
+| Conditional | Yes; `skipped` when the scan report marks nothing `apply`. The app is saved either way |
 
 ## Canonical folders
 
@@ -52,19 +52,12 @@ The fixed values of Step 40B. Agent-facing. What the agent does, in order: [[[pd
 | Scan report | `{slug}-project-library\pdlf-outputs\e40\{slug}-e40-{run}-{ticket}-scan.md`; none when Step 40 is `skipped` |
 | Scaffold specification | `{slug}-project-library\docs-standard-local\scaffold-spec.md` |
 | Suite results of the ticket | `pdlf-outputs\e35a\` and `e35\…-suite.xml` |
-| Review notes | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-reviews.md` |
 | The app and its tests | `C:\dev\dev-{slug}\{app}` |
 | Standards | [[[default:specifications-global/spec-anvil-platform-standards\|Anvil Platform Standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) sections 2, 3 and 16 |
 
-## Stop 2
+## Saving the app
 
-It stands at the end of this step, also when the step is `skipped`, whenever the app holds something uncommitted or not pushed: all the work since Stop 1. One command:
-
-| Where | What David does | Exact command |
-|---|---|---|
-| WSL terminal | Commits the app | `cd /mnt/c/dev/dev-{slug}/{app} && gcp "{ticket}"` |
-
-Done when the app is clean and level with GitHub and its last commit is named `{ticket}`.
+At the end of this step, also when the step is `skipped`: `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {app} "{ticket}"`. It covers everything of the ticket since the last save, and is done when it says `SAVED`.
 
 ## Outputs
 
@@ -72,7 +65,6 @@ Done when the app is clean and level with GitHub and its last commit is named `{
 |---|---|---|
 | The improvements, committed | `{app}` | 36, 37, 38 |
 | Improvement report | `pdlf-outputs\e40b\{slug}-e40b-{run}-{ticket}-improvements.md`: every finding of the scan report with its outcome, `done` or `not done`, and the reason; or the statement that there was none or that no scan ran | 39 |
-| "See again" marks | `## The look` of the Step 35 review notes, for a form whose look changed | 39 |
 | Ledger | the Step 40B `steps` row for the ticket; its BFT record; a `triage_findings` row with `source_step` `40B` for each failure corrected | 36, 39 |
 | Test results | `pdlf-outputs\e40b\{slug}-e40b-{run}-{ticket}-checks.xml`; `…-suite.xml`; `…-ts-scan.xml` | 39 |
 | Step Receipt | `pdlf-outputs\e40b\{slug}-e40b-{run}-{ticket}-receipt.md` | 39 |
@@ -87,7 +79,7 @@ For a ticket of `mb-5-mgmt-deploy`, in `C:\dev\dev-mb-5-mgmt\mb-5-mgmt-deploy`:
 |---|---|
 | Skills | No Anvil skill |
 | Checks | Its `pytest` tests and `bandit`; no `ts_scan.py`, no Anvil runtime |
-| Stop 2 | `cd /mnt/c/dev/dev-mb-5-mgmt/mb-5-mgmt-deploy && gcp "{ticket}"` |
+| Saving | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh mb-5-mgmt mb-5-mgmt-deploy "{ticket}"` |
 
 ## Ledger values
 
@@ -99,7 +91,7 @@ For a ticket of `mb-5-mgmt-deploy`, in `C:\dev\dev-mb-5-mgmt\mb-5-mgmt-deploy`:
 | `run` | From the entry record |
 | `ticket` | The ticket's slug |
 | `app_number` | From the entry record |
-| `status` | `in_progress` from the start; after Stop 2, `complete`, or `skipped` when nothing is marked `apply` |
+| `status` | `in_progress` from the start; after the app is saved, `complete`, or `skipped` when nothing is marked `apply` |
 | `synthesized` | `false` |
 | `artifact_path` | `{app}`, or `mb-5-mgmt-deploy` for a ticket outside the app |
 | `inputs_used` | Step 40 |

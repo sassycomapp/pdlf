@@ -21,4 +21,4 @@ Separate reviewers, none of which wrote the code, each look at the same changes.
 
 ## What has to happen
 
-- Nothing from David, unless the app is not committed.
+- Nothing from David.

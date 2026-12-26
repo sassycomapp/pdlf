@@ -15,7 +15,7 @@ Tests are defined in [[[default:test-suite/ts-catalogue|Test Catalogue]]](C:/dev
 | SC-15 | `code-review`, `/cso --diff` and Sentinel, each in its own helper that did not write the change. |
 | ST-02 | The scanner passes on the changed code (ST-02 to ST-12). |
 | ST-15 | No common package imports a trade package; no common table links to a trade table; the financial tables depend on nothing above them. |
-| DC-13 | Each form and spec sheet matches its approved screen requirement; Anvil's agent changed only handler bodies. |
+| DC-13 | Each form and spec sheet matches its approved screen requirement; the wiring changed only handler bodies. |
 | ST-13 | `bandit` and `/cso` findings are each recorded for decision. |
 | PR-04 | Sentinel ran at Very High; its row is recorded. |
 

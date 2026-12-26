@@ -15,7 +15,7 @@ The fixed values of Step 47. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 47, Client App (App 3) |
 | Phase | G, Platform and Launch |
-| Carried out by | Claude Code, with the skills below; David commits and uses the Anvil editor |
+| Carried out by | Claude Code, with the skills below; David uses the Anvil editor |
 | Runs for | The run `app3`, once per product |
 | Previous step | 11 of the run `app3` |
 | Next step | 48 |

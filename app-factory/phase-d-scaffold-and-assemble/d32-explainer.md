@@ -7,13 +7,13 @@ updated: "2026-12-26"
 
 ## What it is
 
-Step 32 creates, in the app, every module and function the scaffold plan marks as a stub. Forms are built later, at Step 35. It adds nothing else. David then commits and pushes the app, so the stubs reach Anvil.
+Step 32 creates, in the app, every module and function the scaffold plan marks as a stub. Forms are built later, at Step 35. It adds nothing else. The app is then saved, so the stubs reach Anvil.
 
 ## How it works
 
 The agent uses Anvil's own skills to write each planned module and function that does not exist yet, exactly as `scaffold-spec.md` names it: with its access rule, its rate limit where one is planned, and a one-line note of what it will do and which test proves it. Each stub's body raises an error, so it cannot pass a test before it is built. The agent also fills the test scanner's settings for this app from the plan.
 
-In an app that already has code, existing modules are left alone. Their rework or removal happens later, with the ticket that needs it. Anvil's validator and the test scanner's structure check must pass before David commits and pushes.
+In an app that already has code, existing modules are left alone. Their rework or removal happens later, with the ticket that needs it. Anvil's validator and the test scanner's structure check must pass before the app is saved.
 
 ## Why it works this way
 
@@ -23,5 +23,4 @@ In an app that already has code, existing modules are left alone. Their rework o
 
 ## What has to happen
 
-- David commits and pushes the app with the command the agent gives him. When there is nothing new, he is given no command.
-- Only David commits the project library, with `commit-all`, after `/mb-close-out`.
+- Nothing from David.

@@ -52,4 +52,3 @@ Finally the agent checks the design doc, Sentinel reviews it for security, David
 - David approves each web read the research needs.
 - David decides whether `/office-hours` runs, where it is offered, and answers its questions on premises and approach.
 - David approves the design doc before the step ends.
-- Only David commits, with `commit-all`, after `/mb-close-out`.

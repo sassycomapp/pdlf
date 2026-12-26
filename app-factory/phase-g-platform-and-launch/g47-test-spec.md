@@ -16,7 +16,7 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | ST-01 | `anvil --json validate .` in App 3 reports no error. |
 | ST-10 | App 3 holds no form or server module, its only direct dependency is App 2, its packages are pinned and it has a README. |
 | ST-12 | The sign-in settings are as required. |
-| PR-06 | David committed; gitleaks finds no secret. |
+| PR-06 | The repository was saved with `pdlf-commit.sh`; gitleaks finds no secret. |
 | PR-05 | The receipt matches its evidence. |
 
 Checks without a test ID, each recorded in the results file with its evidence:

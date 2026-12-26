@@ -29,4 +29,3 @@ The result is listed in the requirement index: every form, whether it is new, ch
 ## What has to happen
 
 - David answers the questions the documents do not settle.
-- Only David commits the project library, with `commit-all`, after `/mb-close-out`.

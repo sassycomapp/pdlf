@@ -29,4 +29,3 @@ For an app with code PDLF did not build, the step maps that code once and marks 
 ## What has to happen
 
 - David answers each question about a removal or a change in what the app does, and sees the technical choices as a short list at the gate of Step 34.
-- Only David commits the project library, with `commit-all`, after `/mb-close-out`.

@@ -15,11 +15,11 @@ updated: "2026-12-26"
 
 Every step follows the execution sequence in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md). The orchestrator does not start a step until the steps it depends on are complete in the ledger ([[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md)).
 
-A step is complete when its expected output exists, its thinking checkpoint is answered (where its level asks for one), its ledger row is written and its Step Receipt is produced.
+A step is complete when its expected output exists, its thinking checkpoint is answered (where its level asks for one), its ledger row is written, its Step Receipt is produced, no technical matter is open and its work is saved.
 
-### Every change is approved
+### What David approves
 
-Every change PDLF makes needs David's approval, until David says that a particular approval is no longer needed. The agent never reduces the approvals it asks for. David's standing decisions on what the agent decides itself are in [[[pdlf:app-factory/pdlf-build-plan|PDLF Build Plan]]](C:/pdlf/app-factory/pdlf-build-plan.md) section 2.
+David's `/pdlf-init` is his approval for the run to work inside the project's own folders from one planned stop to the next, by PDLF's documents. David decides intent: what the application does, every gate, every deviation, every change to a shared document, and everything that costs money, needs a password or reaches a client. The agent decides and solves technical matters, and reports them. What it decides itself is in [[[pdlf:app-factory/pdlf-build-plan|PDLF Build Plan]]](C:/pdlf/app-factory/pdlf-build-plan.md) section 2.
 
 ### Gates
 
@@ -28,7 +28,7 @@ At each gate:
 1. the full thinking checkpoint is answered, whatever the step's usual level;
 2. the gate summary is presented in its distinct format;
 3. the agent waits for David's explicit yes or no;
-4. only after a yes does David record the gate as passed, and he is then asked to run `/mb-close-out`.
+4. only after a yes does David record the gate as passed, and the leading session then closes out the stretch and ends.
 
 The agent never passes a gate without David's yes. The ledger enforces this: `pdlf_agent` may only read the `gates` table. A passed gate is never silently undone; reopening it is a recorded decision. The procedure is in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md).
 

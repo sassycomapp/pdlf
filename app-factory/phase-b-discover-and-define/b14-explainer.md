@@ -38,4 +38,3 @@ After the review, the agent adds the goals and non-goals and the list of what mu
 - David decides every finding, addition, cut and deferral the review raises.
 - David decides every deviation from a global standard.
 - David approves the reviewed plan before the step ends.
-- Only David commits, with `commit-all`, after `/mb-close-out`.

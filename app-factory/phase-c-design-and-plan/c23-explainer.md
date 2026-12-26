@@ -24,4 +24,3 @@ Every finding names its screen, its element, the proposed correction and its sev
 ## What has to happen
 
 - David rates any finding the severity rules do not settle.
-- Only David commits the project library, with `commit-all`, after `/mb-close-out`.

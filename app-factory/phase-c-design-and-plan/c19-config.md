@@ -53,7 +53,7 @@ The fixed values of Step 19. Agent-facing. What the agent does, in order: [[[pdl
 | Output | Where |
 |---|---|
 | Tickets | `pdlf-tickets\{run}\{ticket}.md` |
-| Ticket list | `pdlf-tickets\{run}\ticket-list.md`: every ticket in build order, with its feature, its forms and whether it is finished. It is not a ticket. A copy: `pdlf-outputs\c19\{slug}-c19-{run}-ticket-list.md` |
+| Ticket list | `pdlf-tickets\{run}\ticket-list.md`: every ticket in build order, with its feature, its forms and whether it is finished; and under `## Groups` the groups of tickets. It is not a ticket. A copy: `pdlf-outputs\c19\{slug}-c19-{run}-ticket-list.md` |
 | User flows | `docs-local\user-flows.md`: written from the features; a feature run adds to it |
 | Flow diagrams | `pdlf-outputs\c19\{slug}-c19-{run}-flow-{name}.*`, written by `archify` |
 | Test results | `pdlf-outputs\c19\{slug}-c19-{run}-checks.xml` |
@@ -70,6 +70,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | What a ticket is | A feature, or a group of its parts, small enough to be built from Step 35 to Step 38A in one session: about eight forms at most |
 | A larger feature | Split along its parts, each piece testable alone. A group of parts takes the number of its first part |
 | Layouts and shared components | The `layouts` package and the shared components that no other feature describes belong to f-010, the design system. A component that one feature describes belongs to that feature. Each shared component is its own ticket |
+| A group of tickets | About six tickets that follow each other in build order, from four to eight, holding what David can try together: a group ends where a feature is finished, never in the middle of one that David could only half try. The first group holds the layouts, the shared components and the sign-in, however many tickets they need. In `ticket-list.md`: `## Groups`, a table `\| Group \| Tickets \| What David can try \|`, the group a number and the tickets their numbers `{nn}` from first to last, as `01 to 06` |
 
 ## Ticket contents
 

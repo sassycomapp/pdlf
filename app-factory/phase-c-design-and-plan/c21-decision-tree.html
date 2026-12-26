@@ -36,7 +36,7 @@ flowchart TD
     Scan --> Gate{"14. Pass this gate?"}
     Gate -->|"No"| Block(["15. Blocker recorded; status blocked; stop"])
     Gate -->|"Yes"| Row["16. David runs pdlf-gate.sh;<br/>the agent reads the gates row"]
-    Row --> End(["17. Ledger row, Step Receipt<br/>18. Explain, stop, ask David to run /mb-close-out"])
+    Row --> End(["17. Ledger row, Step Receipt<br/>18. Close the step;<br/>step report"])
   </div>
 </div>
 <script>

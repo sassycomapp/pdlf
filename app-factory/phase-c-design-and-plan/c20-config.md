@@ -126,7 +126,7 @@ The skill runs from the project library, outside plan mode, and in text only: no
 | Mock-up pictures, comparison board, preview page, and the questions that follow them | Never made |
 | Final confirmation before writing (Q-final) | Write `docs-local\DESIGN.md` only, as the draft David approves at the step's approval item; no `CLAUDE.md` |
 | Run `/design-html` next | Decline |
-| Save the result to GBrain, or log learnings to it | Decline: memory is written at `/mb-close-out` |
+| Save the result to GBrain, or log learnings to it | Decline: memory is written at a planned stop, with David's approval |
 
 ## Ledger values
 

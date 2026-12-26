@@ -13,7 +13,7 @@ Step 17 builds the application's data tables in Anvil. It is the first step of P
 
 Each table is defined in the feature that owns it, and a few tables that no feature owns are defined in the global table rules. The agent gathers them into one file, the application schema, which later steps read. A feature whose tables are not yet written gets them first. Every table is checked against the data design, against the plan's list of the data the application holds, and against the threat model.
 
-The agent compares the application schema with the tables the app has now and sorts every difference into additions, renames, removals and type changes. David approves that list after the security review. David renames columns by hand, because a rename done by hand keeps the column's data. The agent then writes the whole schema into the app, and checks it. David commits the app and applies the changes with Anvil's Resolve button. When Anvil reports no mismatch, the live tables match the design.
+The agent compares the application schema with the tables the app has now and sorts every difference into additions, renames, removals and type changes. David approves that list after the security review. David renames columns by hand, because a rename done by hand keeps the column's data. The agent then writes the whole schema into the app, and checks it. The agent saves the app, and David applies the changes with Anvil's Resolve button. When Anvil reports no mismatch, the live tables match the design.
 
 ## Why it works this way
 
@@ -27,6 +27,6 @@ The agent compares the application schema with the tables the app has now and so
 
 - David approves the difference list, and any feature schema the agent had to write.
 - David confirms each rename the migration log does not record, and does each rename by hand.
-- David commits the app, clicks Resolve and checks each removal by name.
+- David clicks Resolve in Anvil and checks each removal by name.
 - David confirms that the Data Tables view no longer reports a mismatch.
-- David commits the project library, with `commit-all`, after `/mb-close-out`.
+- David answers when the step asks; the agent does everything else.

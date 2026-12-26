@@ -5,7 +5,7 @@ doc-id: "mb-6ea8e798"
 ---
 # PDLF User Manual
 
-How David runs PDLF. Claude does the work. PDLF stops whenever David must do or decide something, and says exactly what.
+How David runs PDLF. Claude does the work and solves the technical problems. David is kept informed, decides what the app must do, and says yes or no at the planned stops.
 
 ## 1. Before a run
 
@@ -43,30 +43,41 @@ How David runs PDLF. Claude does the work. PDLF stops whenever David must do or 
 | A new feature in Mgmt | 09 |
 | A change or a fault in Mgmt | 10 |
 
-5. **Claude app:** Claude sets the model, the effort and the accept-edits mode for the step. Where the app shows a card for this, approve it.
+5. **Claude app:** Claude sets the model, the effort and the accept-edits mode for this session and for every session it starts. Where the app shows a card for this, approve it.
 6. Answer Claude's questions. For a new project it asks the project's name.
 
-To see where every step stands, open `planned-work\devlog.md` in the project library. Claude keeps it up to date; never edit it.
+To see where every step stands, open `planned-work\devlog.md` in the project library. It shows every step, every planned stop, how many stops are behind you and what waits for you. Claude keeps it up to date; never edit it.
 
-## 3. How a step goes
+## 3. How a run goes
 
-1. Claude works through the whole step and stops at its end.
-2. It tells you what it did, in plain words.
-3. **Claude Code:** type `/mb-close-out`.
-4. **WSL terminal:** run the commit command that close-out gives. Only you commit.
-5. **Claude app:** close the session. Start a new one for the next step, and type `/pdlf-init`.
+1. You start one session and type `/pdlf-init`. This is the leading session.
+2. It starts a session for each step, checks the result and starts the next one. You see them in the side bar. You do nothing with them.
+3. After every step you get a report of five lines: **Done**, **Fixed**, **Open**, **You**, **Next**.
+4. It goes on until a planned stop. There it tells you what to look at and asks for your answer.
+5. After the stop: start a new session and type `/pdlf-init`.
 
-Claude also stops inside a step when:
+The planned stops of a new app:
 
-- a check still fails after one try at fixing it;
-- two approved documents disagree;
-- something needs your decision, such as a new table, screen or a change in what the app does;
-- it cannot do the step as written;
-- you must do something yourself (a command, a website, or the Anvil editor);
-- it has prepared a file outside the project's own folder, such as a shared screen. Claude cannot write there. You approve the change, then run the one copy command Claude gives;
-- a gate is reached.
+| Stop | After step | What you do |
+|---|---|---|
+| The design of the data and the words | 16 | Gate |
+| The concept | 21 | Gate |
+| The screens | 26 | Gate |
+| The skeleton of the app | 34 | Gate |
+| Each group of about six tickets | 39 | Try the features, then the gate |
+| Ready for release | 41 | Read the result, make the release tag |
+| The release stops | 51, 44, 46 | See section 8 |
 
-At each of these, Claude says what it did, what stopped it and what it needs from you.
+Step 11, at the start, needs you for setting up the app in Anvil.
+
+Between the stops, Claude asks you only when:
+
+- it is a question of what the app must do, or for whom;
+- you must do something yourself: in the Anvil editor, on a website, with a password or with money;
+- it cannot do the step as the plan says, and there is a choice to make;
+- a shared file outside the project's own folder must change before it can go on. You approve the change, then run the one copy command Claude gives.
+
+If the app pauses a long run, type **continue**.
 
 ## 4. Gates
 
@@ -78,7 +89,7 @@ A gate is your yes or no. Nothing goes on without it.
 | `concept-locked` | 21 | The concept |
 | `screens-approved` | 26 | The screens |
 | `architecture-verified` | 34 | The skeleton of the app |
-| `build-verified` | 39 | Each finished ticket |
+| `build-verified` | 39 | The finished tickets, one group at a time |
 | `production-released` | 44 | The release |
 | `released` | 46 | The close of the run |
 
@@ -91,36 +102,21 @@ A gate is your yes or no. Nothing goes on without it.
 1. Claude shows you one feature at a time, as a short plain list.
 2. For each screen: what it is for, who may use it, and what the design review changed.
 3. Answer for each feature. Claude has already decided the small design points, and shows them in the list.
-4. You see each real screen later, in Anvil, while it is built.
+4. You see each real screen later, in the browser, when its group of tickets is finished.
 
-## 6. Building one ticket
+## 6. Building the tickets
 
-A ticket is one small piece of the app. One ticket runs in one session, with two stops and then the gate. Claude gives you a numbered list at each.
+A ticket is one small piece of the app. Claude builds each ticket completely: the code, the screens, the connections between them, the reviews, the tests and the corrections. It saves the work itself.
 
-### Stop 1: the ticket is built
+About six tickets form a group. You are asked once for each group:
 
-1. **Anvil and WSL terminal:** commit the app, as the list says.
-2. **Anvil:** look at each form named in the list. Answer **right** or **change** for each one. The form does nothing yet: judge how it looks.
-3. If any is **change**, stop there. Claude corrects the form and shows it again.
-4. When all are right, give Anvil's agent the wiring task from the list.
-5. Run `/review-commit`, then pull, as the list says.
+1. Claude gives you the web address and one numbered list: what to press, as which kind of user, and what counts as right.
+2. Try it in the browser. Look at each screen as you go.
+3. Answer **yes**, **no**, or **yes except ticket ...**, and say what is wrong in your own words.
+4. **WSL terminal:** run the one gate command Claude gives. It covers every ticket you approved.
+5. A ticket you did not approve is corrected and offered again. The next group starts when all are approved.
 
-### Stop 2: the ticket is tested
-
-1. Make the one commit the list gives. It covers everything since Stop 1.
-2. Sometimes, when a package changed, you also copy Anvil's security report to Claude.
-
-### The reviews and the fix round
-
-Claude reviews the ticket with helpers. If something must be fixed, it is fixed in one round, with one commit from you.
-
-### The gate
-
-1. Claude lists what was fixed, what was declined, anything added, and what to try.
-2. Open again any form marked **see again**.
-3. Try the feature in the browser.
-4. Say yes or no. On yes, run the gate command.
-5. **Claude Code:** `/mb-close-out`, commit, and close the session. The next ticket starts in a new session.
+At the group with the sign-in screen, Claude also gives you a list for making your own accounts.
 
 ## 7. A finished product waits
 
@@ -136,7 +132,7 @@ This waiting is normal, not a fault. The four products are built first, in numbe
 Claude gives each instruction at the time. These are what it asks of you:
 
 1. **Money and accounts.** Approve and pay for Mybizz's database service and the product's server. Claude names each price first. Open the product's Hetzner project and make its key.
-2. **GitHub.** Put the report token Mgmt makes into `{slug}-deploy`. Make the commit that copies the release into App 2.
+2. **GitHub.** Put the report token Mgmt makes into `{slug}-deploy`. Make the commit and the tags of the release.
 3. **Mgmt.** Press **Add server**. Create the test client and name it.
 4. **Test client.** Register the test Owner's second sign-in step. Make the demo app in Anvil.
 5. **Releases.** Paste the release notes into Mgmt and press the buttons the list names. This includes a rehearsal release that you then roll back.

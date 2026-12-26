@@ -122,7 +122,7 @@ deviation. No write is then blocked part-way through the step. Every GStack skil
 fixed answers besides its step's own: its upgrade prompt is declined, because
 tools never change during a run and every upgrade is David's decision, made
 outside a run; and its offer to write routing rules into a project `CLAUDE.md`
-is declined, because PDLF uses no project `CLAUDE.md` and agents never commit.
+is declined, because PDLF uses no project `CLAUDE.md`.
 Every GStack skill also has, in its step's skill table, a fixed answer to each
 question it can ask; a web search, pictures or mock-ups, a second AI and an
 upgrade are always declined.

@@ -28,8 +28,8 @@ Run per step file, or against a live step execution. A step's reference links to
 | 1.5 | BFT run at the step's assigned level, with non-boilerplate answers | Cross-check the level set in the step's config; for a live run, confirm each answer is specific to the step, not generic |
 | 1.6 | Ledger row matches [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)'s schema exactly | Compare the step's ledger-write substep against the real `steps` table columns |
 | 1.7 | Step Receipt generated from the ledger row, not composed separately | Confirm the receipt substep says "generate from the row just written," not "write a summary" |
-| 1.8 | The step ends by asking the developer to run `/mb-close-out`, and never commits, pushes or writes memory itself | Confirm the last substeps are explain, stop and the request for `/mb-close-out` (Steps 35 to 38A go straight on), with no commit, push, memory or dream-cycle action |
-| 1.9 | The step stops and waits for "continue" | Confirm the final substep is a stop, not an automatic advance, except in Steps 35 to 38A of the ticket run |
+| 1.8 | The step closes itself: nothing technical open, session page, devlog, work saved with `pdlf-commit.sh`; it writes no memory | Confirm the last item of the reference closes the step as the execution discipline sets out (Steps 35 to 38A go straight on), with no other commit, push, memory or dream-cycle action |
+| 1.9 | The run goes on to the next planned stop, and stops there | Confirm the last item of a step on the list of planned stops ends the stop, and of every other step the step report |
 
 ## 2. Gate Integrity
 
@@ -39,9 +39,9 @@ Run per gate (`domain-locked`, `concept-locked`, `screens-approved`,
 | # | Check | Method |
 |---|---|---|
 | 2.1 | Full BFT applies regardless of the step's assigned level | Confirm the gate step's file explicitly overrides to Full |
-| 2.2 | The gate commits, pushes and syncs nothing | Confirm the gate procedure has no commit, push or GBrain sync, and ends with the request for `/mb-close-out` |
+| 2.2 | The gate commits, pushes and syncs nothing | Confirm the gate procedure has no commit, push or GBrain sync, and ends with the closing of the stretch |
 | 2.3 | Gate summary block matches the format in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure\|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) | Compare presented output against the template |
-| 2.4 | Developer approval required before advancing | Confirm no path exists from gate to next step without an explicit yes |
+| 2.4 | Developer approval required before advancing past a gate | Confirm no path exists from gate to next step without an explicit yes |
 | 2.5 | A failed gate blocks the pipeline, not just that one step | Confirm the "No" branch stops and records a blocker, not a silent retry |
 | 2.6 | A passed gate cannot be silently unwound | Confirm reopening requires a formal deviation request, not a direct edit |
 

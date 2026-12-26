@@ -38,7 +38,7 @@ flowchart TD
     BFT --> Gate{"11. Gate summary and choices:<br/>pass this gate?"}
     Gate -->|"No"| Bl(["12. Blocker recorded; status blocked; stop"])
     Gate -->|"Yes"| Row["13. David runs pdlf-gate.sh;<br/>the agent reads the gates row"]
-    Row --> End(["14. Copy, secret scan, ledger row, Step Receipt<br/>15. Explain: Phase D closed; stop, ask David to run /mb-close-out"])
+    Row --> End(["14. Copy, secret scan, ledger row, Step Receipt<br/>15. Explain: Phase D closed; Close the step;<br/>step report"])
   </div>
 </div>
 <script>

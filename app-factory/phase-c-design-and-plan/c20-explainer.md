@@ -28,4 +28,3 @@ The tone of text is chosen once for all products, because every product uses the
 
 - David makes the design choices and approves `DESIGN.md`.
 - A feature that changes nothing in the design system passes through the step, which says so on its receipt.
-- Only David commits the project library, with `commit-all`, after `/mb-close-out`.

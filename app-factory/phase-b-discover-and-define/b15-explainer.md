@@ -25,7 +25,7 @@ After the review, Magnus919's `secure-software-engineering` writes the threat mo
 
 Every feature in the plan then has its folder: a new feature gets its row and number in the feature register and its scope, specification and tests written from the reviewed plan; an existing folder is corrected to agree with the plan. Every feature, table and decision is marked common or trade. For Mgmt, which takes in heartbeats and is no client instance, the client-instance rules are answered in Mgmt's own way.
 
-Finally the agent checks everything against tests DC-01 and DC-04 to DC-08, Sentinel reviews it at high scrutiny, David approves it, the copies are made, and `gitleaks` checks nothing secret is in them. The step writes its ledger row and receipt, explains itself and asks David to run `/mb-close-out`.
+Finally the agent checks everything against tests DC-01 and DC-04 to DC-08, Sentinel reviews it at high scrutiny, David approves it, the copies are made, and `gitleaks` checks nothing secret is in them. The step writes its ledger row and receipt, and the step is closed and reported.
 
 ## Why it works this way
 
@@ -47,4 +47,3 @@ Finally the agent checks everything against tests DC-01 and DC-04 to DC-08, Sent
 - David approves the reviewed plan, the test plan, the access matrix, the threat model and the feature folders before the step ends.
 - David decides each proposal to move a global decision into the project library, and the step makes each move he approves.
 - David permits each write to `project-library-global`.
-- Only David commits, with `commit-all`, after `/mb-close-out`.

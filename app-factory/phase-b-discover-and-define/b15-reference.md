@@ -5,7 +5,7 @@ updated: "2026-12-26"
 ---
 # Step 15 — Engineering Review: Reference
 
-What the agent does at Step 15, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-b-discover-and-define/b15-config|Step 15 Configuration]]](C:/pdlf/app-factory/phase-b-discover-and-define/b15-config.md). The pattern every step follows (search, read, verify, BFT, ledger row, receipt, explain, stop, close-out) is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and is not repeated here. Every skill is given the handover material and the context pack; a skill run in this session is told what has been read and is not given it twice ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2).
+What the agent does at Step 15, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-b-discover-and-define/b15-config|Step 15 Configuration]]](C:/pdlf/app-factory/phase-b-discover-and-define/b15-config.md). The pattern every step follows (search, read, verify, BFT, ledger row, receipt, close, step report) is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and is not repeated here. Every skill is given the handover material and the context pack; a skill run in this session is told what has been read and is not given it twice ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2).
 
 ## 1. Start
 
@@ -69,4 +69,4 @@ What the agent does at Step 15, in order. Agent-facing. Fixed values: [[[pdlf:ap
 ## 8. The end
 
 35. Complete the Step 15 `steps` row with the ledger values in the configuration, and write the Full BFT record and the Step Receipt, from the [[[pdlf:pdlf-library/templates-local/step-receipt-template|Step Receipt Template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md), with David's approval. The receipt records each global move and each feature folder written or corrected.
-36. Explain what was done and why, present the Step Receipt, stop, and ask David to run `/mb-close-out`.
+36. Explain what was done and why. Close the step and end with the step report, as Closing a Step of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) sets out.

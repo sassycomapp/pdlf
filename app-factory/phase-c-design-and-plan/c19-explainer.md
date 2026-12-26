@@ -27,4 +27,3 @@ Each ticket names what it builds: each form, server function and table, the acce
 
 - David approves the scope of the flow diagrams.
 - David approves the ticket list.
-- David commits the project library, with `commit-all`, after `/mb-close-out`.

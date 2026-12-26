@@ -34,7 +34,7 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | SC-13 | Fail closed. |
 | SC-14 | Client isolation. |
 | ST-13 | Dependencies and static analysis clean, or each finding in `triage_findings`. |
-| PR-06 | No agent committed, and no secret is in what will be committed. |
+| PR-06 | No secret is in what will be saved. |
 | PR-07 | No test made easier; each strengthened, merged or removed test listed for the gate. |
 
 **On failure:** A failing test is corrected at once, its cause found first, and recorded as resolved. A finding of `pip-audit` or `/cso` goes to Step 39.

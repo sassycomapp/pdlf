@@ -31,29 +31,29 @@ A ticket is one feature, or a group of its parts: small enough to go from Step 3
 | 38A | Server-package check, when the packages changed. |
 | 39 | Triage, the fix round, and the `build-verified` gate. |
 
-How one ticket runs as one session, with its stops, is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Ticket Run.
+How one ticket runs as one session, and how a group of tickets is reviewed, is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Ticket Run.
 
 ### Committed before it is reviewed or tested
 
-Nothing is reviewed or tested on hosted App 1 before it is committed. Each commit message is the ticket's name: `gcp "{ticket}"`. Steps 36 to 38 begin by checking that the app is clean and level with GitHub.
+Nothing is reviewed or tested on hosted App 1 before it is committed. The agent saves it with `pdlf-commit.sh`, the ticket's name as the message. Steps 36 to 38 begin by checking that the app is clean and level with GitHub.
 
 ### Reviews and corrections
 
-Reviews run in helpers, and a failure is corrected at once or in one fix round, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Reviews Run in Helpers and Corrections and the Fix Round, sets out.
+Reviews run in helpers, and a failure is corrected at once or in a fix round, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Reviews Run in Helpers and Corrections and the Fix Round, sets out.
 
 ### Signing in
 
 The agent signs in to hosted App 1 and to a test client instance only through `ts_signin.py`, which makes the `TEST_` users and saves each signed-in session. The agent never sees a password or a code. In each step that signs in, the agent makes and removes its own `TEST_` users, and never touches David's own accounts.
 
-### Sign-off and one feature at a time
+### Sign-off by group
 
-David signs off each feature once, at the gate in Step 39. The next ticket enters Step 35 only after that.
+Tickets are built one at a time. The next ticket of a group enters Step 35 when the one before it has passed every review and test and has no finding open. David signs off the features of a group together, at the gate in Step 39. The next group starts only after every ticket of this one has passed.
 
 ---
 
 ## Why
 
-A fix that ships without a retest can break what the reviews had just passed. Running Steps 36 to 38 after Step 40B, retesting every fix round, and placing the gate after them means nothing reaches the gate unverified. One feature at a time keeps every signed-off feature a known-good baseline, so a later fault can be traced to what came after it.
+A fix that ships without a retest can break what the reviews had just passed. Running Steps 36 to 38 after Step 40B, retesting every fix round, and placing the gate after them means nothing reaches the gate unverified. One ticket at a time, each proven before the next, keeps a known-good baseline, so a later fault can be traced to what came after it. A group gives David something whole to try, and is small enough that a wrong direction is seen early.
 
 ---
 

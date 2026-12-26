@@ -15,4 +15,4 @@ Tests are defined in [[[default:test-suite/ts-catalogue|Test Catalogue]]](C:/dev
 | PR-07 | No test made easier to pass. |
 | PR-08 | The whole suite passes. When the step made no change, the evidence is the suite result of Step 35A. |
 
-**On failure:** A failing test is diagnosed and fixed before Stop 2.
+**On failure:** A failing test is diagnosed and fixed before the app is saved.

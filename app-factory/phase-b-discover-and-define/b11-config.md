@@ -212,7 +212,7 @@ What belongs in each folder:
 
 ## The spec sheets' folder
 
-App 1 and Mgmt. Step 35 writes each form's spec sheet into `{app}\theme\assets\docs\app{n}\`, `{n}` being the app's own number, and Anvil's agent reads it there. Anvil carries a folder under `theme\assets` only when it was first uploaded in the Anvil editor; one made on the computer never arrives. David makes it once:
+App 1 and Mgmt. Step 35 writes each form's spec sheet into `{app}\theme\assets\docs\app{n}\`, `{n}` being the app's own number, where the wiring and its review read it. Anvil carries a folder under `theme\assets` only when it was first uploaded in the Anvil editor; one made on the computer never arrives. David makes it once:
 
 1. On the computer, make a folder `app{n}` in `C:\temp` holding one file, `pilot-doc.txt`, with the line "Pilot document. It keeps this folder alive in Anvil. Never delete it."
 2. In the Anvil editor of `{app}`: **Assets** → make the folder `docs` where it is missing → **Add asset** → **Upload folder** → the `app{n}` folder, into `docs`.
@@ -244,13 +244,7 @@ Every line of `server_code\requirements.txt` in the app the run sets up, App 3 i
 
 ## Sending an app change to Anvil
 
-After changing a file in an app folder or a release repository, the agent gives David this command, one folder at a time, and waits until he confirms it ran:
-
-`cd /mnt/c/dev/dev-{slug}/{repo} && git pull && gcp`
-
-The first commit of an empty repository, for `{slug}-deploy` or `mb-5-mgmt-deploy`:
-
-`cd /mnt/c/dev/dev-{slug}/{repo} && git add .gitignore && git commit -m "gitignore" && git push -u origin main`
+After changing a file in an app folder or a release repository, the agent saves it, one repository at a time, with `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} "Step 11: {what changed}"`. The same command makes the first commit of an empty repository.
 
 ## Theme dependency
 
@@ -335,14 +329,14 @@ git remote add origin https://github.com/sassycomapp/{repo}.git
 
 ## Refiling the project library (route B)
 
-The commands David runs, one at a time, once the agent has written the refile map `wip\context-migration-map.md` and David has approved it. Everything happens inside `{slug}-project-library`; nothing is renamed and no second repository exists.
+The commands the agent runs, one at a time, once it has written the refile map `wip\context-migration-map.md` and David has approved it. Everything happens inside `{slug}-project-library`; nothing is renamed and no second repository exists.
 
 | Order | What it does | Command |
 |---|---|---|
-| 1 | Commits the refile map, because the script runs only on a fully committed repository | `cd ~ && bash /mnt/c/mybizz/scripts/commit-all.sh "{slug} refile map"` |
+| 1 | Commits the refile map, because the script runs only on a fully committed repository | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {slug}-project-library "{slug} refile map"` |
 | 2 | Checks the map against the library; changes nothing | `cd /mnt/c/mybizz/scripts && python3 /mnt/c/mybizz/scripts/migrate-project-context.py {slug} --check` |
 | 3 | Moves every mapped file with `git mv`, replacing a placeholder where the map says so, and repairs plain-text mentions | `cd /mnt/c/mybizz/scripts && python3 /mnt/c/mybizz/scripts/migrate-project-context.py {slug} --run` |
-| 4 | Commits the library; the commit hook recognises each moved document by its doc-id and rewrites every link to it | `cd ~ && bash /mnt/c/mybizz/scripts/commit-all.sh "refile {slug} project library"` |
+| 4 | Commits the library; the commit hook recognises each moved document by its doc-id and rewrites every link to it | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {slug}-project-library "refile {slug} project library"` |
 | 5 | Lists any link in the project library that points to nothing | `cd ~ && python3 /mnt/c/mybizz/scripts/mb-doc-check.py check --root /mnt/c/dev/dev-{slug}/{slug}-project-library` |
 
 ## Refreshing the system documents

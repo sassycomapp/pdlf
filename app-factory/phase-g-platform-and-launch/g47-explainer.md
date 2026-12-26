@@ -23,4 +23,4 @@ App 3 borrows everything it shows and does from App 2, the released application.
 ## What has to happen
 
 - The product's release is ready (Step 41) and Step 11 has set up App 3.
-- David commits App 3 and presses Resolve in Anvil.
+- David presses Resolve in Anvil.

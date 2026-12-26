@@ -22,4 +22,4 @@ A helper with an empty memory carries out every action listed in the spec sheets
 
 ## What has to happen
 
-- David approves the commands that run outside the sandbox. He does nothing else at this step.
+- Nothing from David.

@@ -19,10 +19,10 @@
 flowchart TD
     Start(["Step 17's receipt"]) --> S1{"1. Step 17 complete?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| Pull["2. David runs git pull"]
+    S1 -->|"Yes"| Pull["2. The agent pulls the app"]
     Pull --> Chk{"3. Clean, level, expected change,<br/>nothing else, validates?"}
     Chk -->|"No"| Dev2["4. Stop: present to David, deviation"]
-    Chk -->|"Yes"| End(["5. Secret scan, ledger row, Step Receipt with the commit<br/>6. Explain, stop, ask David to run /mb-close-out"])
+    Chk -->|"Yes"| End(["5. Secret scan, ledger row, Step Receipt with the commit<br/>6. Close the step;<br/>step report"])
   </div>
 </div>
 <script>

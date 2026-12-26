@@ -59,7 +59,7 @@ flowchart TD
     Gate -->|"No"| Block(["26. Record the blocker; status blocked; stop"])
     Gate -->|"Yes"| Row["27. David runs pdlf-gate.sh;<br/>the agent reads the gates row"]
     Row --> Rcp["28. Ledger row, Step Receipt, Full BFT record"]
-    Rcp --> End(["29. Explain: Phase B closed, Phase C begins at Step 17;<br/>stop, ask David to run /mb-close-out"])
+    Rcp --> End(["29. Explain: Phase B closed, Phase C begins at Step 17;<br/>Close the step;<br/>step report"])
   </div>
 </div>
 <script>

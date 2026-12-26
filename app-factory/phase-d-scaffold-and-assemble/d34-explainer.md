@@ -26,4 +26,3 @@ A fault in what PDLF built is fixed at the step that built it. In an app that al
 
 - David decides each finding he is asked about, and sees the technical choices Claude made as a short plain list.
 - David answers the gate: yes to start the build loop, or no to stop. On yes, he runs the `pdlf-gate.sh` command the agent gives him.
-- Only David commits the project library, with `commit-all`, after `/mb-close-out`.

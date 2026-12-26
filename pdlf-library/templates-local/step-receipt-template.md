@@ -5,14 +5,13 @@ updated: "2026-12-26"
 ---
 # PDLF Step Receipt Template
 
-**What this is:** The single structured readout shown at every stop, after every step. It is
+**What this is:** The single structured record of a step. It is
 generated directly from the row(s) just written to the Postgres ledger — not composed
 separately by the agent. If a value doesn't appear in the ledger row, it doesn't appear on the
 receipt.
 
-**Where it's shown:** Inline, in the conversation, at the end of every step — this is what you
-review before deciding whether to say "continue." In the ticket run, Steps 35 to 38A save their
-receipts and go straight on.
+**Where it's kept:** In the project library, `pdlf-outputs\{step}\`. David reads the five-line step
+report and the devlog; the receipt is the evidence behind them, shown when he asks.
 
 **Where it's also saved:** As a file in the step's output folder, under the name set in
 [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) section 4, so
@@ -99,7 +98,7 @@ deviations:   {raw deviations row, if applicable}
 
 ## Close-out
 
-Please run `/mb-close-out` when you are ready.
+Closed by the agent: session page {file}; saved: {each repository with its commit}.
 
 ## Blockers
 
@@ -175,7 +174,7 @@ Approved at: 2026-07-04 14:11:03+00
 
 ## Close-out
 
-Please run `/mb-close-out` when you are ready.
+Closed by the agent: session page {file}; saved: {each repository with its commit}.
 
 ## Blockers
 

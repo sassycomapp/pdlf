@@ -15,7 +15,7 @@ The fixed values of Step 48, and every file of `{slug}-deploy`. Agent-facing. Wh
 |---|---|
 | Step | 48, Release Image Definition |
 | Phase | G, Platform and Launch |
-| Carried out by | Claude Code, with the skills below; David commits |
+| Carried out by | Claude Code, with the skills below |
 | Runs for | The run `app3`, once per product |
 | Previous step | 47 |
 | Next step | None: the run `app3` ends here |

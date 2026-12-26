@@ -15,6 +15,6 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | ST-01 | The app validates. |
 | ST-10 | The structure rules hold; `tests\ts-config.yaml` matches the scanner settings. |
 | Stubs equal the plan | Every entry marked "stub" exists; this step created nothing that `scaffold-spec.md` does not name. |
-| PR-06 | David committed and pushed, or there was nothing to push; the `gitleaks` scan found no secret. |
+| PR-06 | The app was saved with `pdlf-commit.sh`, or there was nothing to save; the `gitleaks` scan found no secret. |
 
 **On failure:** A failure in a file this step created is corrected before the push; a failure in an existing file is recorded for Step 34.

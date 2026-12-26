@@ -1,7 +1,7 @@
 ---
 title: "spec-bft"
 doc-id: "mb-5251e43f"
-updated: "2026-10-23"
+updated: "2026-12-26"
 ---
 # PDLF BFT Reference
 
@@ -97,6 +97,8 @@ Two questions:
 - **Consequences** of running this forward in time. What happens downstream? State the one
   downstream consequence that worries you most, and why. A decision whose cost appears only in a
   later phase is the main risk, and this is where it is looked at.
+- **Closed?** Is any technical matter of the step still open? If one is, the step is not healthy
+  and not finished.
 
 ---
 

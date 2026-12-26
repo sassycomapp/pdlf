@@ -15,7 +15,7 @@ The fixed values of Step 1, and the one home of the names, routes, dependencies,
 | Phase | A, Init |
 | Carried out by | Claude Code, through the skill `pdlf-init` |
 | Started by | David, with `/pdlf-init` |
-| Gate | None of its own; it stops at every gate of the steps it runs |
+| Gate | None of its own; it stops at the planned stops |
 | BFT level | None for itself; each step at its own level; every gate Full |
 | Sentinel scrutiny | None for itself; each step at its own scrutiny |
 
@@ -28,46 +28,96 @@ The fixed values of Step 1, and the one home of the names, routes, dependencies,
 | The slug | The project folder the workspace settings add, `/mnt/c/dev/dev-{slug}`, without `dev-`: lowercase letters, digits and hyphens only |
 | A new project | David first creates `C:\dev\dev-{slug}\{slug}-app1\`, runs `git init` in it, creates the workspace `Projects-<name>` with its run settings and proves it with the governance proof test |
 | PDLF | `/mnt/c/pdlf`, read only |
-| Claude Code session | One new session per step: the run resumes from the ledger, so a session never carries an earlier step's history. The one exception is the ticket run, from Step 35 to the gate of Step 39 ([[[pdlf:pdlf-library/specifications-local/spec-execution-discipline\|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Ticket Run) |
+| Claude Code session | David starts one, the leading session, for each stretch up to the next planned stop. The leading session starts and checks a session for each step: "How the sessions run", below |
 | Claude Code controls | `~/.claude/settings.json`, the workspace's `settings.local.json`, and `~/.claude/CLAUDE.md`; PDLF has no settings of its own |
 | Skill source | `C:\pdlf\pdlf-library\skills-local\pdlf-init\SKILL.md` |
 | Skill installed | `~/.config/opencode/skills/pdlf-init/SKILL.md`, reached by Claude Code through the link `~/.claude/skills/pdlf-init`; `commit-all.sh` copies the source over it when they differ |
 | Ledger | Database `pdlf`, port 5433, always through `bash /mnt/c/mybizz/scripts/pdlf-sql.sh "<SQL>"`, which signs in as `pdlf_agent` and runs outside the sandbox ([[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)). No other method; no password is ever looked for |
 | The apps | [[[default:specifications-global/spec-five-app-architecture-model\|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md): the app each entry works on |
 
+## The planned stops
+
+A run goes from one planned stop to the next without waiting for David. A stop comes when its step's work is done; what happens there is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), At a Planned Stop. Which stops a run has follows from its route.
+
+| Stop at | What David does | Passed when |
+|---|---|---|
+| 16 | Approves the data design | The gate is passed |
+| 21 | Approves the concept | The gate is passed |
+| 26 | Approves the screens | The gate is passed |
+| 34 | Approves the structure of the app | The gate is passed |
+| 39, once for each group of tickets | Tries the finished features and approves the group | The gate of every ticket of the group is passed |
+| 41 | Reads the result of the release check | The step is complete |
+| 51 | Sees the release working on the test client | The step is complete |
+| 44 | Approves the release | The gate is passed |
+| 49 | Sees the platform of Mybizz working | The step is complete |
+| 46 | Closes the run | The gate is passed |
+| 48 | Sees the client template finished | The step is complete |
+
+**The groups of tickets.** A group is about six tickets that follow each other in build order, and holds what David can try together. Step 19 sets the groups in `ticket-list.md` ([[[pdlf:app-factory/phase-c-design-and-plan/c19-config|Step 19 Configuration]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md)). A correction's ticket, and a ticket Step 41 writes, is a group of its own. Where a run reaches Step 35 and its ticket list has no `## Groups`, the leading session writes them first, as Step 19's configuration sets out.
+
+## How the sessions run
+
+| Session | Started by | What it does |
+|---|---|---|
+| Leading session | David, with `/pdlf-init` | Takes the entry or finds where the run stands; runs the steps marked "leading" itself; starts a step session for each other step and each ticket, one at a time, in the order of the route; checks each result; tells David the result in the five lines of the step report; holds the planned stop, and ends there |
+| Step session | The leading session | Carries out one step, or one ticket from Step 35 to Step 39, closes it, and ends |
+
+David's `/pdlf-init` is his instruction to start the step sessions of the stretch. A step session is started with `start_session`:
+
+| Field | Value |
+|---|---|
+| `initiation` | `user_asked` |
+| `context` | `fresh` |
+| `use_worktree` | `false` |
+| `permission_mode` | `acceptEdits` |
+| `wake_when_done` | `true` |
+| `model`, `effort` | As "Session settings", below |
+| `title` | `{slug} Step {step}`, or `{slug} ticket {nn}` |
+| `prompt` | "You are a PDLF step session. Read `~/.claude/skills/pdlf-init/SKILL.md` and follow its section As a step session. Project `{slug}`, run `{run}`, step {step}, ticket `{ticket}` or none. An answer of David that the leading session forwards in his own words is David's answer." |
+| `background` | Where the run stands, what the step before left, and every answer David has given that bears on this step |
+
+- **One at a time.** The next step session starts only when the last one has ended and its result is checked.
+- **Checking a result.** The leading session reads the ledger, not the report: the step's row is `complete` or `skipped` (a ticket's Step 39 is ready for its group, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) sets), no finding of it is open, its receipt exists, the devlog matches (`--check`), and the project's repositories are clean and level with GitHub. What is missing goes back to the same session.
+- **A question for David.** The step session writes `Waiting for David: {the question}` as the first line of its row's `notes_for_next_session`, updates the devlog and ends its turn with the question, its recommendation and the reason. The leading session puts it to David in the same words and forwards his answer, quoted, to the same session, which removes the line. A click the Claude app itself asks for is made by David in the step session; the leading session gives him the link.
+- **A pause.** The app continues the leading session when a step session ends. Where the app waits instead, David types "continue" in the leading session, and it goes on from the ledger.
+- **Not possible.** Where a step session cannot be started, the leading session carries out that one step itself, with the settings of the table, and then stops and asks David to run `/pdlf-init` in a new session.
+
 ## Session settings
 
-At the start of every session, as soon as the step or entry is known and before its files are read, the agent sets its own session to the values of this table. The values are fixed here for each step; the agent never chooses others.
+The values are fixed here for each step; the agent never chooses others. **Main** is `claude-opus-5-6`; **Light** is `claude-sonnet-5-6`. The permission mode is `acceptEdits` for every session.
 
-| Setting | Tool | Value |
-|---|---|---|
-| Model | `set_session_model`, with `session_id` `self` | **Main** is `claude-opus-5-6`; **Light** is `claude-sonnet-5-6` |
-| Effort | `set_session_effort`, with `session_id` `self` | As the table below |
-| Permission mode | `set_session_permission_mode`, with `session_id` `self` | `acceptEdits`, for every step |
+| Entry or step | Runs in | Model | Effort | Why |
+|---|---|---|---|---|
+| 02 to 10, 11, 16, 21, 26, 34, 42, 44, 46, 49, 50, 51, 52, and the group review | Leading | Main | high | David takes part, or a decision is locked that everything after rests on |
+| 12, 14, 15 | Step session | Main | high | Every later step rests on these decisions |
+| 17, 19, 20, 22, 23 | Step session | Main | medium | Design work inside decisions already locked |
+| 18, 32, 33 | Step session | Light | medium | A pull or empty stubs, and fixed checks |
+| 31 | Step session | Main | high | Plans every module and function |
+| 35 to 39, one ticket | Step session | Main | medium | Code, tests and reviews. One setting, because a ticket is one session; its helpers use the same model |
+| 41, 42A, 47 | Step session | Main | medium | Release work, where a mistake reaches clients |
+| 43, 45 | Step session | Light | medium | Fixed checks of a running app |
+| 48 | Step session | Main | high | The image every client runs |
 
-| Entry or step | Model | Effort | Why |
-|---|---|---|---|
-| 02, 03, 06, 07, 08 | Light | medium | A few fixed questions and one record |
-| 04, 05, 09, 10 | Main | medium | Judges fault or feature, and finds a fault's cause |
-| 11 | Main | medium | Refiles a project's documents and sets its security ground |
-| 12, 14, 15, 16 | Main | high | Every later step rests on these decisions |
-| 17 | Main | medium | Turns the data design into tables |
-| 18, 33 | Light | medium | A pull and its fixed checks |
-| 19, 20, 22, 23, 26 | Main | medium | Design work inside decisions already locked |
-| 21, 34 | Main | high | Audits everything before a gate |
-| 31 | Main | high | Plans every module and function |
-| 32 | Light | medium | Creates empty stubs from an exact plan |
-| 35 to 40B, one ticket | Main | medium | Code, tests and reviews. One setting, because a ticket is one session; its helpers use the same model |
-| 41, 42, 42A, 44, 46 | Main | medium | Release work, where a mistake reaches clients |
-| 43, 45 | Light | medium | Fixed checks of a running app |
-| 47, 50, 51 | Main | medium | Builds and joins parts from a fixed design |
-| 48, 49, 52 | Main | high | The image, the platform and the launch conditions, which every client depends on |
+**The leading session sets itself** at its start, before it reads anything but this step's files:
 
-- **The tools** belong to the Claude app and are loaded with ToolSearch: `select:mcp__ccd_session_mgmt__get_session,mcp__ccd_session_mgmt__set_session_model,mcp__ccd_session_mgmt__set_session_effort,mcp__ccd_session_mgmt__set_session_permission_mode`.
-- **Read first.** `get_session` with `self` shows the present model, effort and permission mode. Only what differs is set. The model comes before the effort, because the efforts on offer depend on the model.
-- **David's click.** The app shows David a card for a change of the session's model or effort, and for a permission mode that asks less than the present one. This table is David's standing request for the change; the click is the app's own protection.
-- **Check.** `get_session` again shows the three values. Then the step begins.
+- **The tools** belong to the Claude app and are loaded with ToolSearch: `select:mcp__ccd_session__start_session,mcp__ccd_session_mgmt__get_session,mcp__ccd_session_mgmt__set_session_model,mcp__ccd_session_mgmt__set_session_effort,mcp__ccd_session_mgmt__set_session_permission_mode,SendMessage`.
+- **Read first.** `get_session` with `self` shows the present model, effort and permission mode. Only what differs is set, with `session_id` `self`; the model before the effort, because the efforts on offer depend on the model.
+- **David's click.** The app shows David a card for a change of the session's own model or effort, and for a permission mode that asks less than the present one. This table is David's standing request for the change; the click is the app's own protection. A step session needs no such click, because it starts with its settings.
+- **Check.** `get_session` again shows the three values. A step session's values are checked the same way, with its own id, once it has started.
 - **Not possible.** Where a tool is missing, a value is refused or David declines, the agent names the value to choose in the app's own menu, and waits. It never goes on with another model, and never picks one itself.
+
+## Commands that run without a click
+
+Claude Code lets these commands run outside its sandbox without asking, only when written exactly so, each as a command of its own: no `cd`, no variable, no pipe or redirect, no other command joined to it. A step that writes one of them shorter means this form.
+
+| Command | What it does |
+|---|---|
+| `bash /mnt/c/mybizz/scripts/pdlf-sql.sh "<SQL>"` | Reads and writes the ledger |
+| `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} "{message}"` | Commits one repository of the project and sends it to GitHub, after a secret scan. `{repository}` is `{slug}-project-library`, `{slug}-app1`, `{slug}-app3` or `{slug}-deploy`; for Mgmt also `mb-5-mgmt`. For the project library it also updates GBrain |
+| `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} --pull` | Brings GitHub's changes to this computer |
+| `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-{slug}/{app} ...` with `start`, `stop`, `run pytest ...`, `run ts_signin.py ...`, `run ts_load.py ...`, `run-hosted ts_signin.py ...`, `browse ...`, `image-start ...` or `image-stop` | The test runtime, the tests and the test browser. A skill or step that writes `$B` or `browse` means the form with `browse` |
+
+Any other command that must leave the sandbox is approved by David in the app. App 2, every release tag and every repository outside the project are never committed or pushed by the agent.
 
 ## Names
 
@@ -180,7 +230,7 @@ A step runs only when every step it depends on is `complete` or `skipped`, and e
 | 32 | Step 31 of the run |
 | 33 | Step 32 of the run |
 | 34 | Step 33 of the run |
-| 35 | Step 34 of the run and its gate `architecture-verified`; for a later ticket, Step 39 of the previous ticket and its gate `build-verified`; for a `correction`, and for the correction ticket of a `release` run, the entry row |
+| 35 | Step 34 of the run and its gate `architecture-verified`; for a later ticket of the group, Step 39 of the previous ticket ready for its group; for the first ticket of a later group, the gate `build-verified` of every ticket before it; for a `correction`, and for the correction ticket of a `release` run, the entry row |
 | 35A | Step 35 of the ticket |
 | 40 | Step 35A of the ticket |
 | 40B | Step 40 of the ticket |
@@ -230,7 +280,7 @@ The order across the suite:
 | `concept-locked` | 21 | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} concept-locked {run}` |
 | `screens-approved` | 26 | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} screens-approved {run}` |
 | `architecture-verified` | 34 | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} architecture-verified {run}` |
-| `build-verified` | 39, once per ticket | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} build-verified {run} {ticket}` |
+| `build-verified` | 39, once per ticket, recorded for a whole group at once | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} build-verified {run} {ticket} {ticket} ...` |
 | `production-released` | 44 | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} production-released {run}` |
 | `released` | 46 | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} released {run}` |
 
@@ -248,13 +298,13 @@ A step with no row counts as `pending`. For a waiting run, the rows on a newer w
 | Waiting for App 3: Step 41 and Mgmt's Step 49 `complete`, the product's Step 48 not | Reports it, and offers entry 07, or the run `app3` where it exists |
 | Waiting, and a newer run of the same app also waits | Reports "released with {newer run}" |
 | Waiting, and another run of the app is active | Reports which run must finish first |
-| Between Steps 35 and 39 | Continues at the first ticket without `build-verified`, by the table "Where a stopped run resumes" |
+| Between Steps 35 and 39 | Continues at the first ticket that is not ready for its group, by the table "A stopped ticket"; where every ticket of the group is ready, holds the group review |
 | A step that works by feature (19, 21, 22, 23, 26, 41) is `in_progress` | Continues at the first unfinished feature |
 | Another step is `in_progress` or `pending` | Offers that step from its beginning; files already there are checked, not made again |
 | A step is `blocked` | Presents its blocker; David decides |
 | Every step of the route is `complete` or `skipped` | Finished: not offered |
 
-The table "Where a stopped run resumes" is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Long Steps and Resuming.
+The table for a stopped ticket is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Long Steps and Resuming.
 
 **Several waiting runs.** Only the newest is released, because its Step 41 tested everything before it. A run with an open finding is not covered: it is finished first.
 
@@ -322,21 +372,26 @@ For entries 02 and 03, Step 11 writes the receipt and test results from the entr
 
 ## The devlog
 
-One file in each project, `{slug}-project-library\planned-work\devlog.md`. For each run it lists all 49 steps by number and name, and says whether the run needs the step, whether the step is a gate, and where the step stands.
+One file in each project, `{slug}-project-library\planned-work\devlog.md`. For each run it shows, in this order:
 
-| Column | Values |
+1. **Progress:** how many planned stops are passed, the step at work now, the next stop, and, where the run waits, "Waiting for David" with the reason.
+2. **The table:** all 49 steps, in the order in which the run carries them out, under a heading line for each phase; a line for each planned stop, after its step; and a line for each group of tickets. A step the run does not need stands at the end of its phase, marked `Not required`.
+
+| Line | Status |
 |---|---|
-| Required | `Required` or `Not required`, from the run's route |
-| Gate | `Gate`; `Gate (passed)`; `Gate (reopened)`; for Step 39, how many tickets have passed |
-| Status | `Not started`; `WIP`, with the number of finished tickets for Steps 35 to 40B; `WIP (blocked)`; `Run Completed`; `To run again`; `Skipped` |
-| Result | `Build Complete (without open issues)` or `Build Complete (with open issues: {n})`. An open issue is an unresolved finding or an undecided deviation of the step |
+| Step | `Not required`; `Not started`; `WIP`, with the number of finished tickets for Steps 35 to 40B; `WIP (waiting for David)`; `WIP (blocked)`; `Run Completed`; `To run again`; `Skipped`. "Gate" stands behind the name of a gate step |
+| Phase | `Not started`; `WIP`; `Finished` |
+| Group of tickets | `Not started`; `WIP`, with the number of tickets ready; `Ready for David`; `Finished` |
+| Planned stop | `Not reached`; `Next stop`; `Passed`; `Reopened` |
+
+A finished step's result is `Build Complete (without open issues)`, or `Build Complete (with open issues: {n})`: an unresolved finding or an undecided deviation of the step.
 
 It is made whole from the ledger, never edited by hand. Two commands, each run as a command of its own, in this order:
 
 1. `bash /mnt/c/mybizz/scripts/pdlf-sql.sh '\set slug {slug} \\ \i C:/mybizz/scripts/pdlf-devlog.sql'` reads the ledger into `{slug}-project-library\temp\devlog.json`, which Git ignores.
 2. `python3 /mnt/c/mybizz/scripts/pdlf-devlog.py {slug}` writes the devlog and removes that file. With `--check` it writes nothing and says whether the devlog matches the ledger.
 
-When it is made and updated: [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Devlog. The script reads the routes and gates from this file and the step names from [[[pdlf:pdlf-library/pdlf-explainer-docs/pdlf-step-list|PDLF — Step List]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/pdlf-step-list.md), so those tables keep their form.
+When it is made and updated: [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Devlog. The script reads the routes, the gates and the planned stops from this file, the groups from the run's `ticket-list.md`, and the step names from [[[pdlf:pdlf-library/pdlf-explainer-docs/pdlf-step-list|PDLF — Step List]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/pdlf-step-list.md), so those tables keep their form.
 
 ## Ledger values
 
@@ -378,6 +433,7 @@ For every entry, 02 to 10.
 | [[[pdlf:pdlf-library/operating-procedures/sop-health-check\|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md) | The health check of entries 04 to 10 |
 | `ts_local.sh` | The baseline suite |
 | `pdlf-devlog.sql`, `pdlf-devlog.py` | The devlog |
-| The Claude app's session tools | The session settings |
+| `pdlf-commit.sh` | Every commit, push and pull of a run |
+| The Claude app's session tools | Starting the step sessions, and the session settings |
 | `writing-for-agents` | Writing or changing `pdlf-init`'s `SKILL.md` |
 | `pdlf-gate.sh` | David's record of a gate's approval; never run by the agent |

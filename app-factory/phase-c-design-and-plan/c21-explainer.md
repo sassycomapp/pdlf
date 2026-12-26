@@ -28,4 +28,3 @@ Each contradiction is shown to David with a recommended correction, and the docu
 
 - David decides each contradiction's correction.
 - David answers the gate, and on yes runs the `pdlf-gate.sh` command the agent gives him.
-- Only David commits the project library, with `commit-all`, after `/mb-close-out`.

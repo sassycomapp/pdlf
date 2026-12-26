@@ -41,7 +41,7 @@ App 1 has one database, and Mybizz uses no test environment. Tests therefore run
 ## 5. When a test fails
 
 - At Steps 35, 35A and 40B, before the reviews, a failure is corrected at once, with its cause found first.
-- From Step 36 on, a finding is recorded and waits. All are fixed together in one fix round at Step 39, and each fix gets a test that fails first.
+- From Step 36 on, a finding is recorded and waits. All are fixed together in a fix round at Step 39, and each fix gets a test that fails first.
 - A failure at Step 41 or later is corrected through the build steps with a new correction ticket, never by changing a release.
 - No gate passes while a finding is open. No test is made easier to pass.
 

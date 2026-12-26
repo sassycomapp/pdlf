@@ -28,12 +28,12 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | SC-05 | Form checks enforced by the server. |
 | SC-06 | Hostile input harmless. |
 | ST-11 | The ticket's forms obey the UI rules. |
-| DC-13 | Each form holds exactly the components its approved screen requirement names; its spec sheet matches; only handler bodies were changed by Anvil's agent. |
+| DC-13 | Each form holds exactly the components its approved screen requirement names; its spec sheet matches; the wiring changed only handler bodies. |
 | DM-01 to DM-10 | Each domain rule the ticket touches. |
 | BR-01 | Flows end to end, desktop and phone. |
 | BR-02 | Edge cases and errors. |
 | IN-18 | Hosted test data and users removed. |
-| PR-06 | No agent committed, and no secret is in what will be committed. |
+| PR-06 | The app was saved only with `pdlf-commit.sh`, and no secret is in it. |
 | PR-07 | No test made easier. |
 | PR-04 | Sentinel ran at High. |
 

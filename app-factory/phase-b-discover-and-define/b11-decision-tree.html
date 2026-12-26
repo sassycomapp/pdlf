@@ -73,7 +73,7 @@ flowchart TD
     M1a -->|"No"| M1
     M1a -->|"Yes"| M2{"44. Map committed;<br/>check passes?"}
     M2 -->|"No"| M1
-    M2 -->|"Yes"| M3{"45. Run and commit-all:<br/>committed and pushed?"}
+    M2 -->|"Yes"| M3{"45. Moved and SAVED?"}
     M3 -->|"No: BLOCKED"| Dev6["Stop: deviation"]
     M3 -->|"Yes"| M4{"46-47. No broken link, every file<br/>at its new path?"}
     M4 -->|"No"| Dev7["Stop: deviation"]
@@ -85,7 +85,7 @@ flowchart TD
     Sen -->|"Clear"| HC["51. Health check as self-audit;<br/>fix nothing without permission"]
     HC --> TS["52. Every test passed, evidence in pdlf-outputs b11"]
     TS --> Rec["53. Ledger row, Step Receipt, Full BFT"]
-    Rec --> Close(["54. Explain, stop, ask David to run /mb-close-out"])
+    Rec --> Close(["54. Close the step;<br/>step report"])
   </div>
 </div>
 <script>

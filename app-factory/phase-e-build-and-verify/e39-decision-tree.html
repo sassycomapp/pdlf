@@ -22,16 +22,20 @@ flowchart TD
     S1 -->|"Yes"| T["2. triage: every finding labelled and decided;<br/>David decides what is his"]
     T --> Fx{"3. Anything to fix?"}
     Fx -->|"Yes"| R["4. to 6. Cause found; evidence moved; rows pending;<br/>Steps 35 and 35A"]
-    R --> Cm["7. David commits once"]
+    R --> Cm["7. The agent saves the app once"]
     Cm --> Rv["8. and 9. Steps 36, 37, 38, 38A;<br/>gone findings resolved"]
     Rv --> T
     Fx -->|"No"| Ch["10. to 15. Findings closed; whole suite; tests;<br/>receipts; TEST_ users; forms"]
     Ch -->|"Something fails"| T
-    Ch --> B["16. and 17. Full BFT; gate block"]
-    B --> G{"Pass this gate?"}
-    G -->|"No"| Bl(["18. Row blocked; ticket stays open"])
-    G -->|"Yes"| P["19. David runs pdlf-gate.sh with the ticket;<br/>the agent reads the row"]
-    P --> End(["20. to 22. Ticket closed; rework cleared; commit recorded;<br/>receipt; /mb-close-out"])
+    Ch --> B["16. App saved; Full BFT;<br/>the ticket is ready for the group review"]
+    B --> Gr{"Every ticket of<br/>the group ready?"}
+    Gr -->|"No"| Nx(["Step 35 of the next ticket"])
+    Gr -->|"Yes"| G["17. and 18. Whole suite; one gate block;<br/>David tries the features of the group"]
+    G --> A{"David's answer,<br/>ticket by ticket"}
+    A -->|"No"| Bl["19. Row blocked; his words become findings"]
+    Bl --> T
+    A -->|"Yes"| P["20. David runs pdlf-gate.sh with the tickets<br/>he approves; the agent reads the rows"]
+    P --> End(["21. to 23. Tickets closed; rework cleared; commit recorded;<br/>receipts; end of the planned stop"])
   </div>
 </div>
 <script>

@@ -31,18 +31,18 @@ flowchart TD
     Sen -->|"Flag or Escalate"| Stop1(["Stop: David decides"])
     Sen -->|"Clear"| Appr["14. David approves, where anything changes"]
     Appr --> HasRen{"15. Renames on the list?"}
-    HasRen -->|"Yes"| Hand["David renames by hand<br/>16. David pulls; renames present?"]
+    HasRen -->|"Yes"| Hand["David renames by hand<br/>16. The agent pulls; renames present?"]
     HasRen -->|"No"| Copies
     Hand -->|"No"| Dev3["Stop: deviation"]
     Hand -->|"Yes"| Copies["17. Test copies and scanner settings<br/>18. anvil-yaml writes db_schema"]
     Copies --> Chk{"19-21. Validate, match, scan pass?"}
     Chk -->|"No"| Fix["Correct, run again"]
     Fix --> Chk
-    Chk -->|"Yes"| Apply["22. Secret scan<br/>23. David commits, Resolve,<br/>each removal checked by name"]
+    Chk -->|"Yes"| Apply["22. Secret scan<br/>23. The agent saves the app; David: Resolve,<br/>each removal checked by name"]
     Apply --> Mis{"24. Unlisted difference?"}
     Mis -->|"Yes"| Dev4["Stop: deviation"]
     Mis -->|"No"| Log["25. Migration log rows<br/>26. Read the app's commit"]
-    Log --> End(["27. Copies and checks file<br/>28. Secret scan<br/>29. Light BFT, ledger row, Step Receipt<br/>30. Explain, stop, close-out, commit-all"])
+    Log --> End(["27. Copies and checks file<br/>28. Secret scan<br/>29. Light BFT, ledger row, Step Receipt<br/>30. Close the step; step report"])
   </div>
 </div>
 <script>

@@ -13,7 +13,7 @@ The fixed values of Step 32. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 32, Create the scaffold |
 | Phase | D, Scaffold and Assemble |
-| Carried out by | Claude Code, with the skills below; David commits and pushes |
+| Carried out by | Claude Code, with the skills below |
 | Runs for | Every run that reached Step 31. With nothing to create and no setting to change, it says so on its receipt and gives David no command |
 | Previous step | 31 |
 | Next step | 33 |
@@ -59,11 +59,9 @@ A stub is made only for an entry `scaffold-spec.md` marks "stub". Each carries a
 | Model class | The class for its table, with each planned method |
 | Pure module function | A plain function that imports nothing from Anvil |
 
-## Command David runs
+## Command
 
-| When | Where | Command |
-|---|---|---|
-| After the stubs pass their checks and the secret scan, only when `git status --short` lists a change | WSL terminal | `cd /mnt/c/dev/dev-{slug}/{app} && git pull && gcp` |
+After the stubs pass their checks and the secret scan, only when `git status --short` lists a change: `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {app} "Step 32: stubs"`, run by the agent.
 
 ## A ticket outside the app
 

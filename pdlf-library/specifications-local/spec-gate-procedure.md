@@ -11,8 +11,8 @@ pipeline continues past it. Non-gate steps do not reference this file.
 
 **Use:** At a gate step, as part of the execution sequence in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), the agent
 expands the step with the gate ceremony defined below. The agent does not proceed past
-a gate without explicit developer approval. If approval is denied, the agent stops and
-records the blocker.
+a gate without explicit developer approval. If approval is denied, the agent records
+the blocker, corrects its cause and offers the gate again.
 
 ---
 
@@ -45,8 +45,8 @@ Presented to the developer in this visually distinct format:
 ### 3. Developer Approval
 
 The agent does not proceed past a gate without explicit approval:
-- **Yes:** The agent gives the developer the command that records the approval, `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} {gate} {run}` (for `build-verified`, `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} build-verified {run} {ticket}`), and waits until the developer confirms it ran. The agent then reads the `gates` row and checks it is passed for this run. Only then does the gate pass. The agent never writes the row: the ledger refuses it, because `pdlf_agent` may only read the `gates` table and `pdlf-gate.sh` asks David for the `pdlf_developer` password.
-- **No:** Gate blocked. Agent stops and records the blocker. Pipeline does not advance.
+- **Yes:** The leading session gives the developer the command that records the approval, `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} {gate} {run}` (for `build-verified`, one command for every ticket he approved: `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} build-verified {run} {ticket} {ticket} ...`), and waits until the developer confirms it ran. The agent then reads the `gates` row and checks it is passed for this run. Only then does the gate pass. The agent never writes the row: the ledger refuses it, because `pdlf_agent` may only read the `gates` table and `pdlf-gate.sh` asks David for the `pdlf_developer` password.
+- **No:** Gate blocked. The agent records his words as the blocker, corrects what he names, and offers the gate again. Pipeline does not advance.
 
 ---
 
@@ -58,13 +58,13 @@ The agent does not proceed past a gate without explicit approval:
 | `concept-locked` | 21 | The concept, after a cross-document coherence audit; no feature is added after it without the gate being reopened |
 | `screens-approved` | 26 | Every screen requirement, approved by David feature by feature; Phase C |
 | `architecture-verified` | 34 | The app's tables, structure, access and trust boundaries, verified against the locked decisions before any code is written |
-| `build-verified` | 39, once for each ticket | The ticket's feature, after remediation and its retest, and David's sign-off of it |
+| `build-verified` | 39, once for each ticket | The ticket's feature, after remediation and its retest, and David's sign-off of it; asked once for a whole group of tickets |
 | `production-released` | 44 | The production release |
 | `released` | 46 | The release in service |
 
 Each gate's detail is recorded in its step's config (`{letter}{number}-config.md`).
 
-A yes at `build-verified` is David's sign-off of the feature: he tries the finished, tested and corrected feature in the browser before he answers. No feature passes this gate until David has seen each of its screens in Anvil as it now stands, and a screen changed since he looked is named on the gate block. A feature without screens has no look.
+A yes at `build-verified` is David's sign-off of the feature. He is asked once for each group of tickets, when every ticket of the group is built, reviewed, corrected and tested: he tries the finished features in the browser before he answers, and opens each of their screens there. He may approve some tickets of the group and not others. A ticket without screens has nothing to try.
 
 Above the question the gate block says in one plain line what a yes does, then lists what the step's configuration names.
 
@@ -78,7 +78,7 @@ A passed gate is a hard checkpoint. After gate approval:
 - The gate's row is in the `gates` table, written by the developer with its timestamp.
 - The step's ledger row is written with `completed_at`.
 - A Step Receipt is generated.
-- The agent explains what was done and why, stops, and asks the developer to run `/mb-close-out`.
+- The leading session closes the stretch, as At a Planned Stop of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) sets out, and ends.
 
 A gate that was passed cannot be silently unwound. Reopening a gate requires a formal
 deviation request with developer authorization, or follows the failure rule of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), A Failure at Step 41 or Later. The developer reopens it with

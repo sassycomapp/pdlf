@@ -29,4 +29,3 @@ From here, each form is built by `mb-form-builder`, feature by feature, after th
 
 - David approves each feature's list and answers the points that are his.
 - David answers the gate. On yes, he runs the `pdlf-gate.sh` command the agent gives him.
-- Only David commits the project library, with `commit-all`, after `/mb-close-out`.

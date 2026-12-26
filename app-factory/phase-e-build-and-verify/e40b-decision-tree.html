@@ -25,7 +25,7 @@ flowchart TD
     Q -->|"No"| C
     T --> C["5. Checks, Light BFT, secret scan"]
     C --> U{"6. Anything uncommitted?"}
-    U -->|"Yes"| S2["Stop 2: David commits"]
+    U -->|"Yes"| S2["The agent saves the app"]
     S2 --> End
     U -->|"No"| End(["7. Row complete or skipped, receipt; on to 36"])
   </div>

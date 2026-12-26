@@ -27,10 +27,10 @@ flowchart TD
     Fix --> Chk
     Chk -->|"Pass; old-file failures recorded"| Sec["9. Secret scan"]
     Sec --> Any{"10. Any change<br/>in the app?"}
-    Any -->|"Yes"| Push["David commits and pushes"]
+    Any -->|"Yes"| Push["The agent saves the app"]
     Any -->|"No"| None["No command: nothing to push"]
     Push --> End
-    None --> End(["11. Light BFT, ledger row, Step Receipt<br/>12. Explain, stop, ask David to run /mb-close-out"])
+    None --> End(["11. Light BFT, ledger row, Step Receipt<br/>12. Close the step;<br/>step report"])
   </div>
 </div>
 <script>

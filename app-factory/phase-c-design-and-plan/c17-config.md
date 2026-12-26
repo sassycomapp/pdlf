@@ -13,7 +13,7 @@ The fixed values of Step 17. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 17, Create Anvil data tables |
 | Phase | C, Design and Plan; the first step of the phase |
-| Carried out by | Claude Code, with the skills below; David renames, commits and applies. Anvil's agent is not used |
+| Carried out by | Claude Code, with the skills below; David renames and applies. Anvil's agent is not used |
 | Runs for | Every run whose route holds it. A run with no table change runs it, records that on its receipt and completes |
 | Previous step | 16 |
 | Next step | 18 |
@@ -144,14 +144,14 @@ A rename is taken from `schema-migration-log.md`. When a column disappears and a
 
 **Before go-live,** in a feature run, a rename, removal or type change is a breaking change: David approves each one by name.
 
-## Commands David runs
+## Commands the agent runs
 
-| When | Where | Command |
-|---|---|---|
-| After the renames | WSL terminal | `cd /mnt/c/dev/dev-{slug}/{app} && git pull` |
-| After the checks pass | WSL terminal | `cd /mnt/c/dev/dev-{slug}/{app} && git pull && gcp` |
+| When | Command |
+|---|---|
+| After the renames | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {app} --pull` |
+| After the checks pass | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {app} "Step 17: data tables"` |
 
-Where the step changed nothing in the app, no command is given.
+Where the step changed nothing in the app, neither is run.
 
 ## Hand-over to Step 18
 

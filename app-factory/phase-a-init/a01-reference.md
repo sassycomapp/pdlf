@@ -10,7 +10,7 @@ What the orchestrator does, in order. Agent-facing. Fixed values: [[[pdlf:app-fa
 ## 1. Start
 
 1. Check the session was started in a project workspace, `/home/dev-p/claude-workspace/Projects-<name>`, and take the slug from its `.claude/settings.local.json`: the one folder `/mnt/c/dev/dev-{slug}` in `additionalDirectories`. If there is no such workspace or folder: stop, and ask David to start a new session in the project's workspace and run `/pdlf-init` again. From here, write every file of the project through its real path, `/mnt/c/dev/dev-{slug}/...`; a step's paths written as `C:\dev\dev-{slug}\...` mean the same place.
-2. Check the ledger answers. If it does not: stop and raise a deviation.
+2. Check the ledger answers. If it does not: stop and raise a deviation. Then set this session, the leading session, as "Session settings" of the configuration sets out (test PR-12).
 
 ## 2. The resume check
 
@@ -20,7 +20,7 @@ What the orchestrator does, in order. Agent-facing. Fixed values: [[[pdlf:app-fa
 
 ## 3. Taking an entry
 
-6. Present the entries of the configuration. David chooses exactly one. Set the session for that entry, as "Session settings" of the configuration sets out (test PR-12).
+6. Present the entries of the configuration. David chooses exactly one.
 7. Before anything is written for the entry, in this order:
    1. The run's name. For a feature or correction (entries 04, 05, 09, 10), ask David for its short name. For the other entries take the name from the configuration. Check it against "Run names". If it is refused, ask for another.
    2. The entry's condition in "Conditions of the entries". If it is not met: tell David what is missing, and stop.
@@ -32,18 +32,21 @@ What the orchestrator does, in order. Agent-facing. Fixed values: [[[pdlf:app-fa
    1. For a correction, its one ticket, as "A correction's ticket" in the configuration sets out.
    2. The entry's `steps` row with the ledger values of the configuration, `status` `in_progress`, holding the entry record in `inputs_used` (test PR-01), and its Light BFT record. If the row is there from an earlier attempt, set it back to `in_progress` and write the record again. For entries 02 and 03, and Mgmt's first entry, write the `projects` row and the entry row in one command, the `projects` row first. A `projects` row that already exists takes David's name, provided the project has no run that is not retired other than this entry's own; otherwise stop and raise a deviation: the project is already in PDLF.
 10. For entries 04 to 10, record the entry's tests in its checks file and write its Step Receipt, under the names in "Outputs of an entry point". For entries 02 and 03, form the receipt from the row; Step 11 writes the files. Show David the Step Receipt, then set the row `complete`.
-11. Explain what the entry decided and why, stop, and ask David to run `/mb-close-out`. The route's first step runs in a new session, started with `/pdlf-init`.
+11. Close the entry as Closing a Step of the execution discipline sets out, and go on to item 12 with the route's first step.
 
 ## 4. Running the run
 
-12. Take the step the resume check gives. A step outside the run's route is never taken. Set the session for that step, as "Session settings" of the configuration sets out, before any of its files is read (test PR-12).
-13. Check its dependencies in the configuration are `complete` or `skipped`, and every gate before it in the route is passed for the run (test PR-01). If the step is Step 50, also check no other run of the app is active. If the run is waiting: report which wait, and stop. If any other check fails: stop and raise a deviation.
-14. Read the step's configuration, reference and test specification in its phase folder. Carry out its reference under the execution discipline, from substep 0, which opens the step's row.
-15. When the step has ended, stop. The next step runs in a new session, started with `/pdlf-init`; the ticket run of the execution discipline is the one exception. When the route has no further step, say the run is finished.
+12. Take the step the resume check gives. A step outside the run's route is never taken.
+13. Check its dependencies in the configuration are `complete` or `skipped`, and every gate before it in the route is passed for the run (test PR-01). If the step is Step 50, also check no other run of the app is active. If the run is waiting: report which wait, and stop. If any other check fails: find out why, and correct what a step before left undone; stop only where the correction is David's to decide.
+14. Where "Session settings" says the step runs in the leading session: read its configuration, reference and test specification in its phase folder, and carry out its reference under the execution discipline, from substep 0. Where it says a step session: start one, as "How the sessions run" sets out, and end the turn. When it has ended, check its result as that section sets out. For the tickets, this is one step session for each ticket of the group, one after the other.
+15. Give David the step report. Then:
+    1. **The next step belongs to the same stretch:** go to item 12 with it, without waiting.
+    2. **A planned stop is reached:** hold it, as At a Planned Stop of the execution discipline sets out, and end the session's work. The next stretch starts with `/pdlf-init` in a new session.
+    3. **The route has no further step:** say the run is finished.
 
 ## 5. At a gate
 
-16. When a step's reference reaches its gate, after its gate summary and David's yes: give David the command of the configuration for the gate, with the slug and the run, and wait until he confirms it ran. Never run it, and never write to the `gates` table.
+16. Only the leading session offers a gate. When the step's reference reaches its gate, after its gate summary and David's yes: give David the command of the configuration for the gate, with the slug, the run and, for `build-verified`, every ticket he approved, and wait until he confirms it ran. Never run it, and never write to the `gates` table.
 17. Read the `gates` row for the gate and the run. If it is not there and passed: tell David and stop. Otherwise the step continues past its gate (test PR-03).
 
 ## 6. Re-running part of a run
@@ -61,7 +64,7 @@ Used when a design changes after a gate has passed, so the steps behind the gate
 Used only when David says a project starts again. Its earlier runs are retired and the project takes a new entry. Nothing in the ledger is deleted: gates, BFT records, deviations and findings stay attached to their `steps` rows.
 
 23. Present every run of the project: its entry, its steps, its passed gates and every unresolved `triage_findings` row of its steps.
-24. Check the project library is committed and pushed, and note its last commit, so the earlier material stays readable in Git history. If it is not: stop and ask David to run `commit-all`.
+24. Save the project library with `pdlf-commit.sh`, and note its last commit, so the earlier material stays readable in Git history.
 25. Ask David to confirm the retirement, naming the runs. Nothing below is done without his yes.
 26. Write the `deviations` row: the runs retired, the library's last commit and David's decision.
 27. For each run not yet retired, give every one of its `steps` rows the retired name, with the statement of the configuration. Read the rows back: none holds the old name.

@@ -22,7 +22,7 @@ flowchart TD
     S1 -->|"Yes"| O{"A ticket outside the app?"}
     O -->|"Yes"| Sk(["Row skipped; receipt; on to 37"])
     O -->|"No"| C{"2. App clean and level with GitHub?"}
-    C -->|"No"| H["Stop: David commits or pulls"]
+    C -->|"No"| H["The agent saves or pulls the app"]
     H --> C
     C -->|"Yes"| F{"Any form?"}
     F -->|"No"| R

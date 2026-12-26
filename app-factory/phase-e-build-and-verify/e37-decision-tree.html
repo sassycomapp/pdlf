@@ -20,7 +20,7 @@ flowchart TD
     Start(["Step 36 done"]) --> S1{"1. Step 36 complete or skipped?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
     S1 -->|"Yes"| C{"App clean and level with GitHub?"}
-    C -->|"No"| H["Stop: David commits or pulls"]
+    C -->|"No"| H["The agent saves or pulls the app"]
     H --> C
     C -->|"Yes"| I["2. Inputs and the commit to compare with<br/>3. ~/.gstack check"]
     I --> R["4. code-review, in two helpers"]

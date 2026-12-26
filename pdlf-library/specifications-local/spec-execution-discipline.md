@@ -26,10 +26,16 @@ Every step follows this sequence. The agent never skips a substep without a devi
    - Application code is read directly from the app folder, never through GBrain.
 1a. Every statement in a canonical document is a requirement. Never treat one as prior material, never summarise it in place of carrying it, and never drop or reinterpret a statement. A conflict between canonical documents, or between a canonical document and a skill's output, is put to David with a recommended resolution.
 2. Check step type: SKILL / MANUAL / OPTIONAL / GATE.
-3. If OPTIONAL: present recommendation + justification, wait for RUN/SKIP decision.
+3. If OPTIONAL: run or skip it by the condition its configuration names, and record the reason.
 4. If MANUAL: present instructions + references, wait for "done," verify.
 5. If SKILL or agent-native: invoke the skill or perform the documented procedure.
-5a. Carry out the step's reference section after section without stopping. Stop only for: a test or check that still fails after one fix attempt; a disagreement between approved documents; a change that needs David's decision, such as a new table, screen or module, or a change in what the application does; a deviation; any other decision only David may make; a hand action for David (a terminal command or an action in a website or the Anvil editor); or a gate. At each stop, report what was done, what stopped the work, and what is needed from David. Every step also ends with a stop; The Ticket Run, below, is the one exception.
+5a. Carry out the step's reference section after section without stopping. Every technical matter is the agent's to solve, as Failure and Flag Rules, below, sets out. Stop only for what is David's:
+   - a question of intent: what the application does or for whom, a new table, screen or module, a disagreement between approved documents that the documents do not settle, or the removal of something made before PDLF;
+   - a deviation;
+   - a hand action only he can do: in the Anvil editor, on a website or in Mgmt, a password or key, money, an account, a release tag;
+   - a gate or another planned stop.
+
+   At each stop, say what is needed from David, with a recommendation and its reason. A question that does not hold up the rest of the step waits until the rest is done, so that David is asked once.
 6. Finish the step's work in this order:
    1. **Document and output checks.** Every expected output exists and passes the step's checks. If one is missing: STOP and present a deviation request.
    2. **Sentinel**, where the step has a Sentinel review.
@@ -39,11 +45,47 @@ Every step follows this sequence. The agent never skips a substep without a devi
 7. Run the BFT checkpoint at the step's assigned level (Full / Light / None) per [[[pdlf:pdlf-library/specifications-local/spec-bft]]](C:/pdlf/pdlf-library/specifications-local/spec-bft.md).
 8. Complete the `steps` ledger row opened at substep 0, per [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md): `step_number`, `run`, `ticket` (Steps 35 to 40B only), `app_number`, `step_type` and `skill_family` in their allowed lowercase values, `status`, `artifact_path`, `synthesized`, and `inputs_used` listing every earlier step whose output this step used, so that input notices reach every later step. A gate step's row stays `in_progress` until its gate is passed ([[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md)). Then update the devlog.
 9. Check every test of the step's test specification has its result in the step's output folder, recorded as [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) section 5 sets out. Generate and save the Step Receipt, with the table `ts_report.py` prints for this run's evidence in the step's output folder, under the name set in [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 4.
-10. Explain to the developer, in plain language, what was done and why, and show the Step Receipt.
-11. STOP and ask the developer to run `/mb-close-out`.
-12. Wait for "continue". The next step runs in a new Claude Code session, started in the project's workspace and started with `/pdlf-init`, which resumes the run from the ledger and sets the session's model, effort and permission mode for the step.
+10. Close the step, as Closing a Step, below, sets out.
+11. End with the step report. A step session then ends its turn; the leading session goes on to the next step of the stretch, or holds the planned stop.
 
-Every step follows this sequence, including agent-native steps. The one exception to substeps 10 to 12 is the ticket run below.
+Every step follows this sequence, including agent-native steps. Steps 35 to 38A of a ticket leave out substeps 10 and 11: the ticket is closed once, at Step 39.
+
+---
+
+## Closing a Step
+
+Done by the session that carried out the step, without asking David:
+
+1. **Nothing technical is open.** Every finding of the step is resolved, or declined with the evidence that it is no fault. Every test passes. A finding only David can decide is put to him before the step is closed. In a ticket, the findings of Steps 36 to 38A are closed at Step 39.
+2. **The session page.** Write `sessions\<YYYY-MM-DD>-<slug>.md` in the project library, as Step 1 of the skill `mb-close-out` sets out. Under `## Facts for approval` it lists each durable rule, decision or lesson of the session that no committed document states yet, one claim each. Nothing is sent to GBrain or the memory governor here.
+3. **The devlog** is updated (The Devlog, below).
+4. **Saved.** Scan for secrets, then save each repository of the project that changed with `pdlf-commit.sh`, the message `Step {step}: {name}`, or the ticket's name for a ticket. When it says `STOPPED`, find the cause and correct it: a refused commit check by correcting the document it names; the same lines changed on GitHub by joining the two versions so that neither loses work. The step is closed only when every repository says `SAVED`.
+
+### The Step Report
+
+Five lines, always the same, in plain words, one sentence each where possible:
+
+```
+Step {step}, {name}: finished
+Done: {what this step produced}
+Fixed: {problems solved along the way, or "nothing"}
+Open: {what is not finished, or "nothing"}
+You: {what David must do or decide, or "nothing"}
+Next: {the next step, or the planned stop}
+```
+
+---
+
+## At a Planned Stop
+
+Which stops there are is in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), The planned stops. The leading session holds the stop, in this order:
+
+1. **Check** that every step of the stretch is closed, no technical finding is open, and every repository of the project is clean and level with GitHub. What is not, is put right first.
+2. **Show David** what the stop is for: the gate block, the group review, or the result to read; then every question of the stretch that waits for him, in one numbered list, each with a recommendation.
+3. **On his answer,** carry out what follows from it: at a gate, [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md). A no is corrected in this stretch, and the stop is held again.
+4. **Close out the stretch** by the section In a PDLF run of the skill `mb-close-out`: the facts of every session page since the last stop, the project's documents, and any change prepared for a repository outside the project, in one approval.
+5. **Update the devlog and save** the project library.
+6. **Report** in the five lines, for the whole stretch. "You" names what David does next: start a new session and type `/pdlf-init`. End.
 
 ---
 
@@ -62,13 +104,17 @@ Which documents are canonical is set in [[[pdlf:pdlf-library/policy-local/pol-me
 
 ## The Ticket Run
 
-In Steps 35 to 40B one ticket runs in one session, from Step 35 to the gate in Step 39, in the order set by [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
+In Steps 35 to 40B one ticket runs in one step session, from Step 35 to the end of Step 39, in the order set by [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 
-- Steps 35 to 38A each write their ledger row, BFT record (every step except 38A) and Step Receipt, and go straight on. They have no close-out and no wait for "continue" of their own. Only Step 39 ends with a stop and a close-out.
-- The ticket run has two planned stops before the gate, set out in the configurations of Steps 35 and 40B: one numbered list of David's hand actions once the ticket is built, and one commit. Apart from these it stops only for the reasons of substep 5a.
-- A Sentinel Flag or Escalate is recorded with its label, corrected in Step 35 or carried to Step 39, and shown on the gate block. It does not stop the run. In Step 34 it does stop, because its gate allows no open finding.
-- Technical choices of the build phase are the agent's: the plan of the code, which weak tests to strengthen or remove, and which code improvements to make. David is shown a short plain list of them at the next gate. Removing something made before PDLF, or changing what the app does, needs David's yes. No test is ever made easier to pass: test PR-07 of [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests|Spec: PDLF Process Tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md).
-- The next ticket starts in a new session.
+- Steps 35 to 38A each write their ledger row, BFT record (every step except 38A) and Step Receipt, and go straight on.
+- The agent builds, wires, commits, reviews, tests and corrects the ticket without a planned stop. It stops only for the reasons of substep 5a.
+- A Sentinel Flag or Escalate is recorded with its label, corrected in Step 35 or carried to Step 39, and shown on the gate block. It does not stop the run. In Step 34 it is corrected before the gate is offered, because that gate allows no open finding.
+- Technical choices of the build phase are the agent's: the plan of the code, which weak tests to strengthen or remove, and which code improvements to make. David is shown a short plain list of them at the group review. Removing something made before PDLF, or changing what the app does, needs David's yes. No test is ever made easier to pass: test PR-07 of [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests|Spec: PDLF Process Tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md).
+- **Ready for the group.** A ticket whose Step 39 has nothing left to do but the gate keeps that row `in_progress`, and the first line of its `notes_for_next_session` is `Ready for the group review`. The next ticket of the group then starts in a new step session.
+
+### The Group Review
+
+When every ticket of a group is ready, the leading session holds the planned stop. David tries the finished features of the whole group in the browser and answers once, for all or for single tickets. The review, the gate and the closing of each ticket are in [[[pdlf:app-factory/phase-e-build-and-verify/e39-reference|Step 39 Reference]]](C:/pdlf/app-factory/phase-e-build-and-verify/e39-reference.md). No ticket of the next group starts before every ticket of this group has passed its gate.
 
 ### Reviews Run in Helpers
 
@@ -77,30 +123,31 @@ Every review of a ticket's code, forms or design runs in a helper: a separate ag
 ### Corrections and the Fix Round
 
 - A failure in Step 35, 35A or 40B, before the reviews, is corrected at once, with its cause found first, and recorded as resolved.
-- From Step 36 on, a finding is recorded and waits. All are fixed together in one **fix round** at Step 39, which is part of that step and not a deviation:
+- From Step 36 on, a finding is recorded and waits. All are fixed together in a **fix round** at Step 39, which is part of that step and not a deviation:
   1. The rows of Steps 35, 35A, 36, 37, 38 and 38A go back to `pending`, and their evidence is kept as A Second Pass, below, sets out. Step 39's row stays `in_progress` and names the round.
   2. Each fix gets a test that fails first. The agent corrects handler bodies itself.
   3. There is one commit.
   4. Step 36 looks only at the forms changed, Step 37 only at the changes since the last review, and Step 38 at the ticket's actions and flows. Steps 40 and 40B do not run again.
-- A finding still there after the second round stops for David.
+- A finding still there after a round gets another round, by rule 1 of Failure and Flag Rules, below. A round never ends with a finding declined because it was hard to fix.
 
 ---
 
 ## Long Steps and Resuming
 
-- A step that handles many features works one feature at a time. Its ticket list, index or report shows which features are finished. It may take several sessions and still ends with one stop. A step resumed this way starts again at the first unfinished feature, not at its beginning.
-- After each numbered item of its reference, and at each stop, a long step records the last finished item in the row's `notes_for_next_session`, and resumes after it. Files already there are checked, not made again.
+- A step that handles many features works one feature at a time. Its ticket list, index or report shows which features are finished. It may take several sessions: a session that has come far writes down where it stands and ends, and the leading session starts another for the same step, without David. A step resumed this way starts again at the first unfinished feature, not at its beginning.
+- After each numbered item of its reference, and at each stop, a step records the last finished item in the row's `notes_for_next_session`, and resumes after it. Files already there are checked, not made again.
 
 A stopped ticket (Steps 35 to 39) resumes where this table says, not at the beginning of its step. Its waiting and review rows hold for every step:
 
 | Stopped | Resumes |
 |---|---|
 | Inside a step | At the item after the last one recorded in the row's `notes_for_next_session` |
-| Waiting at a planned stop or a hand action | The agent asks which part of the list is done, checks it in Git, and goes on from there |
+| Waiting for David | With his answer. A hand action is checked where it can be seen, then the step goes on from there |
 | Between two steps | At the first step of the ticket that is not `complete` or `skipped` |
 | During a review | That review starts again, because a helper keeps nothing and writes its findings file only when it ends |
 | In a fix round | At the first step set back to `pending` |
-| At the gate | Step 39 shows the gate block again. After a no, the row is `blocked` with the reason |
+| Ready for the group review | The leading session holds the group review, once every ticket of the group is ready |
+| After a no at the group review | At Step 39's item on a no, with David's words from the row's `blockers` |
 
 ## The Devlog
 
@@ -108,8 +155,9 @@ A stopped ticket (Steps 35 to 39) resumes where this table says, not at the begi
 
 - It is first made when the project's first entry is written to the ledger. Where the project library has no `planned-work\` or `temp\` folder yet, Step 11 makes it as soon as those folders are there.
 - It is updated after every change to the status of a `steps` row, after a gate is passed or reopened, and after a finding or deviation is recorded or resolved. Changes written together need one update. In a ticket run this holds for every step of the ticket.
-- The last update comes before the step's stop, so that close-out commits it with the step's work.
-- A devlog that cannot be made does not stop the step, because the ledger holds the state: the agent reports the script's exact message at the next stop.
+- It is also updated when a step begins or ends waiting for David.
+- The last update comes before the step is saved, so that it is committed with the step's work.
+- A devlog that cannot be made does not stop the step, because the ledger holds the state: the agent corrects what the script names, and otherwise reports its exact message in the step report.
 
 ---
 
@@ -145,21 +193,22 @@ From Step 41 on, a fault is corrected by going back through the build steps, nev
 
 These rules apply at every substep of every step.
 
-1. **One fix attempt.** When a check or test fails, the agent makes at most one attempt to fix it. If that attempt fails, it STOPS and raises a flag.
-2. **No experimenting.** The agent never writes trial scripts, starts trial servers or processes, or tries an untested alternative. When the reference does not say what to do, it STOPS and raises a flag.
-3. **No changes to shared tools or documents during a run.** The agent never writes to `/mnt/c/pdlf`, `/mnt/c/dev/project-library-global` or `/mnt/c/mybizz`. When one of them is wrong or missing something, it STOPS and raises a flag, and never asks for a grant to change it. One exception: where a step's reference names the write itself, such as a feature's folder or its row in the feature register, a shared screen, or the source a lesson goes into, exactly that write is made, after David's permission, as Writing Outside the Project's Folder, below, sets out.
-4. **The flag.** A flag is this block, and the agent then waits:
+1. **Fix it until it is fixed.** When a check or test fails, the agent finds the root cause with `diagnosing-bugs` before it changes anything, corrects the cause, and runs the check again. Each further attempt rests on a cause newly found, never on a guess. After three causes corrected and the check still failing, a helper with an empty memory is given the failure, the evidence and what was tried, and finds the cause anew. Only when that also fails is a flag raised.
+2. **Trials stay harmless.** To find a cause the agent may write trial scripts and start the local runtime. Trial files are kept in the session's own temporary folder and never in a repository. Nothing is tried on a client instance, on App 2, on a live service or with David's own accounts. No program is installed or upgraded.
+3. **Shared tools and documents.** The agent never writes to `/mnt/c/pdlf`, `/mnt/c/dev/project-library-global` or `/mnt/c/mybizz`. When one of them is wrong or missing something, the agent prepares the corrected file as Writing Outside the Project's Folder, below, sets out. Where the step can go on correctly without it, the change waits for the next planned stop; where it cannot, David is asked at once.
+4. **Never made to pass.** A check is never weakened, skipped or worked around, and a document never changed to match a fault.
+5. **The flag.** The last resort, when rule 1 is used up. A flag is this block, and the agent then waits:
 
 ```
 FLAG — Step NN, section k, item i
 
 Failed: <what failed>
 Exact error: <the error text, copied>
-Tried: <the one fix attempted, or "nothing">
+Tried: <each cause found and what was corrected, the helper's finding included>
 State: <what is running, what was changed>
 ```
 
-The developer takes the flag to the engineer. The fix is made at its source, and the agent continues from the item that failed.
+The devlog shows the step as blocked. The developer takes the flag to the engineer. The fix is made at its source, and the agent continues from the item that failed.
 
 ---
 
@@ -172,7 +221,7 @@ A project's workspace refuses every write outside the project's own folder, what
 3. The agent checks that the original has not changed since it was copied. Then it gives David one command for his WSL terminal, with every name filled in: `cp -rv "/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/{step}/outside/{repository}/." "{the repository's folder}/"`.
 4. **Check:** each file in place equals its copy (`cmp`). The agent then deletes its `outside\` folder, so that no second copy of a document is ever committed.
 
-This is done before the step's checks on that repository, before a skill or helper reads the file, and always before the step or its session ends. The receipt names each file put in place.
+This is done before the step's checks on that repository and before a skill or helper reads the file. A change no check of the step needs waits for the next planned stop, where all such changes are approved and put in place together; until then its `outside\` folder stays. Once files are in place in another repository, David saves them with one `commit-all`, at the stop. The receipt names each file put in place.
 
 ---
 
@@ -180,16 +229,7 @@ This is done before the step's checks on that repository, before a skill or help
 
 ### Optional Steps
 
-Present a recommendation with justification:
-```
-Step NN is optional.
-
-Recommendation: [RUN / SKIP]
-Reason: [justification]
-
-Your decision? (run/skip)
-```
-Do not proceed until the developer answers.
+The agent runs or skips the step by the condition its configuration names, and writes the reason on the receipt. A step without such a condition is run.
 
 ### Manual Steps
 
@@ -251,9 +291,8 @@ This keeps a shortcut visible at every step downstream of it.
 ## Commits and Memory
 
 GBrain searching runs automatically at substep 1. Searching is read-only and has no side effects.
-The agent never commits or pushes. Only the developer commits,
-with `commit-all`. Close-out is `/mb-close-out`, run when the developer asks for it; new knowledge
-and every lesson reach GBrain only through the memory governor and `mb-submit-memory`.
+
+The agent saves the project's own repositories with `pdlf-commit.sh` and in no other way: when a step is closed, and where a step's reference says so. It never commits or pushes App 2, never makes or pushes a tag, and never saves a repository outside the project; those are David's. New knowledge and every lesson reach GBrain only through the memory governor and `mb-submit-memory`, after David's approval at a planned stop.
 
 ---
 

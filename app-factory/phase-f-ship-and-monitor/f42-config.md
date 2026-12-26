@@ -15,11 +15,11 @@ The fixed values of Step 42. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 42, Release to App 2 |
 | Phase | F, Ship and Monitor |
-| Carried out by | Claude Code prepares and checks; David commits, tags, pushes and does the Resolve step |
+| Carried out by | Claude Code prepares, checks and saves App 3 and `{slug}-deploy`; David commits App 2, tags the three repositories and does the Resolve step |
 | Runs for | A product's releases: its first run, each feature and correction run, each Release run. Not in Mgmt's route |
 | Previous step | 50 |
 | Next step | 51 |
-| Stops for David | Each repository's commit and tag; the Resolve step; making the image package public, the first time; the Mgmt release screen; the end |
+| Stops for David | App 2's commit; each repository's tag; the Resolve step; making the image package public, the first time; the Mgmt release screen; the end |
 | Gate | None |
 | BFT level | Light |
 | Sentinel scrutiny | None |
@@ -78,10 +78,12 @@ Then the two noted lines are put back in `anvil.yaml`.
 
 App 2, then App 3, then `{slug}-deploy`. The push of the `{slug}-deploy` tag starts the build workflow, so it is last.
 
+App 3 and `{slug}-deploy`, where they changed, are first saved by the agent with `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} "{tag}"`, `{repository}` being `{slug}-app3` or `{slug}-deploy`.
+
 | Repository | David's command |
 |---|---|
-| Changed | `cd /mnt/c/dev/dev-{slug}/{repository} && git pull && gcp "{tag}" && git tag {tag} && git push origin {tag}` |
-| Unchanged | `cd /mnt/c/dev/dev-{slug}/{repository} && git pull && git tag {tag} && git push origin {tag}` |
+| App 2 | `cd /mnt/c/dev/dev-{slug}/{slug}-app2 && git pull && gcp "{tag}" && git tag {tag} && git push origin {tag}` |
+| App 3, `{slug}-deploy`, and App 2 unchanged | `cd /mnt/c/dev/dev-{slug}/{repository} && git pull && git tag {tag} && git push origin {tag}` |
 | A rehearsal version | `cd /mnt/c/dev/dev-{slug}/{repository} && git tag {version} {tag}^{commit} && git push origin {version}` |
 
 ## The image

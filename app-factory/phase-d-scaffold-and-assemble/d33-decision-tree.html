@@ -19,13 +19,13 @@
 flowchart TD
     Start(["Step 32's stub list and commit"]) --> S1{"1. Step 32 complete?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
-    S1 -->|"Yes"| P{"2. Step 18's procedure:<br/>David pulls. Did Step 32 push?"}
+    S1 -->|"Yes"| P{"2. Step 18's procedure:<br/>the agent pulls. Did Step 32 push?"}
     P -->|"Yes"| All["Clean, level, stubs present,<br/>nothing else, validates"]
     P -->|"No"| Lvl["Clean and level only"]
     All --> R{"Pass?"}
     Lvl --> R
     R -->|"No"| Dev2["Stop: deviation"]
-    R -->|"Yes"| End(["Ledger row, Step Receipt<br/>3. Secret scan<br/>4. Explain, stop, ask David to run /mb-close-out"])
+    R -->|"Yes"| End(["Ledger row, Step Receipt<br/>3. Secret scan<br/>4. Close the step;<br/>step report"])
   </div>
 </div>
 <script>

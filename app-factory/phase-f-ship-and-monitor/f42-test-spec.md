@@ -19,6 +19,6 @@ Tests are defined in [[[default:test-suite/ts-catalogue|Test Catalogue]]](C:/dev
 | RL-19 | The signature of each image verifies. Mgmt's refusal of an unsigned image is proved on the test client instance. |
 | RL-01 | No end-of-life software, and no High or Critical image finding past its date. |
 | PR-08 | The whole suite passes on the image, by digest. |
-| PR-06 | David committed, tagged and pushed the three repositories. |
+| PR-06 | David committed App 2 and tagged the three repositories; App 3 and `{slug}-deploy` were saved with `pdlf-commit.sh`. |
 
 **On failure:** Nothing is moved onto any client instance. The configuration's "A failure" says what happens.

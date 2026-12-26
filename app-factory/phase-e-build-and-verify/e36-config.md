@@ -32,7 +32,7 @@ The app is committed and level with GitHub:
 git -C /mnt/c/dev/dev-{slug}/{app} status --porcelain --branch
 ```
 
-Passes when it lists the branch line only, and that line shows neither "ahead" nor "behind". Otherwise stop: David commits with `cd /mnt/c/dev/dev-{slug}/{app} && gcp "{ticket}"`, or pulls with `cd /mnt/c/dev/dev-{slug}/{app} && git pull`.
+Passes when it lists the branch line only, and that line shows neither "ahead" nor "behind". Otherwise save or pull the app with `pdlf-commit.sh`, as Step 1's configuration, Commands that run without a click, sets out, and check again.
 
 ## Views
 
@@ -90,7 +90,6 @@ Not used: GStack's `/design-review`, because it commits each fix itself.
 | Ticket | `{slug}-project-library\pdlf-tickets\{run}\{ticket}.md` |
 | Feature folder | `scope.md`, `specification.md` and `tests.md` of the ticket's feature, with its adaptation: `project-library-global\shared-features\shared-f-nnn\` and `{slug}-project-library\features\{slug}-f-nnn\` and `-a\` |
 | Screens | The `screens.md` of the ticket's feature and its adaptation: the sections of the ticket's forms |
-| The look David approved | `## The look` of `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-reviews.md` |
 | Design system | `{slug}-project-library\docs-local\DESIGN.md` |
 | Theme inventory | `C:\dev\dev-{slug}\{app}\tests\component-inventory.yaml` |
 | Theme components | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\` |

@@ -16,7 +16,7 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | RL-03 | The table-change check stops a removed, renamed or retyped column or table, and records a first release. |
 | ST-10 | The App 3 check stops a form or a server module in App 3. |
 | PR-04 | Sentinel reviewed the step. |
-| PR-06 | David committed; gitleaks finds no secret. |
+| PR-06 | The repository was saved with `pdlf-commit.sh`; gitleaks finds no secret. |
 | PR-05 | The receipt matches its evidence. |
 
 Checks without a test ID, each recorded in the results file with its evidence:

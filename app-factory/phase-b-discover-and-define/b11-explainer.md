@@ -19,7 +19,7 @@ The orchestrator hands Step 11 the entry record, which says how the work entered
 
 Setting up an app follows one pattern. David creates the app in Anvil, which also creates its repository on GitHub, and switches on the Users service. The agent brings the app's repository into the app's folder, checks it validates, sets the sign-in settings every Mybizz app uses, gives every package its exact version and completes its `.gitignore`, each change with David's permission. An app that holds code (App 1 or Mgmt) also gets a `role` column in its Users table and the test suite's templates in its `tests` folders. David runs one command that writes the app's `.env` with new local keys. The agent starts the local runtime, the Anvil App Server on an empty database with a mail catcher beside it, and runs test PR-09. It proves the two Uplink connections, a `TEST_` user signing in with a second factor, and an email reaching the mail catcher. App 3 holds no code, so it gets no test setup.
 
-For routes A and B, and at Mgmt's first entry, the agent then sets up the Matt Pocock skills with PDLF's answers fixed in advance, registers the project library in GBrain, and gives David the exact lines that bring it under the commit hook and `commit-all`. Every route ends the same way: Sentinel reviews what was created for security, the health check proves the setup is sound, and the step writes its ledger row and receipt, explains itself and asks David to run `/mb-close-out`.
+For routes A and B, and at Mgmt's first entry, the agent then sets up the Matt Pocock skills with PDLF's answers fixed in advance, registers the project library in GBrain, and gives David the exact lines that bring it under the commit hook and `commit-all`. Every route ends the same way: Sentinel reviews what was created for security, the health check proves the setup is sound, and the step writes its ledger row and receipt, is saved, and reports to David.
 
 ## Why it works this way
 
@@ -45,8 +45,7 @@ For routes A and B, and at Mgmt's first entry, the agent then sets up the Matt P
 - David creates each app in Anvil, connects it to GitHub, switches on its Users service, sets its dependencies, uploads the folder for the forms' spec sheets, adds the `role` column and creates a release repository when asked.
 - David runs the command that writes the app's `.env`, and confirms.
 - David approves the creation of the project library on GitHub.
-- For an application with material: David approves the refile map and runs the refiling commands the agent gives him.
+- For an application with material: David approves the refile map; the agent runs the refiling.
 - David adds the project library to the commit tools with the lines the agent gives him, and confirms.
 - David gives Claude Code the prompt that refreshes the GBrain and `mb-doc-check` system documents.
 - David fills in the three pre-project files before Step 12.
-- Only David commits, with `commit-all`, after `/mb-close-out`.
