@@ -31,7 +31,7 @@ It starts only when Step 41 of the run, Mgmt's Step 49 and the product's Step 48
 | Input | Where |
 |---|---|
 | Platform record | `mb-5-mgmt-project-library\docs-local\platform-record.md`, from Step 49 |
-| Mgmt | `https://mb-5-mgmt.mybizz.live` |
+| Mgmt | `https://mgmt.mybizz.live` |
 | Deployment repository | `sassycomapp/{slug}-deploy`, from Step 48 |
 | Hosting specification | [[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) |
 | Server management | [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-074/specification\|f-074]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-074/specification.md) |

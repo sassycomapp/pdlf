@@ -269,7 +269,7 @@ After changing a file in an app folder or a release repository, the agent saves 
 | App | Address |
 |---|---|
 | App 1 | `https://{slug}-app1.mybizz.live` |
-| Mgmt | `https://mb-5-mgmt.mybizz.live` |
+| Mgmt | `https://mgmt.mybizz.live` |
 | App 2 | None: it is reached only as a dependency |
 | App 3 | None: it runs only inside the release image. The `projects` row holds its address in the Anvil editor, which David gives |
 

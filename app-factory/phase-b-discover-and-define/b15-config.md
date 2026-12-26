@@ -124,7 +124,7 @@ The review's own sections follow, and GStack's report is always the last section
 | Item | Value |
 |---|---|
 | Each boundary of the threat model | Its threats, control, owner (Anvil or the application), governing `security-global` document and test IDs; a boundary no document governs is flagged as a gap for a new global document |
-| Plan of security assessments | The static and dependency checks, the dynamic scan per release, the independent penetration test before the first public launch, and any assessment the data or payments require |
+| Plan of security assessments | The static and dependency checks, the dynamic scan per release, the independent penetration test once income covers it (SC-16), and any assessment the data or payments require |
 | Not in the threat model | Multi-tenant guidance, which does not apply |
 
 ## Fixed answers for `/plan-eng-review`

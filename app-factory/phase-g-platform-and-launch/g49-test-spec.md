@@ -23,7 +23,7 @@ Checks without a test ID, each recorded in the results file with its evidence:
 | Runner package | `cosign verify` succeeds for the named version and digest, and Mgmt names that version |
 | Suppliers | Each answers: Ubicloud, Paddle, Groq and Polly through **Replaced** on the Keys screen; Cloudflare through its token check; R2 through the records copy; SES through the daily summary |
 | Status endpoint | It answers `{"ok": true}` and the monitor shows Up |
-| Addresses | The two registration addresses redirect to Mgmt and `connect.mybizz.live` answers |
+| Addresses | The two registration addresses redirect to Mgmt and `mgmt.mybizz.live` answers |
 | Later run | Every server runs the named runner version, or the step has nothing to do |
 
 In a later run only PR-01, PR-05 and the last check apply, with the runner package check when a new version is published.

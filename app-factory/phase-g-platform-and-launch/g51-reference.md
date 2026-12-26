@@ -9,7 +9,7 @@ What the agent does at Step 51, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 **Every hand action.** Each item marked **David** is given as one numbered list, written with `wizard`, one list at a time, with the button names of the screen as the supplier's current help page or Mgmt's own screen shows them. Commands run in a terminal window of David's own, outside this app. After the list, do the item's **Check**; the next list is given only when it passes. **Only Mgmt creates, moves, rolls back or removes a client instance**; nothing on a server is touched by hand.
 
-**Mgmt** is `https://mb-5-mgmt.mybizz.live`, signed in as Owner. An action marked "second factor" asks David to confirm with it.
+**Mgmt** is `https://mgmt.mybizz.live`, signed in as Owner. An action marked "second factor" asks David to confirm with it.
 
 **A smoke test** is the one of the [[[pdlf:app-factory/phase-f-ship-and-monitor/f43-config|Step 43 Configuration]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f43-config.md), "What to test", run with `browse` on the session of `ts_signin.py login`.
 

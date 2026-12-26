@@ -28,7 +28,7 @@ The fixed values of Step 49. Agent-facing. What the agent does, in order: [[[pdl
 
 | Input | Where |
 |---|---|
-| Mgmt, published | Step 44 of this run; `https://mb-5-mgmt.mybizz.live` |
+| Mgmt, published | Step 44 of this run; `https://mgmt.mybizz.live` |
 | Mgmt's server code | `C:\dev\dev-mb-5-mgmt\mb-5-mgmt` |
 | The provisioning runner's code | `C:\dev\dev-mb-5-mgmt\mb-5-mgmt-deploy`, built by Mgmt's Steps 35 to 39 |
 | Mgmt's task notes | `mb-5-mgmt-project-library\planned-work\`: `ai-gateway-accounts.md`, `mgmt-r2-bucket.md`, `mybizz-live-routes.md`, `paddle-account-and-product.md` |
@@ -45,11 +45,11 @@ The fixed values of Step 49. Agent-facing. What the agent does, in order: [[[pdl
 | Database firewall at the end of this step | No rule: nothing connects until Add server adds a server |
 | Provisioning database role | `mybizz_provisioning`: may sign in, create databases and create roles, and nothing else |
 | Mybizz's R2 bucket | `mybizz-mgmt` |
-| Registration and referral addresses | `mybizz.live/register/{product}` and `mybizz.live/r/{code}`, each redirected (302, query kept) to the same path on `mb-5-mgmt.mybizz.live` |
-| Relay address | `connect.mybizz.live`, a custom domain of Mgmt |
-| Paddle | The sandbox; notifications to `https://mb-5-mgmt.mybizz.live/_/api/paddle` |
+| Registration and referral addresses | `mybizz.live/register/{product}` and `mybizz.live/r/{code}`, each redirected (302, query kept) to the same path on `mgmt.mybizz.live` |
+| Relay address | `mgmt.mybizz.live`, the address of Mgmt |
+| Paddle | The sandbox; notifications to `https://mgmt.mybizz.live/_/api/paddle` |
 | Amazon SES | Region `eu-west-1`; alarms at a 4% bounce rate and a 0.08% complaint rate |
-| Uptime monitor | UptimeRobot, HTTP, every 5 minutes, `https://mb-5-mgmt.mybizz.live/_/api/status` |
+| Uptime monitor | UptimeRobot, HTTP, every 5 minutes, `https://mgmt.mybizz.live/_/api/status` |
 | Supplier accounts | Opened with `admin@mybizz.live`, each protected by a second factor |
 
 ## Values David types into Mgmt's Vault

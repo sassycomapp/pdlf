@@ -18,7 +18,7 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | RL-15 | The App Server reconnects by itself after its connection is cut, and, for the first product, after a failover. |
 | RL-22 | The drill follows the product's incident response plan and is recorded in Mgmt with every time. |
 | `f-026-AT-01` onwards | Every test of the legal documents system that applies to the product. |
-| SC-16 | The last product only: the outside penetration test has no critical or high issue open. |
+| SC-16 | The last product only: the outside penetration test has no critical or high issue open, or its wait for income is recorded in planned work. |
 | PR-05 | The receipt matches its evidence. |
 
 Checks without a test ID, each recorded in the launch record with its evidence:

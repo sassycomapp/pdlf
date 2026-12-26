@@ -11,7 +11,7 @@ What the agent does at Step 49, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 **Every setting** of the configuration is entered the same way: Mgmt → **Servers** → **Platform settings** → the setting's name → paste the value → **Save** → confirm with the second factor (`set_infrastructure_setting`).
 
-**Every Vault entry** is typed the same way: Mgmt at `https://mb-5-mgmt.mybizz.live`, signed in as Owner → **Vault** → open it with the authenticator code → the entry's name → paste the value → **Save**.
+**Every Vault entry** is typed the same way: Mgmt at `https://mgmt.mybizz.live`, signed in as Owner → **Vault** → open it with the authenticator code → the entry's name → paste the value → **Save**.
 
 1. Read the entry record and the ledger row of Step 44 for this run, and the gate `production-released`. Check Step 44 is complete and the gate passed (test PR-01). If not: stop and raise a deviation.
 2. Carry forward every input notice to this step's receipt, and read every input in the configuration.
@@ -44,10 +44,10 @@ What the agent does at Step 49, in order. Agent-facing. Fixed values: [[[pdlf:ap
     3. **David**, in his terminal, pasting the token at the empty line: `read -s T && curl -s -H "Authorization: Bearer $T" https://api.cloudflare.com/client/v4/user/tokens/verify; unset T`.
     4. **Check:** David reads back `"status":"active"`. The bucket is proved at item 17.
 11. **The addresses.**
-    1. **David**: Cloudflare → `mybizz.live` → **Rules** → **Redirect Rules** → **Create rule** `mgmt-registration`: when the hostname is `mybizz.live` or `www.mybizz.live` and the URI path starts with `/register/` or `/r/`; **Dynamic** redirect to `concat("https://mb-5-mgmt.mybizz.live", http.request.uri.path)`; status 302; **Preserve query string** on → **Deploy**.
-    2. **David**: Anvil editor → `mb-5-mgmt` → **Publish** → add the custom domain `connect.mybizz.live` → in Cloudflare → **DNS**, add the record Anvil shows, **DNS only**.
-    3. **David**: `https://console.cloud.google.com` → project `mybizz` → enable the Google Calendar API → the consent screen → **Credentials** → **Create OAuth client**, web application, redirect address `https://connect.mybizz.live/_/api/google/callback` → Vault: `google_client_id`, `google_client_secret`.
-    4. **Check:** `curl -sI "https://mybizz.live/register/mb-1-fda?invite=x"` and `curl -sI https://mybizz.live/r/x` answer 302 with the matching `Location`; `curl -s https://connect.mybizz.live/_/api/status` answers `{"ok": true}`.
+    1. **David**: Cloudflare → `mybizz.live` → **Rules** → **Redirect Rules** → **Create rule** `mgmt-registration`: when the hostname is `mybizz.live` or `www.mybizz.live` and the URI path starts with `/register/` or `/r/`; **Dynamic** redirect to `concat("https://mgmt.mybizz.live", http.request.uri.path)`; status 302; **Preserve query string** on → **Deploy**.
+    2. **David**: Anvil editor → `mb-5-mgmt` → **Publish** → confirm that the custom domain is `mgmt.mybizz.live`, the address the relay is served at.
+    3. **David**: `https://console.cloud.google.com` → project `mybizz` → enable the Google Calendar API → the consent screen → **Credentials** → **Create OAuth client**, web application, redirect address `https://mgmt.mybizz.live/_/api/google/callback` → Vault: `google_client_id`, `google_client_secret`.
+    4. **Check:** `curl -sI "https://mybizz.live/register/mb-1-fda?invite=x"` and `curl -sI https://mybizz.live/r/x` answer 302 with the matching `Location`; `curl -s https://mgmt.mybizz.live/_/api/status` answers `{"ok": true}`.
 12. **Paddle's sandbox.** Read the Paddle note and Client Billing ([[[default:shared-features/shared-f-013/specification]]](C:/dev/project-library-global/shared-features/shared-f-013/specification.md), section 1.1). Show David the pound prices and ask him for the amounts in US dollars, Canadian dollars and euros. **Stop** for them.
     1. **David**: `https://sandbox-vendors.paddle.com` → create one product for each Mybizz product and its prices, exactly as the note sets them out, and its other settings; the notification address of the configuration; an API key and a client-side token; Mgmt → **Vault** → `paddle_api_key_sandbox` and `paddle_notification_secret_sandbox`.
     2. **David**: Mgmt → **Keys** → the Paddle key → **Replaced**; then **Billing** → **Paddle** → paste the client-side token (`set_paddle_client_token`) and, for `sandbox`, each product's and plan's price id (`set_paddle_prices`).
@@ -64,7 +64,7 @@ What the agent does at Step 49, in order. Agent-facing. Fixed values: [[[pdlf:ap
     4. **Check:** David reads back both due dates, the spend limit and its three alerts.
 15. **UptimeRobot.**
     1. **David**: `https://uptimerobot.com` → sign up with `admin@mybizz.live` → **New monitor**: HTTP(s), the address and interval of the configuration, alert to `admin@mybizz.live` → **My settings** → create a read-only API key → Vault: `uptimerobot_api_key`.
-    2. **Check:** `curl -s https://mb-5-mgmt.mybizz.live/_/api/status` answers `{"ok": true}`, and David reads back that the monitor shows **Up**.
+    2. **Check:** `curl -s https://mgmt.mybizz.live/_/api/status` answers `{"ok": true}`, and David reads back that the monitor shows **Up**.
 16. **The backup key pair and the server access.**
     1. **David**, in his terminal: `age-keygen` (where it is missing, first `sudo apt-get install age`). He saves the whole output in his password manager, copies only the public key (`age1…`) into the setting `backup_public_key`, and runs `clear`. The private key goes nowhere else.
     2. **David**: settings → `developer_ssh_public_key` (the output of `cat ~/.ssh/id_ed25519.pub`) and `developer_ip_addresses` (his current public addresses, separated by commas).

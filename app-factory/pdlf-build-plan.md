@@ -105,7 +105,7 @@ PDLF builds many Anvil applications, each a separate project of Mybizz. Every pr
 | `mb-2-subs`, App 1 | `mb-2-subs-app1.mybizz.live` |
 | `mb-3-cs`, App 1 | `mb-3-cs-app1.mybizz.live` |
 | `mb-4-ecom`, App 1 | `mb-4-ecom-app1.mybizz.live` |
-| `mb-5-mgmt` | `mb-5-mgmt.mybizz.live` |
+| `mb-5-mgmt` | `mgmt.mybizz.live` |
 
 An address is the app's repository name followed by `.mybizz.live`. It is set up in two places: in Anvil, as the app's custom domain, and in Cloudflare, as the DNS record Anvil gives, proxied. An address is set up once its app exists in Anvil.
 

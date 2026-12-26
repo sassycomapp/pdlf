@@ -36,7 +36,7 @@ A first release is a release of an app for which no earlier run passed the gate 
 |---|---|---|
 | A product with client instances | Every client instance's heartbeat in Mgmt | None |
 | A first release of a product | The test client instance | None |
-| Mgmt | Its status endpoint `https://mb-5-mgmt.mybizz.live/_/api/status`, its error list and its scheduled tasks | RL-05 and RL-12 |
+| Mgmt | Its status endpoint `https://mgmt.mybizz.live/_/api/status`, its error list and its scheduled tasks | RL-05 and RL-12 |
 
 ## Thresholds
 

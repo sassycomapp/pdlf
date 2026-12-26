@@ -48,7 +48,7 @@ The fixed values of Step 48, and every file of `{slug}-deploy`. Agent-facing. Wh
 | Signing | cosign, keyless, by `build.yml` |
 | Signature identity | `https://github.com/sassycomapp/{slug}-deploy/.github/workflows/build.yml@refs/tags/{tag}` |
 | Signature issuer | `https://token.actions.githubusercontent.com` |
-| Report address | `https://mb-5-mgmt.mybizz.live/_/api/build/report` |
+| Report address | `https://mgmt.mybizz.live/_/api/build/report` |
 | Report secret | `MGMT_REPORT_TOKEN`, entered at Step 50 |
 | Source secret | `SOURCE_READ_TOKEN`, only where `{slug}-app2`, `{slug}-app3` or `m3-custom-theme` is private |
 | Registry | The last three releases by version number, every image Mgmt names as in use, and their signatures |
@@ -538,7 +538,7 @@ import subprocess
 import sys
 import urllib.request
 
-REPORT_URL = "https://mb-5-mgmt.mybizz.live/_/api/build/report"
+REPORT_URL = "https://mgmt.mybizz.live/_/api/build/report"
 EOL_URL = "https://endoflife.date/api/{}/{}.json"
 RELEASE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
 KEEP = 3

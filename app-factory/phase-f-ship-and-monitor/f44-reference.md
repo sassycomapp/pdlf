@@ -23,7 +23,7 @@ What the agent does at Step 44, in order. Agent-facing. Fixed values: [[[pdlf:ap
     - A rollout that outlasts the session is recorded in the row's `notes_for_next_session`, and the step resumes here. Mgmt sends the release notes to clients itself.
 10. For Mgmt, publish the tag of Step 41. Search `anvil-docs\` for the current names of the buttons before giving them.
     - David: in the Anvil editor of `mb-5-mgmt`, open the environments of the app, set the live environment to the published version of the tag `{version}`, not to `master`, and confirm.
-    - Then check the live Mgmt with a smoke test that reads and changes nothing: `https://mb-5-mgmt.mybizz.live/_/api/status` answers, the public pages load signed out, and David signs in, opens the dashboard and changes nothing.
+    - Then check the live Mgmt with a smoke test that reads and changes nothing: `https://mgmt.mybizz.live/_/api/status` answers, the public pages load signed out, and David signs in, opens the dashboard and changes nothing.
 11. For a product, complete the rows of every covered waiting run, as the configuration sets out.
 12. Write the release record. Record every test in the checks file, naming its evidence.
 13. Run the secret scan of Execution Sequence item 6. Complete the Step 44 `steps` row with the ledger values in the configuration, and write the Full BFT record and the Step Receipt, from the [[[pdlf:pdlf-library/templates-local/step-receipt-template|Step Receipt Template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md).

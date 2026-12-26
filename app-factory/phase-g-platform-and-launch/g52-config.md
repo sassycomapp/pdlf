@@ -57,7 +57,7 @@ Carried out once, in item 12.
 
 | Part | Done when |
 |---|---|
-| The outside penetration test covers Mgmt and all four products | No critical or high issue is open (SC-16) |
+| The outside penetration test | David has ordered it, or recorded in mb-5-mgmt-project-library\planned-work\ that it waits for income (SC-16) |
 | Mgmt's Paddle environment moves from `sandbox` to `live` | David has made one real payment and refunded it |
 | The registration switch of each product | Ready. David opens it when he wants to start selling |
 
@@ -97,7 +97,7 @@ The second and third parts may be done after Step 44 of this run; Step 46 does n
 
 ## Cost
 
-Told to David before the item starts, in pounds, the price read at that moment: item 8, a second application server for the hours it runs beside the old one; item 9, a second database service until the old one is removed (Client Instance Hosting section 11); item 12, the penetration test, whose price David approves when it is known, and one real payment, which is refunded less Paddle's charge.
+Told to David before the item starts, in pounds, the price read at that moment: item 8, a second application server for the hours it runs beside the old one; item 9, a second database service until the old one is removed (Client Instance Hosting section 11); item 12, one real payment, which is refunded less Paddle's charge, and the penetration test where David orders it, whose price David approves when it is known.
 
 ## Outputs
 
