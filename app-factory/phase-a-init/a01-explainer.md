@@ -19,6 +19,8 @@ The orchestrator first checks the ledger answers, then looks for unfinished work
 
 When David starts new work, he chooses one of the entries, Steps 2 to 10: a new application, an application that brings context, a feature, an update, a release, the client template or the management app. The orchestrator checks the entry is allowed, checks a project already in PDLF is healthy, asks the entry's questions and writes the entry record into the ledger. Every later step reads it from there. A change that only repairs a fault is a correction: the entry writes its one ticket and the run starts straight at building.
 
+Once it knows the step, the orchestrator sets its own session for it: the model, the effort and the mode that accepts edits. David confirms with a click where the app asks.
+
 The orchestrator then runs the run's route, the list of its steps in order. Before each step it checks that the steps it depends on are complete and every gate before it has passed. Every step opens its own row as it starts and ends by asking David to close out the session. The next step starts in a new session. The one exception is the building of a ticket, which runs in one session up to its gate.
 
 At a gate, the step shows David the gate summary. When he says yes, the orchestrator gives him a one-line command, `pdlf-gate.sh`, which records his approval in the ledger. The orchestrator then reads the ledger to check it is there.
@@ -33,6 +35,8 @@ At a gate, the step shows David the gate summary. When he says yes, the orchestr
 - **Products wait after building.** A release needs the management app and the client template, so no product is released before they exist.
 - **The entry record is in one place.** Every step reads how the run began from the entry's row.
 - **David records every gate.** A gate is the point where David commits to everything before it. The ledger's permissions block the agent from writing a gate, so a passed gate is always David's decision.
+- **The model and effort are fixed for each step.** The steps that decide or audit get the most thought, and fixed checks get a lighter model. Written once in the configuration, the choice is the same every time, and David never has to make it.
+- **The devlog is made, not written.** It shows David every step of the project at a glance. Because it is made from the ledger each time, it cannot disagree with it.
 - **One run order.** The routes and dependencies are written once, in this step's configuration, so the orchestrator and every step's own check read the same order.
 
 ## What has to happen

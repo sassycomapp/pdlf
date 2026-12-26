@@ -24,6 +24,8 @@ The PR tests prove that PDLF ran a step correctly and that its records are true.
 | PR-09 | The local test environment works | The local runtime starts App 1 on an empty database; both Uplink connections work; a `TEST_` user signs in with a second factor; the mail catcher receives an email | 0 · WSL | [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) section 3 |
 | PR-10 | The pull holds the expected change | After a pull, only the expected files changed (plus Anvil's formatting) and the app validates | 0 · App 1 repository | the Step 18 pull procedure |
 | PR-11 | A run resumes where it stopped | Started on a project with an unfinished run, the orchestrator offers that run at the first step of its route that is not complete or skipped; it never runs a complete step again, and it reports, without offering it, a run that waits for Mgmt or for App 3 | D · ledger | [[[pdlf:app-factory/phase-a-init/a01-config\|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) |
+| PR-12 | The session is set for its step | `get_session` shows the model, effort and permission mode the table names for the step or entry | D · Claude app | [[[pdlf:app-factory/phase-a-init/a01-config\|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), Session settings |
+| PR-13 | The devlog matches the ledger | The ledger is read with `pdlf-devlog.sql`, and `pdlf-devlog.py {slug} --check` passes | 0 · ledger, project library | [[[pdlf:app-factory/phase-a-init/a01-config\|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), The devlog |
 
 ## Why it works this way
 

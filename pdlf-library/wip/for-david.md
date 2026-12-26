@@ -85,6 +85,8 @@ bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/temp/
 
 ## 5. The second commit
 
+**Done on 2026-12-26.** Nothing more to do here.
+
 **Why:** it saves the finished PDLF in Git. The first commit, before session B27, is done.
 **When:** now, once no Claude session is writing. About 5 minutes.
 
@@ -97,6 +99,8 @@ cd ~ && bash /mnt/c/mybizz/scripts/commit-all.sh "PDLF rebuild: finished and pro
 2. **Success:** the summary at the end shows no failure.
 
 ## 6. The gate password
+
+**Done on 2026-12-26.** Nothing more to do here.
 
 **Why:** you pass each gate with a password of your own, the `pdlf_developer` password. No Claude session can see it. This checks that you have it.
 **When:** before the first product reaches its first gate, Step 16. About 3 minutes.
@@ -125,6 +129,8 @@ wsl.exe bash /mnt/c/pdlf/pdlf-library/wip/new-gate-password.sh
 9. **Success:** the text says `ledger answers`. If it says anything else, copy the text to Claude, but never the password.
 
 ## 7. Make six empty folders in each project
+
+**Done on 2026-12-26.** Nothing more to do here.
 
 **Why:** Step 11 checks that every project library has a folder for each PDLF step. The six folders of the new Steps 47 to 52 are missing in all five projects, and only you make project folders.
 **When:** any time before the first product enters PDLF. About 1 minute.

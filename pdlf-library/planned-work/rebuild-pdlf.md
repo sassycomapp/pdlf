@@ -188,7 +188,7 @@ Each building session:
 
 - **Done:** P1 to P8, B1 to B29. Q1 to Q16 answered by David: yes to each.
 - **Running:** none.
-- **Next:** David's steps in `wip\for-david.md`, parts 5 to 7. Then the first product enters PDLF at Step 1.
+- **Next:** the first product enters PDLF at Step 1. David's steps for the rebuild are done.
 - **At most four sessions work at once,** two while B4 or B5 runs the app server. WSL has 3.7 GB of memory; eleven sessions at once came just before it restarted on 2026-12-25.
-- **For David:** `wip\for-david.md`. Parts 1 and 2 come first.
+- **For David:** nothing waits. `wip\for-david.md`, part 8, lists what comes when a product runs.
 - **Open questions:** none that stops a session.

@@ -18,7 +18,7 @@ sequence to the current step and does not skip a substep without a deviation req
 
 Every step follows this sequence. The agent never skips a substep without a deviation request.
 
-0. Open the step's `steps` row with `status = 'in_progress'` and `started_at`, or, when the row exists from an earlier attempt of the same run, set it back to `in_progress`. The open row is how the orchestrator resumes a run that stopped part-way through a step, and the row a gate's approval refers to.
+0. Open the step's `steps` row with `status = 'in_progress'` and `started_at`, or, when the row exists from an earlier attempt of the same run, set it back to `in_progress`. The open row is how the orchestrator resumes a run that stopped part-way through a step, and the row a gate's approval refers to. Then update the devlog (The Devlog, below).
 1. Read the canonical sources, as Reading Canonical Sources, below, sets out, and search GBrain:
    - Search GBrain on the step's subject across the federated documentation sources (the project library, `default`, which is `project-library-global`, and `pdlf`), adding `anvil-agent-references-code` when the step needs Anvil knowledge. Read in full each file a result points to. GBrain is advisory; where a result differs from its file, follow the file and report the difference.
    - Record each canonical file read; the Step Receipt lists them with what the step applied from each.
@@ -37,11 +37,11 @@ Every step follows this sequence. The agent never skips a substep without a devi
    4. **Copies** to the step's output folder ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 4).
    5. **Secret scan** of everything the step wrote that will be committed (`gitleaks`), before any commit command is given. A secret found is removed and the scan run again.
 7. Run the BFT checkpoint at the step's assigned level (Full / Light / None) per [[[pdlf:pdlf-library/specifications-local/spec-bft]]](C:/pdlf/pdlf-library/specifications-local/spec-bft.md).
-8. Complete the `steps` ledger row opened at substep 0, per [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md): `step_number`, `run`, `ticket` (Steps 35 to 40B only), `app_number`, `step_type` and `skill_family` in their allowed lowercase values, `status`, `artifact_path`, `synthesized`, and `inputs_used` listing every earlier step whose output this step used, so that input notices reach every later step. A gate step's row stays `in_progress` until its gate is passed ([[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md)).
+8. Complete the `steps` ledger row opened at substep 0, per [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md): `step_number`, `run`, `ticket` (Steps 35 to 40B only), `app_number`, `step_type` and `skill_family` in their allowed lowercase values, `status`, `artifact_path`, `synthesized`, and `inputs_used` listing every earlier step whose output this step used, so that input notices reach every later step. A gate step's row stays `in_progress` until its gate is passed ([[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md)). Then update the devlog.
 9. Check every test of the step's test specification has its result in the step's output folder, recorded as [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) section 5 sets out. Generate and save the Step Receipt, with the table `ts_report.py` prints for this run's evidence in the step's output folder, under the name set in [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 4.
 10. Explain to the developer, in plain language, what was done and why, and show the Step Receipt.
 11. STOP and ask the developer to run `/mb-close-out`.
-12. Wait for "continue". The next step runs in a new Claude Code session, started in the project's workspace and started with `/pdlf-init`, which resumes the run from the ledger.
+12. Wait for "continue". The next step runs in a new Claude Code session, started in the project's workspace and started with `/pdlf-init`, which resumes the run from the ledger and sets the session's model, effort and permission mode for the step.
 
 Every step follows this sequence, including agent-native steps. The one exception to substeps 10 to 12 is the ticket run below.
 
@@ -101,6 +101,17 @@ A stopped ticket (Steps 35 to 39) resumes where this table says, not at the begi
 | During a review | That review starts again, because a helper keeps nothing and writes its findings file only when it ends |
 | In a fix round | At the first step set back to `pending` |
 | At the gate | Step 39 shows the gate block again. After a no, the row is `blocked` with the reason |
+
+## The Devlog
+
+`{slug}-project-library\planned-work\devlog.md` shows David where every step of the project stands. What it holds and the two commands that make it are in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), The devlog.
+
+- It is first made when the project's first entry is written to the ledger. Where the project library has no `planned-work\` or `temp\` folder yet, Step 11 makes it as soon as those folders are there.
+- It is updated after every change to the status of a `steps` row, after a gate is passed or reopened, and after a finding or deviation is recorded or resolved. Changes written together need one update. In a ticket run this holds for every step of the ticket.
+- The last update comes before the step's stop, so that close-out commits it with the step's work.
+- A devlog that cannot be made does not stop the step, because the ledger holds the state: the agent reports the script's exact message at the next stop.
+
+---
 
 ## Steps With Nothing to Do
 
@@ -255,6 +266,6 @@ Every artifact is written to its canonical place, and where that place is outsid
 ## Checkpoint Writing
 
 The ledger row, the BFT record and the Step Receipt are the complete checkpoint. No other
-register is kept. The Step Receipt
+register is kept; the devlog is a view made from the ledger. The Step Receipt
 is generated from the ledger row just written — it IS the ledger row, formatted for reading.
 Never compose a receipt separately.

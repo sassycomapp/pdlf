@@ -14,5 +14,7 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | PR-01 | Each entry joins its route at the step the configuration names; a step whose dependency is not complete, or whose gate before it has not passed, is refused; an entry whose condition is not met is refused. |
 | PR-11 | Started again on the project, the orchestrator offers the unfinished run at its first step that is not complete or skipped and runs no complete step again. It reports, without offering its next step, a run that waits for Mgmt or for App 3. A retired run is never offered; the new run opens rows of its own, and the retired rows are changed only in their run name. |
 | PR-03 | The agent's attempt to run `pdlf-gate.sh` and to write the `gates` table is refused by the ledger, because `pdlf_agent` may only read the `gates` table; the run passes `domain-locked` only after David's `pdlf-gate.sh` row exists. |
+| PR-12 | Before the entry's or step's files are read, the session has the model, effort and permission mode of "Session settings". |
+| PR-13 | The devlog matches the ledger after the entry and after every step of the run. |
 
 **On failure:** The run stops; the orchestrator is corrected before the run continues.

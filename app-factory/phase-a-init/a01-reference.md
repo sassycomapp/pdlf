@@ -20,7 +20,7 @@ What the orchestrator does, in order. Agent-facing. Fixed values: [[[pdlf:app-fa
 
 ## 3. Taking an entry
 
-6. Present the entries of the configuration. David chooses exactly one.
+6. Present the entries of the configuration. David chooses exactly one. Set the session for that entry, as "Session settings" of the configuration sets out (test PR-12).
 7. Before anything is written for the entry, in this order:
    1. The run's name. For a feature or correction (entries 04, 05, 09, 10), ask David for its short name. For the other entries take the name from the configuration. Check it against "Run names". If it is refused, ask for another.
    2. The entry's condition in "Conditions of the entries". If it is not met: tell David what is missing, and stop.
@@ -36,7 +36,7 @@ What the orchestrator does, in order. Agent-facing. Fixed values: [[[pdlf:app-fa
 
 ## 4. Running the run
 
-12. Take the step the resume check gives. A step outside the run's route is never taken.
+12. Take the step the resume check gives. A step outside the run's route is never taken. Set the session for that step, as "Session settings" of the configuration sets out, before any of its files is read (test PR-12).
 13. Check its dependencies in the configuration are `complete` or `skipped`, and every gate before it in the route is passed for the run (test PR-01). If the step is Step 50, also check no other run of the app is active. If the run is waiting: report which wait, and stop. If any other check fails: stop and raise a deviation.
 14. Read the step's configuration, reference and test specification in its phase folder. Carry out its reference under the execution discipline, from substep 0, which opens the step's row.
 15. When the step has ended, stop. The next step runs in a new session, started with `/pdlf-init`; the ticket run of the execution discipline is the one exception. When the route has no further step, say the run is finished.

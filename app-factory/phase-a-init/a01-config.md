@@ -35,6 +35,40 @@ The fixed values of Step 1, and the one home of the names, routes, dependencies,
 | Ledger | Database `pdlf`, port 5433, always through `bash /mnt/c/mybizz/scripts/pdlf-sql.sh "<SQL>"`, which signs in as `pdlf_agent` and runs outside the sandbox ([[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)). No other method; no password is ever looked for |
 | The apps | [[[default:specifications-global/spec-five-app-architecture-model\|Five-App Architecture Model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md): the app each entry works on |
 
+## Session settings
+
+At the start of every session, as soon as the step or entry is known and before its files are read, the agent sets its own session to the values of this table. The values are fixed here for each step; the agent never chooses others.
+
+| Setting | Tool | Value |
+|---|---|---|
+| Model | `set_session_model`, with `session_id` `self` | **Main** is `claude-opus-5-6`; **Light** is `claude-sonnet-5-6` |
+| Effort | `set_session_effort`, with `session_id` `self` | As the table below |
+| Permission mode | `set_session_permission_mode`, with `session_id` `self` | `acceptEdits`, for every step |
+
+| Entry or step | Model | Effort | Why |
+|---|---|---|---|
+| 02, 03, 06, 07, 08 | Light | medium | A few fixed questions and one record |
+| 04, 05, 09, 10 | Main | medium | Judges fault or feature, and finds a fault's cause |
+| 11 | Main | medium | Refiles a project's documents and sets its security ground |
+| 12, 14, 15, 16 | Main | high | Every later step rests on these decisions |
+| 17 | Main | medium | Turns the data design into tables |
+| 18, 33 | Light | medium | A pull and its fixed checks |
+| 19, 20, 22, 23, 26 | Main | medium | Design work inside decisions already locked |
+| 21, 34 | Main | high | Audits everything before a gate |
+| 31 | Main | high | Plans every module and function |
+| 32 | Light | medium | Creates empty stubs from an exact plan |
+| 35 to 40B, one ticket | Main | medium | Code, tests and reviews. One setting, because a ticket is one session; its helpers use the same model |
+| 41, 42, 42A, 44, 46 | Main | medium | Release work, where a mistake reaches clients |
+| 43, 45 | Light | medium | Fixed checks of a running app |
+| 47, 50, 51 | Main | medium | Builds and joins parts from a fixed design |
+| 48, 49, 52 | Main | high | The image, the platform and the launch conditions, which every client depends on |
+
+- **The tools** belong to the Claude app and are loaded with ToolSearch: `select:mcp__ccd_session_mgmt__get_session,mcp__ccd_session_mgmt__set_session_model,mcp__ccd_session_mgmt__set_session_effort,mcp__ccd_session_mgmt__set_session_permission_mode`.
+- **Read first.** `get_session` with `self` shows the present model, effort and permission mode. Only what differs is set. The model comes before the effort, because the efforts on offer depend on the model.
+- **David's click.** The app shows David a card for a change of the session's model or effort, and for a permission mode that asks less than the present one. This table is David's standing request for the change; the click is the app's own protection.
+- **Check.** `get_session` again shows the three values. Then the step begins.
+- **Not possible.** Where a tool is missing, a value is refused or David declines, the agent names the value to choose in the app's own menu, and waits. It never goes on with another model, and never picks one itself.
+
 ## Names
 
 | Name | Value |
@@ -286,6 +320,24 @@ All are in `{slug}-project-library\pdlf-outputs\a{nn}\`, except the ticket.
 
 For entries 02 and 03, Step 11 writes the receipt and test results from the entry row, because at the entry the project library has not yet been made or checked by Step 11.
 
+## The devlog
+
+One file in each project, `{slug}-project-library\planned-work\devlog.md`. For each run it lists all 49 steps by number and name, and says whether the run needs the step, whether the step is a gate, and where the step stands.
+
+| Column | Values |
+|---|---|
+| Required | `Required` or `Not required`, from the run's route |
+| Gate | `Gate`; `Gate (passed)`; `Gate (reopened)`; for Step 39, how many tickets have passed |
+| Status | `Not started`; `WIP`, with the number of finished tickets for Steps 35 to 40B; `WIP (blocked)`; `Run Completed`; `To run again`; `Skipped` |
+| Result | `Build Complete (without open issues)` or `Build Complete (with open issues: {n})`. An open issue is an unresolved finding or an undecided deviation of the step |
+
+It is made whole from the ledger, never edited by hand. Two commands, each run as a command of its own, in this order:
+
+1. `bash /mnt/c/mybizz/scripts/pdlf-sql.sh '\set slug {slug} \\ \i C:/mybizz/scripts/pdlf-devlog.sql'` reads the ledger into `{slug}-project-library\temp\devlog.json`, which Git ignores.
+2. `python3 /mnt/c/mybizz/scripts/pdlf-devlog.py {slug}` writes the devlog and removes that file. With `--check` it writes nothing and says whether the devlog matches the ledger.
+
+When it is made and updated: [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Devlog. The script reads the routes and gates from this file and the step names from [[[pdlf:pdlf-library/pdlf-explainer-docs/pdlf-step-list|PDLF — Step List]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/pdlf-step-list.md), so those tables keep their form.
+
 ## Ledger values
 
 | Row | Column | Value |
@@ -325,5 +377,7 @@ For every entry, 02 to 10.
 | `pdlf-init` | Starting the orchestrator |
 | [[[pdlf:pdlf-library/operating-procedures/sop-health-check\|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md) | The health check of entries 04 to 10 |
 | `ts_local.sh` | The baseline suite |
+| `pdlf-devlog.sql`, `pdlf-devlog.py` | The devlog |
+| The Claude app's session tools | The session settings |
 | `writing-for-agents` | Writing or changing `pdlf-init`'s `SKILL.md` |
 | `pdlf-gate.sh` | David's record of a gate's approval; never run by the agent |

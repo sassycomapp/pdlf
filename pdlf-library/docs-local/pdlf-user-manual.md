@@ -43,7 +43,10 @@ How David runs PDLF. Claude does the work. PDLF stops whenever David must do or 
 | A new feature in Mgmt | 09 |
 | A change or a fault in Mgmt | 10 |
 
-5. Answer Claude's questions. For a new project it asks the project's name.
+5. **Claude app:** Claude sets the model, the effort and the accept-edits mode for the step. Where the app shows a card for this, approve it.
+6. Answer Claude's questions. For a new project it asks the project's name.
+
+To see where every step stands, open `planned-work\devlog.md` in the project library. Claude keeps it up to date; never edit it.
 
 ## 3. How a step goes
 

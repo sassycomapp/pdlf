@@ -170,7 +170,7 @@ What belongs in each folder:
 | `legal-local\` | The default clauses the clause builder offers the client, and Mybizz's agreements with the client |
 | `pdlf-outputs\` | One folder per PDLF step: the Step Receipt, the test evidence and a copy of every output |
 | `pdlf-tickets\` | The build tickets, one markdown file each |
-| `planned-work\` | The project's planned work, one file per task |
+| `planned-work\` | The project's planned work, one file per task; and `devlog.md`, where every PDLF step stands |
 | `policy-local\`, `specifications-local\`, `standard-operating-procedures-local\`, `prompts-local\`, `templates-local\` | Policies, specifications, procedures, prompts and templates that belong to this project only |
 | `pre-project\` | The three pre-project files of a new application |
 | `reference-platform-local\` | A reference platform's source code (`source\`), its documentation (`reference\`) and David's notes on it (`notes\`). Never committed |
