@@ -28,7 +28,7 @@ The fixed values of Step 48, and every file of `{slug}-deploy`. Agent-facing. Wh
 
 | Input | Where |
 |---|---|
-| The release tag | `{slug}-project-library\pdlf-outputs\f41\{slug}-f41-app1-receipt.md`, line `Release tag:` |
+| The release tag | The receipt of App 1's latest finished Step 41, `{slug}-project-library\pdlf-outputs\f41\{slug}-f41-{its run}-receipt.md`, line `Release tag:`; normally the run `app1` |
 | App 1 at the tag, with its `.env` and tests | `C:\dev\dev-{slug}\{slug}-app1` |
 | App 3 | `C:\dev\dev-{slug}\{slug}-app3`, from Step 47 |
 | App 2 | `C:\dev\dev-{slug}\{slug}-app2`, from Step 11; only its `package_name` is read |
@@ -869,7 +869,7 @@ jobs:
 | Output | Where | Read by |
 |---|---|---|
 | `{slug}-deploy`, committed | GitHub `sassycomapp/{slug}-deploy` | 50, 42 |
-| Trial record | `pdlf-outputs\g48\{slug}-g48-{run}-trial.md` | David, 42 |
+| Trial record | `pdlf-outputs\g48\{slug}-g48-{run}-trial.md` | David, 46 |
 | Results | `pdlf-outputs\g48\{slug}-g48-{run}-results.md` | David |
 | Test results | `pdlf-outputs\g48\{slug}-g48-{run}-checks.xml`, with the files the reference names | David |
 | Findings | `triage_findings`, from Sentinel | David |

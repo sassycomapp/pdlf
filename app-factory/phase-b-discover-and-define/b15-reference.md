@@ -56,7 +56,7 @@ What the agent does at Step 15, in order. Agent-facing. Fixed values: [[[pdlf:ap
 29. For every feature in the plan, by the register and the feature's home ([[[default:docs-standard-global/docstd-feature-organisation|Feature Organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md), section 2; the products that use it are stated in the plan's Specification section):
     - No folder: give the feature its row and next free number in the [[[default:docs-platform/project-suite-scope/mybizz-feature-register|Feature Register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md), and write `readme.md`, `scope.md`, `specification.md` and `tests.md` from the reviewed plan, to [[[default:docs-standard-global/docstd-feature-scoping|Feature Scoping]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-scoping.md), section 4. An adaptation holds only what the project adds. Step 17 writes `schema.md`.
     - A folder exists: correct it only where it disagrees with the plan.
-    Ask David's permission for each write to `project-library-global`. Then add the acceptance tests of every new or changed `tests.md` to `test-plan.md` under its feature number.
+    Ask David's permission for each write to `project-library-global`; he puts the files in place, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Writing Outside the Project's Folder, sets out. Then add the acceptance tests of every new or changed `tests.md` to `test-plan.md` under its feature number.
 
 ## 7. Check and approval
 

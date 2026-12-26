@@ -70,7 +70,8 @@ What the agent does at Step 51, in order. Agent-facing. Fixed values: [[[pdlf:ap
     - **A later release:** **David** → Anvil editor → the demo app → dependency on App 2 → the version of tag `{tag}` → **Publish**.
     - **Check:** `curl -sI https://demo-{product}.mybizz.live` answers, and David reads back the dependency's version. At a first release, on resuming after 00:30 UTC, David reads back that the sign-in page shows, signs in with the code sent to his own address and sees the sample business.
 16. Record every test in the checks file, naming its evidence, and write the client record and the results file.
-17. Run the Light BFT. Complete the Step 51 `steps` row with the ledger values in the configuration, and write the BFT record and the Step Receipt, from the [[[pdlf:pdlf-library/templates-local/step-receipt-template|Step Receipt Template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md). The receipt names `tests\ts-config.yaml` of `{app}` as a changed, uncommitted file. Never commit.
-18. Explain what was done. Present the Step Receipt, stop, and ask David to run `/mb-close-out`.
+17. Run the Light BFT. Complete the Step 51 `steps` row with the ledger values in the configuration, and write the BFT record and the Step Receipt, from the [[[pdlf:pdlf-library/templates-local/step-receipt-template|Step Receipt Template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md). Never commit.
+18. Where `tests\ts-config.yaml` of `{app}` was changed, **David**, in the WSL terminal: `cd /mnt/c/dev/dev-{slug}/{app} && git add tests/ts-config.yaml && git commit -m "tests: test client address" && git push`. **Check:** `{app}` is clean and level with GitHub.
+19. Explain what was done. Present the Step Receipt, stop, and ask David to run `/mb-close-out`.
 
 **Waiting points.** A supplier's approval, a rollout's health check, the nightly reset and the nightly copy are waits: record the last finished item in the row's `notes_for_next_session` and resume after it.

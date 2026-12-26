@@ -30,7 +30,7 @@ PDLF is built and run by a team of three:
 | David | Project manager and developer. Decides intent, approves every change, and alone commits. |
 | Claude Code and its model | Architect, engineer and worker. Designs PDLF, resolves its technical questions and carries out the steps. |
 
-Claude Code works inside fences on David's computer: its sandbox and permission rules allow, ask about or block every command and file write, and every write outside the project asks David. David runs every commit, push and gate command himself.
+Claude Code works inside fences on David's computer: its sandbox and permission rules allow, ask about or block every command and file write, and refuse every write outside the project's own folder. David runs every commit, push and gate command himself.
 
 David is a project manager acting as developer. He reads code but is not a programmer, so he depends on PDLF and its agents to make the code correct. PDLF therefore carries the responsibility for correct code, and it explains every decision to David in plain language, so that he stays in control without having to judge code himself.
 

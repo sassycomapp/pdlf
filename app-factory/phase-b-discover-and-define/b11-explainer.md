@@ -42,7 +42,7 @@ For routes A and B, and at Mgmt's first entry, the agent then sets up the Matt P
 ## What has to happen
 
 - David makes the project's folders by hand before the run, and makes any that Step 11 reports missing.
-- David creates each app in Anvil, connects it to GitHub, switches on its Users service, sets its dependencies, adds the `role` column and creates a release repository when asked.
+- David creates each app in Anvil, connects it to GitHub, switches on its Users service, sets its dependencies, uploads the folder for the forms' spec sheets, adds the `role` column and creates a release repository when asked.
 - David runs the command that writes the app's `.env`, and confirms.
 - David approves the creation of the project library on GitHub.
 - For an application with material: David approves the refile map and runs the refiling commands the agent gives him.

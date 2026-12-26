@@ -87,10 +87,10 @@ Shared screens are designed once for every product, so they carry one tone.
 |---|---|---|
 | Design system | `docs-local\DESIGN.md`, in the project library, never a repository root | Steps 21, 22, 23, 26, 31, 36 |
 | Tone of shared screens, for the first product only | `project-library-global\shared-features\shared-f-010\specification.md`, section "Tone of text on shared screens" | Step 20 of each later product |
-| Step-folder copy | `pdlf-outputs\c20\{slug}-c20-{run}-design.md` | |
-| Test results | `pdlf-outputs\c20\{slug}-c20-{run}-checks.xml`; gitleaks report `{slug}-c20-{run}-gitleaks.json` | |
+| Step-folder copy | `pdlf-outputs\c20\{slug}-c20-{run}-design.md` | David; the record of the run |
+| Test results | `pdlf-outputs\c20\{slug}-c20-{run}-checks.xml`; gitleaks report `{slug}-c20-{run}-gitleaks.json` | Step 21 |
 | Step Receipt | `pdlf-outputs\c20\{slug}-c20-{run}-receipt.md` | Step 21 |
-| Ledger | the Step 20 `steps` row; its BFT record | |
+| Ledger | the Step 20 `steps` row; its BFT record | Step 21 |
 
 Paths without a repository name are inside `{slug}-project-library\`.
 

@@ -147,8 +147,8 @@ A building session reads its sheet, `wip\build-sheets\B{n}.md`, and nothing else
 | B24 | Steps 47 and 48, App 3 and the release image definition | The five files of each: g47, g48 | B2, B5 | Sonnet, Medium | Done |
 | B25 | Steps 49 and 50, the platform | The five files of each: g49, g50 | B2, B8 | Sonnet, Medium | Done |
 | B26 | Steps 51 and 52, the test client and the launch | The five files of each: g51, g52 | B2, B5, B8 | Sonnet, Medium | Done |
-| B27 | The removals | `planned-work\`, and the files it deletes | B2 to B26 and B29, all of them | Sonnet, Medium | Waiting |
-| B28 | The proof that PDLF is finished | Small corrections, `for-david.md` | B27 | Opus, Medium | Waiting |
+| B27 | The removals | `planned-work\`, and the files it deletes | B2 to B26 and B29, all of them | Sonnet, Medium | Done |
+| B28 | The proof that PDLF is finished | Small corrections, `for-david.md` | B27 | Opus, Medium | Done |
 | B29 | Documents that still repeat an old statement | Eleven documents of `project-library-global` and the `mb-3-cs` library | B6. It ends before B27 | Sonnet, Medium | Done |
 
 **Why Opus, three times**
@@ -186,9 +186,9 @@ Each building session:
 
 ## Where we are
 
-- **Done:** P1 to P8, B1 to B26 and B29. Q1 to Q16 answered by David: yes to each.
-- **Running:** none. David saves all work with `commit-all`.
-- **Next:** B27, then B28.
+- **Done:** P1 to P8, B1 to B29. Q1 to Q16 answered by David: yes to each.
+- **Running:** none.
+- **Next:** David's steps in `wip\for-david.md`, parts 5 to 7. Then the first product enters PDLF at Step 1.
 - **At most four sessions work at once,** two while B4 or B5 runs the app server. WSL has 3.7 GB of memory; eleven sessions at once came just before it restarted on 2026-12-25.
 - **For David:** `wip\for-david.md`. Parts 1 and 2 come first.
 - **Open questions:** none that stops a session.

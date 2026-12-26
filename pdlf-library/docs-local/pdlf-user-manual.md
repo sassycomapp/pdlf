@@ -60,6 +60,7 @@ Claude also stops inside a step when:
 - something needs your decision, such as a new table, screen or a change in what the app does;
 - it cannot do the step as written;
 - you must do something yourself (a command, a website, or the Anvil editor);
+- it has prepared a file outside the project's own folder, such as a shared screen. Claude cannot write there. You approve the change, then run the one copy command Claude gives;
 - a gate is reached.
 
 At each of these, Claude says what it did, what stopped it and what it needs from you.

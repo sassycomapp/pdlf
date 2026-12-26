@@ -13,7 +13,7 @@ What the agent does at Step 46, in order. Agent-facing. Fixed values: [[[pdlf:ap
 4. Confirm the workspace settings allow writes to `~/.gstack` ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8); if the write is refused, stop and raise a deviation.
 5. Run `/retro` on the build's history, and `/learn export`.
 6. Sort each lesson by the table in the configuration. Present all of them in one numbered list, each with where it goes, and ask David once to name any he does not want.
-7. Write each remaining lesson into its source, and add a test where it fixes a problem.
+7. Write each remaining lesson into its source ([[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Writing Outside the Project's Folder), and add a test where it fixes a problem.
 8. Submit each written source to GBrain by following `mb-submit-memory`.
 9. Write the retrospective. Record every test in the checks file, naming its evidence.
 10. Run `ts_report.py --check` on the receipts of Steps 44 and 45 (test PR-05). On a failure: correct it at its source.

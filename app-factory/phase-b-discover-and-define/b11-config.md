@@ -210,6 +210,15 @@ What belongs in each folder:
 | Skills | `setup-matt-pocock-skills`, `wizard`, `graphify`, `cso` (GStack), `mb-sentinel-review` and every skill Steps 12 to 16 name are installed |
 | Test tools | `java -version` is 21 or later; `gitleaks version` answers; `~/mybizz-test-tools/venv` holds `anvil-app-server`, `anvil-uplink`, `pytest`, `pyotp`, `aiosmtpd` and `PyYAML` at the versions in [[[default:test-suite/ts-method\|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md) section 9 |
 
+## The spec sheets' folder
+
+App 1 and Mgmt. Step 35 writes each form's spec sheet into `{app}\theme\assets\docs\app{n}\`, `{n}` being the app's own number, and Anvil's agent reads it there. Anvil carries a folder under `theme\assets` only when it was first uploaded in the Anvil editor; one made on the computer never arrives. David makes it once:
+
+1. On the computer, make a folder `app{n}` in `C:\temp` holding one file, `pilot-doc.txt`, with the line "Pilot document. It keeps this folder alive in Anvil. Never delete it."
+2. In the Anvil editor of `{app}`: **Assets** → make the folder `docs` where it is missing → **Add asset** → **Upload folder** → the `app{n}` folder, into `docs`.
+
+The folder holds spec sheets only, because everything in it is public. `pilot-doc.txt` stays.
+
 ## Users service settings
 
 They apply to App 1, App 3 and Mgmt. David switches the Users service on in the Anvil editor, allowing authenticator apps, security keys (FIDO2) and two-factor reset by email. The agent then sets the values below in `anvil.yaml` with the `anvil-yaml` skill, with David's permission, as [[[default:shared-features/shared-f-001/specification|f-001 Specification]]](C:/dev/project-library-global/shared-features/shared-f-001/specification.md) section 1.1 sets them and [[[pdlf:pdlf-library/policy-local/pol-anvil-platform|Policy: Anvil Platform]]](C:/pdlf/pdlf-library/policy-local/pol-anvil-platform.md) allows. It checks them whether or not the service was already on. App 3 carries them for every client instance.

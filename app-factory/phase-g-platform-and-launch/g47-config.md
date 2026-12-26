@@ -30,7 +30,7 @@ It starts only when Step 41 of the product's `app1` run is complete (Step 1 Conf
 
 | Input | Where |
 |---|---|
-| The release tag | `{slug}-project-library\pdlf-outputs\f41\{slug}-f41-app1-receipt.md`, line `Release tag:` |
+| The release tag | The receipt of App 1's latest finished Step 41, `{slug}-project-library\pdlf-outputs\f41\{slug}-f41-{its run}-receipt.md`, line `Release tag:`; normally the run `app1` |
 | App 1 at the tag | `C:\dev\dev-{slug}\{slug}-app1` |
 | App 3, with its sign-in settings and its dependency on App 2 | `C:\dev\dev-{slug}\{slug}-app3`, from Step 11 |
 | App 2 | `C:\dev\dev-{slug}\{slug}-app2`, from Step 11; only its `package_name` is read |
@@ -103,7 +103,7 @@ The release image build stops if this app holds a form or a server module.
 |---|---|---|
 | App 3, committed | `{slug}-app3` | 48, 42 |
 | `{app2_package}` in the startup module | `{slug}-app3\client_code\Startup.py` | 48, 42 |
-| The `app2_app_id` line | `{slug}-app1\tests\ts-config.yaml` | The scanner |
+| The `app2_app_id` line, committed | `{slug}-app1\tests\ts-config.yaml` | The scanner |
 | Results | `pdlf-outputs\g47\{slug}-g47-{run}-results.md` | David |
 | Test results | `pdlf-outputs\g47\{slug}-g47-{run}-checks.xml`, with `{slug}-g47-{run}-scan.xml`, `-validate.json` and `-gitleaks.json` | David |
 | Ledger | the Step 47 `steps` row; its BFT record | 48 |

@@ -16,12 +16,12 @@ PDLF has 49 steps in seven phases. This list says what each step is principally 
 | 2 | New application, no context | Enters a new project that has no earlier material |
 | 3 | New application with context | Enters a project that already has material but has never run through PDLF |
 | 4 | Feature for App 1 | Enters a new feature for App 1 |
-| 5 | Change to App 1 | Enters a change or a correction to App 1 |
+| 5 | Update to App 1 | Enters a change or a correction to App 1 |
 | 6 | Release into App 2 | Enters a release of App 1's approved code into App 2 |
 | 7 | Create App 3 | Enters App 3, the client app every client instance runs |
 | 8 | Create Mgmt | Enters Mgmt, the management app, as the project `mb-5-mgmt` |
 | 9 | Feature for Mgmt | Enters a new feature for Mgmt |
-| 10 | Change to Mgmt | Enters a change or a correction to Mgmt |
+| 10 | Update to Mgmt | Enters a change or a correction to Mgmt |
 
 ## Phase B — Discover and Define
 
@@ -37,7 +37,7 @@ PDLF has 49 steps in seven phases. This list says what each step is principally 
 
 | Step | Name | What it does |
 |---|---|---|
-| 17 | Data tables | Applies the authoritative schema to the app's tables in Anvil |
+| 17 | Create Anvil Data Tables | Applies the authoritative schema to the app's tables in Anvil |
 | 18 | Pull to local | Brings the local copy of the app level with Anvil |
 | 19 | Tickets | Breaks the plan into tickets, in build order |
 | 20 | Design system | Writes `DESIGN.md`, the app's one design |
@@ -76,7 +76,7 @@ Steps 35 to 39 run once for every ticket, in this order: 35, 35A, 40, 40B, 36, 3
 | Step | Name | What it does |
 |---|---|---|
 | 41 | Release readiness | Proves the app is ready to release |
-| 42 | Release image | Puts the release into App 2 and builds the signed release image |
+| 42 | Release to App 2 | Puts the release into App 2 and builds the signed release image |
 | 42A | Release regression | Tests every feature of the release on the test client instance |
 | 43 | Client instance check | Proves the test client instance is healthy on the release |
 | 44 | Release | David decides to release, and the release is carried out |

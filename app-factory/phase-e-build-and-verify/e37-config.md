@@ -33,7 +33,8 @@ The app is committed and level with GitHub, as [[[pdlf:app-factory/phase-e-build
 | Ticket | Commit |
 |---|---|
 | The first ticket of a run | The one in Step 33's receipt, `pdlf-outputs\d33\{slug}-d33-{run}-receipt.md` |
-| A later ticket, also a ticket Step 41 writes | The one in the previous ticket's Step 39 receipt, `pdlf-outputs\e39\{slug}-e39-{run}-{previous ticket}-receipt.md` |
+| The first ticket Step 41 writes in a `release` run | `start_commit` of the entry record |
+| A later ticket, also any other ticket Step 41 writes | The one in the previous ticket's Step 39 receipt, `pdlf-outputs\e39\{slug}-e39-{run}-{previous ticket}-receipt.md` |
 | The correction ticket the entry writes | `start_commit` of the entry record |
 | A fix round | `Commit reviewed` of the last section of this step's findings file |
 | A ticket outside the app | The parent of the oldest commit named `{ticket}` in the repository; where that commit has none, every file is reviewed |

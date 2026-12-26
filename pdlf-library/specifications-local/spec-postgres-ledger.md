@@ -186,7 +186,7 @@ No step writes or reads this table. It holds no row.
 | `id` | serial | Primary key |
 | `step_id` | integer | NOT NULL. FK → `steps(id)`. The step row, and so the run and ticket, the finding belongs to. |
 | `finding_id` | text | NOT NULL. Stable identifier of the finding; free-standing, with no companion table. |
-| `source_step` | text | Which step produced this finding: `11, 12, 14, 15, 16, 17, 19, 20, 21, 34, 35, 35A, 36, 37, 38, 38A, 39, 40, 40B, 41, 42, 42A, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52`. NOT NULL. Every step that records a finding: Sentinel's steps and the steps whose test specifications record test failures. The live CHECK (`triage_findings_source_step_check`) allows these except `40B`, `42` and `47` to `52`, which the ledger refuses until David changes it |
+| `source_step` | text | Which step produced this finding: `11, 12, 14, 15, 16, 17, 19, 20, 21, 34, 35, 35A, 36, 37, 38, 38A, 39, 40, 40B, 41, 42, 42A, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52`. NOT NULL. Every step that records a finding: Sentinel's steps and the steps whose test specifications record test failures. The live CHECK (`triage_findings_source_step_check`) allows exactly these |
 | `triage_label` | text | NOT NULL. One of: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`, `clear` (CHECK includes all six) |
 | `resolution_note` | text | How the finding was resolved (developer-provided) |
 | `resolved_by` | text | Who resolved it |

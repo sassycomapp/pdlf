@@ -17,11 +17,11 @@ updated: "2026-12-26"
 
 ## 1. Execution Discipline Conformance
 
-Run per step file, or against a live step execution.
+Run per step file, or against a live step execution. A step's reference links to the execution discipline and does not repeat it: what the reference does not state is read there.
 
 | # | Check | Method |
 |---|---|---|
-| 1.1 | GBrain query fires automatically at substep 1, read-only | Read the step's reference; confirm item 1 is a GBrain query with no side effects |
+| 1.1 | GBrain query fires automatically at substep 1, read-only | Read the execution discipline; confirm its substep 1 is a GBrain query with no side effects, and that the step's reference links to it |
 | 1.2 | Step type correctly routed (SKILL / MANUAL / OPTIONAL / GATE) | Compare the step file's own type declaration against [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline\|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md)'s Step-Type Routing section |
 | 1.3 | Skill's real `SKILL.md` read before invocation, not trusted by name | Confirm the step's configuration or reference rests on the skill's own source, not an assumed behavior |
 | 1.4 | Expected output existence verified before the step is marked complete | Confirm a verification substep exists, not just an invocation substep |

@@ -85,6 +85,7 @@ Not used: Matt Pocock's `implement`, because it commits its own work.
 | Ticket and diagnosis | The entry writes both: `pdlf-tickets\{run}\{ticket}.md` and `pdlf-outputs\a05\` or `a10\{slug}-a{nn}-{run}-diagnosis.md` |
 | Screens, application schema, scaffold specification, access matrix, threat model | The app's current ones |
 | Test plan | The test plan of the feature the fault is in, among the app's documents. Steps 35A, 37 and 38 read the same one |
+| For a ticket Step 41 writes | The ticket is the diagnosis: it holds each failure with its test and evidence, and names the findings file of the step that failed |
 | Rework and disposition lists | None |
 | First commit to compare with | `start_commit` of the entry record |
 

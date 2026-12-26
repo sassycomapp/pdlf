@@ -21,7 +21,9 @@ What the agent does at Step 47, in order. Agent-facing. Fixed values: [[[pdlf:ap
    4. Run `app3_sync.py check` again. Run `git -C {App 3 folder} status` and check no file is changed outside `anvil.yaml`, `client_code\Startup.py` and `README.md`.
 9. **David**: the commit, as a numbered list written with `wizard`:
    `cd /mnt/c/dev/dev-{slug}/{slug}-app3 && git add anvil.yaml client_code/Startup.py README.md && git commit -m "app3: {tag} tables, startup, schedules" && git push`
-   **Check:** `git -C {App 3 folder} status` is clean and level with GitHub. Record the commit in the results file (PR-06).
+   Where item 3 wrote `app2_app_id`, the list has App 1's commit too:
+   `cd /mnt/c/dev/dev-{slug}/{slug}-app1 && git add tests/ts-config.yaml && git commit -m "tests: App 2 address" && git push`
+   **Check:** `git status` of App 3, and of App 1, is clean and level with GitHub. Record the commits in the results file (PR-06).
 10. **David**, in the Anvil editor of App 3 (read Anvil's current help page for the button names): pull the changes from GitHub → **Data Tables** → **Resolve** (apply the schema) → wait for it to finish → look at the app's error panel.
     **Check:** David reports that the tables match and the only warning is the missing startup form of `{app2_package}`. Any other fault: fix it from item 4 and repeat items 8 to 10.
 11. Record every test in the checks file, naming its evidence, and write the results file: the tag, the startup form, the table of scheduled tasks and the commit.

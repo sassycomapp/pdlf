@@ -1,10 +1,10 @@
 ---
 title: "c27-placeholder"
 doc-id: "mb-75a03945"
-updated: "2026-11-12"
+updated: "2026-12-26"
 ---
 
-Placeholder only. Step 27 is not used. The number is kept so that every other step keeps its number; it has no set of seven.
+Placeholder only. Step 27 is not used. The number is kept so that every other step keeps its number; it has no step files.
 
 ## From `pdlf-build-plan.md`: step entry
 

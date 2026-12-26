@@ -98,7 +98,7 @@ App 2, then App 3, then `{slug}-deploy`. The push of the `{slug}-deploy` tag sta
 
 ## The versions of a first release
 
-After `{tag}` has passed every check, `v0.9.1` is built from the same commits, then `v0.9.0`. Each is checked for its digest, its signature and its report before the next is tagged; `v0.9.0` is reported last. The suite's result on `{tag}` stands for them.
+After `{tag}` has passed every check, `v0.9.1` is built from the same commits, then `v0.9.0`. Each is checked for its digest, its signature and its report before the next is tagged; `v0.9.0` is reported last. The suite's result on `{tag}` stands for them. A version whose tag is already on GitHub is not built again.
 
 ## A failure
 

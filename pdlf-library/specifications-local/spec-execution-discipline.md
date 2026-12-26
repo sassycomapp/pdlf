@@ -136,7 +136,7 @@ These rules apply at every substep of every step.
 
 1. **One fix attempt.** When a check or test fails, the agent makes at most one attempt to fix it. If that attempt fails, it STOPS and raises a flag.
 2. **No experimenting.** The agent never writes trial scripts, starts trial servers or processes, or tries an untested alternative. When the reference does not say what to do, it STOPS and raises a flag.
-3. **No changes to shared tools or documents during a run.** The agent never writes to `/mnt/c/pdlf`, `/mnt/c/dev/project-library-global` or `/mnt/c/mybizz`. When one of them is wrong or missing something, it STOPS and raises a flag, and never asks for a grant to change it. One exception: where a step's reference names the write itself, such as a feature's folder or its row in the feature register (Steps 15 to 17), the agent makes exactly that write in `project-library-global`, after David's permission.
+3. **No changes to shared tools or documents during a run.** The agent never writes to `/mnt/c/pdlf`, `/mnt/c/dev/project-library-global` or `/mnt/c/mybizz`. When one of them is wrong or missing something, it STOPS and raises a flag, and never asks for a grant to change it. One exception: where a step's reference names the write itself, such as a feature's folder or its row in the feature register, a shared screen, or the source a lesson goes into, exactly that write is made, after David's permission, as Writing Outside the Project's Folder, below, sets out.
 4. **The flag.** A flag is this block, and the agent then waits:
 
 ```
@@ -149,6 +149,19 @@ State: <what is running, what was changed>
 ```
 
 The developer takes the flag to the engineer. The fix is made at its source, and the agent continues from the item that failed.
+
+---
+
+## Writing Outside the Project's Folder
+
+A project's workspace refuses every write outside the project's own folder, whatever permission David gives in the session. That protection stays as it is. So where a step's reference names a write outside that folder, in `project-library-global` or any other repository, the agent prepares the file and David puts it in place:
+
+1. The agent makes the changed or new file under `{slug}-project-library\pdlf-outputs\{step}\outside\{repository}\`, at the same path it has in its own repository. An existing file is first copied there, then changed. From then on, the step reads that copy wherever it names the file.
+2. David approves the change where the step asks for his approval.
+3. The agent checks that the original has not changed since it was copied. Then it gives David one command for his WSL terminal, with every name filled in: `cp -rv "/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/{step}/outside/{repository}/." "{the repository's folder}/"`.
+4. **Check:** each file in place equals its copy (`cmp`). The agent then deletes its `outside\` folder, so that no second copy of a document is ever committed.
+
+This is done before the step's checks on that repository, before a skill or helper reads the file, and always before the step or its session ends. The receipt names each file put in place.
 
 ---
 

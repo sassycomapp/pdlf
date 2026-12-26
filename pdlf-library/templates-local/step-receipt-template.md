@@ -148,7 +148,7 @@ None
 
 ## Output
 
-Artifact: dev-{slug}\{slug}-project-library\GLOSSARY.md, adr-local/0004-checkout-session-model.md
+Artifact: dev-{slug}\{slug}-project-library\docs-local\GLOSSARY.md, adr-local\adr-checkout-session-model.md
 Synthesized: false
 
 ## Tests
