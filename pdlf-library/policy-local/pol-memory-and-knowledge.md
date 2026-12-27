@@ -1,7 +1,7 @@
 ---
 title: "pol-memory-and-knowledge"
 doc-id: "mb-d07a9e52"
-updated: "2026-12-26"
+updated: "2026-12-27"
 ---
 # PDLF Policy — Memory and Knowledge
 
@@ -63,7 +63,7 @@ New knowledge enters GBrain only at a planned stop, by the rules of `mb-close-ou
 Each lesson is written once, into the source the next build will read:
 
 - a lesson about Anvil, or about what a good application is, goes into `project-library-global`;
-- a lesson about how PDLF works goes into the step file, rule or specification concerned;
+- a lesson about how PDLF works is recorded in the `-learnings.md` of the step concerned, and the rule, specification or step file it changes is corrected;
 - a lesson about one application goes into that application's `docs-local`.
 
 A lesson that belongs to one application never goes into `project-library-global`.

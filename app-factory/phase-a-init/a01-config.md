@@ -1,7 +1,7 @@
 ---
 title: "a01-config"
 doc-id: "mb-0aff45b8"
-updated: "2026-12-26"
+updated: "2026-12-27"
 ---
 # Step 1 — Orchestrator: Configuration
 
@@ -78,6 +78,7 @@ David's `/pdlf-init` is his instruction to start the step sessions of the stretc
 
 - **One at a time.** The next step session starts only when the last one has ended and its result is checked.
 - **Checking a result.** The leading session reads the ledger, not the report: the step's row is `complete` or `skipped` (a ticket's Step 39 is ready for its group, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) sets), no finding of it is open, its receipt exists, the devlog matches (`--check`), and the project's repositories are clean and level with GitHub. What is missing goes back to the same session.
+- **Quality check.** The leading session answers for every result it accepts. Beyond the ledger, it reads the step's real outputs and its transcript: GBrain was searched at each task, the step's four files and canonical sources were read, the outputs meet the step's reference and test specification and good practice, and nothing is carried forward (Closing a Step, item 1). What fails goes back to the same session.
 - **A question for David.** The step session writes `Waiting for David: {the question}` as the first line of its row's `notes_for_next_session`, updates the devlog and ends its turn with the question, its recommendation and the reason. The leading session puts it to David in the same words and forwards his answer, quoted, to the same session, which removes the line. A click the Claude app itself asks for is made by David in the step session; the leading session gives him the link.
 - **A pause.** The app continues the leading session when a step session ends. Where the app waits instead, David types "continue" in the leading session, and it goes on from the ledger.
 - **Not possible.** Where a step session cannot be started, the leading session carries out that one step itself, with the settings of the table, and then stops and asks David to run `/pdlf-init` in a new session.

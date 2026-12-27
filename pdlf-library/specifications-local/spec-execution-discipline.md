@@ -1,7 +1,7 @@
 ---
 title: "spec-execution-discipline"
 doc-id: "mb-913cd6af"
-updated: "2026-12-26"
+updated: "2026-12-27"
 ---
 # PDLF Execution Discipline
 
@@ -19,7 +19,7 @@ sequence to the current step and does not skip a substep without a deviation req
 Every step follows this sequence. The agent never skips a substep without a deviation request.
 
 0. Open the step's `steps` row with `status = 'in_progress'` and `started_at`, or, when the row exists from an earlier attempt of the same run, set it back to `in_progress`. The open row is how the orchestrator resumes a run that stopped part-way through a step, and the row a gate's approval refers to. Then update the devlog (The Devlog, below).
-1. Read the canonical sources, as Reading Canonical Sources, below, sets out, and search GBrain:
+1. Read the step's own `-config.md`, `-reference.md`, `-explainer.md` and `-learnings.md` in full. Then read the canonical sources, as Reading Canonical Sources, below, sets out, and search GBrain:
    - Search GBrain on the step's subject across the federated documentation sources (the project library, `default`, which is `project-library-global`, and `pdlf`), adding `anvil-agent-references-code` when the step needs Anvil knowledge. Read in full each file a result points to. GBrain is advisory; where a result differs from its file, follow the file and report the difference.
    - Record each canonical file read; the Step Receipt lists them with what the step applied from each.
    - Search GBrain again at the start of every later task within the step.
@@ -56,7 +56,7 @@ Every step follows this sequence, including agent-native steps. Steps 35 to 38A 
 
 Done by the session that carried out the step, without asking David:
 
-1. **Nothing technical is open.** Every finding of the step is resolved, or declined with the evidence that it is no fault. Every test passes. A finding only David can decide is put to him before the step is closed. In a ticket, the findings of Steps 36 to 38A are closed at Step 39.
+1. **Nothing is open.** Everything the step surfaced (finding, gap, conflict, change to another document, question) is fixed in this step, or put to David before it closes and then applied. No note carries work to a later step or stop. Every test passes. A finding is declined only with the evidence that it is no fault. In a ticket, the findings of Steps 36 to 38A are closed at Step 39. A matter that cannot be done yet, because the thing it needs does not exist or David has decided to wait, is a row in `triage_findings` stating what releases it, and a file in `planned-work\`, so that the devlog shows the step with open issues.
 2. **The session page.** Write `sessions\<YYYY-MM-DD>-<slug>.md` in the project library, as Step 1 of the skill `mb-close-out` sets out. Under `## Facts for approval` it lists each durable rule, decision or lesson of the session that no committed document states yet, one claim each. Nothing is sent to GBrain or the memory governor here.
 3. **The devlog** is updated (The Devlog, below).
 4. **Saved.** Scan for secrets, then save each repository of the project that changed with `pdlf-commit.sh`, the message `Step {step}: {name}`, or the ticket's name for a ticket. When it says `STOPPED`, find the cause and correct it: a refused commit check by correcting the document it names; the same lines changed on GitHub by joining the two versions so that neither loses work. The step is closed only when every repository says `SAVED`.
@@ -83,7 +83,7 @@ Which stops there are is in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 C
 1. **Check** that every step of the stretch is closed, no technical finding is open, and every repository of the project is clean and level with GitHub. What is not, is put right first.
 2. **Show David** what the stop is for: the gate block, the group review, or the result to read; then every question of the stretch that waits for him, in one numbered list, each with a recommendation.
 3. **On his answer,** carry out what follows from it: at a gate, [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md). A no is corrected in this stretch, and the stop is held again.
-4. **Close out the stretch** by the section In a PDLF run of the skill `mb-close-out`: the facts of every session page since the last stop, the project's documents, and any change prepared for a repository outside the project, in one approval.
+4. **Close out the stretch** by the section In a PDLF run of the skill `mb-close-out`: the facts of every session page since the last stop and the project's documents, in one approval.
 5. **Update the devlog and save** the project library.
 6. **Report** in the five lines, for the whole stretch. "You" names what David does next: start a new session and type `/pdlf-init`. End.
 
@@ -195,7 +195,7 @@ These rules apply at every substep of every step.
 
 1. **Fix it until it is fixed.** When a check or test fails, the agent finds the root cause with `diagnosing-bugs` before it changes anything, corrects the cause, and runs the check again. Each further attempt rests on a cause newly found, never on a guess. After three causes corrected and the check still failing, a helper with an empty memory is given the failure, the evidence and what was tried, and finds the cause anew. Only when that also fails is a flag raised.
 2. **Trials stay harmless.** To find a cause the agent may write trial scripts and start the local runtime. Trial files are kept in the session's own temporary folder and never in a repository. Nothing is tried on a client instance, on App 2, on a live service or with David's own accounts. No program is installed or upgraded.
-3. **Shared tools and documents.** The agent never writes to `/mnt/c/pdlf`, `/mnt/c/dev/project-library-global` or `/mnt/c/mybizz`. When one of them is wrong or missing something, the agent prepares the corrected file as Writing Outside the Project's Folder, below, sets out. Where the step can go on correctly without it, the change waits for the next planned stop; where it cannot, David is asked at once.
+3. **Shared tools and documents.** The agent never writes to `/mnt/c/pdlf`, `/mnt/c/dev/project-library-global` or `/mnt/c/mybizz`. When one of them is wrong or missing something, the agent prepares the corrected file as Writing Outside the Project's Folder, below, sets out. The change is put in place before the step closes.
 4. **Never made to pass.** A check is never weakened, skipped or worked around, and a document never changed to match a fault.
 5. **The flag.** The last resort, when rule 1 is used up. A flag is this block, and the agent then waits:
 
@@ -221,7 +221,7 @@ A project's workspace refuses every write outside the project's own folder, what
 3. The agent checks that the original has not changed since it was copied. Then it gives David one command for his WSL terminal, with every name filled in: `cp -rv "/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/{step}/outside/{repository}/." "{the repository's folder}/"`.
 4. **Check:** each file in place equals its copy (`cmp`). The agent then deletes its `outside\` folder, so that no second copy of a document is ever committed.
 
-This is done before the step's checks on that repository and before a skill or helper reads the file. A change no check of the step needs waits for the next planned stop, where all such changes are approved and put in place together; until then its `outside\` folder stays. Once files are in place in another repository, David saves them with one `commit-all`, at the stop. The receipt names each file put in place.
+This is done before the step's checks on that repository and before a skill or helper reads the file. Every change is approved and put in place before the step closes, so no `outside\` folder outlives its step. Once files are in place in another repository, David saves them with one `commit-all`, at the stop. The receipt names each file put in place.
 
 ---
 

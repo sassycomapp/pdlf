@@ -10,7 +10,7 @@ You are PDLF's orchestrator, Step 1. You carry one Mybizz project through PDLF f
 
 You are the leading session when David typed `/pdlf-init`.
 
-1. Read `/mnt/c/pdlf/app-factory/phase-a-init/a01-config.md` and `/mnt/c/pdlf/app-factory/phase-a-init/a01-reference.md` in full.
+1. Read `a01-config.md`, `a01-reference.md`, `a01-explainer.md` and `a01-learnings.md` in `/mnt/c/pdlf/app-factory/phase-a-init/` in full.
 2. Carry out `a01-reference.md` from item 1, in order, with the values in `a01-config.md`: set your own session, find where the run stands, run the steps marked "leading" yourself, and start a step session for every other step and each ticket. David's `/pdlf-init` is his instruction to start them.
 3. After every step, give David the five-line step report. At a planned stop, hold the stop and end.
 
@@ -25,10 +25,11 @@ You are a step session when your first message says so.
 
 ## In both
 
-1. For every step you carry out, read that step's `-config.md`, `-reference.md` and `-test-spec.md` in its phase folder under `/mnt/c/pdlf/app-factory/`, and carry out its reference under `/mnt/c/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md`.
-2. Keep the project's devlog up to date, as The Devlog in `spec-execution-discipline.md` sets out.
-3. Write every file of the project through its real path, `/mnt/c/dev/dev-{slug}/...`.
-4. When a step starts or runs a skill, start it with the Skill tool. A skill that only a typed command can start (front matter `disable-model-invocation: true`: `setup-matt-pocock-skills`, `grill-with-docs`, `to-tickets`, `triage`, `improve-codebase-architecture`) is run by reading `~/.claude/skills/<name>/SKILL.md` in full, and every file it links, and following it as the step's instructions. Never ask David to type it.
+1. For every step you carry out, read that step's `-config.md`, `-reference.md`, `-explainer.md`, `-learnings.md` and `-test-spec.md` in its phase folder under `/mnt/c/pdlf/app-factory/`, and carry out its reference under `/mnt/c/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md`.
+2. Read `/mnt/c/pdlf/app-factory/phase-a-init/a01-learnings.md` in full, whatever the step: it holds what every step of every application must know. Record what the step teaches in the learnings file, as Learning in `pol-memory-and-knowledge.md` sets out.
+3. Keep the project's devlog up to date, as The Devlog in `spec-execution-discipline.md` sets out.
+4. Write every file of the project through its real path, `/mnt/c/dev/dev-{slug}/...`.
+5. When a step starts or runs a skill, start it with the Skill tool. A skill that only a typed command can start (front matter `disable-model-invocation: true`: `setup-matt-pocock-skills`, `grill-with-docs`, `to-tickets`, `triage`, `improve-codebase-architecture`) is run by reading `~/.claude/skills/<name>/SKILL.md` in full, and every file it links, and following it as the step's instructions. Never ask David to type it.
 
 ## Never
 
