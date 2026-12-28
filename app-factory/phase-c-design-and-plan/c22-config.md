@@ -1,7 +1,7 @@
 ---
 title: "c22-config"
 doc-id: "mb-6f917d23"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 22 — Screen Requirements: Configuration
 
@@ -37,7 +37,7 @@ The fixed values of Step 22. Agent-facing. What the agent does, in order: [[[pdl
 | Access matrix | `{slug}-project-library\docs-local\design\{app-run}\access-matrix.yaml` |
 | Glossary | `{slug}-project-library\docs-local\GLOSSARY.md` |
 | Feature register | [[[default:docs-platform/project-suite-scope/mybizz-feature-register\|Feature Register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) |
-| Model screens file | `project-library-global\docs-standard-global\docstd-screens-model.md` |
+| Model screens file | [[[default:docs-standard-global/docstd-screens-model]]](C:/dev/project-library-global/docs-standard-global/docstd-screens-model.md) |
 | Theme documentation | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\`: `base-inventory.md`, `usage-guide.md`, `components\` |
 | Allowed standard components | `approved_components` in `C:\dev\dev-{slug}\{app}\tests\ts-config.yaml` |
 | UI rules | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) sections 3 to 14; [[[default:docs-platform/mo-ui-production\|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) |
@@ -129,3 +129,10 @@ Below the table: every existing form in `client_code` that no ticket names.
 | `synthesized` | `false` |
 | `artifact_path` | `docs-local\design\{run}\requirement-index.md` |
 | `inputs_used` | Steps 19 to 21 |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (every form); [[[default:docs-standard-global/docstd-screens-model]]](C:/dev/project-library-global/docs-standard-global/docstd-screens-model.md) (the model of a screens file); [[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md) (which feature holds a form); [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) (how forms are designed); [[[default:specifications-global/spec-component-properties]]](C:/dev/project-library-global/specifications-global/spec-component-properties.md) and [[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md) (properties and names); [[[default:specifications-global/spec-translation]]](C:/dev/project-library-global/specifications-global/spec-translation.md) (texts); [[[default:adr-global/adr-responsive-behaviour-mechanism]]](C:/dev/project-library-global/adr-global/adr-responsive-behaviour-mechanism.md) (`wrap_on`); [[[default:adr-global/adr-role-property-assignment-mechanism]]](C:/dev/project-library-global/adr-global/adr-role-property-assignment-mechanism.md) (roles of components); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (how every step runs).
+- **Uses:** [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md); the steps whose outputs it reads: [[[pdlf:app-factory/phase-c-design-and-plan/c17-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c17-config.md) (application schema), [[[pdlf:app-factory/phase-c-design-and-plan/c19-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md) (tickets and user flows), [[[pdlf:app-factory/phase-c-design-and-plan/c20-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c20-config.md) (design system), [[[pdlf:app-factory/phase-c-design-and-plan/c21-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c21-config.md) (the locked concept). The project's own documents are listed in the project's config, under Key documents.
+- **Tested by:** [[[pdlf:app-factory/phase-c-design-and-plan/c22-test-spec]]](C:/pdlf/app-factory/phase-c-design-and-plan/c22-test-spec.md).
+- **Topics:** PDLF; screens; languages; access and roles.
