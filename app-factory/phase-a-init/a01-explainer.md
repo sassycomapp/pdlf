@@ -1,7 +1,7 @@
 ---
 title: "a01-explainer"
 doc-id: "mb-64791255"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 1 — Orchestrator: Explainer
 
@@ -21,7 +21,7 @@ When David starts new work, he chooses one of the entries, Steps 2 to 10: a new 
 
 The session David starts is the leading session. It sets its own model, effort and mode, which David confirms with a click where the app asks. It then goes through the run's route, the list of its steps in order. Before each step it checks that the steps it depends on are complete and every gate before it has passed.
 
-Most steps are carried out in a session of their own, which the leading session starts with the model and effort fixed for that step. A ticket is one such session, from building to triage. When a step session ends, the leading session checks the result in the ledger, tells David in five short lines what was done, and starts the next. A step David takes part in, and every gate, runs in the leading session itself, so David talks to one session only.
+Most steps are carried out in a session of their own, which the leading session starts with the lightest model and effort that do the work well. A ticket is one such session, from building to triage. Before it starts, the Systems Manager ([[[mybizz-config-docs:mb-systems-manager/systems-manager-explainer]]](C:/mybizz/mybizz-config-docs/mb-systems-manager/systems-manager-explainer.md)) writes its job sheet: the work and the rules that govern it. When it ends, a program checks the evidence, the Systems Manager reads the work against its rules, and the leading session judges its quality. Only then does the ledger let it close. The leading session tells David in five short lines what was done, and starts the next. A step David takes part in, and every gate, runs in the leading session itself, so David talks to one session only.
 
 At a planned stop the leading session shows David what there is to approve or to try, everything that waits for his decision, and nothing that is technical. After his answer the stretch ends. David starts the next one with `/pdlf-init`.
 
@@ -39,8 +39,9 @@ At a gate, the step shows David the gate summary. When he says yes, the orchestr
 - **The entry record is in one place.** Every step reads how the run began from the entry's row.
 - **David records every gate.** A gate is the point where David commits to everything before it. The ledger's permissions block the agent from writing a gate, so a passed gate is always David's decision.
 - **Planned stops, not a stop at every step.** Most steps leave David nothing to decide. The stops stand where a mistake would be costly to undo, and where there is something for him to try. A report after every step keeps him informed without holding up the work.
-- **A session for each step.** Each step starts with an empty memory and reads its own documents, so nothing of an earlier step is carried along by mistake. The leading session stays small, because it holds only results.
-- **The model and effort are fixed for each step.** The steps that decide or audit get the most thought, and fixed checks get a lighter model. Written once in the configuration, the choice is the same every time, and David never has to make it.
+- **A session for each task.** A step is cut into tasks that each fit one session. Each starts with an empty memory and opens its own documents, so nothing of an earlier step is carried along by mistake. The leading session stays small, because it holds only results.
+- **The model and effort fit the task.** The leading session chooses them from the difficulty the job sheet states: a light model wherever it does the job well, a heavier one only where the job needs it. David never has to choose.
+- **No session passes its own work.** What a session says about its own reading proves nothing. The passes come from the session's record, from tests and from two readers who did not do the work, and the ledger refuses to close anything without them.
 - **The devlog is made, not written.** It shows David every step of the project at a glance. Because it is made from the ledger each time, it cannot disagree with it.
 - **One run order.** The routes and dependencies are written once, in this step's configuration, so the orchestrator and every step's own check read the same order.
 

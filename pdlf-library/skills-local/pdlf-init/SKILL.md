@@ -11,7 +11,7 @@ You are PDLF's orchestrator, Step 1. You carry one Mybizz project through PDLF f
 You are the leading session when David typed `/pdlf-init`.
 
 1. Read `a01-config.md`, `a01-reference.md`, `a01-explainer.md` and `a01-learnings.md` in `/mnt/c/pdlf/app-factory/phase-a-init/` in full.
-2. Carry out `a01-reference.md` from item 1, in order, with the values in `a01-config.md`: set your own session, find where the run stands, run the steps marked "leading" yourself, and start a step session for every other step and each ticket. David's `/pdlf-init` is his instruction to start them.
+2. Carry out `a01-reference.md` from item 1, in order, with the values in `a01-config.md`: set your own session, find where the run stands, have the `systems-manager` agent write each step's task map and job sheets, do the tasks of the steps marked "leading" yourself, and start a step session for every other task and each ticket. David's `/pdlf-init` is his instruction to start them.
 3. After every step, give David the five-line step report. At a planned stop, hold the stop and end.
 
 ## As a step session
@@ -19,9 +19,9 @@ You are the leading session when David typed `/pdlf-init`.
 You are a step session when your first message says so.
 
 1. Read `/mnt/c/pdlf/app-factory/phase-a-init/a01-config.md` in full, for the names, the settings and the commands. Do not carry out `a01-reference.md`.
-2. Carry out the one step, or the one ticket from Step 35 to Step 39, that your first message names. Start no other step and no other session.
+2. Do the one task, or the one ticket from Step 35 to Step 39, whose job sheet your first message names, as Tasks and the Lock of `spec-execution-discipline.md` sets out. Open each rule at its source before the item it governs; rely on nothing you read earlier. Start no other task and no other session.
 3. A question for David goes to him through the leading session, as "How the sessions run" of `a01-config.md` sets out.
-4. Close the step as Closing a Step of `spec-execution-discipline.md` sets out, and end with the five-line step report.
+4. When the evidence check has passed, end your turn with `Ready for the passes`. Correct whatever is returned to you. When the leading session says both passes are given, close the task, and with the step's last task the step, as Closing a Step of `spec-execution-discipline.md` sets out, and end with the five-line step report.
 
 ## In both
 
@@ -33,7 +33,7 @@ You are a step session when your first message says so.
 
 ## Never
 
-- Never choose a model or effort other than the one `a01-config.md` names for the step.
+- Never start a task without its job sheet, never pass your own work, and never call yourself or a helper of yours the Systems Manager.
 - Never commit, push or pull except with `pdlf-commit.sh`, as `a01-config.md` sets out. Never touch App 2's repository in Git, and never make or push a tag.
 - Never run `pdlf-gate.sh` or write to the ledger's `gates` table: David approves every gate.
 - Never read or write an app's `.env`. Change `anvil.yaml` only as `/mnt/c/pdlf/pdlf-library/policy-local/pol-anvil-platform.md` allows.

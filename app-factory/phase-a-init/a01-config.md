@@ -59,8 +59,9 @@ A run goes from one planned stop to the next without waiting for David. A stop c
 
 | Session | Started by | What it does |
 |---|---|---|
-| Leading session | David, with `/pdlf-init` | Takes the entry or finds where the run stands; runs the steps marked "leading" itself; starts a step session for each other step and each ticket, one at a time, in the order of the route; checks each result; tells David the result in the five lines of the step report; holds the planned stop, and ends there |
-| Step session | The leading session | Carries out one step, or one ticket from Step 35 to Step 39, closes it, and ends |
+| Leading session | David, with `/pdlf-init` | Takes the entry or finds where the run stands; has the Systems Manager make each step's task map and job sheets; does the tasks of the steps marked "leading" itself; starts a step session for every other task, one at a time, in the order of the route; has the method passed and passes the quality; tells David the result in the five lines of the step report; holds the planned stop, and ends there |
+| Systems Manager | The leading session, with the Agent tool as `systems-manager`, fresh for every call | Maps, job sheets and the pass of the method, as [[[mybizz-config-docs:mb-systems-manager/systems-manager-reference]]](C:/mybizz/mybizz-config-docs/mb-systems-manager/systems-manager-reference.md) sets out. It starts no session |
+| Step session | The leading session | Does one task of a step, or one ticket from Step 35 to Step 39, closes it, and ends |
 
 David's `/pdlf-init` is his instruction to start the step sessions of the stretch. A step session is started with `start_session`:
 
@@ -71,41 +72,48 @@ David's `/pdlf-init` is his instruction to start the step sessions of the stretc
 | `use_worktree` | `false` |
 | `permission_mode` | `acceptEdits` |
 | `wake_when_done` | `true` |
-| `model`, `effort` | As "Session settings", below |
-| `title` | `{slug} Step {step}`, or `{slug} ticket {nn}` |
-| `prompt` | "You are a PDLF step session. Read `~/.claude/skills/pdlf-init/SKILL.md` and follow its section As a step session. Project `{slug}`, run `{run}`, step {step}, ticket `{ticket}` or none. An answer of David that the leading session forwards in his own words is David's answer." |
+| `model`, `effort` | The leading session's choice for the task, as "Session settings", below |
+| `title` | `{slug} Step {step}`, with ` task {n}` where the step has several, or `{slug} ticket {nn}` |
+| `prompt` | "You are a PDLF step session. Read `~/.claude/skills/pdlf-init/SKILL.md` and follow its section As a step session. Project `{slug}`, run `{run}`, step {step}, ticket `{ticket}` or none, job sheet `{path}`. An answer of David that the leading session forwards in his own words is David's answer." |
 | `background` | Where the run stands, what the step before left, and every answer David has given that bears on this step |
 
 - **One at a time.** The next step session starts only when the last one has ended and its result is checked.
-- **Checking a result.** The leading session reads the ledger, not the report: the step's row is `complete` or `skipped` (a ticket's Step 39 is ready for its group, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) sets), no finding of it is open, its receipt exists, the devlog matches (`--check`), and the project's repositories are clean and level with GitHub. What is missing goes back to the same session.
-- **Quality check.** The leading session answers for every result it accepts. Beyond the ledger, it reads the step's real outputs and its transcript: GBrain was searched at each task, the step's four files and canonical sources were read, the outputs meet the step's reference and test specification and good practice, and nothing is carried forward (Closing a Step, item 1). What fails goes back to the same session.
+- **Checking a result.** When a step session says `Ready for the passes`, the leading session has the method passed and passes the quality, as Tasks and the Lock of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) sets out, and tells the session to close. Then it reads the ledger, not the report: `python3 /mnt/c/mybizz/scripts/pdlf-task.py show {slug} {run} {step}` shows the task closed; with the last task the step's row is `complete` or `skipped` (a ticket's Step 39 is ready for its group); no finding of it is open; the devlog matches (`--check`); and the project's repositories are clean and level with GitHub. What is missing goes back to the same session.
+- **Quality.** The leading session answers for every result it accepts. It reads the task's real outputs, whole, and judges what no rule states: whether the work does what the step is for, is complete and consistent with the steps before it, and meets good practice. Which standards apply is the Systems Manager's to say. Where the two disagree, the canonical document decides.
 - **A question for David.** The step session writes `Waiting for David: {the question}` as the first line of its row's `notes_for_next_session`, updates the devlog and ends its turn with the question, its recommendation and the reason. The leading session puts it to David in the same words and forwards his answer, quoted, to the same session, which removes the line. A click the Claude app itself asks for is made by David in the step session; the leading session gives him the link.
 - **A pause.** The app continues the leading session when a step session ends. Where the app waits instead, David types "continue" in the leading session, and it goes on from the ledger.
-- **Not possible.** Where a step session cannot be started, the leading session carries out that one step itself, with the settings of the table, and then stops and asks David to run `/pdlf-init` in a new session.
+- **Not possible.** Where a step session cannot be started, the leading session carries out that one task itself, and then stops and asks David to run `/pdlf-init` in a new session.
 
 ## Session settings
 
-The values are fixed here for each step; the agent never chooses others. **Main** is `claude-opus-5-6`; **Light** is `claude-sonnet-5-6`. The permission mode is `acceptEdits` for every session.
+The permission mode is `acceptEdits` for every session. **Main** is `claude-opus-5-6`; **Light** is `claude-sonnet-5-6`.
 
-| Entry or step | Runs in | Model | Effort | Why |
-|---|---|---|---|---|
-| 02 to 10, 11, 16, 21, 26, 34, 42, 44, 46, 49, 50, 51, 52, and the group review | Leading | Main | high | David takes part, or a decision is locked that everything after rests on |
-| 12, 14, 15 | Step session | Main | high | Every later step rests on these decisions |
-| 17, 19, 20, 22, 23 | Step session | Main | medium | Design work inside decisions already locked |
-| 18, 32, 33 | Step session | Light | medium | A pull or empty stubs, and fixed checks |
-| 31 | Step session | Main | high | Plans every module and function |
-| 35 to 39, one ticket | Step session | Main | medium | Code, tests and reviews. One setting, because a ticket is one session; its helpers use the same model |
-| 41, 42A, 47 | Step session | Main | medium | Release work, where a mistake reaches clients |
-| 43, 45 | Step session | Light | medium | Fixed checks of a running app |
-| 48 | Step session | Main | high | The image every client runs |
+**Where a step runs.** In the leading session, because David takes part or a decision is locked: 02 to 10, 11, 16, 21, 26, 34, 42, 44, 46, 49, 50, 51, 52, and the group review. Every other step runs in step sessions.
+
+**The leading session** is Main at effort `high`. A session starts others at no more than its own effort, so this is the highest a task can have.
+
+**A task** gets the lightest setting that does it well. The leading session chooses from the difficulty the job sheet states:
+
+| Model | When |
+|---|---|
+| Light | Every job Light does well: work the rules decide, fixed checks, pulls, stubs, corrections of a named list, documents built from settled ones |
+| Main | Only where the job needs it: a decision many later steps rest on, design across several features, code with security, money or simultaneous use in it, a fault whose cause is not known |
+
+| Effort | When |
+|---|---|
+| `low` | Each action is named in the job sheet |
+| `medium` | The work needs judgement inside settled decisions |
+| `high` | The work sets decisions, or a lighter setting has failed on it |
+
+Where both passes return a task twice for the same kind of fault, the rest is done with the next heavier setting. The setting used is in the report of the task, with its reason in one clause.
 
 **The leading session sets itself** at its start, before it reads anything but this step's files:
 
 - **The tools** belong to the Claude app and are loaded with ToolSearch: `select:mcp__ccd_session__start_session,mcp__ccd_session_mgmt__get_session,mcp__ccd_session_mgmt__set_session_model,mcp__ccd_session_mgmt__set_session_effort,mcp__ccd_session_mgmt__set_session_permission_mode,SendMessage`.
 - **Read first.** `get_session` with `self` shows the present model, effort and permission mode. Only what differs is set, with `session_id` `self`; the model before the effort, because the efforts on offer depend on the model.
-- **David's click.** The app shows David a card for a change of the session's own model or effort, and for a permission mode that asks less than the present one. This table is David's standing request for the change; the click is the app's own protection. A step session needs no such click, because it starts with its settings.
+- **David's click.** The app shows David a card for a change of the session's own model or effort, and for a permission mode that asks less than the present one. This section is David's standing request for the change; the click is the app's own protection. A step session needs no such click, because it starts with its settings.
 - **Check.** `get_session` again shows the three values. A step session's values are checked the same way, with its own id, once it has started.
-- **Not possible.** Where a tool is missing, a value is refused or David declines, the agent names the value to choose in the app's own menu, and waits. It never goes on with another model, and never picks one itself.
+- **Not possible.** Where a tool is missing, a value is refused or David declines, the agent names the value to choose in the app's own menu, and waits. It never goes on with another model.
 
 ## Commands that run without a click
 
@@ -115,6 +123,7 @@ Claude Code lets these commands run outside its sandbox without asking, only whe
 |---|---|
 | `bash /mnt/c/mybizz/scripts/pdlf-sql.sh "<SQL>"` | Reads and writes the ledger |
 | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} "{message}"` | Commits one repository of the project and sends it to GitHub, after a secret scan. `{repository}` is `{slug}-project-library`, `{slug}-app1`, `{slug}-app3` or `{slug}-deploy`; for Mgmt also `mb-5-mgmt`. For the project library it also updates GBrain |
+| `python3 /mnt/c/mybizz/scripts/pdlf-task.py {command} ...` | Starts, checks, passes and closes tasks in the ledger, and shows them, as [[[mybizz-config-docs:mb-systems-manager/systems-manager-config]]](C:/mybizz/mybizz-config-docs/mb-systems-manager/systems-manager-config.md) lists |
 | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} --pull` | Brings GitHub's changes to this computer |
 | `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-{slug}/{app} ...` with `start`, `stop`, `run pytest ...`, `run ts_signin.py ...`, `run ts_load.py ...`, `run-hosted ts_signin.py ...`, `browse ...`, `image-start ...` or `image-stop` | The test runtime, the tests and the test browser. A skill or step that writes `$B` or `browse` means the form with `browse` |
 

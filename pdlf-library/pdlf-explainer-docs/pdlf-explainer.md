@@ -82,7 +82,7 @@ The exact order of every route, what each step depends on and how runs are named
 
 The step's own files say what the step does; how every step is carried out is the same everywhere:
 
-1. **Search and read.** The step searches GBrain and reads the real files it needs. A search result is a pointer, never the source.
+1. **Job sheet.** The Systems Manager cuts the step into tasks that each fit one session, and writes for each task which rules govern it, by document and section. The task opens each rule at its source before the work it governs. A GBrain search result is a pointer, never the source.
 2. **Do.** It does the step's work, using the skill the step names. Where the work is David's, it gives exact instructions and waits.
 3. **Verify.** It checks that every expected output exists, runs the security review where the step has one, and scans for secrets.
 4. **Think.** It answers the step's thinking checkpoint (section 8).
@@ -95,7 +95,7 @@ Why the same pattern everywhere: a pattern written once and run by the orchestra
 
 ### Sessions and planned stops
 
-David starts a session and types `/pdlf-init`. That leading session starts a session for each step, with the model and effort the step needs, checks its result and starts the next. It goes on until a planned stop: a gate, the end of a group of tickets, or a point in a release where David acts. In between, David is asked only about intent, or for something only he can do. After each planned stop he starts a new leading session. The stops are listed in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), and `planned-work\devlog.md` in the project library shows how far the run is.
+David starts a session and types `/pdlf-init`. That leading session has each step cut into tasks, starts a session for each task with the lightest model and effort that do it well, has the result passed and starts the next. It goes on until a planned stop: a gate, the end of a group of tickets, or a point in a release where David acts. In between, David is asked only about intent, or for something only he can do. After each planned stop he starts a new leading session. The stops are listed in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), and `planned-work\devlog.md` in the project library shows how far the run is.
 
 Why: David always knows what was done without having to steer it, and no session grows so long that it forgets.
 
@@ -141,7 +141,7 @@ A product runs to Step 41 and then waits, because the release needs Mgmt and the
 
 The ledger is PDLF's own PostgreSQL database, `pdlf`, on Windows. Claude Code reaches it through `pdlf-sql.sh`, as [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) sets out. It holds the projects, steps, gates, deviations, thinking checkpoints and triage findings.
 
-It is control, not ceremony. Because every step, gate and deviation is a row, the orchestrator can refuse a step whose predecessors are not done, refuse a gate that was never approved, and resume a run exactly where it stopped. The Step Receipt David reads is produced from the row just written, so the report cannot differ from the record.
+It is control, not ceremony. Because every step, gate and deviation is a row, the orchestrator can refuse a step whose predecessors are not done, the ledger itself refuses to close a task or step whose rules were not opened and followed, the orchestrator can refuse a gate that was never approved, and resume a run exactly where it stopped. The Step Receipt David reads is produced from the row just written, so the report cannot differ from the record.
 
 ## 5. Knowledge
 

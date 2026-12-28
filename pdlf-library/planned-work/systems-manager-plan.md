@@ -113,7 +113,7 @@ The Systems Manager is called fresh each time, and holds nothing between calls. 
 | Reading-list tool | A script. From one task it follows the map across repositories, opens the canonical folders, and returns the governing documents and sections | `C:\mybizz\scripts\` |
 | Task map and job sheets | One task map per step and run, one job sheet per task | The step's folder in the project's `pdlf-outputs` |
 | Check script | Compares the job sheet with the session's record: what was opened, how much of it, and when. Tests the finished work against the rules | `C:\mybizz\scripts\` |
-| Systems Manager | The agent, with its four documents and its row in the skills catalogue | Source in `C:\mybizz\mb-systems-manager\`; documents in `C:\mybizz\mybizz-config-docs\mb-systems-manager\` |
+| Systems Manager | The agent, with its four documents and its row in the skills catalogue | Source in `C:\mybizz\scripts\agents\`; documents in `C:\mybizz\mybizz-config-docs\mb-systems-manager\` |
 | Lock | A rule in the ledger, because a database rule holds whatever command is used | The PDLF ledger |
 
 A job sheet holds:
@@ -172,18 +172,18 @@ Every Step 22 output agrees with the documents the session missed. The correctio
 
 These results are built into the parts and rules above.
 
-### Stage 3: The data map
+### Stage 3: The data map — done
 
 1. Bring what GBrain misses to zero, without changing or upgrading GBrain. **Done.** Every file is named so that GBrain reads it, with its folder's name in front of `schema.md` or `readme.md`. Agents follow links with `C:\mybizz\scripts\map-links.py`, which covers every documentation repository.
 2. Fix the kinds of link and the topic list, and the place where each is written. **Done:** they are in [[[default:adr-global/adr-document-frontmatter-and-identity]]](C:/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md).
 3. Prove both on one real chain. **Done:** Step 22, its rules, `shared-f-031`, its five tickets and the project `mb-1-fda`.
-4. Add the links and topics across the documentation repositories: by script where the files state them, by judgement elsewhere. **Under way:** every document that carries links has its Links section. The missing links that the sample check found are still to be added, and all of it saved and checked in GBrain.
+4. Add the links and topics across the documentation repositories: by script where the files state them, by judgement elsewhere. **Done:** every document that carries links has its Links section, and GBrain holds every one of those links.
 5. Record for every shared item which projects use it. **Done:** `map-links.py --used-by` works it out from the feature register and the links.
 6. Make new documents carry their links and topics from the start, the tickets Step 19 writes included. **Done:** the commit check stops a new document without them, and Step 19 writes them into each ticket.
 
 **Done when:** GBrain reads every saved document of the documentation repositories, except files in hidden folders, and holds every link the documents hold; and for each of the 49 steps, the links alone lead to every document its configuration names.
 
-### Stage 4: Build the maps and the tools
+### Stage 4: Build the maps and the tools — done
 
 1. The reading-list tool and the check script.
 2. The script that builds `sysmap.md`, and `sysmap.md` for all 49 steps.

@@ -63,7 +63,7 @@ A `screens.md` that gains or changes a form is `status: draft` until Step 26 app
 | Tables and columns | As `application-schema.md` names them |
 | Event handlers | `<component name>_<event>`, with the component prefix from the nomenclature |
 | One owner | Each form belongs to exactly one feature; the forms of a ticket are written together, in the tickets' build order |
-| Theme reading | `base-inventory.md` and `usage-guide.md` are read once in full; a component's own file is read when that component is chosen or compared |
+| Theme reading | `base-inventory.md` and `usage-guide.md` are opened in full by every task that chooses or places components; a component's own file is read when that component is chosen or compared |
 | Access matrix after `concept-locked` | Entries for the forms, server functions and settings tabs the tickets and their feature folders name may still be added |
 
 ## For Mgmt

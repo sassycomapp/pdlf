@@ -30,12 +30,12 @@ Each fact lives in exactly one place:
 | `project-library-global`, every folder | What every Mybizz application must be |
 | The project's documents: `{slug}-project-library` `docs-local`, `docs-standard-local`, `policy-local` and `adr-local` | What this application is and does |
 
-1. **Read from the folders.** Before any work, the step reads in full every canonical file that bears on it. How the reading is done, so that it fits one session, is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Reading Canonical Sources.
-2. **Requirements, not prior material.** Every statement in a canonical document is a requirement. The agent never treats a canonical document as background, a suggestion or prior material to check; never summarises it in place of carrying it; and never drops, softens or reinterprets a statement in it. A change to what a canonical document says is David's decision, made in that document.
-3. **Conflicts go to David.** Where two canonical documents disagree, the document the project names as its standard (for an application, its architecture reference) is followed, and the conflict is put to David with a recommended resolution. The agent never resolves a conflict silently.
+1. **Opened at the source.** Every canonical document that governs a piece of work is opened at its source when that work begins, never recalled. The job sheet names them, from the links, the canonical folders on the disk and GBrain. How, is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Reading Canonical Sources.
+2. **Requirements, not prior material.** Every statement in a canonical document is a requirement. The agent never treats a canonical document as background, a suggestion or prior material to check; never summarises it in place of carrying it; and never drops, softens or reinterprets a statement in it. What Mybizz wants is David's decision, written in that document.
+3. **A conflict is a fault to correct.** Two canonical documents that disagree are corrected at their source, in the same step: by the document the project names as its standard (for an application, its architecture reference), and by the rules they rest on. The correction is reported to David in one line. What the documents do not settle is a question of intent, put to David with a recommended resolution. The agent never resolves a conflict silently.
 4. **Canonical first.** Where a canonical document and a skill, a GBrain result, an earlier output or the agent's own judgement disagree, the canonical document is followed.
-5. **Carried into every skill.** Every skill invocation carries the canonical files the step read, beside the context pack, as [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) section 2 sets out.
-6. **Cited.** Every Step Receipt lists each canonical file read and what the step applied from it. A step that cannot show this has not complied.
+5. **Carried into every skill.** Every skill invocation carries the rules the job sheet names, beside the context pack, as [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) section 2 sets out.
+6. **Proven.** The session's record shows what was opened, how much and when. The ledger refuses to close work whose rules were not opened, or that breaks them. A list of files read is no proof.
 
 A project library's `AGENTS.md` holds the library's standing rules and applies in every step; where it and a PDLF step disagree, the step wins.
 
@@ -45,7 +45,7 @@ Every task, not only the start of a step, begins with a GBrain search on its sub
 
 1. Search GBrain.
 2. Take the results as pointers to files, never as the content.
-3. Read the actual files in full, together with the canonical files rule 1 requires.
+3. Open the actual files, together with the canonical documents rule 1 requires.
 4. Apply what those files say.
 
 Where a GBrain result differs from the file it points to, the file is followed and the difference is reported, so GBrain is synced at the next save.

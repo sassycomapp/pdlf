@@ -51,7 +51,7 @@ To see where every step stands, open `planned-work\devlog.md` in the project lib
 ## 3. How a run goes
 
 1. You start one session and type `/pdlf-init`. This is the leading session.
-2. It starts a session for each step, checks the result and starts the next one. You see them in the side bar. You do nothing with them.
+2. It starts a session for each task of a step, has the result checked and starts the next one. You see them in the side bar. You do nothing with them.
 3. After every step you get a report of five lines: **Done**, **Fixed**, **Open**, **You**, **Next**.
 4. It goes on until a planned stop. There it tells you what to look at and asks for your answer.
 5. After the stop: start a new session and type `/pdlf-init`.
@@ -158,7 +158,7 @@ Before Mybizz opens for sale, after the fourth product:
 
 ## 10. If something goes wrong
 
-1. **A block headed `FLAG`:** something failed. Copy the block into a new Claude session in PDLF. It fixes the fault in PDLF. Then tell the run's session to carry on. Never let it carry on past a flag on its own.
+1. **A block headed `FLAG`:** something failed. Copy the block into a new Claude session in PDLF. It fixes the fault in PDLF. Then tell the run's session to carry on. Never let it carry on past a flag on its own. If the fault is in the check itself, Claude gives you one command that releases the one task by hand, with the reason. It asks for your `pdlf_developer` password.
 2. **A deviation request:** Claude cannot do a step as written. It gives options. You choose. Ask Claude which it recommends.
 3. **An approval box:** the Claude app asks before a command reaches outside. Approve only if Claude said why.
 4. **Anvil shows the app out of step with GitHub:** choose **Merge changes**. Never choose **Discard the remote changes**, because work from your computer would be lost.

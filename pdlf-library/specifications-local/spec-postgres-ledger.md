@@ -66,7 +66,7 @@ Either `localhost` or `127.0.0.1` works as the host.
 
 ## Schema
 
-Seven tables in schema `public`, owned by `pdlf_owner`, referentially enforced. `pdlf_agent` reads every table and writes every table except `gates`. The live database is the truth about columns and constraints, checked read-only through `pdlf-sql.sh`:
+Eight tables in schema `public`, owned by `pdlf_owner`, referentially enforced. `pdlf_agent` reads every table and writes every table except `gates` and `tasks`. The live database is the truth about columns and constraints, checked read-only through `pdlf-sql.sh`:
 
 ### `projects`
 
@@ -116,6 +116,34 @@ UNIQUE constraint: (`project_slug`, `step_number`, `run`, `ticket`), so the feat
 
 **The entry record** is the `inputs_used` of the run's entry-point row (`step_number` `02` to `10`). It is written once, when the entry is taken, and every step of the run reads it from there. Its fields and values are set in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md). The only foreign key on `steps` is
 `project_slug` — there is no inter-step constraint (see Principle 2).
+
+### `tasks`
+
+One row for each task of a step's task map ([[[mybizz-config-docs:mb-systems-manager/systems-manager-explainer]]](C:/mybizz/mybizz-config-docs/mb-systems-manager/systems-manager-explainer.md)). Written only by `pdlf-task.py`, which signs in as `pdlf_checker`; its password is held on the Windows side and no agent reads it. `pdlf_agent` may only read the table.
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | integer (serial) | Primary key |
+| `project_slug`, `run`, `step_number`, `ticket`, `task_no` | text, `task_no` integer | The task's name. For a ticket of the build loop `step_number` is `39` |
+| `title` | text | From the task map |
+| `status` | text | `pending`, `in_progress`, `complete`, `superseded` (CHECK) |
+| `sheet`, `sheet_hash` | text | The job sheet, and its content when it was recorded. A changed sheet empties every pass |
+| `session`, `started_at` | text, timestamptz | Who does the task, from Claude Code's record, and since when |
+| `evidence_at`, `evidence_hash` | timestamptz, text | The evidence check passed, on this content |
+| `method_at`, `method_by`, `method_hash` | timestamptz, text | The Systems Manager's pass |
+| `quality_at`, `quality_by`, `quality_hash` | timestamptz, text | The orchestrator's pass |
+| `released_at`, `release_reason` | timestamptz, text | A release by hand. Only `pdlf_developer` writes these, with `pdlf-release.sh` |
+| `completed_at` | timestamptz | When it closed |
+
+### The lock
+
+Three rules in the database, from `C:\mybizz\scripts\pdlf-lock.sql`. They hold for every user and every command, and the schema belongs to `pdlf_owner`, so that no agent can remove a table:
+
+| Rule | What it refuses or does |
+|---|---|
+| `tasks_guard` | A start without a job sheet; a close without all three passes, by three different hands, on the same content, or with an open finding that is not `ready-for-human`; any change of a closed task |
+| `steps_guard` | A step from Step 11 on that becomes `complete` or `skipped` without a task map or with a task not closed. Steps 35 to 38A, 40 and 40B of a ticket need the ticket's task under way or closed |
+| `steps_reopened` | Makes the tasks of a step that is opened again, renamed or removed `superseded`, so that they are done again |
 
 ### `gates`
 
@@ -214,12 +242,12 @@ WHERE s.project_slug = '{slug}' AND s.run = '{run}' AND s.ticket = '{ticket}'
 ## Principles
 
 1. **The ledger is the single source of truth.** If it is not in `pdlf`, it did not happen.
-2. **Step sequencing is enforced by the orchestrator, not the database.** The only foreign key on `steps` is `project_slug → projects(slug)`; there is no inter-step constraint. Step dependencies vary per step and are held in the orchestrator's run order ([[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md)). The orchestrator checks that order before writing a step's ledger row; that is the enforcement point. A database trigger would need a second, hand-maintained copy of the dependency graph, with nothing keeping the two in step. The only legitimate writer is the agent, operating through a PDLF step; a raw write that bypasses the orchestrator is a policy violation before it reaches the schema.
+2. **The database enforces that a step is proven; the orchestrator enforces the order of the steps.** The lock, above, refuses to close unproven work. The only foreign key on `steps` is `project_slug → projects(slug)`; there is no inter-step constraint. Step dependencies vary per step and are held in the orchestrator's run order ([[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md)). The orchestrator checks that order before writing a step's ledger row; that is the enforcement point. A database rule for the order would need a second, hand-maintained copy of the dependency graph, with nothing keeping the two in step. The only legitimate writer is the agent, operating through a PDLF step; a raw write that bypasses the orchestrator is a policy violation before it reaches the schema.
 3. **Step Receipts are generated from ledger rows.** The receipt IS the ledger row, formatted for reading — not a separately composed summary.
 4. **No other register.** There is no state file, log or completion report beside the ledger. The devlog is a view made from it, never a source.
 5. **No narrative gloss can diverge from what actually happened.** The receipt is a snapshot of the row at the time it was written.
 
 ## Links
 
-- **Uses:** [[[pdlf:pdlf-library/adr-local/postgres-ledger]]](C:/pdlf/pdlf-library/adr-local/postgres-ledger.md) (the decision); [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (gates recorded); [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (configuration).
+- **Uses:** [[[mybizz-config-docs:mb-systems-manager/systems-manager-config]]](C:/mybizz/mybizz-config-docs/mb-systems-manager/systems-manager-config.md) (who runs which command); [[[pdlf:pdlf-library/adr-local/postgres-ledger]]](C:/pdlf/pdlf-library/adr-local/postgres-ledger.md) (the decision); [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (gates recorded); [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (configuration).
 - **Topics:** PDLF; database.
