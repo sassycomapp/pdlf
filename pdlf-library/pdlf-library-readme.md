@@ -19,6 +19,7 @@ The PDLF library holds how PDLF itself works: what every step relies on. What a 
 | `skills-local/` | PDLF's own skills: `pdlf-init`, which starts the orchestrator |
 | `templates-local/` | Blank forms PDLF fills in: the Step Receipt, the self-test checklist and the pre-project files |
 | `pdlf-explainer-docs/` | What PDLF and its testing are, how they work and why; the list of every phase and step |
+| `systems-manager/` | The Systems Manager and the lock: configuration, explainer, learnings and reference |
 | `docs-local/` | PDLF's working documents: the user manual, the update method, the skills scoping strategy, the Matt Pocock skills reference and the configuration |
 | `wip/` | Working files of the moment. Not part of PDLF |
 

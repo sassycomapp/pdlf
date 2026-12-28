@@ -113,7 +113,7 @@ The Systems Manager is called fresh each time, and holds nothing between calls. 
 | Reading-list tool | A script. From one task it follows the map across repositories, opens the canonical folders, and returns the governing documents and sections | `C:\mybizz\scripts\` |
 | Task map and job sheets | One task map per step and run, one job sheet per task | The step's folder in the project's `pdlf-outputs` |
 | Check script | Compares the job sheet with the session's record: what was opened, how much of it, and when. Tests the finished work against the rules | `C:\mybizz\scripts\` |
-| Systems Manager | The agent, with its four documents and its row in the skills catalogue | Source in `C:\mybizz\scripts\agents\`; documents in `C:\mybizz\mybizz-config-docs\mb-systems-manager\` |
+| Systems Manager | The agent, with its four documents and its row in the skills catalogue | Source in `C:\mybizz\scripts\agents\`; documents in `C:\pdlf\pdlf-library\systems-manager\` |
 | Lock | A rule in the ledger, because a database rule holds whatever command is used | The PDLF ledger |
 
 A job sheet holds:
@@ -201,7 +201,7 @@ These results are built into the parts and rules above.
 
 **Done when:** every test of the next stage passes.
 
-### Stage 6: Prove that the lock refuses — the twelve tests done; the governance proof test open
+### Stage 6: Prove that the lock refuses — done
 
 Each test is run live, on test rows that belong to no product.
 

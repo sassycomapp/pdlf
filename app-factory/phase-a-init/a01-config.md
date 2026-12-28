@@ -60,7 +60,7 @@ A run goes from one planned stop to the next without waiting for David. A stop c
 | Session | Started by | What it does |
 |---|---|---|
 | Leading session | David, with `/pdlf-init` | Takes the entry or finds where the run stands; has the Systems Manager make each step's task map and job sheets; does the tasks of the steps marked "leading" itself; starts a step session for every other task, one at a time, in the order of the route; has the method passed and passes the quality; tells David the result in the five lines of the step report; holds the planned stop, and ends there |
-| Systems Manager | The leading session, with the Agent tool as `systems-manager`, fresh for every call | Maps, job sheets and the pass of the method, as [[[mybizz-config-docs:mb-systems-manager/systems-manager-reference]]](C:/mybizz/mybizz-config-docs/mb-systems-manager/systems-manager-reference.md) sets out. It starts no session |
+| Systems Manager | The leading session, with the Agent tool as `systems-manager`, fresh for every call | Maps, job sheets and the pass of the method, as [[[pdlf:pdlf-library/systems-manager/systems-manager-reference]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-reference.md) sets out. It starts no session |
 | Step session | The leading session | Does one task of a step, or one ticket from Step 35 to Step 39, closes it, and ends |
 
 David's `/pdlf-init` is his instruction to start the step sessions of the stretch. A step session is started with `start_session`:
@@ -123,7 +123,7 @@ Claude Code lets these commands run outside its sandbox without asking, only whe
 |---|---|
 | `bash /mnt/c/mybizz/scripts/pdlf-sql.sh "<SQL>"` | Reads and writes the ledger |
 | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} "{message}"` | Commits one repository of the project and sends it to GitHub, after a secret scan. `{repository}` is `{slug}-project-library`, `{slug}-app1`, `{slug}-app3` or `{slug}-deploy`; for Mgmt also `mb-5-mgmt`. For the project library it also updates GBrain |
-| `python3 /mnt/c/mybizz/scripts/pdlf-task.py {command} ...` | Starts, checks, passes and closes tasks in the ledger, and shows them, as [[[mybizz-config-docs:mb-systems-manager/systems-manager-config]]](C:/mybizz/mybizz-config-docs/mb-systems-manager/systems-manager-config.md) lists |
+| `python3 /mnt/c/mybizz/scripts/pdlf-task.py {command} ...` | Starts, checks, passes and closes tasks in the ledger, and shows them, as [[[pdlf:pdlf-library/systems-manager/systems-manager-config]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-config.md) lists |
 | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} --pull` | Brings GitHub's changes to this computer |
 | `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-{slug}/{app} ...` with `start`, `stop`, `run pytest ...`, `run ts_signin.py ...`, `run ts_load.py ...`, `run-hosted ts_signin.py ...`, `browse ...`, `image-start ...` or `image-stop` | The test runtime, the tests and the test browser. A skill or step that writes `$B` or `browse` means the form with `browse` |
 

@@ -8,7 +8,7 @@ updated: "2026-12-28"
 
 ## Task list: the Systems Manager project
 
-**Where we are:** Stages 1 to 5 of 8 are done, and the lock refuses on the live ledger as it must. The corrected check programs are in place and pass every test. The two unneeded records are removed. Next: David saves, the safety test, then Step 23.
+**Where we are:** Stages 1 to 6 of 8 are done. The safety test of `Projects-FDA` passed. Next: David starts Step 23 of Mybizz-FDA.
 
 | No. | Task                                                                     | Who                               | Status                          |
 | --- | ------------------------------------------------------------------------ | --------------------------------- | ------------------------------- |
@@ -44,5 +44,5 @@ updated: "2026-12-28"
 
 ### What to know
 
-1. Everything is saved on GitHub, except the small correction, its tests and this list.
-2. Before Step 23, David pastes one short safety test into a new session of `Projects-FDA`.
+1. Everything is saved on GitHub, except this list, the plan and one line in the settings reference.
+2. Step 23 starts with `/pdlf-init` in a new session of `Projects-FDA`.

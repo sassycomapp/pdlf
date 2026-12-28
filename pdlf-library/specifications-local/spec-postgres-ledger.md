@@ -119,7 +119,7 @@ UNIQUE constraint: (`project_slug`, `step_number`, `run`, `ticket`), so the feat
 
 ### `tasks`
 
-One row for each task of a step's task map ([[[mybizz-config-docs:mb-systems-manager/systems-manager-explainer]]](C:/mybizz/mybizz-config-docs/mb-systems-manager/systems-manager-explainer.md)). Written only by `pdlf-task.py`, which signs in as `pdlf_checker`; its password is held on the Windows side and no agent reads it. `pdlf_agent` may only read the table.
+One row for each task of a step's task map ([[[pdlf:pdlf-library/systems-manager/systems-manager-explainer]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-explainer.md)). Written only by `pdlf-task.py`, which signs in as `pdlf_checker`; its password is held on the Windows side and no agent reads it. `pdlf_agent` may only read the table.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -249,5 +249,5 @@ WHERE s.project_slug = '{slug}' AND s.run = '{run}' AND s.ticket = '{ticket}'
 
 ## Links
 
-- **Uses:** [[[mybizz-config-docs:mb-systems-manager/systems-manager-config]]](C:/mybizz/mybizz-config-docs/mb-systems-manager/systems-manager-config.md) (who runs which command); [[[pdlf:pdlf-library/adr-local/postgres-ledger]]](C:/pdlf/pdlf-library/adr-local/postgres-ledger.md) (the decision); [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (gates recorded); [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (configuration).
+- **Uses:** [[[pdlf:pdlf-library/systems-manager/systems-manager-config]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-config.md) (who runs which command); [[[pdlf:pdlf-library/adr-local/postgres-ledger]]](C:/pdlf/pdlf-library/adr-local/postgres-ledger.md) (the decision); [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (gates recorded); [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (configuration).
 - **Topics:** PDLF; database.
