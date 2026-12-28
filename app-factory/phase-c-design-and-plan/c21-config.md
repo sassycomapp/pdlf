@@ -1,7 +1,7 @@
 ---
 title: "c21-config"
 doc-id: "mb-2cd6bb36"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 21 — Concept Check: Configuration
 
@@ -85,7 +85,7 @@ The reviewed plan is compared with the run's first concept, section by section, 
 
 | Where the fault is | How it is corrected |
 |---|---|
-| A table | In the feature's `schema.md`, with David's yes; `application-schema.md` is never edited by hand, so Steps 17 and 18 run a second pass |
+| A table | In the feature's `{folder}-schema.md`, with David's yes; `application-schema.md` is never edited by hand, so Steps 17 and 18 run a second pass |
 | A document in `project-library-global` | With David's permission |
 | A document an earlier step produced and David approved | By this step, with David's decision, recorded on the Step Receipt; the earlier step's copies in `pdlf-outputs` stay as they were |
 

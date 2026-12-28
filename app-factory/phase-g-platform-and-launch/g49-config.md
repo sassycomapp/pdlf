@@ -1,6 +1,6 @@
 ---
 title: "g49-config"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-4cff0502"
 ---
 # Step 49 — Platform of Mybizz: Configuration
@@ -34,7 +34,7 @@ The fixed values of Step 49. Agent-facing. What the agent does, in order: [[[pdl
 | Mgmt's task notes | `mb-5-mgmt-project-library\planned-work\`: `ai-gateway-accounts.md`, `mgmt-r2-bucket.md`, `mybizz-live-routes.md`, `paddle-account-and-product.md` |
 | Hosting specification | [[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) |
 | Server management | [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-074/specification\|f-074]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-074/specification.md) |
-| Mgmt's Vault names | [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-002-a/schema\|f-002-a]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-002-a/schema.md) |
+| Mgmt's Vault names | [[mb-5-mgmt-project-library:features/mb-5-mgmt-f-002-a/schema\|f-002-a]] |
 
 ## Fixed names
 

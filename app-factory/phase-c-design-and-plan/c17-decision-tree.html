@@ -20,7 +20,7 @@ flowchart TD
     Start(["Entry record and Step 16's hand-over"]) --> S1{"1. Step 16 complete<br/>and domain-locked passed?"}
     S1 -->|"No"| Dev1["Stop: deviation"]
     S1 -->|"Yes"| S2["2. Carry input notices<br/>3. Read every input<br/>4. Create the migration log if missing"]
-    S2 --> Write["5. Write each missing schema.md"]
+    S2 --> Write["5. Write each missing {folder}-schema.md"]
     Write --> Agree{"6. Agrees with the data design?"}
     Agree -->|"No"| Dev2["Stop: deviation"]
     Agree -->|"Yes"| App["7. Write application-schema.md<br/>8. Data Inventory and retention<br/>9. secure-software-engineering"]

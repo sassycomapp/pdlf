@@ -1,6 +1,6 @@
 ---
 title: "c17-test-spec"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-957fb9e3"
 ---
 # Step 17: Create Anvil data tables — Test Specification
@@ -25,4 +25,4 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | Secret scan | `gitleaks` finds no secret in what the step wrote. |
 | PR-04 | Sentinel ran at High, and any Flag or Escalate has David's decision. |
 
-**On failure:** A difference or a failed rule stops the step; the `schema.md` or `anvil.yaml` is corrected and the check is run again. A mismatch David reports after Resolve that the difference list does not hold is a deviation.
+**On failure:** A difference or a failed rule stops the step; the `{folder}-schema.md` or `anvil.yaml` is corrected and the check is run again. A mismatch David reports after Resolve that the difference list does not hold is a deviation.

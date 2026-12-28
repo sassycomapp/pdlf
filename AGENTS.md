@@ -1,7 +1,7 @@
 ---
 title: "AGENTS"
 doc-id: "mb-a65c6e3a"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # AGENTS.md — PDLF
 
@@ -15,8 +15,8 @@ The global instructions govern everything this file does not cover, including Gi
 
 | Folder | What it holds |
 |---|---|
-| `app-factory/` | The steps, one folder per phase (`phase-a-init` to `phase-g-platform-and-launch`). Each step has five files (for example `b11-config.md`, `b11-reference.md`, `b11-test-spec.md`, `b11-explainer.md` and `b11-decision-tree.html`); `pdlf-build-plan.md` sits at the top. See `app-factory/README.md` |
-| `pdlf-library/` | What every step shares: ADRs, specifications, policies, templates, explainers and working documents. See `pdlf-library/README.md` |
+| `app-factory/` | The steps, one folder per phase (`phase-a-init` to `phase-g-platform-and-launch`). Each step has five files (for example `b11-config.md`, `b11-reference.md`, `b11-test-spec.md`, `b11-explainer.md` and `b11-decision-tree.html`); `pdlf-build-plan.md` sits at the top. See `app-factory/app-factory-readme.md` |
+| `pdlf-library/` | What every step shares: ADRs, specifications, policies, templates, explainers and working documents. See `pdlf-library/pdlf-library-readme.md` |
 
 ## Standing rules
 

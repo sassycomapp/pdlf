@@ -1,7 +1,7 @@
 ---
 title: "README"
 doc-id: "mb-eba493f3"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PDLF
 
@@ -21,8 +21,8 @@ PDLF has 49 steps in seven phases. It draws its knowledge and standards, Anvil k
 
 | Folder | What it holds |
 |---|---|
-| `app-factory/` | The steps, one folder per phase. Each step has five files (configuration, reference, test specification, explainer and decision tree); `pdlf-build-plan.md` sits at the top. See `app-factory/README.md` |
-| `pdlf-library/` | What every step shares: ADRs, specifications, policies, templates, explainers and working documents. See `pdlf-library/README.md` |
+| `app-factory/` | The steps, one folder per phase. Each step has five files (configuration, reference, test specification, explainer and decision tree); `pdlf-build-plan.md` sits at the top. See `app-factory/app-factory-readme.md` |
+| `pdlf-library/` | What every step shares: ADRs, specifications, policies, templates, explainers and working documents. See `pdlf-library/pdlf-library-readme.md` |
 
 ## Files at the top
 

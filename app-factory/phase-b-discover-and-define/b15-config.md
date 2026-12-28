@@ -1,7 +1,7 @@
 ---
 title: "b15-config"
 doc-id: "mb-4401e749"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 15 — Engineering Review: Configuration
 
@@ -72,7 +72,7 @@ Read as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec
 | Lifecycle prototypes, if any | `pdlf-outputs\b15\{slug}-b15-{run}-prototype-{lifecycle}.html` |
 | Global-move proposal, if any | `pdlf-outputs\b15\{slug}-b15-{run}-global-proposals.md`; each move David approves is made by this step, as [[[default:docs-platform/project-suite-scope/mybizz-suite-design\|Suite Design]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-design.md), One home for every global change, sets out |
 | Register row, for a feature that has none | [[[default:docs-platform/project-suite-scope/mybizz-feature-register\|Feature Register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) |
-| Feature folder: `readme.md`, `scope.md`, `specification.md`, `tests.md` | The folder of the feature's home ([[[default:docs-standard-global/docstd-feature-organisation\|Feature Organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md), section 2); `schema.md` is Step 17's |
+| Feature folder: `{folder}-readme.md`, `scope.md`, `specification.md`, `tests.md` | The folder of the feature's home ([[[default:docs-standard-global/docstd-feature-organisation\|Feature Organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md), section 2); `{folder}-schema.md` is Step 17's |
 | GStack copy of the design doc | `~/.gstack/projects/sassycomapp-{slug}-project-library/{user}-{branch}-design-pdlf-{run}.md`, a copy of `design-doc.md`, written at the end of the step and never edited ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover\|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.7) |
 | Step-folder copies | `pdlf-outputs\b15\{slug}-b15-{run}-reviewed-plan.md`, `-test-plan.md`, `-access-matrix.yaml`, `-threat-model.md`, `-gstack-test-plan.md` |
 | Test results | `pdlf-outputs\b15\{slug}-b15-{run}-checks.xml` (JUnit XML, ts-method section 5); gitleaks report `{slug}-b15-{run}-gitleaks.json` |

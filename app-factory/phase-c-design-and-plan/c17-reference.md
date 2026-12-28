@@ -1,7 +1,7 @@
 ---
 title: "c17-reference"
 doc-id: "mb-0ecf17ed"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 17 — Create Anvil Data Tables: Reference
 
@@ -16,11 +16,11 @@ What the agent does at Step 17, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 ## 2. The application schema
 
-5. For each feature the application uses whose tables are not yet written: write its `schema.md` in its feature folder from the data design, the feature's `scope.md`, `specification.md` and `tests.md`, with `data-models`, applying the schema rules.
+5. For each feature the application uses whose tables are not yet written: write its `{folder}-schema.md` in its feature folder from the data design, the feature's `scope.md`, `specification.md` and `tests.md`, with `data-models`, applying the schema rules.
 6. Check every table against the data design, table by table. On any disagreement: stop and raise a deviation.
 7. Write `docs-local\application-schema.md` as the configuration sets out, its columns copied from the sources by script.
-8. Check the Data Inventory: every kind of data has its table, and each retention period can be carried out from a date the table holds. Correct each failure in the `schema.md` that holds the table, and write `application-schema.md` again.
-9. Run `secure-software-engineering` on the schema against Step 15's threat model and trust boundaries. Correct each finding in the `schema.md` that holds the table, and write `application-schema.md` again.
+8. Check the Data Inventory: every kind of data has its table, and each retention period can be carried out from a date the table holds. Correct each failure in the `{folder}-schema.md` that holds the table, and write `application-schema.md` again.
+9. Run `secure-software-engineering` on the schema against Step 15's threat model and trust boundaries. Correct each finding in the `{folder}-schema.md` that holds the table, and write `application-schema.md` again.
 
 ## 3. The difference list
 
@@ -31,7 +31,7 @@ What the agent does at Step 17, in order. Agent-facing. Fixed values: [[[pdlf:ap
 ## 4. Review and approval
 
 13. Run `mb-sentinel-review` for Step 17 at High scrutiny on `application-schema.md` and the difference list. On Flag or Escalate: stop and present it to David. Check the review's `triage_findings` row exists (test PR-04).
-14. Where the difference list is not empty or a `schema.md` was written: present both to David and wait for his approval. Never continue without it.
+14. Where the difference list is not empty or a `{folder}-schema.md` was written: present both to David and wait for his approval. Never continue without it.
 
 ## 5. Renames, by hand
 
@@ -44,7 +44,7 @@ What the agent does at Step 17, in order. Agent-facing. Fixed values: [[[pdlf:ap
 18. Write the whole of `application-schema.md` into `db_schema` in `anvil.yaml`, only through the `anvil-yaml` skill. Never change `dependencies`.
 19. Run `anvil --json validate anvil.yaml` (test ST-01). On an error: correct it and run again.
 20. Compare `db_schema` with `application-schema.md`, table by table and column by column. On any difference: correct `anvil.yaml` and compare again.
-21. Run `ts_scan.py` on the app and save its report (tests ST-06, ST-07 and ST-15). On a failure: correct the `schema.md` that holds the table with David, repeat from item 7, and run Sentinel and David's approval again.
+21. Run `ts_scan.py` on the app and save its report (tests ST-06, ST-07 and ST-15). On a failure: correct the `{folder}-schema.md` that holds the table with David, repeat from item 7, and run Sentinel and David's approval again.
 
 ## 7. Applying the schema
 
