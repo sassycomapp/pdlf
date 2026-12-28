@@ -1,7 +1,7 @@
 ---
 title: "f46-config"
 doc-id: "mb-652cce5f"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 46 — Learning: Configuration
 
@@ -131,3 +131,10 @@ GStack's `/context-save` is not used; the ledger records where a build stands.
 | Where the export goes | Into the retrospective only; never into a `CLAUDE.md` |
 | Prune, add or change an entry | No |
 | Web search, pictures, second AI, upgrade, routing rules | Declined ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover\|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8) |
+
+## Links
+
+- **Governs:** [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (the last gate of a run); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-f-ship-and-monitor/f45-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f45-config.md) (the production report); [[[pdlf:app-factory/phase-g-platform-and-launch/g52-config]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g52-config.md) (the opening list); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-f-ship-and-monitor/f46-test-spec]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f46-test-spec.md).
+- **Topics:** PDLF; documents.

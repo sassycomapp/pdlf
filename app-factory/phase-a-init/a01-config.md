@@ -1,7 +1,7 @@
 ---
 title: "a01-config"
 doc-id: "mb-0aff45b8"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 # Step 1 — Orchestrator: Configuration
 
@@ -438,3 +438,10 @@ For every entry, 02 to 10.
 | The Claude app's session tools | Starting the step sessions, and the session settings |
 | `writing-for-agents` | Writing or changing `pdlf-init`'s `SKILL.md` |
 | `pdlf-gate.sh` | David's record of a gate's approval; never run by the agent |
+
+## Links
+
+- **Governs:** [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (gates); [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) (the ledger); [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (the apps); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:pdlf-library/operating-procedures/sop-health-check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md) (the health check); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (the baseline suite); [[[pdlf:pdlf-library/pdlf-explainer-docs/pdlf-step-list]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/pdlf-step-list.md) (step names); [[[pdlf:app-factory/phase-c-design-and-plan/c19-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md) (tickets and groups); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-a-init/a01-test-spec]]](C:/pdlf/app-factory/phase-a-init/a01-test-spec.md).
+- **Topics:** PDLF; database; testing.

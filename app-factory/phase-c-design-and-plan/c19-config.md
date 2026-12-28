@@ -1,7 +1,7 @@
 ---
 title: "c19-config"
 doc-id: "mb-5e1eb893"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 19 — Tickets: Configuration
 
@@ -116,3 +116,10 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `synthesized` | `false` |
 | `artifact_path` | `pdlf-tickets\{run}\` |
 | `inputs_used` | Steps 16 and 17 |
+
+## Links
+
+- **Governs:** [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) (context pack); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (packages); [[[default:docs-platform/mo-ui-production]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) (feature order); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (the app's documents); [[[pdlf:app-factory/phase-b-discover-and-define/b15-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b15-config.md) (plan, test plan and threat model); [[[pdlf:app-factory/phase-b-discover-and-define/b16-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b16-config.md) (glossary); [[[pdlf:app-factory/phase-c-design-and-plan/c17-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c17-config.md) (application schema); [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (which product has which feature); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-c-design-and-plan/c19-test-spec]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-test-spec.md).
+- **Topics:** PDLF; screens; testing.

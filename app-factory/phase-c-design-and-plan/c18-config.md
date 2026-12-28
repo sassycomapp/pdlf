@@ -1,7 +1,7 @@
 ---
 title: "c18-config"
 doc-id: "mb-721ae22b"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 # Step 18 — Pull to Local: Configuration
 
@@ -83,3 +83,10 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `synthesized` | `false` |
 | `artifact_path` | `{app}` |
 | `inputs_used` | Step 17 |
+
+## Links
+
+- **Governs:** [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names); [[[pdlf:app-factory/phase-c-design-and-plan/c17-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c17-config.md) (the recorded commit); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[default:anvil-docs/workflows/version-control/git/_index]]](C:/dev/project-library-global/anvil-docs/workflows/version-control/git/_index.md) (pulling the app); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-c-design-and-plan/c18-test-spec]]](C:/pdlf/app-factory/phase-c-design-and-plan/c18-test-spec.md).
+- **Topics:** PDLF; database.

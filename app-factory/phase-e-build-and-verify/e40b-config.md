@@ -1,7 +1,7 @@
 ---
 title: "e40b-config"
 doc-id: "mb-25f93005"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 40B — Improvements: Configuration
 
@@ -95,3 +95,10 @@ For a ticket of `mb-5-mgmt-deploy`, in `C:\dev\dev-mb-5-mgmt\mb-5-mgmt-deploy`:
 | `synthesized` | `false` |
 | `artifact_path` | `{app}`, or `mb-5-mgmt-deploy` for a ticket outside the app |
 | `inputs_used` | Step 40 |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (structure and code); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-d-scaffold-and-assemble/d31-config]]](C:/pdlf/app-factory/phase-d-scaffold-and-assemble/d31-config.md) (scaffold specification); [[[pdlf:app-factory/phase-e-build-and-verify/e35-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-config.md) (the build); [[[pdlf:app-factory/phase-e-build-and-verify/e40-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e40-config.md) (the scan); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-e-build-and-verify/e40b-test-spec]]](C:/pdlf/app-factory/phase-e-build-and-verify/e40b-test-spec.md).
+- **Topics:** PDLF; testing.

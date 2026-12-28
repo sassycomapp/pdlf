@@ -1,7 +1,7 @@
 ---
 title: "e35a-config"
 doc-id: "mb-b18165ee"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 35A — Testing: Configuration
 
@@ -102,3 +102,10 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `synthesized` | `false` |
 | `artifact_path` | `{app}\tests\`, or the tests of `mb-5-mgmt-deploy` |
 | `inputs_used` | Step 35 |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-testing-methodology-standards]]](C:/dev/project-library-global/specifications-global/spec-testing-methodology-standards.md) (testing standards); [[[default:security-global/infrastructure/sec-dependency-skill-supply-chain]]](C:/dev/project-library-global/security-global/infrastructure/sec-dependency-skill-supply-chain.md) (packages and tools); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-b-discover-and-define/b15-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b15-config.md) (test plan and threat model); [[[pdlf:app-factory/phase-c-design-and-plan/c19-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md) (the ticket); [[[pdlf:app-factory/phase-e-build-and-verify/e35-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-config.md) (the build); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-e-build-and-verify/e35a-test-spec]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35a-test-spec.md).
+- **Topics:** PDLF; testing; security.

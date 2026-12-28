@@ -1,7 +1,7 @@
 ---
 title: "e40-config"
 doc-id: "mb-8575eede"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 40 — Architecture Scan: Configuration
 
@@ -106,3 +106,10 @@ For a ticket of `mb-5-mgmt-deploy`, in `C:\dev\dev-mb-5-mgmt\mb-5-mgmt-deploy`:
 | `synthesized` | `false` |
 | `artifact_path` | `pdlf-outputs\e40\{slug}-e40-{run}-{ticket}-scan.md` |
 | `inputs_used` | Step 35A |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (structure and code); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-b-discover-and-define/b16-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b16-config.md) (glossary and ADRs); [[[pdlf:app-factory/phase-c-design-and-plan/c19-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md) (the ticket); [[[pdlf:app-factory/phase-d-scaffold-and-assemble/d31-config]]](C:/pdlf/app-factory/phase-d-scaffold-and-assemble/d31-config.md) (scaffold specification); [[[pdlf:app-factory/phase-e-build-and-verify/e35a-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35a-config.md) (test results); [[[pdlf:app-factory/phase-e-build-and-verify/e37-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e37-config.md) (the commit to compare); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[default:anvil-docs/workflows/app-architecture/structuring-your-app]]](C:/dev/project-library-global/anvil-docs/workflows/app-architecture/structuring-your-app.md) (app structure); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-e-build-and-verify/e40-test-spec]]](C:/pdlf/app-factory/phase-e-build-and-verify/e40-test-spec.md).
+- **Topics:** PDLF; documents.

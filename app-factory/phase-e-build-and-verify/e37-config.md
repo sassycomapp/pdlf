@@ -1,7 +1,7 @@
 ---
 title: "e37-config"
 doc-id: "mb-c7c8ad61"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 37 — Code Review: Configuration
 
@@ -131,3 +131,10 @@ For a ticket of `mb-5-mgmt-deploy`, in `C:\dev\dev-mb-5-mgmt\mb-5-mgmt-deploy`:
 | `synthesized` | `false` |
 | `artifact_path` | `pdlf-outputs\e37\{slug}-e37-{run}-{ticket}-findings.md` |
 | `inputs_used` | Steps 35 and 36; Step 33 or Step 39 where its receipt gave the commit |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (Anvil patterns); [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md) (common aspects); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (forms and spec sheets); [[[default:specifications-global/spec-testing-methodology-standards]]](C:/dev/project-library-global/specifications-global/spec-testing-methodology-standards.md) (tests); [[[default:security-global/requirements/sec-requirements-server-function]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-server-function.md) (server functions); [[[default:security-global/requirements/sec-requirements-pre-merge-master-template]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-pre-merge-master-template.md) (code meant for App 2); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-c-design-and-plan/c17-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c17-config.md) (application schema); [[[pdlf:app-factory/phase-c-design-and-plan/c19-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md) (the ticket); [[[pdlf:app-factory/phase-d-scaffold-and-assemble/d31-config]]](C:/pdlf/app-factory/phase-d-scaffold-and-assemble/d31-config.md) (scaffold specification); [[[pdlf:app-factory/phase-d-scaffold-and-assemble/d33-config]]](C:/pdlf/app-factory/phase-d-scaffold-and-assemble/d33-config.md) (the first commit to compare); [[[pdlf:app-factory/phase-e-build-and-verify/e35-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-config.md) (the build and corrections); [[[pdlf:app-factory/phase-e-build-and-verify/e36-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e36-config.md) (start check); [[[pdlf:app-factory/phase-e-build-and-verify/e39-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e39-config.md) (the later commit to compare); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[default:anvil-docs/workflows/security/_index]]](C:/dev/project-library-global/anvil-docs/workflows/security/_index.md) (Anvil security); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-e-build-and-verify/e37-test-spec]]](C:/pdlf/app-factory/phase-e-build-and-verify/e37-test-spec.md).
+- **Topics:** PDLF; security; testing.

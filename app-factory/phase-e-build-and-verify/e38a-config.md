@@ -1,7 +1,7 @@
 ---
 title: "e38a-config"
 doc-id: "mb-fe48d787"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 38A — Package Check: Configuration
 
@@ -78,3 +78,10 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `synthesized` | `false` |
 | `artifact_path` | The package report; when skipped, the receipt |
 | `inputs_used` | Step 38 |
+
+## Links
+
+- **Governs:** [[[default:security-global/infrastructure/sec-dependency-version-currency]]](C:/dev/project-library-global/security-global/infrastructure/sec-dependency-version-currency.md) (package versions); [[[default:security-global/infrastructure/sec-dependency-skill-supply-chain]]](C:/dev/project-library-global/security-global/infrastructure/sec-dependency-skill-supply-chain.md) (package safety); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-e-build-and-verify/e35a-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35a-config.md) (the package audit); [[[pdlf:app-factory/phase-e-build-and-verify/e37-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e37-config.md) (the commit to compare); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[default:anvil-docs/server/custom-packages/_index]]](C:/dev/project-library-global/anvil-docs/server/custom-packages/_index.md) (Python packages); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-e-build-and-verify/e38a-test-spec]]](C:/pdlf/app-factory/phase-e-build-and-verify/e38a-test-spec.md).
+- **Topics:** PDLF; testing; security.

@@ -1,7 +1,7 @@
 ---
 title: "b16-config"
 doc-id: "mb-e2e6e760"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 16 — Domain Modeling: Configuration
 
@@ -165,3 +165,10 @@ All paths are inside `{slug}-project-library\`, except a shared feature folder. 
 | `artifact_path` | `docs-local\GLOSSARY.md` |
 | `inputs_used` | Step 15 |
 | `gates` row | Written by David with `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} domain-locked {run}`: `gate_name = 'domain-locked'`, `step_id` = this step's row, `passed = true`, `approved_at` = the time he ran it; the agent only reads it |
+
+## Links
+
+- **Governs:** [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) (context pack); [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (the domain-locked gate); [[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md) (names); [[[default:adr-global/adr-common-and-trade-modules]]](C:/dev/project-library-global/adr-global/adr-common-and-trade-modules.md) (common and trade marks); [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md) (common aspects); [[[default:adr-global/adr-dependency-based-not-multi-tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) (wording of the five-app model); [[[pdlf:pdlf-library/policy-local/pol-skill-invocation]]](C:/pdlf/pdlf-library/policy-local/pol-skill-invocation.md) (running skills); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (the app's documents); [[[pdlf:app-factory/phase-b-discover-and-define/b15-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b15-config.md) (the plan and test plan); [[[default:specifications-global/glossary]]](C:/dev/project-library-global/specifications-global/GLOSSARY.md) (common terms); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-b-discover-and-define/b16-test-spec]]](C:/pdlf/app-factory/phase-b-discover-and-define/b16-test-spec.md).
+- **Topics:** PDLF; documents.

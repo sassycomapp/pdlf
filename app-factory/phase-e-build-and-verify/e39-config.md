@@ -1,7 +1,7 @@
 ---
 title: "e39-config"
 doc-id: "mb-a9424736"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 39 — Triage: Configuration
 
@@ -195,3 +195,10 @@ The triage record has these headings:
 | `artifact_path` | `pdlf-outputs\e39\{slug}-e39-{run}-{ticket}-triage.md` |
 | `inputs_used` | Steps 35 to 38A |
 | `gates` row | Written by David with `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} build-verified {run} {ticket} {ticket} ...`; the agent only reads it |
+
+## Links
+
+- **Governs:** [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (the build-verified gate); [[[pdlf:pdlf-library/policy-local/pol-testing-and-quality]]](C:/pdlf/pdlf-library/policy-local/pol-testing-and-quality.md) (signing in for tests); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-c-design-and-plan/c19-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md) (the ticket); [[[pdlf:app-factory/phase-e-build-and-verify/e35-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-config.md) (the build); [[[pdlf:app-factory/phase-e-build-and-verify/e35a-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35a-config.md) (test results); [[[pdlf:app-factory/phase-e-build-and-verify/e36-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e36-config.md) (design findings); [[[pdlf:app-factory/phase-e-build-and-verify/e37-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e37-config.md) (code findings); [[[pdlf:app-factory/phase-e-build-and-verify/e38-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e38-config.md) (quality findings); [[[pdlf:app-factory/phase-e-build-and-verify/e38a-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e38a-config.md) (package findings); [[[pdlf:app-factory/phase-e-build-and-verify/e40-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e40-config.md) (the scan); [[[pdlf:app-factory/phase-e-build-and-verify/e40b-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e40b-config.md) (the improvements); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-e-build-and-verify/e39-test-spec]]](C:/pdlf/app-factory/phase-e-build-and-verify/e39-test-spec.md).
+- **Topics:** PDLF; testing.

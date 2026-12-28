@@ -1,6 +1,6 @@
 ---
 title: "g51-config"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-a31f6238"
 ---
 # Step 51 — Test Client Instance: Configuration
@@ -137,3 +137,10 @@ A demo app needs no new payment method: it uses Mybizz's AWS account and Cloudfl
 | `wizard` | Writing each numbered list of David's hand actions, as steps in the conversation, never as a script that asks for a key |
 | `browse` | Working through the test client instance, signed in as a `TEST_` user |
 | `ts_signin.py` | Making and signing in the `TEST_` users ([[[default:test-suite/ts-method\|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md)) |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md) (a new client); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (client instances); [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (releases); [[[pdlf:pdlf-library/policy-local/pol-anvil-platform]]](C:/pdlf/pdlf-library/policy-local/pol-anvil-platform.md) (what may be done in Anvil); [[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md) (setting up safely); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (the app's documents); [[[pdlf:app-factory/phase-f-ship-and-monitor/f41-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f41-config.md) (the release tag); [[[pdlf:app-factory/phase-f-ship-and-monitor/f42-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f42-config.md) (the image); [[[pdlf:app-factory/phase-f-ship-and-monitor/f43-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f43-config.md) (checks of an instance); [[[pdlf:app-factory/phase-g-platform-and-launch/g49-config]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g49-config.md) (Mgmt's platform record); [[[pdlf:app-factory/phase-g-platform-and-launch/g50-config]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g50-config.md) (the product's platform record); [[[default:shared-features/shared-f-003/specification]]](C:/dev/project-library-global/shared-features/shared-f-003/specification.md) (registration link); [[[default:shared-features/shared-f-014/specification]]](C:/dev/project-library-global/shared-features/shared-f-014/specification.md) (demo apps); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[default:anvil-docs/how-to/app-server/_index]]](C:/dev/project-library-global/anvil-docs/how-to/app-server/_index.md) (the App Server); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-g-platform-and-launch/g51-test-spec]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g51-test-spec.md).
+- **Topics:** PDLF; hosting; testing.

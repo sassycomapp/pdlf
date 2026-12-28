@@ -1,7 +1,7 @@
 ---
 title: "b14-config"
 doc-id: "mb-497c1373"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 14 — CEO Review: Configuration
 
@@ -146,3 +146,10 @@ Mgmt is not a client instance.
 | `synthesized` | `false` |
 | `artifact_path` | `docs-local\design\{run}\design-doc.md` |
 | `inputs_used` | Step 12 |
+
+## Links
+
+- **Governs:** [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) (context pack); [[[default:policy-global/pol-common-aspects-for-mybizz-anvil-applications]]](C:/dev/project-library-global/policy-global/pol-common-aspects-for-mybizz-anvil-applications.md) (common aspects); [[[default:specifications-global/spec-security-architecture]]](C:/dev/project-library-global/specifications-global/spec-security-architecture.md) (protection levels); [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md) (retention and law); [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md) (client exit); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (limits of an instance); [[[default:docs-standard-global/docstd-product-requirements-document]]](C:/dev/project-library-global/docs-standard-global/docstd-product-requirements-document.md) (goals and scope); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (the app's documents); [[[pdlf:app-factory/phase-a-init/a08-config]]](C:/pdlf/app-factory/phase-a-init/a08-config.md) (what Mgmt is designed from); [[[pdlf:app-factory/phase-b-discover-and-define/b12-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b12-config.md) (the design doc); [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (which product has which feature); [[[default:anvil-docs/site-map]]](C:/dev/project-library-global/anvil-docs/site-map.md) (Anvil feasibility, page by page); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-b-discover-and-define/b14-test-spec]]](C:/pdlf/app-factory/phase-b-discover-and-define/b14-test-spec.md).
+- **Topics:** PDLF; business; personal data and law.

@@ -1,7 +1,7 @@
 ---
 title: "a02-config"
 doc-id: "mb-052a9eac"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 2 — New application, no context: Configuration
 
@@ -36,3 +36,10 @@ Names and places: [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configurati
 ## Canonical folders
 
 The one table for all entry points: [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), Canonical folders.
+
+## Links
+
+- **Governs:** [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (the entries and conditions); [[[pdlf:app-factory/phase-b-discover-and-define/b11-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b11-config.md) (the next step); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-a-init/a02-test-spec]]](C:/pdlf/app-factory/phase-a-init/a02-test-spec.md).
+- **Topics:** PDLF.

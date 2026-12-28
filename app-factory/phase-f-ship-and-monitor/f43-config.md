@@ -1,7 +1,7 @@
 ---
 title: "f43-config"
 doc-id: "mb-c55a9572"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 43 — Client Instance Check: Configuration
 
@@ -99,3 +99,10 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | Which pages | The home page, the sign-in page, every public page and the Owner's dashboard |
 | A baseline is already there | Replace it: it belongs to an earlier release |
 | Web search, pictures, second AI, upgrade, routing rules | Declined ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover\|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8) |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (client instances); [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (releases); [[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md) (a new client); [[[default:security-global/testing/sec-testing-live-verification-standard]]](C:/dev/project-library-global/security-global/testing/sec-testing-live-verification-standard.md) (proof on the live system); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-f-ship-and-monitor/f42a-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f42a-config.md) (the regression result); [[[pdlf:app-factory/phase-g-platform-and-launch/g51-config]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g51-config.md) (the test client); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[default:anvil-docs/how-to/app-server/_index]]](C:/dev/project-library-global/anvil-docs/how-to/app-server/_index.md) (the App Server); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-f-ship-and-monitor/f43-test-spec]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f43-test-spec.md).
+- **Topics:** PDLF; hosting; testing.

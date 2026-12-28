@@ -1,6 +1,6 @@
 ---
 title: "g50-config"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-e36709b3"
 ---
 # Step 50 — Platform of the Product: Configuration
@@ -97,3 +97,10 @@ Told to David before the step starts, the first time only. One server is billed 
 | Skill or tool | Used for |
 |---|---|
 | `wizard` | Writing each numbered list of David's hand actions, as steps in the conversation, never as a script that asks for a key |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (servers and database); [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md) (the release repository); [[[pdlf:pdlf-library/policy-local/pol-anvil-platform]]](C:/pdlf/pdlf-library/policy-local/pol-anvil-platform.md) (what may be done in Anvil); [[[default:security-global/cloud/sec-client-provisioning-security]]](C:/dev/project-library-global/security-global/cloud/sec-client-provisioning-security.md) (setting up safely); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-f-ship-and-monitor/f41-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f41-config.md) (the finished run); [[[pdlf:app-factory/phase-g-platform-and-launch/g48-config]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g48-config.md) (the release repository); [[[pdlf:app-factory/phase-g-platform-and-launch/g49-config]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g49-config.md) (Mybizz's platform); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-g-platform-and-launch/g50-test-spec]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g50-test-spec.md).
+- **Topics:** PDLF; hosting; security.

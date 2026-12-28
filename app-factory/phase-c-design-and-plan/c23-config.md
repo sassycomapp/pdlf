@@ -1,7 +1,7 @@
 ---
 title: "c23-config"
 doc-id: "mb-1cbe5e07"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 23 — Design Review: Configuration
 
@@ -115,3 +115,10 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `synthesized` | `false` |
 | `artifact_path` | `pdlf-outputs\c23\{slug}-c23-{run}-design-review.md` |
 | `inputs_used` | Step 22 |
+
+## Links
+
+- **Governs:** [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) (context pack); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (components, controls and accessibility); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-c-design-and-plan/c19-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md) (tickets and user flows); [[[pdlf:app-factory/phase-c-design-and-plan/c20-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c20-config.md) (design system); [[[pdlf:app-factory/phase-c-design-and-plan/c22-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c22-config.md) (screen requirements); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-c-design-and-plan/c23-test-spec]]](C:/pdlf/app-factory/phase-c-design-and-plan/c23-test-spec.md).
+- **Topics:** PDLF; screens.

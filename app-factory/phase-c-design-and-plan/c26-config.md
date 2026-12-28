@@ -1,7 +1,7 @@
 ---
 title: "c26-config"
 doc-id: "mb-b69a9094"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 26 — Screens Approved: Configuration
 
@@ -125,3 +125,10 @@ After the gate, a screen requirement changes only as [[[pdlf:pdlf-library/specif
 | `synthesized` | `false` |
 | `artifact_path` | `pdlf-outputs\c26\{slug}-c26-{run}-approval-lists.md` |
 | `inputs_used` | Steps 22 and 23 |
+
+## Links
+
+- **Governs:** [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (the screens-approved gate); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (every form); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-c-design-and-plan/c20-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c20-config.md) (design system); [[[pdlf:app-factory/phase-c-design-and-plan/c22-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c22-config.md) (screen requirements); [[[pdlf:app-factory/phase-c-design-and-plan/c23-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c23-config.md) (the design review); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-c-design-and-plan/c26-test-spec]]](C:/pdlf/app-factory/phase-c-design-and-plan/c26-test-spec.md).
+- **Topics:** PDLF; screens; access and roles.

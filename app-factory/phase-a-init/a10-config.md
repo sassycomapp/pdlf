@@ -1,7 +1,7 @@
 ---
 title: "a10-config"
 doc-id: "mb-46b8aeb3"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 10 — Update to Mgmt: Configuration
 
@@ -51,3 +51,10 @@ The one table for all entry points: [[[pdlf:app-factory/phase-a-init/a01-config|
 | Skill or tool | Used for |
 |---|---|
 | `diagnosing-bugs` | Finding the root cause of a fault before the correction's ticket is written |
+
+## Links
+
+- **Governs:** [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (the entries and a correction's ticket); [[[pdlf:pdlf-library/operating-procedures/sop-health-check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md) (the health check); [[[pdlf:app-factory/phase-e-build-and-verify/e35-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-config.md) (the next step); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-a-init/a10-test-spec]]](C:/pdlf/app-factory/phase-a-init/a10-test-spec.md).
+- **Topics:** PDLF; testing.

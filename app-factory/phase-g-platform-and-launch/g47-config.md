@@ -1,6 +1,6 @@
 ---
 title: "g47-config"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-59448466"
 ---
 # Step 47 — Client App (App 3): Configuration
@@ -142,3 +142,10 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `anvil-yaml` | Writing `startup` and `scheduled_tasks`, and `anvil --json validate` |
 | `client-modules` | Writing the startup module |
 | `wizard` | David's numbered list for the commit and the Anvil editor |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md) (App 3); [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (App 3's place); [[[default:adr-global/adr-client-instance-architecture]]](C:/dev/project-library-global/adr-global/adr-client-instance-architecture.md) (client instances); [[[default:adr-global/adr-client-instance-readme-five-app-system]]](C:/dev/project-library-global/adr-global/adr-client-instance-readme-five-app-system.md) (App 3's readme); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-b-discover-and-define/b11-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b11-config.md) (App 3 and its sign-in settings); [[[pdlf:app-factory/phase-f-ship-and-monitor/f41-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f41-config.md) (the release tag); [[[pdlf:app-factory/phase-g-platform-and-launch/g48-config]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g48-config.md) (the trial image); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[default:anvil-docs/deployment/dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/dependencies.md) (dependency on App 2); [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (scheduled tasks); [[[default:anvil-docs/data-tables/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/_index.md) (data tables); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-g-platform-and-launch/g47-test-spec]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g47-test-spec.md).
+- **Topics:** PDLF; hosting; database.

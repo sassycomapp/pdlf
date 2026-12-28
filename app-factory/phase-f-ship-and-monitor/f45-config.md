@@ -1,7 +1,7 @@
 ---
 title: "f45-config"
 doc-id: "mb-165902b2"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 45 — Production Check: Configuration
 
@@ -134,3 +134,10 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | No baseline on this computer | Compare with the figures of the health baseline file |
 | An alert | Judge it by the thresholds above and tell David |
 | Web search, pictures, second AI, upgrade, routing rules | Declined ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover\|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8) |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (limits after a release); [[[default:security-global/secrets/sec-secret-rotation-policy]]](C:/dev/project-library-global/security-global/secrets/sec-secret-rotation-policy.md) (periodic checks); [[[default:security-global/testing/sec-testing-live-verification-standard]]](C:/dev/project-library-global/security-global/testing/sec-testing-live-verification-standard.md) (proof on the live system); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-f-ship-and-monitor/f41-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f41-config.md) (performance baseline); [[[pdlf:app-factory/phase-f-ship-and-monitor/f43-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f43-config.md) (health baseline); [[[pdlf:app-factory/phase-f-ship-and-monitor/f44-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f44-config.md) (the release); [[[pdlf:app-factory/phase-g-platform-and-launch/g49-config]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g49-config.md) (Mgmt's platform); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-f-ship-and-monitor/f45-test-spec]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f45-test-spec.md).
+- **Topics:** PDLF; hosting; security.

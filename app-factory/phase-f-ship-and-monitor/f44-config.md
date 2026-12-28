@@ -1,7 +1,7 @@
 ---
 title: "f44-config"
 doc-id: "mb-1edd98fd"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 44 — Release: Configuration
 
@@ -134,3 +134,10 @@ A waiting run with an open finding is not covered: it is finished first.
 | `curl` | For Mgmt, the check that each help video exists, and the signed-out smoke test |
 | `gitleaks` | The secret scan of what the step wrote |
 | `pdlf-gate.sh` | David's record of the gate; never run by the agent |
+
+## Links
+
+- **Governs:** [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (the production-released gate); [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (releases); [[[default:security-global/requirements/sec-requirements-release-readiness]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-release-readiness.md) (security before a release); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-f-ship-and-monitor/f41-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f41-config.md) (the release tag and notes); [[[pdlf:app-factory/phase-f-ship-and-monitor/f42-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f42-config.md) (the image); [[[pdlf:app-factory/phase-f-ship-and-monitor/f42a-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f42a-config.md) (the regression result); [[[pdlf:app-factory/phase-f-ship-and-monitor/f43-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f43-config.md) (the instance check); [[[pdlf:app-factory/phase-g-platform-and-launch/g51-config]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g51-config.md) (the test client); [[[pdlf:app-factory/phase-g-platform-and-launch/g52-config]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g52-config.md) (the launch conditions); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[default:anvil-docs/deployment/environments/_index]]](C:/dev/project-library-global/anvil-docs/deployment/environments/_index.md) (publishing Mgmt); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-f-ship-and-monitor/f44-test-spec]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f44-test-spec.md).
+- **Topics:** PDLF; hosting.

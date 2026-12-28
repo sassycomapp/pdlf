@@ -1,7 +1,7 @@
 ---
 title: "f42a-config"
 doc-id: "mb-1de372f7"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 42A — Release Regression: Configuration
 
@@ -92,3 +92,10 @@ GStack's `/qa` is not used, because it commits its own fixes.
 | What to test | The flows in the inputs, through the app's pages |
 | Fixing what it finds | No: report only |
 | Web search, pictures, second AI, upgrade, routing rules | Declined ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover\|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8) |
+
+## Links
+
+- **Governs:** [[[default:security-global/testing/sec-testing-regression-prevention]]](C:/dev/project-library-global/security-global/testing/sec-testing-regression-prevention.md) (tests after a release); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (the app's documents); [[[pdlf:app-factory/phase-c-design-and-plan/c19-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md) (user flows); [[[pdlf:app-factory/phase-f-ship-and-monitor/f42-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f42-config.md) (the image); [[[pdlf:app-factory/phase-g-platform-and-launch/g51-config]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g51-config.md) (the test client); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-f-ship-and-monitor/f42a-test-spec]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f42a-test-spec.md).
+- **Topics:** PDLF; testing; hosting.

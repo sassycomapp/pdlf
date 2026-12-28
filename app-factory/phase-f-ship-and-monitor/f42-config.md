@@ -1,7 +1,7 @@
 ---
 title: "f42-config"
 doc-id: "mb-ae23ef5b"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 42 — Release to App 2: Configuration
 
@@ -141,3 +141,10 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | `synthesized` | `false` |
 | `artifact_path` | `pdlf-outputs\f42\{slug}-f42-{run}-image.md` |
 | `inputs_used` | Steps 41 and 50 |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (releases); [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md) (App 3 and release repository); [[[default:adr-global/adr-dependency-update-model]]](C:/dev/project-library-global/adr-global/adr-dependency-update-model.md) (how clients get updates); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-f-ship-and-monitor/f41-config]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f41-config.md) (the release tag); [[[pdlf:app-factory/phase-g-platform-and-launch/g47-config]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g47-config.md) (App 3's script); [[[pdlf:app-factory/phase-g-platform-and-launch/g48-config]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g48-config.md) (the image and its signature); [[[pdlf:app-factory/phase-g-platform-and-launch/g50-config]]](C:/pdlf/app-factory/phase-g-platform-and-launch/g50-config.md) (the report token); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[default:anvil-docs/deployment/dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/dependencies.md) (dependency on App 2); [[[default:anvil-docs/deployment/runtime-repo-dependencies]]](C:/dev/project-library-global/anvil-docs/deployment/runtime-repo-dependencies.md) (dependency by repository); [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (scheduled tasks); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-f-ship-and-monitor/f42-test-spec]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f42-test-spec.md).
+- **Topics:** PDLF; hosting; security.

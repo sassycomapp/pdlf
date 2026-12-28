@@ -1,7 +1,7 @@
 ---
 title: "f41-config"
 doc-id: "mb-dccc0401"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Step 41 — Release Readiness: Configuration
 
@@ -205,3 +205,10 @@ The video list is a table: video (from the `Help videos` column of the requireme
 | `synthesized` | `false` |
 | `artifact_path` | `pdlf-outputs\f41\{slug}-f41-{run}-readiness.md` |
 | `inputs_used` | Step 39 of the run's last ticket; for a Release run, the entry row |
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (releases); [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md) (App 3 and release repository); [[[pdlf:pdlf-library/policy-local/pol-testing-and-quality]]](C:/pdlf/pdlf-library/policy-local/pol-testing-and-quality.md) (test levels); [[[default:security-global/requirements/sec-requirements-release-readiness]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-release-readiness.md) (security before a release); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-b-discover-and-define/b15-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b15-config.md) (access matrix and threat model); [[[pdlf:app-factory/phase-c-design-and-plan/c17-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c17-config.md) (migration log); [[[pdlf:app-factory/phase-c-design-and-plan/c19-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md) (tickets and user flows); [[[pdlf:app-factory/phase-e-build-and-verify/e38a-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e38a-config.md) (server packages); [[[pdlf:app-factory/phase-e-build-and-verify/e39-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e39-config.md) (the ticket results); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[default:anvil-docs/data-tables/multiple-databases]]](C:/dev/project-library-global/anvil-docs/data-tables/multiple-databases.md) (databases and migration); [[[default:anvil-docs/server/custom-packages/_index]]](C:/dev/project-library-global/anvil-docs/server/custom-packages/_index.md) (Python packages); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Tested by:** [[[pdlf:app-factory/phase-f-ship-and-monitor/f41-test-spec]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f41-test-spec.md).
+- **Topics:** PDLF; testing; hosting; security.
