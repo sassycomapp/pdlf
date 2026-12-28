@@ -1,7 +1,7 @@
 ---
 title: "pdlf-explainer"
 doc-id: "mb-4ba5a053"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PDLF — How It Works
 
@@ -194,3 +194,8 @@ PDLF builds for Anvil.works only. The rules are in [[[pdlf:pdlf-library/policy-l
 | The binding rules | [[[pdlf:pdlf-library/policy-local/pol-index\|Policy Index]]](C:/pdlf/pdlf-library/policy-local/pol-INDEX.md) |
 | Operating PDLF | [[[pdlf:pdlf-library/docs-local/pdlf-user-manual\|PDLF User Manual]]](C:/pdlf/pdlf-library/docs-local/pdlf-user-manual.md) |
 | Configuration | [[[pdlf:pdlf-library/docs-local/config\|PDLF Configuration]]](C:/pdlf/pdlf-library/docs-local/config.md) |
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/pdlf-explainer-docs/pdlf-step-list]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/pdlf-step-list.md) (the steps); [[[pdlf:pdlf-library/pdlf-explainer-docs/pdlf-testing-explainer]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/pdlf-testing-explainer.md) (testing); [[[pdlf:pdlf-library/docs-local/pdlf-user-manual]]](C:/pdlf/pdlf-library/docs-local/pdlf-user-manual.md) (how to run it); [[[pdlf:pdlf-library/docs-local/config]]](C:/pdlf/pdlf-library/docs-local/config.md) (configuration); [[[pdlf:pdlf-library/policy-local/pol-anvil-platform]]](C:/pdlf/pdlf-library/policy-local/pol-anvil-platform.md) (Anvil rules); [[[pdlf:pdlf-library/policy-local/pol-bft-discipline]]](C:/pdlf/pdlf-library/policy-local/pol-bft-discipline.md) (thinking discipline); [[[pdlf:app-factory/pdlf-build-plan]]](C:/pdlf/app-factory/pdlf-build-plan.md) (the plan); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (skills).
+- **Topics:** PDLF; documents.

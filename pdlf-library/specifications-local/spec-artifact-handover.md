@@ -1,7 +1,7 @@
 ---
 title: "pdlf-spec-artifact-handover"
 doc-id: "mb-f1745959"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PDLF — Artifact and Handover Specification
 
@@ -181,3 +181,8 @@ proceed, never an assumption that the skill "probably wrote it."
 ## 9. Watched item
 
 GStack caches each project's name by working directory and never reconciles it with the Git remote, so a stale entry is possible. The rule for correcting it is in [[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md).
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/adr-local/artifact-saving-convention]]](C:/pdlf/pdlf-library/adr-local/artifact-saving-convention.md) (the decision); [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) (context given to skills); [[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md) (file names); [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (configuration).
+- **Topics:** PDLF; documents.

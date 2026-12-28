@@ -1,7 +1,7 @@
 ---
 title: "pol-skill-invocation"
 doc-id: "mb-507292ab"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PDLF Policy — Skill Invocation
 
@@ -33,3 +33,8 @@ A skill's name is an unreliable guide to what it does. Reading the skill's own f
 ## Where
 
 Every step whose task a skill covers. The invocation procedure is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md).
+
+## Links
+
+- **Uses:** [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (the skills); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (saving outputs); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (step sequence); [[[pdlf:pdlf-library/policy-local/pol-sequential-enforcement-and-deviation]]](C:/pdlf/pdlf-library/policy-local/pol-sequential-enforcement-and-deviation.md) (deviations).
+- **Topics:** PDLF.

@@ -1,7 +1,7 @@
 ---
 title: "pdlf-skills-scoping-strategy"
 doc-id: "mb-bf8e49f0"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 
 # PDLF Skills Scoping Strategy
@@ -94,3 +94,8 @@ Every result has one home, and a fact lives in only one of them.
 | How the skills are scoped | This document |
 
 **The PDLF Steps column** lists, for each skill, the app-factory codes of the steps that use it, separated by commas, for example `b11, c17, e35a`. The column only mirrors the step configurations. Where the two differ, the configuration is right and the column is corrected.
+
+## Links
+
+- **Uses:** [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (the skills); [[[pdlf:app-factory/pdlf-build-plan]]](C:/pdlf/app-factory/pdlf-build-plan.md) (the steps); [[[pdlf:pdlf-library/policy-local/pol-anvil-platform]]](C:/pdlf/pdlf-library/policy-local/pol-anvil-platform.md) (Anvil rules).
+- **Topics:** PDLF.

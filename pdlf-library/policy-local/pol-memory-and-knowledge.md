@@ -1,7 +1,7 @@
 ---
 title: "pol-memory-and-knowledge"
 doc-id: "mb-d07a9e52"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 # PDLF Policy — Memory and Knowledge
 
@@ -96,3 +96,8 @@ David cannot personally verify what the agent knows or assumes. The canonical do
 ## Where
 
 Every step. The execution sequence is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md).
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/adr-local/global-content-discovery-and-application-discipline]]](C:/pdlf/pdlf-library/adr-local/global-content-discovery-and-application-discipline.md) (the decision); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (copying outputs); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (step sequence).
+- **Topics:** PDLF; documents.

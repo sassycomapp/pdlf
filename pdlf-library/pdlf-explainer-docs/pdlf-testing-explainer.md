@@ -1,6 +1,6 @@
 ---
 title: "pdlf-testing-explainer"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-2bb4ba8f"
 ---
 # PDLF Testing — How It Works
@@ -56,3 +56,8 @@ App 1 has one database, and Mybizz uses no test environment. Tests therefore run
 - **Local first,** because App 1 has no test database and attacks must never hit a hosted service.
 - **Saved evidence,** because a claimed pass proves nothing, and because evidence kept over time is what audits and customers ask for.
 - **One catalogue,** because a test used at many steps must be the same test everywhere.
+
+## Links
+
+- **Uses:** [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (the test method); [[[default:test-suite/ts-rule-soundness-register]]](C:/dev/project-library-global/test-suite/ts-rule-soundness-register.md) (unsound rules); [[[pdlf:pdlf-library/policy-local/pol-testing-and-quality]]](C:/pdlf/pdlf-library/policy-local/pol-testing-and-quality.md) (the binding rule); [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md) (process tests).
+- **Topics:** PDLF; testing.

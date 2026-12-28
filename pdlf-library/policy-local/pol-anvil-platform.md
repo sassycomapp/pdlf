@@ -1,7 +1,7 @@
 ---
 title: "pol-anvil-platform"
 doc-id: "mb-f219a912"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PDLF Policy — Anvil Platform
 
@@ -78,3 +78,9 @@ These are Anvil's own mechanics. Anvil publishes from a Git branch, manages its 
 ## Where
 
 Every step that touches an Anvil application.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (platform rules); [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (the five apps); [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) (client instances).
+- **Uses:** [[[default:adr-global/adr-dependency-based-not-multi-tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) (never multi-tenant); [[[default:anvil-docs/data-tables/_index]]](C:/dev/project-library-global/anvil-docs/data-tables/_index.md) (Data Tables and anvil.yaml); [[[default:anvil-docs/app-structure/app-structure]]](C:/dev/project-library-global/anvil-docs/app-structure/app-structure.md) (app files).
+- **Topics:** PDLF; screens; database.

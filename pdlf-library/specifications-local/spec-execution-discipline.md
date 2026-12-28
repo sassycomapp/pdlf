@@ -1,7 +1,7 @@
 ---
 title: "spec-execution-discipline"
 doc-id: "mb-913cd6af"
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 # PDLF Execution Discipline
 
@@ -298,7 +298,7 @@ The agent saves the project's own repositories with `pdlf-commit.sh` and in no o
 
 ## Output Routing
 
-Every artifact is written to its canonical place, and where that place is outside the step's output folder a copy is written there too ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 4).
+Every artifact is written to its canonical place, and where that place is outside the step's output folder a copy is written there too ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 4). Every new lasting document ends with its Links section, as [[[default:adr-global/adr-document-frontmatter-and-identity]]](C:/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md) sets out; the commit check stops one without it.
 
 ---
 
@@ -308,3 +308,8 @@ The ledger row, the BFT record and the Step Receipt are the complete checkpoint.
 register is kept; the devlog is a view made from the ledger. The Step Receipt
 is generated from the ledger row just written — it IS the ledger row, formatted for reading.
 Never compose a receipt separately.
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (outputs); [[[pdlf:pdlf-library/specifications-local/spec-bft]]](C:/pdlf/pdlf-library/specifications-local/spec-bft.md) (thinking); [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (gates); [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) (recording); [[[pdlf:pdlf-library/policy-local/pol-step-conditional-state]]](C:/pdlf/pdlf-library/policy-local/pol-step-conditional-state.md) (conditional steps); [[[pdlf:pdlf-library/policy-local/pol-memory-and-knowledge]]](C:/pdlf/pdlf-library/policy-local/pol-memory-and-knowledge.md) (facts); [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md) (process tests); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (testing).
+- **Topics:** PDLF.

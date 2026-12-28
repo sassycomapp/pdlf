@@ -32,3 +32,8 @@ PDLF has 49 steps in seven phases. It draws its knowledge and standards, Anvil k
 | `.env` | Connection settings for the PDLF ledger. Never committed, and no agent reads it |
 | `.gitignore` | Keeps `.env` and compiled Python files out of Git |
 | `.gbrain-source` | Names this repository's GBrain source (`pdlf`) |
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/pdlf-explainer-docs/pdlf-explainer]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/pdlf-explainer.md) (how PDLF works); [[[pdlf:pdlf-library/docs-local/pdlf-user-manual]]](C:/pdlf/pdlf-library/docs-local/pdlf-user-manual.md) (how to run it); [[[pdlf:pdlf-library/pdlf-library-readme]]](C:/pdlf/pdlf-library/pdlf-library-readme.md) (the library).
+- **Topics:** PDLF; documents.

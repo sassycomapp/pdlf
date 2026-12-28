@@ -26,3 +26,8 @@ The PDLF library holds how PDLF itself works: what every step relies on. What a 
 
 - A fact lives in one document; every other document links to it.
 - No project data is kept here. A step's outputs for a project go to that project library's `pdlf-outputs\{step}\` folder.
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/pdlf-explainer-docs/pdlf-explainer]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/pdlf-explainer.md) (how PDLF works); [[[pdlf:pdlf-library/docs-local/config]]](C:/pdlf/pdlf-library/docs-local/config.md) (configuration).
+- **Topics:** PDLF; documents.

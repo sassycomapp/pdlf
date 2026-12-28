@@ -1,7 +1,7 @@
 ---
 title: "pol-bft-discipline"
 doc-id: "mb-f0a9a244"
-updated: "2026-10-23"
+updated: "2026-12-28"
 ---
 # PDLF Policy — BFT Discipline
 
@@ -45,3 +45,8 @@ silly assumptions, remain fully diligent."
 ## Where
 
 Every step in the PDLF pipeline. Each step's level is set in its own config. The BFT questions and level definitions are in [[[pdlf:pdlf-library/specifications-local/spec-bft|Spec: BFT]]](C:/pdlf/pdlf-library/specifications-local/spec-bft.md).
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/specifications-local/spec-bft]]](C:/pdlf/pdlf-library/specifications-local/spec-bft.md) (the method).
+- **Topics:** PDLF.

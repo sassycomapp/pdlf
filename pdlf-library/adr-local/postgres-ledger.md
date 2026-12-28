@@ -1,7 +1,7 @@
 ---
 title: "postgres-ledger"
 doc-id: "mb-bca36603"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # ADR — The PostgreSQL Ledger Is PDLF's Only Register
 
@@ -22,3 +22,8 @@ All PDLF progress is recorded in one PostgreSQL database, `pdlf`, reached throug
 - Step order is enforced by the orchestrator against its run order before a row is written; the database links every step to its project.
 - No narrative can diverge from what happened: the receipt is a snapshot of the row, not a separately written summary.
 - PostgreSQL must be running. This is setup complexity for a non-technical user, accepted because the integrity guarantees justify it.
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) (the schema and rules).
+- **Topics:** PDLF; database.

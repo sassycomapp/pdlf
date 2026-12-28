@@ -174,14 +174,12 @@ These results are built into the parts and rules above.
 
 ### Stage 3: The data map
 
-1. Bring what GBrain misses to zero, without changing or upgrading GBrain. It holds 3,447 of the 3,600 different links in the files, and two causes account for almost all of the rest:
-   - GBrain never reads a file named `schema.md` or `README.md`. Every such file gets the name of its folder in front, for example `shared-f-031-schema.md`, and new files are named that way from the start.
-   - The link tools GBrain gives to agents show one repository only. Agents follow links with `C:\mybizz\scripts\map-links.py`, which covers every documentation repository.
-2. Fix the kinds of link and the topic list, and the place where each is written, within [[[default:adr-global/adr-document-frontmatter-and-identity]]](C:/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md) or with a change to it that David approves.
-3. Prove both on one real chain: Step 22, its rules, one shared feature, its ticket and its project.
-4. Add the links and topics across the documentation repositories: by script where the files state them, by judgement elsewhere.
-5. Record for every shared item which projects use it.
-6. Make new documents carry their links and topics from the start, the tickets Step 19 writes included.
+1. Bring what GBrain misses to zero, without changing or upgrading GBrain. **Done.** Every file is named so that GBrain reads it, with its folder's name in front of `schema.md` or `readme.md`. Agents follow links with `C:\mybizz\scripts\map-links.py`, which covers every documentation repository.
+2. Fix the kinds of link and the topic list, and the place where each is written. **Done:** they are in [[[default:adr-global/adr-document-frontmatter-and-identity]]](C:/dev/project-library-global/adr-global/adr-document-frontmatter-and-identity.md).
+3. Prove both on one real chain. **Done:** Step 22, its rules, `shared-f-031`, its five tickets and the project `mb-1-fda`.
+4. Add the links and topics across the documentation repositories: by script where the files state them, by judgement elsewhere. **Under way:** every document that carries links has its Links section. The missing links that the sample check found are still to be added, and all of it saved and checked in GBrain.
+5. Record for every shared item which projects use it. **Done:** `map-links.py --used-by` works it out from the feature register and the links.
+6. Make new documents carry their links and topics from the start, the tickets Step 19 writes included. **Done:** the commit check stops a new document without them, and Step 19 writes them into each ticket.
 
 **Done when:** GBrain reads every saved document of the documentation repositories, except files in hidden folders, and holds every link the documents hold; and for each of the 49 steps, the links alone lead to every document its configuration names.
 

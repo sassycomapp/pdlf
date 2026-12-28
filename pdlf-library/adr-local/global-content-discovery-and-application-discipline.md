@@ -1,7 +1,7 @@
 ---
 title: "adr-global-content-discovery-and-application-discipline"
 doc-id: "mb-c0174316"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # ADR — Canonical Sources: Discovery and Application Discipline
 
@@ -45,3 +45,8 @@ PDLF's steps and skills are how a building agent meets these documents. Two fail
 - Every step's configuration has a Canonical folders table, written when the step is built or rebuilt.
 - Step 12 carries the project's canonical documents into the design doc by name, in its Specification and Canonical Sources sections, so every later step builds to the same documents.
 - GBrain stays in every task, and a stale GBrain result can never override a file.
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/policy-local/pol-memory-and-knowledge]]](C:/pdlf/pdlf-library/policy-local/pol-memory-and-knowledge.md) (where facts live); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how steps apply it).
+- **Topics:** PDLF; documents.

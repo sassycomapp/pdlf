@@ -1,7 +1,7 @@
 ---
 title: "pdlf-adr-artifact-saving-convention"
 doc-id: "mb-353516c1"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PDLF — Artifact-Saving Convention
 
@@ -30,3 +30,8 @@ The binding detail that every step follows is [[[pdlf:pdlf-library/specification
 ## Rationale
 
 The orchestrator mediates every handoff and verifies every output, so the chain never depends on skills finding each other's files, and an unstable project name cannot break it silently. The third-party tools stay untouched, because their behaviour is upstream and could not be maintained if patched. The output folder gives each project one place holding everything each step produced, and its naming makes every file self-describing.
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (the binding detail).
+- **Topics:** PDLF; documents.

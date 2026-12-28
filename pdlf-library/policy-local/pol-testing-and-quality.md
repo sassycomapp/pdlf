@@ -1,7 +1,7 @@
 ---
 title: "pol-testing-and-quality"
 doc-id: "mb-6296454f"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PDLF Policy — Testing and Quality
 
@@ -60,3 +60,8 @@ A fix that ships without a retest can break what the reviews had just passed. Ru
 ## Where
 
 Steps 35 to 40B and the `build-verified` gate. PDLF's own orchestration is tested with [[[pdlf:pdlf-library/templates-local/chk-pdlf-self-test|PDLF Self-Test Checklist]]](C:/pdlf/pdlf-library/templates-local/chk-pdlf-self-test.md).
+
+## Links
+
+- **Uses:** [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how testing is done); [[[default:policy-global/pol-testing-and-quality]]](C:/dev/project-library-global/policy-global/pol-testing-and-quality.md) (the global policy); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (step execution); [[[pdlf:pdlf-library/templates-local/chk-pdlf-self-test]]](C:/pdlf/pdlf-library/templates-local/chk-pdlf-self-test.md) (self test).
+- **Topics:** PDLF; testing.

@@ -1,7 +1,7 @@
 ---
 title: "step-conditional-state-policy"
 doc-id: "mb-5a62c5ff"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PDLF Conditional Step State Policy
 
@@ -36,3 +36,8 @@ Which steps may be synthesized or skipped is in the table above; each one's conf
 ## Downstream Propagation
 
 A step whose input came from a synthesized or skipped step shows an INPUT NOTICE on its Step Receipt, so the shortcut stays visible at every later step. The mechanism and the notice wording are in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Synthesized Flag Propagation.
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (step execution); [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) (where state is recorded).
+- **Topics:** PDLF.

@@ -1,7 +1,7 @@
 ---
 title: "config"
 doc-id: "mb-dea37a55"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PDLF System Configuration
 
@@ -49,3 +49,8 @@ Database `pdlf` on the Windows PostgreSQL 15 server, port 5433, role `pdlf_agent
 | Database | GBrain's own PostgreSQL in WSL, `localhost:5432`, database `gbrain` |
 
 The list of every repository and its GBrain source is [[[mybizz-os-docs:os-reference-docs/repo-organization|Repo Organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md).
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) (the ledger); [[[mybizz-os-docs:os-reference-docs/repo-organization]]](C:/mybizz/mybizz-os-docs/os-reference-docs/repo-organization.md) (repositories).
+- **Topics:** PDLF; database.

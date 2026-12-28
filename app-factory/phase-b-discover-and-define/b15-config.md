@@ -168,7 +168,7 @@ The review's own sections follow, and GStack's report is always the last section
 | Role to role | `sec-privilege-escalation` |
 | The instance to its storage | `sec-backup-recovery-integrity`, `sec-data-exfiltration-bulk-export` |
 
-All are in `C:\dev\project-library-global\security-global\`. The threat model holds no credential, no client host or deployment detail and no open weakness.
+All are in `C:\dev\project-library-global\security-global\`. The threat model holds no credential, no client host or deployment detail and no open weakness. It is public with the project library, so it is never marked confidential.
 
 ## Skills and tools
 

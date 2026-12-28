@@ -1,7 +1,7 @@
 ---
 title: "adr-no-staging-environment-five-app-isolation"
 doc-id: "mb-5b1e8fd8"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # ADR — PDLF Has No Staging/Production Environment Split
 
@@ -50,3 +50,8 @@ Mgmt is one app with one database, so App 1's isolation does not hold for it: a 
 ## Consequences
 
 - Steps 42, 51, 42A, 43, 52 and 44 are built around the release image: Step 42 releases into App 2 and App 3 and builds and checks the release image, Step 51 has Mgmt create or move the test client instance to it, Step 42A tests every feature on the test client instance, Step 43 checks the test client instance and records its baseline, Step 52 proves the launch conditions, and at Step 44 the developer confirms the release on those results (the `production-released` gate), after which Mgmt's Release action moves every client instance.
+
+## Links
+
+- **Uses:** [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how testing is done); [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (the five apps); [[[default:anvil-docs/deployment/environments/_index]]](C:/dev/project-library-global/anvil-docs/deployment/environments/_index.md) (Anvil environments not used this way).
+- **Topics:** PDLF; hosting; testing.

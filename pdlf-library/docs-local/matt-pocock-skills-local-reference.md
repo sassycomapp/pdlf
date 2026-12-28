@@ -1,7 +1,7 @@
 ---
 title: "matt-pocock-skills-local-reference"
 doc-id: "mb-b97bfee0"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PDLF — Matt Pocock Skills Local Reference
 
@@ -52,3 +52,8 @@ Each step that uses a Matt Pocock skill records it in its own configuration.
 ## Why these skills
 
 Matt Pocock's skills are small and composable, so PDLF takes only the few it needs. Whole-lifecycle frameworks (BMAD-METHOD, GitHub Spec Kit, OpenSpec, GSD, Superpowers) were assessed and rejected: each is a complete orchestration system that would compete with PDLF itself (its ledger, gates and orchestrator), not a library a step can draw one skill from.
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/policy-local/pol-skill-invocation]]](C:/pdlf/pdlf-library/policy-local/pol-skill-invocation.md) (skill rules); [[[pdlf:app-factory/phase-b-discover-and-define/b11-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b11-config.md) (setup step); [[[pdlf:app-factory/phase-b-discover-and-define/b16-reference]]](C:/pdlf/app-factory/phase-b-discover-and-define/b16-reference.md) (use in a step); [[[pdlf:app-factory/phase-c-design-and-plan/c19-reference]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-reference.md) (use in design); [[[pdlf:app-factory/phase-e-build-and-verify/e40-reference]]](C:/pdlf/app-factory/phase-e-build-and-verify/e40-reference.md) (use in the build).
+- **Topics:** PDLF.

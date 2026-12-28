@@ -1,7 +1,7 @@
 ---
 title: "spec-pdlf-process-tests"
 doc-id: "mb-b514a377"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # Spec: PDLF Process Tests
 
@@ -31,3 +31,8 @@ The PR tests prove that PDLF ran a step correctly and that its records are true.
 ## Why it works this way
 
 The application's tests describe what a good Mybizz application is, so they live in `project-library-global`. The PR tests describe how PDLF itself must behave, so they live with PDLF.
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (step execution); [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (gates); [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) (records); [[[pdlf:pdlf-library/operating-procedures/sop-health-check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md) (setup check); [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) (application tests); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (method); [[[default:security-global/secrets/sec-secret-exposure-response]]](C:/dev/project-library-global/security-global/secrets/sec-secret-exposure-response.md) (secrets in evidence).
+- **Topics:** PDLF; testing.

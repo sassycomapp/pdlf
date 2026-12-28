@@ -1,6 +1,6 @@
 ---
 title: "pdlf-user-manual"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-6ea8e798"
 ---
 # PDLF User Manual
@@ -176,3 +176,9 @@ Before Mybizz opens for sale, after the fourth product:
 - Never let Claude write `.env`, or change `anvil.yaml` beyond what [[[pdlf:pdlf-library/policy-local/pol-anvil-platform|Policy: Anvil Platform]]](C:/pdlf/pdlf-library/policy-local/pol-anvil-platform.md) allows.
 - Never start a run without the backup.
 - Never run `commit-all.sh` while Claude is working.
+
+## Links
+
+- **Governs:** [[[pdlf:pdlf-library/policy-local/pol-anvil-platform]]](C:/pdlf/pdlf-library/policy-local/pol-anvil-platform.md) (Anvil rules).
+- **Uses:** [[[pdlf:pdlf-library/pdlf-explainer-docs/pdlf-explainer]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/pdlf-explainer.md) (how PDLF works); [[[pdlf:pdlf-library/pdlf-explainer-docs/pdlf-step-list]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/pdlf-step-list.md) (the steps).
+- **Topics:** PDLF; documents.

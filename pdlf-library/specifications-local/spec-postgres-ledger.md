@@ -1,7 +1,7 @@
 ---
 title: "spec-postgres-ledger"
 doc-id: "mb-dcf9c65e"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PDLF Postgres Ledger Specification
 
@@ -218,3 +218,8 @@ WHERE s.project_slug = '{slug}' AND s.run = '{run}' AND s.ticket = '{ticket}'
 3. **Step Receipts are generated from ledger rows.** The receipt IS the ledger row, formatted for reading — not a separately composed summary.
 4. **No other register.** There is no state file, log or completion report beside the ledger. The devlog is a view made from it, never a source.
 5. **No narrative gloss can diverge from what actually happened.** The receipt is a snapshot of the row at the time it was written.
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/adr-local/postgres-ledger]]](C:/pdlf/pdlf-library/adr-local/postgres-ledger.md) (the decision); [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (gates recorded); [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (configuration).
+- **Topics:** PDLF; database.

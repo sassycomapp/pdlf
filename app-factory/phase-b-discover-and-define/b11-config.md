@@ -303,7 +303,7 @@ After changing a file in an app folder or a release repository, the agent saves 
 
 | Question | Answer |
 |---|---|
-| Issue tracker | Local markdown files, one per ticket: `pdlf-tickets\{run}\{ticket}.md`. The run folder is named `{run}` (Mgmt's own run is `mgmt`); `docs\agents\issue-tracker.md` states this |
+| Issue tracker | Local markdown files, one per ticket: `pdlf-tickets\{run}\{ticket}.md`. The run folder is named `{run}` (Mgmt's own run is `mgmt`); `docs\agents\issue-tracker.md` states this, and its ticket template has `## Description`, `## Links` and `## Comments` |
 | Triage labels | `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix` |
 | Domain documents | Single context, shared by all the project's apps: the glossary `docs-local\GLOSSARY.md`; decisions about the project as a whole in `adr-local\` and decisions about one feature in that feature's `decisions\`, one file each, `adr-{kebab-case-name}.md`; `docs\agents\domain.md` states both |
 | `CLAUDE.md` | Never created |

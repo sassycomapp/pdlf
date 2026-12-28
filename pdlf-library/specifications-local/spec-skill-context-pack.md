@@ -1,6 +1,6 @@
 ---
 title: "spec-skill-context-pack"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-2849f153"
 ---
 # PDLF — Skill Context Pack (Specification)
@@ -38,3 +38,8 @@ When a step finds another part of a skill that does not apply to Anvil, the step
 ## Why
 
 Most skills PDLF uses were written for ordinary web development. Left to themselves, they propose what Anvil forbids or PDLF never allows, such as a shared database with a tenant column, or a build pipeline Anvil does not have. A mistake made while the application is being defined is built into every later step. Giving every skill the same rules, in full, every time, stops that mistake at its source. Marking the parts that do not apply saves David from questions that cannot matter, so his attention goes to the ones that do.
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (handover); [[[pdlf:pdlf-library/policy-local/pol-anvil-platform]]](C:/pdlf/pdlf-library/policy-local/pol-anvil-platform.md) (Anvil rules); [[[pdlf:pdlf-library/policy-local/pol-memory-and-knowledge]]](C:/pdlf/pdlf-library/policy-local/pol-memory-and-knowledge.md) (facts); [[[default:specifications-global/spec-anvil-platform-standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) (platform); [[[default:specifications-global/spec-five-app-architecture-model]]](C:/dev/project-library-global/specifications-global/spec-five-app-architecture-model.md) (architecture); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (forms); [[[default:adr-global/adr-anvil-platform-constraints]]](C:/dev/project-library-global/adr-global/adr-anvil-platform-constraints.md) (limits); [[[default:adr-global/adr-dependency-based-not-multi-tenant]]](C:/dev/project-library-global/adr-global/adr-dependency-based-not-multi-tenant.md) (tenancy); [[[default:policy-global/pol-anvil-first-development]]](C:/dev/project-library-global/policy-global/pol-anvil-first-development.md) (Anvil first); [[[default:security-global/threat-models/sec-multi-tenant-assumption-leakage]]](C:/dev/project-library-global/security-global/threat-models/sec-multi-tenant-assumption-leakage.md) (threat).
+- **Topics:** PDLF; screens.

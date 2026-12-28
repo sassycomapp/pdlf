@@ -1,7 +1,7 @@
 ---
 title: "spec-gate-procedure"
 doc-id: "mb-e1c94b00"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PDLF Gate Procedure
 
@@ -98,3 +98,8 @@ procedure in [[[pdlf:app-factory/phase-a-init/a01-reference|Step 1 Reference]]](
 | A new module, table or screen, or a change to an approved document | Stop. David decides. The gates behind it are reopened, and the steps behind them run again. In a correction it becomes a feature instead |
 
 A step that changes a word or a decision changes it in every locked document that holds it. A change to an output that an earlier step produced and David approved is applied by the current step, on his authorisation, and recorded on its Step Receipt; the earlier step's copies in `pdlf-outputs` stay as they were.
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (step execution); [[[pdlf:app-factory/phase-a-init/a01-reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md) (how the orchestrator runs).
+- **Topics:** PDLF.

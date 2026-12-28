@@ -1,7 +1,7 @@
 ---
 title: "skill-use-principle"
 doc-id: "mb-5a21b240"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # ADR — Skill-Use Principle
 
@@ -28,3 +28,8 @@ PDLF builds Anvil.works applications through steps that use installed skills fro
 - Every step's configuration lists its skills, what each is used for and the fixed answers it is given.
 - The skills catalog's PDLF Steps column mirrors the step configurations.
 - GStack `/autoplan` is not used: PDLF runs the CEO, engineering and design reviews at different steps for different reasons.
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/docs-local/pdlf-skills-scoping-strategy]]](C:/pdlf/pdlf-library/docs-local/pdlf-skills-scoping-strategy.md) (how skills are scoped); [[[pdlf:pdlf-library/policy-local/pol-skill-invocation]]](C:/pdlf/pdlf-library/policy-local/pol-skill-invocation.md) (the binding rule); [[[mybizz-os-docs:os-reference-docs/skills-catalog]]](C:/mybizz/mybizz-os-docs/os-reference-docs/skills-catalog.md) (the skills).
+- **Topics:** PDLF.

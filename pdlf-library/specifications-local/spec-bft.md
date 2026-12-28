@@ -1,7 +1,7 @@
 ---
 title: "spec-bft"
 doc-id: "mb-5251e43f"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PDLF BFT Reference
 
@@ -134,3 +134,8 @@ answer must be specific to the step just completed.
 A Light BFT on "bump VERSION number" is legitimate — the step is mechanical. A Full BFT
 on the same step would produce the exact boilerplate the system exists to prevent. That's
 the purpose of three levels: concentrate BFT attention where judgment lives.
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/policy-local/pol-bft-discipline]]](C:/pdlf/pdlf-library/policy-local/pol-bft-discipline.md) (the binding rule); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (where it runs).
+- **Topics:** PDLF.

@@ -1,7 +1,7 @@
 ---
 title: "pdlf-step-list"
 doc-id: "mb-7c3e91b5"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 
 # PDLF — Step List
@@ -95,3 +95,8 @@ Steps 35 to 39 run once for every ticket, in this order: 35, 35A, 40, 40B, 36, 3
 | 52 | Launch conditions | Proves a real client could be served, restored, rolled back and released |
 
 Steps 13, 24, 25, 27, 28, 29 and 30 are not used.
+
+## Links
+
+- **Uses:** [[[pdlf:app-factory/pdlf-build-plan]]](C:/pdlf/app-factory/pdlf-build-plan.md) (the plan); [[[pdlf:pdlf-library/pdlf-explainer-docs/pdlf-explainer]]](C:/pdlf/pdlf-library/pdlf-explainer-docs/pdlf-explainer.md) (how PDLF works); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how each step runs).
+- **Topics:** PDLF.

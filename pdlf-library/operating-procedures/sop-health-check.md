@@ -1,6 +1,6 @@
 ---
 title: "sop-health-check"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-af372f72"
 ---
 # SOP: Health Check
@@ -41,3 +41,8 @@ Run every check, in this order, for the project `{slug}` and every app folder it
 ## Why
 
 A broken setup found late costs far more than one found first: work done on an unlinked folder or an unregistered library is lost or invisible. Checking everything, every time, means PDLF never builds on a foundation it has not verified.
+
+## Links
+
+- **Uses:** [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) (the ledger checked); [[[pdlf:app-factory/phase-b-discover-and-define/b11-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b11-config.md) (project setup).
+- **Topics:** PDLF; testing.
