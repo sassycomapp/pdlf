@@ -8,7 +8,7 @@ updated: "2026-12-28"
 
 ## Task list: the Systems Manager project
 
-**Where we are:** Stages 1 to 4 of 8 are done. Stage 5 is built and tested on a separate database. It goes live when David has saved everything and run one command.
+**Where we are:** Stages 1 to 5 of 8 are done, and the lock refuses on the live ledger as it must. The corrected check programs are in place and pass every test. The two unneeded records are removed. Next: David saves, the safety test, then Step 23.
 
 | No. | Task                                                                     | Who                               | Status                          |
 | --- | ------------------------------------------------------------------------ | --------------------------------- | ------------------------------- |
@@ -30,18 +30,19 @@ updated: "2026-12-28"
 | 12  | Build the reading-list tool and the check script                         | Claude                            | ✅ Done                          |
 | 13  | Build the system map, `sysmap.md`, for all 49 steps                      | Claude                            | ✅ Done                          |
 |     | **Stage 5: Systems Manager and lock**                                    |                                   |                                 |
-| 14  | Build the Systems Manager agent and its documents                        | Claude                            | ✅ Built, waits for the command  |
-| 15  | Build the lock in the PDLF ledger                                        | Claude, then one command by David | ✅ Built, waits for the command  |
+| 14  | Build the Systems Manager agent and its documents                        | Claude                            | ✅ Done, live |
+| 15  | Build the lock in the PDLF ledger                                        | Claude, then one command by David | ✅ Done, live |
 | 16  | Update the PDLF rules to the new way of working                          | Claude                            | ✅ Done                          |
 |     | **Stage 6: Prove the lock**                                              |                                   |                                 |
-| 17  | Run the 12 tests of the lock                                             | Claude                            | ⏳ Pass on a separate database; live after the command|
+| 17  | Run the 12 tests of the lock                                             | Claude                            | ✅ Done: 12 of 12 on the live ledger |
 |     | **Stage 7: The acid test**                                               |                                   |                                 |
 | 18  | Run Step 23 of Mybizz-FDA through the new system                         | David starts it                   | ⬜ To do                         |
 |     | **Stage 8: The rest**                                                    |                                   |                                 |
 | 19  | Write down what Step 23 taught, and use the new way for every later step | Claude                            | ⬜ To do                         |
+|     | **The other applications** | | |
+| 20  | Set up the workspaces of the other applications: CS, Ecom, Subs and Mgmt. The workspaces and their settings are in place; still to do is the safety test in a new session of each, and correcting what it finds | David pastes the test, Claude corrects | ⬜ To do: 0 of 4. After task 19, and before each one's first run |
 
 ### What to know
 
-1. Not saved yet: everything of Stages 4 and 5.
-2. David has given the go-ahead for all stages.
-3. Step 23 waits until Stage 7.
+1. Everything is saved on GitHub, except the small correction, its tests and this list.
+2. Before Step 23, David pastes one short safety test into a new session of `Projects-FDA`.

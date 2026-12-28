@@ -109,8 +109,8 @@ Primary key: `slug`. Referenced by `steps`, `gates`, `deviations`, `bft_records`
 | `completed_at` | timestamptz | YES | — | When execution completed |
 | `blockers` | text | YES | — | Open blocker description |
 | `notes_for_next_session` | text | YES | — | Carry-over notes for the next session |
-| `gbrain_query` | text | YES | — | The GBrain query fired at substep 1 |
-| `gbrain_results` | text | YES | — | Summary of the query results |
+| `gbrain_query` | text | YES | — | No step writes this column |
+| `gbrain_results` | text | YES | — | No step writes this column |
 
 UNIQUE constraint: (`project_slug`, `step_number`, `run`, `ticket`), so the feature path can run Steps 12 to 16 again for every feature, and the build loop can run Steps 35 to 40B once for every ticket of a run.
 

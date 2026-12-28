@@ -190,7 +190,7 @@ These results are built into the parts and rules above.
 
 **Done when:** for Step 22, the tool returns every document of the paper job sheet; the check script gives the same result as the table above; and its tests, run on the uncorrected Step 22 screens held in Git, find every Stage 1 fault a script can find. The rest are named as the Systems Manager's reading.
 
-### Stage 5: Build the Systems Manager and the lock
+### Stage 5: Build the Systems Manager and the lock — done
 
 1. The agent, its four documents and its catalogue row.
 2. The lock in the ledger. A change to the ledger's structure is David's: Claude prepares it and proves it on a separate test database first, and David runs one command.
@@ -201,7 +201,7 @@ These results are built into the parts and rules above.
 
 **Done when:** every test of the next stage passes.
 
-### Stage 6: Prove that the lock refuses
+### Stage 6: Prove that the lock refuses — the twelve tests done; the governance proof test open
 
 Each test is run live, on test rows that belong to no product.
 

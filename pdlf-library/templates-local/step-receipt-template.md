@@ -1,7 +1,7 @@
 ---
 title: "step-receipt-template"
 doc-id: "mb-c0c99119"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # PDLF Step Receipt Template
 
@@ -40,13 +40,6 @@ Inputs used: {inputs_used}
 <!-- INPUT NOTICE lines, one for each input that was synthesized or skipped, in the wording of
      spec-execution-discipline; "None" when there is none -->
 {input_notices}
-
-## Canonical files read
-
-<!-- every canonical file the step read, with what the step applied from it -->
-| File | Applied |
-|---|---|
-| {canonical_file} | {what_was_applied} |
 
 ## Output
 
@@ -138,12 +131,6 @@ Skill: /grill-with-docs (using domain-modeling internally)
 Inputs used: {"plan_file": "design-doc.md", "steps": ["12", "14", "15"]}
 
 None
-
-## Canonical files read
-
-| File | Applied |
-|---|---|
-| specifications-global/spec-nomenclature.md | Naming of every glossary term |
 
 ## Output
 
