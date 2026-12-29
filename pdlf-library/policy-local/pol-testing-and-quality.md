@@ -2,6 +2,9 @@
 title: "pol-testing-and-quality"
 doc-id: "mb-6296454f"
 updated: "2026-12-28"
+type: policy
+tags: ["PDLF", "testing"]
+aliases: ["mb-6296454f"]
 ---
 # PDLF Policy — Testing and Quality
 

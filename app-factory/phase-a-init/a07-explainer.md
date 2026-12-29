@@ -2,6 +2,8 @@
 title: "a07-explainer"
 doc-id: "mb-e7e98a42"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-e7e98a42"]
 ---
 # Step 7 — Create App 3: Explainer
 

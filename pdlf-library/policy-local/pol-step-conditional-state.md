@@ -2,6 +2,9 @@
 title: "step-conditional-state-policy"
 doc-id: "mb-5a62c5ff"
 updated: "2026-12-28"
+type: policy
+tags: ["PDLF"]
+aliases: ["mb-5a62c5ff"]
 ---
 # PDLF Conditional Step State Policy
 

@@ -2,6 +2,9 @@
 title: "sop-health-check"
 updated: "2026-12-28"
 doc-id: "mb-af372f72"
+type: procedure
+tags: ["PDLF", "testing"]
+aliases: ["mb-af372f72"]
 ---
 # SOP: Health Check
 

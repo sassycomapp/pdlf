@@ -2,6 +2,8 @@
 title: "c19-explainer"
 doc-id: "mb-740d0f81"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-740d0f81"]
 ---
 # Step 19 — Tickets: Explainer
 

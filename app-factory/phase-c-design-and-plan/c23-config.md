@@ -2,6 +2,9 @@
 title: "c23-config"
 doc-id: "mb-1cbe5e07"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "screens"]
+aliases: ["mb-1cbe5e07"]
 ---
 # Step 23 — Design Review: Configuration
 

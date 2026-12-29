@@ -2,6 +2,8 @@
 title: "c27-placeholder"
 doc-id: "mb-75a03945"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-75a03945"]
 ---
 
 Placeholder only. Step 27 is not used. The number is kept so that every other step keeps its number; it has no step files.

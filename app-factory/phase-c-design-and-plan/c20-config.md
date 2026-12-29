@@ -2,6 +2,9 @@
 title: "c20-config"
 doc-id: "mb-47b5f04b"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "screens", "languages"]
+aliases: ["mb-47b5f04b"]
 ---
 # Step 20 — Design System: Configuration
 

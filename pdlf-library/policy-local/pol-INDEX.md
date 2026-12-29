@@ -2,6 +2,8 @@
 title: "pol-INDEX"
 doc-id: "mb-65973e87"
 updated: "2026-12-26"
+type: policy
+aliases: ["mb-65973e87"]
 ---
 # PDLF Policy Index
 

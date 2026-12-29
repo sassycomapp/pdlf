@@ -2,6 +2,8 @@
 title: "d33-explainer"
 doc-id: "mb-20bd6c13"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-20bd6c13"]
 ---
 # Step 33 — Pull to Local: Explainer
 

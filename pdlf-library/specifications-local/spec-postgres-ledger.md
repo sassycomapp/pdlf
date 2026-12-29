@@ -1,7 +1,10 @@
 ---
 title: "spec-postgres-ledger"
 doc-id: "mb-dcf9c65e"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: specification
+tags: ["PDLF", "database"]
+aliases: ["mb-dcf9c65e"]
 ---
 # PDLF Postgres Ledger Specification
 
@@ -119,7 +122,7 @@ UNIQUE constraint: (`project_slug`, `step_number`, `run`, `ticket`), so the feat
 
 ### `tasks`
 
-One row for each task of a step's task map ([[[pdlf:pdlf-library/systems-manager/systems-manager-explainer]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-explainer.md)). Written only by `pdlf-task.py`, which signs in as `pdlf_checker`; its password is held on the Windows side and no agent reads it. `pdlf_agent` may only read the table.
+One row for each task of a step's task map ([[[pdlf:pdlf-library/agency/agency-explainer]]](C:/pdlf/pdlf-library/agency/agency-explainer.md)). Written only by `pdlf-task.py`, which signs in as `pdlf_checker`; its password is held on the Windows side and no agent reads it. `pdlf_agent` may only read the table.
 
 | Column | Type | Notes |
 |---|---|---|
@@ -130,8 +133,8 @@ One row for each task of a step's task map ([[[pdlf:pdlf-library/systems-manager
 | `sheet`, `sheet_hash` | text | The job sheet, and its content when it was recorded. A changed sheet empties every pass |
 | `session`, `started_at` | text, timestamptz | Who does the task, from Claude Code's record, and since when |
 | `evidence_at`, `evidence_hash` | timestamptz, text | The evidence check passed, on this content |
-| `method_at`, `method_by`, `method_hash` | timestamptz, text | The Systems Manager's pass |
-| `quality_at`, `quality_by`, `quality_hash` | timestamptz, text | The orchestrator's pass |
+| `method_at`, `method_by`, `method_hash` | timestamptz, text | The first of the two passes the table holds: the work follows its rules. The QC gives it |
+| `quality_at`, `quality_by`, `quality_hash` | timestamptz, text | The second: the work does what it is for. [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md), Not yet in place, names the change that makes the two one pass of the QC |
 | `released_at`, `release_reason` | timestamptz, text | A release by hand. Only `pdlf_developer` writes these, with `pdlf-release.sh` |
 | `completed_at` | timestamptz | When it closed |
 
@@ -249,5 +252,5 @@ WHERE s.project_slug = '{slug}' AND s.run = '{run}' AND s.ticket = '{ticket}'
 
 ## Links
 
-- **Uses:** [[[pdlf:pdlf-library/systems-manager/systems-manager-config]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-config.md) (who runs which command); [[[pdlf:pdlf-library/adr-local/postgres-ledger]]](C:/pdlf/pdlf-library/adr-local/postgres-ledger.md) (the decision); [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (gates recorded); [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (configuration).
+- **Uses:** [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md) (who runs which command); [[[pdlf:pdlf-library/adr-local/postgres-ledger]]](C:/pdlf/pdlf-library/adr-local/postgres-ledger.md) (the decision); [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (gates recorded); [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (configuration).
 - **Topics:** PDLF; database.

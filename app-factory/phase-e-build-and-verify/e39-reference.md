@@ -2,6 +2,8 @@
 title: "e39-reference"
 doc-id: "mb-43a89cf2"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-43a89cf2"]
 ---
 # Step 39 — Triage: Reference
 

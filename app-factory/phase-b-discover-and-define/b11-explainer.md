@@ -2,6 +2,8 @@
 title: "b11-explainer"
 doc-id: "mb-afda1c7f"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-afda1c7f"]
 ---
 # Step 11 — Init: Explainer
 

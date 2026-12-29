@@ -2,6 +2,8 @@
 title: "a01-test-spec"
 doc-id: "mb-6e7ca43f"
 updated: "2026-12-28"
+type: test
+aliases: ["mb-6e7ca43f"]
 ---
 # Step 1: Orchestrator — Test Specification
 

@@ -2,6 +2,8 @@
 title: "g49-learnings"
 updated: "2026-12-27"
 doc-id: "mb-38291004"
+type: step
+aliases: ["mb-38291004"]
 ---
 # Step 49 — Learnings
 

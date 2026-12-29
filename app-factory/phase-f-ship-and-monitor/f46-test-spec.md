@@ -2,6 +2,8 @@
 title: "f46-test-spec"
 doc-id: "mb-99b08d56"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-99b08d56"]
 ---
 # Step 46: Learning — Test Specification
 

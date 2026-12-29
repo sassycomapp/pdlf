@@ -2,6 +2,8 @@
 title: "a02-test-spec"
 doc-id: "mb-f267b498"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-f267b498"]
 ---
 # Step 2: New application, no context — Test Specification
 

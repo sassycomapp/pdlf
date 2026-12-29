@@ -2,6 +2,8 @@
 title: "b12-explainer"
 doc-id: "mb-634cedf5"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-634cedf5"]
 ---
 # Step 12 — Office Hours: Explainer
 

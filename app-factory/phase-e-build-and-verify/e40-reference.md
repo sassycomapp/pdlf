@@ -2,6 +2,8 @@
 title: "e40-reference"
 doc-id: "mb-e275399d"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-e275399d"]
 ---
 # Step 40 — Architecture Scan: Reference
 

@@ -2,6 +2,8 @@
 title: "c18-test-spec"
 doc-id: "mb-369422b2"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-369422b2"]
 ---
 # Step 18: Pull to local — Test Specification
 

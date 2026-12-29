@@ -2,6 +2,8 @@
 title: "a04-reference"
 doc-id: "mb-547ef812"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-547ef812"]
 ---
 # Step 4 — Feature for App 1: Reference
 

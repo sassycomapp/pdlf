@@ -2,6 +2,8 @@
 title: "g52-learnings"
 updated: "2026-12-27"
 doc-id: "mb-cc9fb597"
+type: step
+aliases: ["mb-cc9fb597"]
 ---
 # Step 52 — Learnings
 

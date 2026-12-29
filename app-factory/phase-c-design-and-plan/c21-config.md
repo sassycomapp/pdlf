@@ -2,6 +2,9 @@
 title: "c21-config"
 doc-id: "mb-2cd6bb36"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "access and roles", "documents"]
+aliases: ["mb-2cd6bb36"]
 ---
 # Step 21 — Concept Check: Configuration
 

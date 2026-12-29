@@ -2,6 +2,8 @@
 title: "d32-reference"
 doc-id: "mb-709975a7"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-709975a7"]
 ---
 # Step 32 — Create the Scaffold: Reference
 

@@ -2,6 +2,9 @@
 title: "g49-config"
 updated: "2026-12-28"
 doc-id: "mb-4cff0502"
+type: step
+tags: ["PDLF", "hosting", "security", "outside services"]
+aliases: ["mb-4cff0502"]
 ---
 # Step 49 — Platform of Mybizz: Configuration
 

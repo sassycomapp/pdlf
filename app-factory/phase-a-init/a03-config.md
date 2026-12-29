@@ -2,6 +2,9 @@
 title: "a03-config"
 doc-id: "mb-235785c2"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF"]
+aliases: ["mb-235785c2"]
 ---
 # Step 3 — New application with context: Configuration
 

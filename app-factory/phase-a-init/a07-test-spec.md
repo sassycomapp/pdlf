@@ -2,6 +2,8 @@
 title: "a07-test-spec"
 doc-id: "mb-823b5234"
 updated: "2026-12-14"
+type: test
+aliases: ["mb-823b5234"]
 ---
 # Step 7: Create App 3 — Test Specification
 

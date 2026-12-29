@@ -2,6 +2,8 @@
 title: "d30-placeholder"
 doc-id: "mb-097eba3e"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-097eba3e"]
 ---
 
 Placeholder only. Step 30 is not used. The number is kept so that every other step keeps its number; it has no step files.

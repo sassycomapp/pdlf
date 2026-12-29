@@ -2,6 +2,8 @@
 title: "g47-test-spec"
 updated: "2026-12-26"
 doc-id: "mb-6b477579"
+type: test
+aliases: ["mb-6b477579"]
 ---
 # Step 47: Client App (App 3) — Test Specification
 

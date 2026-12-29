@@ -2,6 +2,9 @@
 title: "e35a-config"
 doc-id: "mb-b18165ee"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "testing", "security"]
+aliases: ["mb-b18165ee"]
 ---
 # Step 35A — Testing: Configuration
 

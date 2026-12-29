@@ -2,6 +2,9 @@
 title: "spec-bft"
 doc-id: "mb-5251e43f"
 updated: "2026-12-28"
+type: specification
+tags: ["PDLF"]
+aliases: ["mb-5251e43f"]
 ---
 # PDLF BFT Reference
 

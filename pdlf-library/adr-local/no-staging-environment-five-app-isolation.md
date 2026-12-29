@@ -2,6 +2,9 @@
 title: "adr-no-staging-environment-five-app-isolation"
 doc-id: "mb-5b1e8fd8"
 updated: "2026-12-28"
+type: decision
+tags: ["PDLF", "hosting", "testing"]
+aliases: ["mb-5b1e8fd8"]
 ---
 # ADR — PDLF Has No Staging/Production Environment Split
 

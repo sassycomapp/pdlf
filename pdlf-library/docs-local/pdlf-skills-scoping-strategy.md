@@ -2,6 +2,9 @@
 title: "pdlf-skills-scoping-strategy"
 doc-id: "mb-bf8e49f0"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF"]
+aliases: ["mb-bf8e49f0"]
 ---
 
 # PDLF Skills Scoping Strategy

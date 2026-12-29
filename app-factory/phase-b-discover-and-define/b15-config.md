@@ -2,6 +2,9 @@
 title: "b15-config"
 doc-id: "mb-4401e749"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "security", "testing", "database"]
+aliases: ["mb-4401e749"]
 ---
 # Step 15 — Engineering Review: Configuration
 

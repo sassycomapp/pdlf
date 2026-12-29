@@ -2,6 +2,8 @@
 title: "e40b-explainer"
 doc-id: "mb-bb185d9c"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-bb185d9c"]
 ---
 # Step 40B — Improvements: Explainer
 

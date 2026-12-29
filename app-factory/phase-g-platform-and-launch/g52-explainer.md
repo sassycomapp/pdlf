@@ -2,6 +2,8 @@
 title: "g52-explainer"
 updated: "2026-12-26"
 doc-id: "mb-8581ae9c"
+type: step
+aliases: ["mb-8581ae9c"]
 ---
 # Step 52 — Launch Conditions: Explainer
 

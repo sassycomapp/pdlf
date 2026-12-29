@@ -2,6 +2,8 @@
 title: "g51-reference"
 updated: "2026-12-26"
 doc-id: "mb-7a6df917"
+type: step
+aliases: ["mb-7a6df917"]
 ---
 # Step 51 — Test Client Instance: Reference
 

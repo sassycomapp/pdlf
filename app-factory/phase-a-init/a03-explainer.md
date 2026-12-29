@@ -2,6 +2,8 @@
 title: "a03-explainer"
 doc-id: "mb-038d00e9"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-038d00e9"]
 ---
 # Step 3 — New application with context: Explainer
 

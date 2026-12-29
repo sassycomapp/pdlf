@@ -2,6 +2,8 @@
 title: "c21-learnings"
 updated: "2026-12-27"
 doc-id: "mb-1671d85e"
+type: step
+aliases: ["mb-1671d85e"]
 ---
 # Step 21 — Learnings
 

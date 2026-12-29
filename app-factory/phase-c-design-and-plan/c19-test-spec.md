@@ -2,6 +2,8 @@
 title: "c19-test-spec"
 doc-id: "mb-c29931ed"
 updated: "2026-12-28"
+type: test
+aliases: ["mb-c29931ed"]
 ---
 # Step 19: Tickets — Test Specification
 

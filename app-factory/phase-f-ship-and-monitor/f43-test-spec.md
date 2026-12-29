@@ -2,6 +2,8 @@
 title: "f43-test-spec"
 doc-id: "mb-d5371799"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-d5371799"]
 ---
 # Step 43: Client Instance Check — Test Specification
 

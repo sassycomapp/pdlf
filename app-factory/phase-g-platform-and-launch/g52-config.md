@@ -2,6 +2,9 @@
 title: "g52-config"
 updated: "2026-12-28"
 doc-id: "mb-263d9402"
+type: step
+tags: ["PDLF", "hosting", "security", "personal data and law"]
+aliases: ["mb-263d9402"]
 ---
 # Step 52 — Launch Conditions: Configuration
 

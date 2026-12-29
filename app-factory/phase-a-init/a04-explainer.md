@@ -2,6 +2,8 @@
 title: "a04-explainer"
 doc-id: "mb-1d045f70"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-1d045f70"]
 ---
 # Step 4 — Feature for App 1: Explainer
 

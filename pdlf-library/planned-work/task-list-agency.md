@@ -1,0 +1,36 @@
+---
+title: "task-list-agency"
+doc-id: "mb-6ba6f059"
+updated: "2026-12-29"
+type: record
+aliases: ["mb-6ba6f059"]
+---
+# Task list: the Agency
+
+**Where we are:** the design is approved and written. Building has not started.
+
+| No. | Task | Who | Status |
+|---|---|---|---|
+| | **The design** | | |
+| 1 | The intent, the scopes of the four agents, the two maps and the list of skills | David and Claude | ✅ Done, approved |
+| 2 | The Agency's explainer, reference, configuration, learnings and plan | Claude | ✅ Done; each names what is not yet in place |
+| 3 | The Agency's names and duties in the PDLF and Mybizz documents | Claude | ✅ Done |
+| 4 | Types, tags and searchable names in every document; the search word list; the rule for `commit-all.sh` | Claude, then one `commit-all.sh` by David | 🟨 Written; reaches GBrain at the next `commit-all.sh` |
+| | **Work 1: Prove the structure** | | |
+| 5 | Four empty agents that start, continue and answer each other; one forbidden action of each refused | Claude | ⬜ To do: waits for David's go-ahead |
+| | **Work 2: Cupcake for Claude Code** | | |
+| 6 | Write the 27 rule sources | Claude | ✅ Done |
+| 7 | Bring the rules level with the four scopes; adapt `mb-compile-rules`; connect Cupcake; compile and test | Claude, then David | ⏸ On hold by David |
+| | **Work 3: The Librarian** | | |
+| 8 | The catalogue, the check of an extract, the agent and its skills | Claude | ⬜ To do: after work 1 |
+| | **Work 4: The lock** | | |
+| 9 | One pass by the QC, and the four agents' names and duties in `pdlf-task.py`, `check-task.py`, `pdlf-lock.sql`, `install-pdlf-lock.sh` and their tests | Claude, then one command by David | ⬜ To do: after work 3 |
+| | **Work 5: The other three agents** | | |
+| 10 | The Controller, the Orchestrator and the QC, with their skills | Claude | ⬜ To do: after work 4 |
+| 11 | Step 1, `pdlf-init` and the PDLF documents: full reading replaced by the extract; tests PR-15; `c23-config` (inputs and the GBrain answer); `spec-artifact-handover` 2.5; tool faults are never David's question | Claude | ⬜ To do: after work 4 |
+| | **Work 6: The proof of concept** | | |
+| 12 | Tests T1 to T6 on one ordinary PDLF task | Claude | ⬜ To do: after work 5 |
+| | **The other applications** | | |
+| 13 | The safety test in a new session of the workspaces of CS, Ecom, Subs and Mgmt, and correcting what it finds | David pastes the test, Claude corrects | ⬜ To do: 0 of 4. Before each one's first run |
+
+What each work consists of: [[[pdlf:pdlf-library/agency/agency-plan]]](C:/pdlf/pdlf-library/agency/agency-plan.md). What finishes it: [[[pdlf:pdlf-library/agency/agency-scope]]](C:/pdlf/pdlf-library/agency/agency-scope.md), Order of the work.

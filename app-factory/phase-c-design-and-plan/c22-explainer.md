@@ -2,6 +2,8 @@
 title: "c22-explainer"
 doc-id: "mb-f982342e"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-f982342e"]
 ---
 # Step 22 — Screen Requirements: Explainer
 

@@ -2,6 +2,8 @@
 title: "g51-test-spec"
 updated: "2026-12-26"
 doc-id: "mb-55bb5ea4"
+type: test
+aliases: ["mb-55bb5ea4"]
 ---
 # Step 51: Test Client Instance — Test Specification
 

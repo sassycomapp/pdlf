@@ -2,6 +2,8 @@
 title: "a06-reference"
 doc-id: "mb-b1325604"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-b1325604"]
 ---
 # Step 6 — Release into App 2: Reference
 

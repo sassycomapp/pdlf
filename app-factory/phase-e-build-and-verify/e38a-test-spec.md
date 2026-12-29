@@ -2,6 +2,8 @@
 title: "e38a-test-spec"
 doc-id: "mb-c66ffc80"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-c66ffc80"]
 ---
 # Step 38A: Package Check — Test Specification
 

@@ -2,6 +2,8 @@
 title: "e36-explainer"
 doc-id: "mb-d2f905fa"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-d2f905fa"]
 ---
 # Step 36 — Design Review: Explainer
 

@@ -2,6 +2,8 @@
 title: "c23-test-spec"
 doc-id: "mb-dc5cd8dc"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-dc5cd8dc"]
 ---
 # Step 23: Design review — Test Specification
 

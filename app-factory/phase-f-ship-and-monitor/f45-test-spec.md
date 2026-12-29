@@ -2,6 +2,8 @@
 title: "f45-test-spec"
 doc-id: "mb-bae4b13c"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-bae4b13c"]
 ---
 # Step 45: Production Check — Test Specification
 

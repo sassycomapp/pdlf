@@ -2,6 +2,8 @@
 title: "f44-test-spec"
 doc-id: "mb-d92170d3"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-d92170d3"]
 ---
 # Step 44: Release — Test Specification
 

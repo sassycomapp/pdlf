@@ -2,6 +2,8 @@
 title: "c20-explainer"
 doc-id: "mb-6cdcd637"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-6cdcd637"]
 ---
 # Step 20 — Design System: Explainer
 

@@ -2,6 +2,9 @@
 title: "g48-config"
 updated: "2026-12-28"
 doc-id: "mb-ce4dc66c"
+type: step
+tags: ["PDLF", "hosting", "security"]
+aliases: ["mb-ce4dc66c"]
 ---
 # Step 48 — Release Image Definition: Configuration
 

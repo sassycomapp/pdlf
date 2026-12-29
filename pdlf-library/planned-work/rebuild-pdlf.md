@@ -2,6 +2,8 @@
 title: "rebuild-pdlf"
 updated: "2026-12-26"
 doc-id: "mb-117ce885"
+type: record
+aliases: ["mb-117ce885"]
 ---
 # Finish PDLF before any product enters it
 

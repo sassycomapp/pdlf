@@ -2,6 +2,8 @@
 title: "c21-reference"
 doc-id: "mb-06a9bf5e"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-06a9bf5e"]
 ---
 # Step 21 — Concept Check: Reference
 

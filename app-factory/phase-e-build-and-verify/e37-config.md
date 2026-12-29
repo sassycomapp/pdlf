@@ -2,6 +2,9 @@
 title: "e37-config"
 doc-id: "mb-c7c8ad61"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "security", "testing"]
+aliases: ["mb-c7c8ad61"]
 ---
 # Step 37 — Code Review: Configuration
 

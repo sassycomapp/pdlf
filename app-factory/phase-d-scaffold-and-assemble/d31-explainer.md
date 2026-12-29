@@ -2,6 +2,8 @@
 title: "d31-explainer"
 doc-id: "mb-9ddc7703"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-9ddc7703"]
 ---
 # Step 31 — Scaffold Plan: Explainer
 

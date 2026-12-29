@@ -2,6 +2,8 @@
 title: "b12-reference"
 doc-id: "mb-585a9d95"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-585a9d95"]
 ---
 # Step 12 — Office Hours: Reference
 

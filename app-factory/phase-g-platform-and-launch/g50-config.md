@@ -2,6 +2,9 @@
 title: "g50-config"
 updated: "2026-12-28"
 doc-id: "mb-e36709b3"
+type: step
+tags: ["PDLF", "hosting", "security"]
+aliases: ["mb-e36709b3"]
 ---
 # Step 50 — Platform of the Product: Configuration
 

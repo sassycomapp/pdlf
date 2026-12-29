@@ -2,6 +2,9 @@
 title: "pol-sequential-enforcement-and-deviation"
 doc-id: "mb-bdadd132"
 updated: "2026-12-28"
+type: policy
+tags: ["PDLF"]
+aliases: ["mb-bdadd132"]
 ---
 # PDLF Policy — Sequential Enforcement and Deviation
 

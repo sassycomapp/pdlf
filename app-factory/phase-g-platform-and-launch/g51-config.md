@@ -2,6 +2,9 @@
 title: "g51-config"
 updated: "2026-12-28"
 doc-id: "mb-a31f6238"
+type: step
+tags: ["PDLF", "hosting", "testing"]
+aliases: ["mb-a31f6238"]
 ---
 # Step 51 — Test Client Instance: Configuration
 

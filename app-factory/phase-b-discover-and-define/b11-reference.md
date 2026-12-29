@@ -2,6 +2,8 @@
 title: "b11-reference"
 doc-id: "mb-71ad6f4f"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-71ad6f4f"]
 ---
 # Step 11 — Init: Reference
 

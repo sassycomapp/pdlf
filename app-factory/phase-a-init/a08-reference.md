@@ -2,6 +2,8 @@
 title: "a08-reference"
 doc-id: "mb-86e81ebd"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-86e81ebd"]
 ---
 # Step 8 — Create Mgmt: Reference
 

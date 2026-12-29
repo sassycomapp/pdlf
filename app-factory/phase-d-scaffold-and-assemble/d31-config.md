@@ -2,6 +2,9 @@
 title: "d31-config"
 doc-id: "mb-d8224bb4"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "database", "screens", "testing"]
+aliases: ["mb-d8224bb4"]
 ---
 # Step 31 — Scaffold Plan: Configuration
 

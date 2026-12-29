@@ -2,6 +2,8 @@
 title: "c19-learnings"
 updated: "2026-12-27"
 doc-id: "mb-1ff71da5"
+type: step
+aliases: ["mb-1ff71da5"]
 ---
 # Step 19 — Learnings
 

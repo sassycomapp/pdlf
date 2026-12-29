@@ -2,6 +2,8 @@
 title: "g50-test-spec"
 updated: "2026-12-26"
 doc-id: "mb-781a67b6"
+type: test
+aliases: ["mb-781a67b6"]
 ---
 # Step 50: Platform of the Product — Test Specification
 

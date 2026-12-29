@@ -1,7 +1,10 @@
 ---
 title: "spec-execution-discipline"
 doc-id: "mb-913cd6af"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: specification
+tags: ["PDLF"]
+aliases: ["mb-913cd6af"]
 ---
 # PDLF Execution Discipline
 
@@ -44,7 +47,7 @@ Every step follows this sequence. The agent never skips a substep without a devi
 7. Run the BFT checkpoint at the step's assigned level (Full / Light / None) per [[[pdlf:pdlf-library/specifications-local/spec-bft]]](C:/pdlf/pdlf-library/specifications-local/spec-bft.md).
 8. When the step's last task has closed, complete the `steps` ledger row opened at substep 0; the ledger refuses it before. Write it per [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md): `step_number`, `run`, `ticket` (Steps 35 to 40B only), `app_number`, `step_type` and `skill_family` in their allowed lowercase values, `status`, `artifact_path`, `synthesized`, and `inputs_used` listing every earlier step whose output this step used, so that input notices reach every later step. A gate step's row stays `in_progress` until its gate is passed ([[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md)). Then update the devlog.
 9. Check every test of the step's test specification has its result in the step's output folder, recorded as [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) section 5 sets out. Generate and save the Step Receipt, with the table `ts_report.py` prints for this run's evidence in the step's output folder, under the name set in [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 4.
-10. Close the task, as Tasks and the Lock, below, sets out, and, with the last task, the step, as Closing a Step, below, sets out.
+10. Have the task inspected and closed, as Tasks and the Lock, below, sets out, and, with the last task, close the step, as Closing a Step, below, sets out.
 11. End with the step report. A step session then ends its turn; the leading session goes on to the next step of the stretch, or holds the planned stop.
 
 Every step follows this sequence, including agent-native steps. Steps 35 to 38A of a ticket leave out substeps 10 and 11: the ticket is closed once, at Step 39.
@@ -53,22 +56,22 @@ Every step follows this sequence, including agent-native steps. Steps 35 to 38A 
 
 ## Tasks and the Lock
 
-A step belongs to PDLF and is the same for every product. Its tasks belong to the project: the Systems Manager ([[[pdlf:pdlf-library/systems-manager/systems-manager-explainer]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-explainer.md)) cuts them from what the project holds, each to fit one session. Every step from Step 11 on has at least one task. Steps 02 to 10 are David's own answers and have none.
+A step belongs to PDLF and is the same for every product. Its tasks belong to the project: the Controller of the Agency ([[[pdlf:pdlf-library/agency/agency-explainer]]](C:/pdlf/pdlf-library/agency/agency-explainer.md)) cuts them from what the project holds, each to fit one session. Every step from Step 11 on has at least one task. Steps 02 to 10 are David's own answers and have none.
 
-1. **Map and job sheet.** The orchestrator calls the Systems Manager, which records the step's task map and the job sheet of its first task. It writes each later job sheet when the task before it has closed.
+1. **Map and job sheet.** The Controller records the step's task map. For each task, when the one before it has closed, the orchestrator obtains the extract from the Librarian, which holds every rule that governs the task, and then the acceptance criteria from the QC. It joins them in the job sheet and records it.
 2. **Start.** The session that does the task starts it: `python3 /mnt/c/mybizz/scripts/pdlf-task.py start SHEET`. The ledger refuses a start without a job sheet.
 3. **Work.** The session does every item of the job sheet, records its tests, and with the last task writes the receipt: substeps 1 to 7 and 9.
-4. **Evidence.** The same session runs `python3 /mnt/c/mybizz/scripts/pdlf-task.py check SHEET`. The program compares the job sheet with the session's own record and tests the finished work. It names whatever is missing. The session puts that right and runs the check again. Then it ends its turn: `Ready for the passes`.
-5. **Method.** The orchestrator calls the Systems Manager fresh. It reads the finished work against its rules, and passes the method or returns its findings.
-6. **Quality.** The orchestrator reads the finished work itself: does it do what the step is for, and is it good work. It passes the quality with its own verdict, or returns its findings. For a task the leading session did itself, a fresh helper that is not the Systems Manager gives this pass.
-7. **Return.** Findings go to the same session, all in one list. It corrects them, runs the evidence check again, and both passes are asked again, because a pass holds only for the exact content that was read. What let a finding through, a missing link, rule or check, is corrected as well.
-8. **Close.** With all three, the session runs `python3 /mnt/c/mybizz/scripts/pdlf-task.py close SHEET`, and with the last task completes the step's row and closes the step.
+4. **Evidence.** The same session runs `python3 /mnt/c/mybizz/scripts/pdlf-task.py check SHEET`. The program compares the job sheet with the session's own record and tests the finished work. It names whatever is missing. The session puts that right and runs the check again. Then it ends its turn: `Ready for inspection`.
+5. **Inspection.** The orchestrator calls the QC fresh. It reads the finished work itself, whole: does it follow its rules, does it do what the step is for, and is it good work. It passes the work or returns its findings.
+6. **Return.** Findings go to the same session, all in one list. It corrects them, runs the evidence check again, and the QC inspects again, because a pass holds only for the exact content that was read. What let a finding through, a missing link, rule or check, is corrected as well.
+7. **Close.** With the evidence check and its own pass, the QC runs `python3 /mnt/c/mybizz/scripts/pdlf-task.py close SHEET`. With the last task closed, the session that did it completes the step's row and closes the step.
 
 - No session passes its own work, and no pass is written by a plain ledger command.
-- A task that grows too big stops at a finished item. The Systems Manager gives the rest its own task.
+- A task that grows too big stops at a finished item. The Controller gives the rest its own task.
 - A ticket of the build loop is one task, recorded under Step 39 and covering Steps 35 to 39. It is under way while Steps 35 to 38A, 40 and 40B close, and closes before the group review. A no at the review, or a later correction, adds a new task to the ticket's map.
 - A gate step's tasks close before the gate is offered.
 - A step opened again loses its tasks, and its map is made again.
+- What the ledger and its programs do not yet do in this form is listed in [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md), Not yet in place.
 - When the check itself has a fault, the task stays open. That is a flag (Failure and Flag Rules, below), and only David can release the task by hand.
 
 ---
@@ -114,7 +117,7 @@ Which stops there are is in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 C
 
 Which documents are canonical is set in [[[pdlf:pdlf-library/policy-local/pol-memory-and-knowledge|Policy: Memory and Knowledge]]](C:/pdlf/pdlf-library/policy-local/pol-memory-and-knowledge.md). No task depends on what a session read earlier. A rule is opened at its source, at the point of need:
 
-- **The job sheet names what governs.** It comes from the reading list, which follows the links and lists the canonical folders of the step's configuration on the disk. A GBrain search adds to it and never decides alone what is read. A governing document the job sheet does not name is reported to the orchestrator, and the Systems Manager adds it.
+- **The job sheet names what governs.** It comes from the reading list, which follows the links and lists the canonical folders of the step's configuration on the disk. A GBrain search adds to it and never decides alone what is read. A governing document the job sheet does not name is reported to the orchestrator, and the Librarian adds it.
 - **Before each item,** the rules named for that item are opened at their headings, before anything the item produces is written. Documents under `full` are opened in full before the first item.
 - **After a memory clear** the rules of the item in hand are opened again before the work goes on. A summary of an earlier part is no source.
 - **Read, not searched.** A rule is opened with the Read tool, the whole section. A search that shows one line of it does not count.
@@ -335,5 +338,5 @@ Never compose a receipt separately.
 
 ## Links
 
-- **Uses:** [[[pdlf:pdlf-library/systems-manager/systems-manager-reference]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-reference.md) (maps, job sheets and passes); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (outputs); [[[pdlf:pdlf-library/specifications-local/spec-bft]]](C:/pdlf/pdlf-library/specifications-local/spec-bft.md) (thinking); [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (gates); [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) (recording); [[[pdlf:pdlf-library/policy-local/pol-step-conditional-state]]](C:/pdlf/pdlf-library/policy-local/pol-step-conditional-state.md) (conditional steps); [[[pdlf:pdlf-library/policy-local/pol-memory-and-knowledge]]](C:/pdlf/pdlf-library/policy-local/pol-memory-and-knowledge.md) (facts); [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md) (process tests); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (testing).
+- **Uses:** [[[pdlf:pdlf-library/agency/agency-reference]]](C:/pdlf/pdlf-library/agency/agency-reference.md) (task maps, extracts, criteria and inspections); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (outputs); [[[pdlf:pdlf-library/specifications-local/spec-bft]]](C:/pdlf/pdlf-library/specifications-local/spec-bft.md) (thinking); [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) (gates); [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) (recording); [[[pdlf:pdlf-library/policy-local/pol-step-conditional-state]]](C:/pdlf/pdlf-library/policy-local/pol-step-conditional-state.md) (conditional steps); [[[pdlf:pdlf-library/policy-local/pol-memory-and-knowledge]]](C:/pdlf/pdlf-library/policy-local/pol-memory-and-knowledge.md) (facts); [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md) (process tests); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (testing).
 - **Topics:** PDLF.

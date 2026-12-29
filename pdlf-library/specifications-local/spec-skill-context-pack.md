@@ -2,6 +2,9 @@
 title: "spec-skill-context-pack"
 updated: "2026-12-28"
 doc-id: "mb-2849f153"
+type: specification
+tags: ["PDLF", "screens"]
+aliases: ["mb-2849f153"]
 ---
 # PDLF — Skill Context Pack (Specification)
 

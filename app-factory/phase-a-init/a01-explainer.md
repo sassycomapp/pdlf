@@ -1,7 +1,9 @@
 ---
 title: "a01-explainer"
 doc-id: "mb-64791255"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: step
+aliases: ["mb-64791255"]
 ---
 # Step 1 — Orchestrator: Explainer
 
@@ -21,7 +23,7 @@ When David starts new work, he chooses one of the entries, Steps 2 to 10: a new 
 
 The session David starts is the leading session. It sets its own model, effort and mode, which David confirms with a click where the app asks. It then goes through the run's route, the list of its steps in order. Before each step it checks that the steps it depends on are complete and every gate before it has passed.
 
-Most steps are carried out in a session of their own, which the leading session starts with the lightest model and effort that do the work well. A ticket is one such session, from building to triage. Before it starts, the Systems Manager ([[[pdlf:pdlf-library/systems-manager/systems-manager-explainer]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-explainer.md)) writes its job sheet: the work and the rules that govern it. When it ends, a program checks the evidence, the Systems Manager reads the work against its rules, and the leading session judges its quality. Only then does the ledger let it close. The leading session tells David in five short lines what was done, and starts the next. A step David takes part in, and every gate, runs in the leading session itself, so David talks to one session only.
+Most steps are carried out in a session of their own, which the leading session starts with the lightest model and effort that do the work well. A ticket is one such session, from building to triage. The work is shared by the four agents of the Agency ([[[pdlf:pdlf-library/agency/agency-explainer]]](C:/pdlf/pdlf-library/agency/agency-explainer.md)). Before a task starts, the Controller has cut it from the step, the Librarian has supplied the rules that govern it, and the QC has stated what it must meet. When it ends, a program checks the evidence and the QC inspects the work. Only then does the ledger let it close. The leading session tells David in five short lines what was done, and starts the next. A step David takes part in, and every gate, runs in the leading session itself, so David talks to one session only.
 
 At a planned stop the leading session shows David what there is to approve or to try, everything that waits for his decision, and nothing that is technical. After his answer the stretch ends. David starts the next one with `/pdlf-init`.
 

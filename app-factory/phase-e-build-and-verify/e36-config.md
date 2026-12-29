@@ -2,6 +2,9 @@
 title: "e36-config"
 doc-id: "mb-67e8bd49"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "screens", "testing"]
+aliases: ["mb-67e8bd49"]
 ---
 # Step 36 — Design Review: Configuration
 

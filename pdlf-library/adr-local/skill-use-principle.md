@@ -2,6 +2,9 @@
 title: "skill-use-principle"
 doc-id: "mb-5a21b240"
 updated: "2026-12-28"
+type: decision
+tags: ["PDLF"]
+aliases: ["mb-5a21b240"]
 ---
 # ADR — Skill-Use Principle
 

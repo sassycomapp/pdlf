@@ -2,6 +2,8 @@
 title: "e39-test-spec"
 doc-id: "mb-0bff5864"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-0bff5864"]
 ---
 # Step 39: Triage — Test Specification
 

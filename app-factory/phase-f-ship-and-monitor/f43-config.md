@@ -2,6 +2,9 @@
 title: "f43-config"
 doc-id: "mb-c55a9572"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "hosting", "testing"]
+aliases: ["mb-c55a9572"]
 ---
 # Step 43 — Client Instance Check: Configuration
 

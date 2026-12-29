@@ -2,6 +2,8 @@
 title: "a05-explainer"
 doc-id: "mb-7fc09dcb"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-7fc09dcb"]
 ---
 # Step 5 — Update to App 1: Explainer
 

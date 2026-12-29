@@ -2,6 +2,9 @@
 title: "spec-gate-procedure"
 doc-id: "mb-e1c94b00"
 updated: "2026-12-28"
+type: specification
+tags: ["PDLF"]
+aliases: ["mb-e1c94b00"]
 ---
 # PDLF Gate Procedure
 

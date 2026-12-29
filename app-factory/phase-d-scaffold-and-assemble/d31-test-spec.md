@@ -2,6 +2,8 @@
 title: "d31-test-spec"
 doc-id: "mb-c262a8da"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-c262a8da"]
 ---
 # Step 31: Scaffold plan — Test Specification
 

@@ -2,6 +2,8 @@
 title: "pdlf-build-plan"
 doc-id: "mb-64817b10"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-64817b10"]
 ---
 # PDLF Build Plan
 

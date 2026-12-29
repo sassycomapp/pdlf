@@ -1,7 +1,10 @@
 ---
 title: "c22-config"
 doc-id: "mb-6f917d23"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: step
+tags: ["PDLF", "screens", "languages", "access and roles"]
+aliases: ["mb-6f917d23"]
 ---
 # Step 22 — Screen Requirements: Configuration
 
@@ -53,7 +56,7 @@ The fixed values of Step 22. Agent-facing. What the agent does, in order: [[[pdl
 | Approved, and this run changes what it holds | Changes that form's section only. A change to a shared screen is a global change: the receipt lists the applications the feature register gives the feature that are already built | `changed` |
 | Approved in the product's own `screens.md`, and unchanged | Adds it to the index and the access matrix | `reused` |
 
-A `screens.md` that gains or changes a form is `status: draft` until Step 26 approves it. Only forms with state `new` or `changed` go to Steps 23 and 26.
+A `screens.md` that gains or changes a form is `status: draft` until Step 26 approves it. Only forms with state `new` or `changed` go to Steps 23 and 26. A page the server serves is not a form: the index names it under its table, with its address, ticket, feature and state, and a `new` or `changed` page goes to Steps 23 and 26 with its feature.
 
 ## Rules for the screens
 

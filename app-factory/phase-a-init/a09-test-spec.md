@@ -2,6 +2,8 @@
 title: "a09-test-spec"
 doc-id: "mb-1de3b3eb"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-1de3b3eb"]
 ---
 # Step 9: Feature for Mgmt — Test Specification
 

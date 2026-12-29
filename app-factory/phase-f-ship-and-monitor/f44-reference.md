@@ -2,6 +2,8 @@
 title: "f44-reference"
 doc-id: "mb-ac475804"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-ac475804"]
 ---
 # Step 44 — Release: Reference
 

@@ -2,6 +2,8 @@
 title: "f41-reference"
 doc-id: "mb-638f4cb1"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-638f4cb1"]
 ---
 # Step 41 — Release Readiness: Reference
 

@@ -2,6 +2,9 @@
 title: "pdlf-adr-artifact-saving-convention"
 doc-id: "mb-353516c1"
 updated: "2026-12-28"
+type: decision
+tags: ["PDLF", "documents"]
+aliases: ["mb-353516c1"]
 ---
 # PDLF — Artifact-Saving Convention
 

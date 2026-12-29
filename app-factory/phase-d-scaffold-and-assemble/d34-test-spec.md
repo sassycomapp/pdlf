@@ -2,6 +2,8 @@
 title: "d34-test-spec"
 doc-id: "mb-97443c97"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-97443c97"]
 ---
 # Step 34: Architecture audit — Test Specification
 

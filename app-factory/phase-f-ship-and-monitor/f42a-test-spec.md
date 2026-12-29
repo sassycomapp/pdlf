@@ -2,6 +2,8 @@
 title: "f42a-test-spec"
 doc-id: "mb-1d651bfe"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-1d651bfe"]
 ---
 # Step 42A: Release Regression — Test Specification
 

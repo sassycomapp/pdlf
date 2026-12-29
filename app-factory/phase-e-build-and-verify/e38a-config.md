@@ -2,6 +2,9 @@
 title: "e38a-config"
 doc-id: "mb-fe48d787"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "testing", "security"]
+aliases: ["mb-fe48d787"]
 ---
 # Step 38A — Package Check: Configuration
 

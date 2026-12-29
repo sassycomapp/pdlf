@@ -2,6 +2,8 @@
 title: "README"
 doc-id: "mb-1e7a8e2e"
 updated: "2026-12-28"
+type: system
+aliases: ["mb-1e7a8e2e"]
 ---
 # skills-local
 

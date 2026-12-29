@@ -2,6 +2,9 @@
 title: "pdlf-testing-explainer"
 updated: "2026-12-28"
 doc-id: "mb-2bb4ba8f"
+type: system
+tags: ["PDLF", "testing"]
+aliases: ["mb-2bb4ba8f"]
 ---
 # PDLF Testing — How It Works
 

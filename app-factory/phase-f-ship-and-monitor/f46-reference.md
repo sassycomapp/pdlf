@@ -2,6 +2,8 @@
 title: "f46-reference"
 doc-id: "mb-2630906c"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-2630906c"]
 ---
 # Step 46 — Learning: Reference
 

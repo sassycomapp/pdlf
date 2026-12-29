@@ -1,7 +1,9 @@
 ---
 title: "a01-reference"
 doc-id: "mb-a0973e59"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: step
+aliases: ["mb-a0973e59"]
 ---
 # Step 1 — Orchestrator: Reference
 
@@ -38,7 +40,7 @@ What the orchestrator does, in order. Agent-facing. Fixed values: [[[pdlf:app-fa
 
 12. Take the step the resume check gives. A step outside the run's route is never taken.
 13. Check its dependencies in the configuration are `complete` or `skipped`, and every gate before it in the route is passed for the run (test PR-01). If the step is Step 50, also check no other run of the app is active. If the run is waiting: report which wait, and stop. If any other check fails: find out why, and correct what a step before left undone; stop only where the correction is David's to decide.
-14. Have the Systems Manager make the step's task map and first job sheet, as Tasks and the Lock of the execution discipline sets out (test PR-15). Then, for each task in turn: where "Session settings" of the configuration says the step runs in the leading session, read its configuration, reference and test specification in its phase folder, and do the task under the execution discipline, from substep 0. Otherwise choose the model and effort, start a step session, as "How the sessions run" sets out, and end the turn. When it has ended, have the task passed and closed as that section sets out, then have the next job sheet written. For the tickets, this is one step session for each ticket of the group, one after the other. A step already under way without a task map gets its map first, and its unfinished work is the first task.
+14. Take the step's task map from the Controller. Then, for each task in turn, prepare its job sheet with the Librarian's extract and the QC's criteria, as Tasks and the Lock of the execution discipline sets out (test PR-15), and have it done: where "Session settings" of the configuration says the step runs in the leading session, read its configuration, reference and test specification in its phase folder, and do the task under the execution discipline, from substep 0. Otherwise choose the model and effort, start a step session, as "How the sessions run" sets out, and end the turn. When it has ended, have the QC inspect and close the task as that section sets out, then prepare the next job sheet. For the tickets, this is one step session for each ticket of the group, one after the other. A step already under way without a task map gets its map first, and its unfinished work is the first task.
 15. Give David the step report. Then:
     1. **The next step belongs to the same stretch:** go to item 12 with it, without waiting.
     2. **A planned stop is reached:** hold it, as At a Planned Stop of the execution discipline sets out, and end the session's work. The next stretch starts with `/pdlf-init` in a new session.

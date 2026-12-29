@@ -2,6 +2,8 @@
 title: "c22-learnings"
 updated: "2026-12-27"
 doc-id: "mb-31ef9be9"
+type: step
+aliases: ["mb-31ef9be9"]
 ---
 # Step 22 — Learnings
 

@@ -2,6 +2,8 @@
 title: "b14-reference"
 doc-id: "mb-708686df"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-708686df"]
 ---
 # Step 14 — CEO Review: Reference
 

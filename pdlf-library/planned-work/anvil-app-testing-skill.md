@@ -2,6 +2,8 @@
 title: "anvil-app-testing-skill"
 updated: "2026-12-16"
 doc-id: "mb-8f11379b"
+type: record
+aliases: ["mb-8f11379b"]
 ---
 # Anvil's app-testing skill
 

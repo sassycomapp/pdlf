@@ -2,6 +2,8 @@
 title: "c17-reference"
 doc-id: "mb-0ecf17ed"
 updated: "2026-12-28"
+type: step
+aliases: ["mb-0ecf17ed"]
 ---
 # Step 17 — Create Anvil Data Tables: Reference
 

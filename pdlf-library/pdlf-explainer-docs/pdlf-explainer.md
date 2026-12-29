@@ -1,7 +1,10 @@
 ---
 title: "pdlf-explainer"
 doc-id: "mb-4ba5a053"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: system
+tags: ["PDLF", "documents"]
+aliases: ["mb-4ba5a053"]
 ---
 # PDLF — How It Works
 
@@ -82,7 +85,7 @@ The exact order of every route, what each step depends on and how runs are named
 
 The step's own files say what the step does; how every step is carried out is the same everywhere:
 
-1. **Job sheet.** The Systems Manager cuts the step into tasks that each fit one session, and writes for each task which rules govern it, by document and section. The task opens each rule at its source before the work it governs. A GBrain search result is a pointer, never the source.
+1. **Job sheet.** The Controller cuts the step into tasks that each fit one session. For each task the Librarian supplies the rules that govern it, by document and section, and the QC states what the work must meet. The task opens each rule at its source before the work it governs. A GBrain search result is a pointer, never the source.
 2. **Do.** It does the step's work, using the skill the step names. Where the work is David's, it gives exact instructions and waits.
 3. **Verify.** It checks that every expected output exists, runs the security review where the step has one, and scans for secrets.
 4. **Think.** It answers the step's thinking checkpoint (section 8).

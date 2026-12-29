@@ -2,6 +2,8 @@
 title: "a10-reference"
 doc-id: "mb-e1131122"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-e1131122"]
 ---
 # Step 10 — Update to Mgmt: Reference
 

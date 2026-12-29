@@ -2,6 +2,8 @@
 title: "c22-reference"
 doc-id: "mb-56ecf085"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-56ecf085"]
 ---
 # Step 22 — Screen Requirements: Reference
 

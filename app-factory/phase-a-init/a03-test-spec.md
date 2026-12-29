@@ -2,6 +2,8 @@
 title: "a03-test-spec"
 doc-id: "mb-b544c58e"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-b544c58e"]
 ---
 # Step 3: New application with context — Test Specification
 

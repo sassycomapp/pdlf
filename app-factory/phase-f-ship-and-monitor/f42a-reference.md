@@ -2,6 +2,8 @@
 title: "f42a-reference"
 doc-id: "mb-89d4dfcf"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-89d4dfcf"]
 ---
 # Step 42A — Release Regression: Reference
 

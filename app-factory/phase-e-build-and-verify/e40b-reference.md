@@ -2,6 +2,8 @@
 title: "e40b-reference"
 doc-id: "mb-7cc93d36"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-7cc93d36"]
 ---
 # Step 40B — Improvements: Reference
 

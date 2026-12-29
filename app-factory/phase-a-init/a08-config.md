@@ -2,6 +2,9 @@
 title: "a08-config"
 doc-id: "mb-40ed67de"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "hosting", "business"]
+aliases: ["mb-40ed67de"]
 ---
 # Step 8 — Create Mgmt: Configuration
 

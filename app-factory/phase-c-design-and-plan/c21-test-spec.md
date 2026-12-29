@@ -2,6 +2,8 @@
 title: "c21-test-spec"
 doc-id: "mb-e03e65ee"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-e03e65ee"]
 ---
 # Step 21: Concept check — Test Specification
 

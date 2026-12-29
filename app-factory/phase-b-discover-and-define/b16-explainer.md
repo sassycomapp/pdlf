@@ -2,6 +2,8 @@
 title: "b16-explainer"
 doc-id: "mb-7df11eae"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-7df11eae"]
 ---
 # Step 16 — Domain Modeling: Explainer
 

@@ -2,6 +2,8 @@
 title: "e39-explainer"
 doc-id: "mb-b60e120f"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-b60e120f"]
 ---
 # Step 39 — Triage: Explainer
 

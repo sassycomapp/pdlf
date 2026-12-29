@@ -2,6 +2,8 @@
 title: "a10-explainer"
 doc-id: "mb-edac8bf6"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-edac8bf6"]
 ---
 # Step 10 — Update to Mgmt: Explainer
 

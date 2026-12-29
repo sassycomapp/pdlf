@@ -2,6 +2,9 @@
 title: "d33-config"
 doc-id: "mb-273c04d9"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF"]
+aliases: ["mb-273c04d9"]
 ---
 # Step 33 — Pull to Local: Configuration
 

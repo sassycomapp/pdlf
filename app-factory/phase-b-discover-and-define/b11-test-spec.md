@@ -2,6 +2,8 @@
 title: "b11-test-spec"
 updated: "2026-12-26"
 doc-id: "mb-ec4af50a"
+type: test
+aliases: ["mb-ec4af50a"]
 ---
 # Step 11: Init — Test Specification
 

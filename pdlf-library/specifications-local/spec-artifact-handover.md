@@ -1,7 +1,10 @@
 ---
 title: "pdlf-spec-artifact-handover"
 doc-id: "mb-f1745959"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: specification
+tags: ["PDLF", "documents"]
+aliases: ["mb-f1745959"]
 ---
 # PDLF — Artifact and Handover Specification
 
@@ -31,6 +34,7 @@ Current preambles invoke it as:
 | `/plan-ceo-review` | The working plan it is given (PDLF names the run's `design-doc.md`), amended in place with `## GSTACK REVIEW REPORT` last, in every mode; in SCOPE EXPANSION and SELECTIVE EXPANSION also the CEO summary `~/.gstack/projects/<slug>/ceo-plans/{YYYY-MM-DD}-{feature-slug}.md` |
 | `/plan-eng-review` | The plan and report file it is given (PDLF names the run's `design-doc.md`), amended in place with `## GSTACK REVIEW REPORT` last; its test plan `~/.gstack/projects/<slug>/{user}-{branch}-eng-review-test-plan-{datetime}.md` |
 | `/design-consultation` | `~/.gstack/projects/<slug>/designs/` |
+| `/plan-design-review` | Its task list `~/.gstack/projects/<slug>/tasks-design-review-{datetime}.jsonl` and a line in GStack's review log; its findings and ratings go to the file the step names |
 | `/qa` | `~/.gstack/projects/<slug>/{user}-{branch}-test-outcome-{datetime}.md` |
 | `/review` | Findings persisted to a named path prescribed by the invoking step |
 

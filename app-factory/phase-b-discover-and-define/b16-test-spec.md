@@ -2,6 +2,8 @@
 title: "b16-test-spec"
 updated: "2026-12-26"
 doc-id: "mb-7808f2ff"
+type: test
+aliases: ["mb-7808f2ff"]
 ---
 # Step 16: Domain modeling — Test Specification
 

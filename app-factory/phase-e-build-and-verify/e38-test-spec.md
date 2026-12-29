@@ -2,6 +2,8 @@
 title: "e38-test-spec"
 doc-id: "mb-4ca3ae2d"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-4ca3ae2d"]
 ---
 # Step 38: Quality Testing — Test Specification
 

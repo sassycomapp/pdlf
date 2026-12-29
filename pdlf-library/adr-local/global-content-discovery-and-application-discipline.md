@@ -1,7 +1,10 @@
 ---
 title: "adr-global-content-discovery-and-application-discipline"
 doc-id: "mb-c0174316"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: decision
+tags: ["PDLF", "documents"]
+aliases: ["mb-c0174316"]
 ---
 # ADR — Canonical Sources: Discovery and Application Discipline
 
@@ -30,7 +33,7 @@ PDLF's steps and skills are how a building agent meets these documents. Two fail
 1. Each document states its links and their kind. From a step, a ticket or a feature, the reading list follows them to every document that governs the work.
 2. Each step's configuration names its canonical folders. The reading list lists them from the disk as well, so that a missing link cannot hide a document. The configuration names folders, never a list of files.
 3. GBrain is searched across the federated sources for what neither names. Its results are advisory pointers: the file is opened, and a document found only this way gets its link.
-4. The Systems Manager ([[[pdlf:pdlf-library/systems-manager/systems-manager-explainer]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-explainer.md)) turns the result into a job sheet for each task: which rule governs which item, by document and section.
+4. The Librarian of the Agency ([[[pdlf:pdlf-library/agency/agency-explainer]]](C:/pdlf/pdlf-library/agency/agency-explainer.md)) turns the result into an extract for each task: which rule governs which item, word for word, by document and section. The job sheet of the task points to it.
 
 **A rule is opened at the point of need.** No agent relies on what it read earlier. The section that governs an item is opened at its source before the item is begun, and again after the session's memory was cleared, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Reading Canonical Sources, sets out.
 

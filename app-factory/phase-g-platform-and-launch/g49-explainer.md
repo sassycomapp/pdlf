@@ -2,6 +2,8 @@
 title: "g49-explainer"
 updated: "2026-12-26"
 doc-id: "mb-180c1e9e"
+type: step
+aliases: ["mb-180c1e9e"]
 ---
 # Step 49 — Platform of Mybizz: Explainer
 

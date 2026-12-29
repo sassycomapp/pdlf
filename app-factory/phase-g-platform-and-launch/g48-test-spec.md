@@ -2,6 +2,8 @@
 title: "g48-test-spec"
 updated: "2026-12-26"
 doc-id: "mb-c784fc5d"
+type: test
+aliases: ["mb-c784fc5d"]
 ---
 # Step 48: Release Image Definition — Test Specification
 

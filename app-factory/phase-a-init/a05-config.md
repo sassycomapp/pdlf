@@ -2,6 +2,9 @@
 title: "a05-config"
 doc-id: "mb-ead752a8"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "testing"]
+aliases: ["mb-ead752a8"]
 ---
 # Step 5 — Update to App 1: Configuration
 

@@ -2,6 +2,9 @@
 title: "e38-config"
 doc-id: "mb-eaf9d4db"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "testing"]
+aliases: ["mb-eaf9d4db"]
 ---
 # Step 38 — Quality Testing: Configuration
 

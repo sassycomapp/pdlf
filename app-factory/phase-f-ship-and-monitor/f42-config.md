@@ -2,6 +2,9 @@
 title: "f42-config"
 doc-id: "mb-ae23ef5b"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "hosting", "security"]
+aliases: ["mb-ae23ef5b"]
 ---
 # Step 42 — Release to App 2: Configuration
 

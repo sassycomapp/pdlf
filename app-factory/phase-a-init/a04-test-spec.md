@@ -2,6 +2,8 @@
 title: "a04-test-spec"
 doc-id: "mb-1d584a36"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-1d584a36"]
 ---
 # Step 4: Feature for App 1 — Test Specification
 

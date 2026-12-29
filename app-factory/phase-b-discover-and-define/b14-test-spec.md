@@ -2,6 +2,8 @@
 title: "b14-test-spec"
 updated: "2026-12-26"
 doc-id: "mb-b0c6e8a1"
+type: test
+aliases: ["mb-b0c6e8a1"]
 ---
 # Step 14: CEO review — Test Specification
 

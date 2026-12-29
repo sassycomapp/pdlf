@@ -2,6 +2,9 @@
 title: "f42a-config"
 doc-id: "mb-1de372f7"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "testing", "hosting"]
+aliases: ["mb-1de372f7"]
 ---
 # Step 42A — Release Regression: Configuration
 

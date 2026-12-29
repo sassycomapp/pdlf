@@ -2,6 +2,9 @@
 title: "pol-memory-and-knowledge"
 doc-id: "mb-d07a9e52"
 updated: "2026-12-28"
+type: policy
+tags: ["PDLF", "documents"]
+aliases: ["mb-d07a9e52"]
 ---
 # PDLF Policy — Memory and Knowledge
 

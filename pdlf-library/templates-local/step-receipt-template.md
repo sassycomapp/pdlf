@@ -2,6 +2,8 @@
 title: "step-receipt-template"
 doc-id: "mb-c0c99119"
 updated: "2026-12-28"
+type: template
+aliases: ["mb-c0c99119"]
 ---
 # PDLF Step Receipt Template
 

@@ -2,6 +2,8 @@
 title: "c19-reference"
 doc-id: "mb-72bd1c28"
 updated: "2026-12-28"
+type: step
+aliases: ["mb-72bd1c28"]
 ---
 # Step 19 — Tickets: Reference
 

@@ -2,6 +2,9 @@
 title: "pol-bft-discipline"
 doc-id: "mb-f0a9a244"
 updated: "2026-12-28"
+type: policy
+tags: ["PDLF"]
+aliases: ["mb-f0a9a244"]
 ---
 # PDLF Policy — BFT Discipline
 

@@ -2,6 +2,9 @@
 title: "d32-config"
 doc-id: "mb-a141bf99"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "database", "testing"]
+aliases: ["mb-a141bf99"]
 ---
 # Step 32 — Create the Scaffold: Configuration
 

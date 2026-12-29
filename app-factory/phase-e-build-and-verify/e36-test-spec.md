@@ -2,6 +2,8 @@
 title: "e36-test-spec"
 doc-id: "mb-45226792"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-45226792"]
 ---
 # Step 36: Design Review — Test Specification
 

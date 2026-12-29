@@ -2,6 +2,9 @@
 title: "f45-config"
 doc-id: "mb-165902b2"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "hosting", "security"]
+aliases: ["mb-165902b2"]
 ---
 # Step 45 — Production Check: Configuration
 

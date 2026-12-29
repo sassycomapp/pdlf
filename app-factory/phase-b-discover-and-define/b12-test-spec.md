@@ -2,6 +2,8 @@
 title: "b12-test-spec"
 updated: "2026-12-26"
 doc-id: "mb-8ab64548"
+type: test
+aliases: ["mb-8ab64548"]
 ---
 # Step 12: Office hours — Test Specification
 

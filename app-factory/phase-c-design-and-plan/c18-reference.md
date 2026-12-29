@@ -2,6 +2,8 @@
 title: "c18-reference"
 doc-id: "mb-f52c6985"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-f52c6985"]
 ---
 # Step 18 — Pull to Local: Reference
 

@@ -2,6 +2,8 @@
 title: "e35a-test-spec"
 doc-id: "mb-c4ff5468"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-c4ff5468"]
 ---
 # Step 35A: Testing — Test Specification
 

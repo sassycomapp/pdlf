@@ -2,6 +2,8 @@
 title: "g47-explainer"
 updated: "2026-12-26"
 doc-id: "mb-8db8eb09"
+type: step
+aliases: ["mb-8db8eb09"]
 ---
 # Step 47 — Client App (App 3): Explainer
 

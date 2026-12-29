@@ -2,6 +2,8 @@
 title: "project-brief"
 doc-id: "mb-c32b7b75"
 updated: "2026-10-13"
+type: record
+aliases: ["mb-c32b7b75"]
 ---
 # Project Brief — {project-name}
 

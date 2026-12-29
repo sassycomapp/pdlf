@@ -2,6 +2,8 @@
 title: "c17-test-spec"
 updated: "2026-12-28"
 doc-id: "mb-957fb9e3"
+type: test
+aliases: ["mb-957fb9e3"]
 ---
 # Step 17: Create Anvil data tables — Test Specification
 

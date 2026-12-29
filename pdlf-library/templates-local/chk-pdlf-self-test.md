@@ -2,6 +2,8 @@
 title: "chk-pdlf-self-test"
 doc-id: "mb-afcdd367"
 updated: "2026-12-26"
+type: template
+aliases: ["mb-afcdd367"]
 ---
 # Checklist — PDLF Self-Test
 

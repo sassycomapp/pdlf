@@ -2,6 +2,8 @@
 title: "c23-explainer"
 doc-id: "mb-2c1488ad"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-2c1488ad"]
 ---
 # Step 23 — Design Review: Explainer
 

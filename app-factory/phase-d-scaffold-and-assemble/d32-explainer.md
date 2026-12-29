@@ -2,6 +2,8 @@
 title: "d32-explainer"
 doc-id: "mb-640a6cc7"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-640a6cc7"]
 ---
 # Step 32 — Create the Scaffold: Explainer
 

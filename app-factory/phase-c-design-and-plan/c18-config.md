@@ -2,6 +2,9 @@
 title: "c18-config"
 doc-id: "mb-721ae22b"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "database"]
+aliases: ["mb-721ae22b"]
 ---
 # Step 18 — Pull to Local: Configuration
 

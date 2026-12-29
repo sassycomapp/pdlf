@@ -2,6 +2,9 @@
 title: "c26-config"
 doc-id: "mb-b69a9094"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "screens", "access and roles"]
+aliases: ["mb-b69a9094"]
 ---
 # Step 26 — Screens Approved: Configuration
 

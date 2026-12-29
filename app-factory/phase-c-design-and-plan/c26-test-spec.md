@@ -2,6 +2,8 @@
 title: "c26-test-spec"
 doc-id: "mb-cd8a0cae"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-cd8a0cae"]
 ---
 # Step 26: Screens approved — Test Specification
 

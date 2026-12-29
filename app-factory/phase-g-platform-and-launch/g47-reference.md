@@ -2,6 +2,8 @@
 title: "g47-reference"
 updated: "2026-12-26"
 doc-id: "mb-42ebc7d8"
+type: step
+aliases: ["mb-42ebc7d8"]
 ---
 # Step 47 — Client App (App 3): Reference
 

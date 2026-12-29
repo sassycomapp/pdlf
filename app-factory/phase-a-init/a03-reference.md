@@ -2,6 +2,8 @@
 title: "a03-reference"
 doc-id: "mb-c84b9e19"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-c84b9e19"]
 ---
 # Step 3 — New application with context: Reference
 

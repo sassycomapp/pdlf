@@ -2,6 +2,8 @@
 title: "f42-reference"
 doc-id: "mb-8ad89930"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-8ad89930"]
 ---
 # Step 42 — Release to App 2: Reference
 

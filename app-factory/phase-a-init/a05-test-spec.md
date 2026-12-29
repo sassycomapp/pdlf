@@ -2,6 +2,8 @@
 title: "a05-test-spec"
 doc-id: "mb-b7fcc34c"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-b7fcc34c"]
 ---
 # Step 5: Update to App 1 — Test Specification
 

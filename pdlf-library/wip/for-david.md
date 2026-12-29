@@ -2,6 +2,8 @@
 title: "for-david"
 updated: "2026-12-26"
 doc-id: "mb-b7b6ec0e"
+type: record
+aliases: ["mb-b7b6ec0e"]
 ---
 # What only David can do
 

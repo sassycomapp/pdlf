@@ -2,6 +2,9 @@
 title: "a06-config"
 doc-id: "mb-93fc7e2a"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "hosting"]
+aliases: ["mb-93fc7e2a"]
 ---
 # Step 6 — Release into App 2: Configuration
 

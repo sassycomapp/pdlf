@@ -2,6 +2,9 @@
 title: "b14-config"
 doc-id: "mb-497c1373"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "business", "personal data and law"]
+aliases: ["mb-497c1373"]
 ---
 # Step 14 — CEO Review: Configuration
 

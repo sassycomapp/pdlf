@@ -2,6 +2,8 @@
 title: "a05-reference"
 doc-id: "mb-beb2a975"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-beb2a975"]
 ---
 # Step 5 — Update to App 1: Reference
 

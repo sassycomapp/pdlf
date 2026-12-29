@@ -2,6 +2,8 @@
 title: "a07-reference"
 doc-id: "mb-76520f3c"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-76520f3c"]
 ---
 # Step 7 — Create App 3: Reference
 

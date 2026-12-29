@@ -2,6 +2,8 @@
 title: "f45-reference"
 doc-id: "mb-eac0114b"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-eac0114b"]
 ---
 # Step 45 — Production Check: Reference
 

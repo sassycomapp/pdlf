@@ -2,6 +2,8 @@
 title: "b15-explainer"
 doc-id: "mb-f8dcddc6"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-f8dcddc6"]
 ---
 # Step 15 — Engineering Review: Explainer
 

@@ -2,6 +2,8 @@
 title: "b15-test-spec"
 updated: "2026-12-28"
 doc-id: "mb-19e6d914"
+type: test
+aliases: ["mb-19e6d914"]
 ---
 # Step 15: Engineering review — Test Specification
 

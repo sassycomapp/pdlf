@@ -2,6 +2,8 @@
 title: "a01-learnings"
 updated: "2026-12-27"
 doc-id: "mb-40803cbd"
+type: step
+aliases: ["mb-40803cbd"]
 ---
 # Step 1 — Learnings
 

@@ -2,6 +2,8 @@
 title: "a08-test-spec"
 doc-id: "mb-210a9629"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-210a9629"]
 ---
 # Step 8: Create Mgmt — Test Specification
 

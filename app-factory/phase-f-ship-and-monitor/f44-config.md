@@ -2,6 +2,9 @@
 title: "f44-config"
 doc-id: "mb-1edd98fd"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "hosting"]
+aliases: ["mb-1edd98fd"]
 ---
 # Step 44 — Release: Configuration
 

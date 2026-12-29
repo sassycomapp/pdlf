@@ -2,6 +2,8 @@
 title: "d33-test-spec"
 doc-id: "mb-9089d388"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-9089d388"]
 ---
 # Step 33: Pull to local — Test Specification
 

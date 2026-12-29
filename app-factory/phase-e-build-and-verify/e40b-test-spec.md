@@ -2,6 +2,8 @@
 title: "e40b-test-spec"
 doc-id: "mb-4997316e"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-4997316e"]
 ---
 # Step 40B: Improvements — Test Specification
 

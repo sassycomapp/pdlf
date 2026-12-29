@@ -2,6 +2,9 @@
 title: "matt-pocock-skills-local-reference"
 doc-id: "mb-b97bfee0"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF"]
+aliases: ["mb-b97bfee0"]
 ---
 # PDLF — Matt Pocock Skills Local Reference
 

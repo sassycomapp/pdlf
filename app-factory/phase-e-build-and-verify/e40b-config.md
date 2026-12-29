@@ -2,6 +2,9 @@
 title: "e40b-config"
 doc-id: "mb-25f93005"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "testing"]
+aliases: ["mb-25f93005"]
 ---
 # Step 40B — Improvements: Configuration
 

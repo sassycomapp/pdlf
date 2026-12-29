@@ -2,6 +2,8 @@
 title: "g48-reference"
 updated: "2026-12-26"
 doc-id: "mb-0542ed70"
+type: step
+aliases: ["mb-0542ed70"]
 ---
 # Step 48 — Release Image Definition: Reference
 

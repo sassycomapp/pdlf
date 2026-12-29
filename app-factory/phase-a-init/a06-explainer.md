@@ -2,6 +2,8 @@
 title: "a06-explainer"
 doc-id: "mb-2becc3e4"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-2becc3e4"]
 ---
 # Step 6 — Release into App 2: Explainer
 

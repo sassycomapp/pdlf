@@ -2,6 +2,8 @@
 title: "constraints-and-notes"
 doc-id: "mb-bdb1459e"
 updated: "2026-10-13"
+type: record
+aliases: ["mb-bdb1459e"]
 ---
 # Constraints and Notes — {project-name}
 

@@ -2,6 +2,9 @@
 title: "b12-config"
 doc-id: "mb-8b21d27b"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "business", "personal data and law"]
+aliases: ["mb-8b21d27b"]
 ---
 # Step 12 — Office Hours: Configuration
 

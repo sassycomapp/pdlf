@@ -2,6 +2,8 @@
 title: "d34-reference"
 doc-id: "mb-b9f09cb4"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-b9f09cb4"]
 ---
 # Step 34 — Architecture Audit: Reference
 

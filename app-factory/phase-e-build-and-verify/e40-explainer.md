@@ -2,6 +2,8 @@
 title: "e40-explainer"
 doc-id: "mb-8f756d68"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-8f756d68"]
 ---
 # Step 40 — Architecture Scan: Explainer
 

@@ -2,6 +2,9 @@
 title: "f46-config"
 doc-id: "mb-652cce5f"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "documents"]
+aliases: ["mb-652cce5f"]
 ---
 # Step 46 — Learning: Configuration
 

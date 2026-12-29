@@ -2,6 +2,8 @@
 title: "f41-test-spec"
 doc-id: "mb-8fd2257d"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-8fd2257d"]
 ---
 # Step 41: Release Readiness — Test Specification
 

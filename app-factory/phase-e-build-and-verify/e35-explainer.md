@@ -2,6 +2,8 @@
 title: "e35-explainer"
 doc-id: "mb-7febe5a3"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-7febe5a3"]
 ---
 # Step 35 — Build: Explainer
 

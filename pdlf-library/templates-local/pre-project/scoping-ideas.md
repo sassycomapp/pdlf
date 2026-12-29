@@ -2,6 +2,8 @@
 title: "scoping-ideas"
 doc-id: "mb-a83bbf27"
 updated: "2026-10-13"
+type: record
+aliases: ["mb-a83bbf27"]
 ---
 # Scoping Ideas — {project-name}
 

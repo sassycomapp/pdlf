@@ -2,6 +2,8 @@
 title: "c20-test-spec"
 doc-id: "mb-8714471c"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-8714471c"]
 ---
 # Step 20: Design system — Test Specification
 

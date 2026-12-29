@@ -2,6 +2,8 @@
 title: "g49-test-spec"
 updated: "2026-12-26"
 doc-id: "mb-29e78058"
+type: test
+aliases: ["mb-29e78058"]
 ---
 # Step 49: Platform of Mybizz — Test Specification
 

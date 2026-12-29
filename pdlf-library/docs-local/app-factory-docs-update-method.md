@@ -2,6 +2,9 @@
 title: "app-factory-docs-update-method"
 updated: "2026-12-28"
 doc-id: "mb-567f5152"
+type: system
+tags: ["PDLF", "documents"]
+aliases: ["mb-567f5152"]
 ---
 # App Factory Docs Update Method
 

@@ -2,6 +2,8 @@
 title: "a06-test-spec"
 doc-id: "mb-daa547b4"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-daa547b4"]
 ---
 # Step 6: Release into App 2 — Test Specification
 

@@ -2,6 +2,9 @@
 title: "a04-config"
 doc-id: "mb-6c5ff3d0"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF"]
+aliases: ["mb-6c5ff3d0"]
 ---
 # Step 4 — Feature for App 1: Configuration
 

@@ -2,6 +2,9 @@
 title: "pol-anvil-platform"
 doc-id: "mb-f219a912"
 updated: "2026-12-28"
+type: policy
+tags: ["PDLF", "screens", "database"]
+aliases: ["mb-f219a912"]
 ---
 # PDLF Policy — Anvil Platform
 

@@ -2,6 +2,8 @@
 title: "c28-placeholder"
 doc-id: "mb-b6f4ff5b"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-b6f4ff5b"]
 ---
 
 Placeholder only. Step 28 is not used. The number is kept so that every other step keeps its number; it has no step files.

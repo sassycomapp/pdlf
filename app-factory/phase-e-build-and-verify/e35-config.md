@@ -2,6 +2,9 @@
 title: "e35-config"
 doc-id: "mb-d062d332"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "screens", "database", "testing"]
+aliases: ["mb-d062d332"]
 ---
 # Step 35 — Build: Configuration
 

@@ -2,6 +2,9 @@
 title: "g47-config"
 updated: "2026-12-28"
 doc-id: "mb-59448466"
+type: step
+tags: ["PDLF", "hosting", "database"]
+aliases: ["mb-59448466"]
 ---
 # Step 47 — Client App (App 3): Configuration
 

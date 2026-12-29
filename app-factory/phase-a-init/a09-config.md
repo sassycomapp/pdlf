@@ -2,6 +2,9 @@
 title: "a09-config"
 doc-id: "mb-77e5e2b5"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF"]
+aliases: ["mb-77e5e2b5"]
 ---
 # Step 9 — Feature for Mgmt: Configuration
 

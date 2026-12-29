@@ -2,6 +2,9 @@
 title: "config"
 doc-id: "mb-dea37a55"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "database"]
+aliases: ["mb-dea37a55"]
 ---
 # PDLF System Configuration
 

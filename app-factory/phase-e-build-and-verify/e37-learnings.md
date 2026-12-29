@@ -2,6 +2,8 @@
 title: "e37-learnings"
 updated: "2026-12-27"
 doc-id: "mb-a5344cab"
+type: step
+aliases: ["mb-a5344cab"]
 ---
 # Step 37 — Learnings
 

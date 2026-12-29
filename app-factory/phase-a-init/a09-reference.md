@@ -2,6 +2,8 @@
 title: "a09-reference"
 doc-id: "mb-5f062048"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-5f062048"]
 ---
 # Step 9 — Feature for Mgmt: Reference
 

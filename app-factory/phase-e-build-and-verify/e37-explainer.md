@@ -2,6 +2,8 @@
 title: "e37-explainer"
 doc-id: "mb-880a9e2d"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-880a9e2d"]
 ---
 # Step 37 — Code Review: Explainer
 

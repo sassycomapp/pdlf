@@ -2,6 +2,8 @@
 title: "e38a-reference"
 doc-id: "mb-ee5b1678"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-ee5b1678"]
 ---
 # Step 38A — Package Check: Reference
 

@@ -2,6 +2,8 @@
 title: "g49-reference"
 updated: "2026-12-26"
 doc-id: "mb-32289c5c"
+type: step
+aliases: ["mb-32289c5c"]
 ---
 # Step 49 — Platform of Mybizz: Reference
 

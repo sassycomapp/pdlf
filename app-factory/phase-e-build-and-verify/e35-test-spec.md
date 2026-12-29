@@ -2,6 +2,8 @@
 title: "e35-test-spec"
 doc-id: "mb-e4dc7f9d"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-e4dc7f9d"]
 ---
 # Step 35: Build — Test Specification
 

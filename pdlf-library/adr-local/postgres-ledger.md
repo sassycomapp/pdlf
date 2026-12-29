@@ -2,6 +2,9 @@
 title: "postgres-ledger"
 doc-id: "mb-bca36603"
 updated: "2026-12-28"
+type: decision
+tags: ["PDLF", "database"]
+aliases: ["mb-bca36603"]
 ---
 # ADR — The PostgreSQL Ledger Is PDLF's Only Register
 

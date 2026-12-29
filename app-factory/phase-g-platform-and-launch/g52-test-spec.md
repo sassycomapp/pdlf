@@ -2,6 +2,8 @@
 title: "g52-test-spec"
 updated: "2026-12-26"
 doc-id: "mb-ab31bc39"
+type: test
+aliases: ["mb-ab31bc39"]
 ---
 # Step 52: Launch Conditions — Test Specification
 

@@ -2,6 +2,8 @@
 title: "c26-reference"
 doc-id: "mb-16a8e604"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-16a8e604"]
 ---
 # Step 26 — Screens Approved: Reference
 

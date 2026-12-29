@@ -2,6 +2,9 @@
 title: "e39-config"
 doc-id: "mb-a9424736"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "testing"]
+aliases: ["mb-a9424736"]
 ---
 # Step 39 — Triage: Configuration
 

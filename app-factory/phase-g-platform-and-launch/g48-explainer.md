@@ -2,6 +2,8 @@
 title: "g48-explainer"
 updated: "2026-12-26"
 doc-id: "mb-b9db8178"
+type: step
+aliases: ["mb-b9db8178"]
 ---
 # Step 48 — Release Image Definition: Explainer
 

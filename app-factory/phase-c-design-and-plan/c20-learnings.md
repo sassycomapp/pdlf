@@ -2,6 +2,8 @@
 title: "c20-learnings"
 updated: "2026-12-27"
 doc-id: "mb-c2d07f74"
+type: step
+aliases: ["mb-c2d07f74"]
 ---
 # Step 20 — Learnings
 

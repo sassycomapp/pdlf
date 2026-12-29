@@ -2,6 +2,8 @@
 title: "f42-test-spec"
 doc-id: "mb-60334d81"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-60334d81"]
 ---
 # Step 42: Release to App 2 — Test Specification
 

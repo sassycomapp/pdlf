@@ -2,6 +2,8 @@
 title: "e38-reference"
 doc-id: "mb-1c768333"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-1c768333"]
 ---
 # Step 38 — Quality Testing: Reference
 

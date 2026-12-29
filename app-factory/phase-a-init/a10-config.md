@@ -2,6 +2,9 @@
 title: "a10-config"
 doc-id: "mb-46b8aeb3"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "testing"]
+aliases: ["mb-46b8aeb3"]
 ---
 # Step 10 — Update to Mgmt: Configuration
 

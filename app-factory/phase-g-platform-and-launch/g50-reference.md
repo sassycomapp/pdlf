@@ -2,6 +2,8 @@
 title: "g50-reference"
 updated: "2026-12-26"
 doc-id: "mb-7193302e"
+type: step
+aliases: ["mb-7193302e"]
 ---
 # Step 50 — Platform of the Product: Reference
 

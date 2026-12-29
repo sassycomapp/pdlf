@@ -2,6 +2,9 @@
 title: "d34-config"
 doc-id: "mb-192abeee"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "security", "database"]
+aliases: ["mb-192abeee"]
 ---
 # Step 34 — Architecture Audit: Configuration
 

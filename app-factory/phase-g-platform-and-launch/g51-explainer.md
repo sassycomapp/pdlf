@@ -2,6 +2,8 @@
 title: "g51-explainer"
 updated: "2026-12-26"
 doc-id: "mb-fc4538b3"
+type: step
+aliases: ["mb-fc4538b3"]
 ---
 # Step 51 — Test Client Instance: Explainer
 

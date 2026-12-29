@@ -2,6 +2,8 @@
 title: "e40-test-spec"
 doc-id: "mb-57eabeaa"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-57eabeaa"]
 ---
 # Step 40: Architecture Scan — Test Specification
 

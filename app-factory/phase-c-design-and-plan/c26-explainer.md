@@ -2,6 +2,8 @@
 title: "c26-explainer"
 doc-id: "mb-f48ddbe5"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-f48ddbe5"]
 ---
 # Step 26 — Screens Approved: Explainer
 

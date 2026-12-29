@@ -2,6 +2,8 @@
 title: "d32-test-spec"
 doc-id: "mb-4f9f675a"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-4f9f675a"]
 ---
 # Step 32: Create the scaffold — Test Specification
 

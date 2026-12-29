@@ -2,6 +2,8 @@
 title: "a02-explainer"
 doc-id: "mb-1f23d447"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-1f23d447"]
 ---
 # Step 2 — New application, no context: Explainer
 

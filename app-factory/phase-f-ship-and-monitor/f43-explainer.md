@@ -2,6 +2,8 @@
 title: "f43-explainer"
 doc-id: "mb-e972f522"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-e972f522"]
 ---
 # Step 43 — Client Instance Check: Explainer
 

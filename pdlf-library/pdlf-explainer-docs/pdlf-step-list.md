@@ -2,6 +2,9 @@
 title: "pdlf-step-list"
 doc-id: "mb-7c3e91b5"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF"]
+aliases: ["mb-7c3e91b5"]
 ---
 
 # PDLF — Step List

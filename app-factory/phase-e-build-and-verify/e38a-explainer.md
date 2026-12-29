@@ -2,6 +2,8 @@
 title: "e38a-explainer"
 doc-id: "mb-4393301e"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-4393301e"]
 ---
 # Step 38A — Package Check: Explainer
 

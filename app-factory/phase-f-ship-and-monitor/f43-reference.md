@@ -2,6 +2,8 @@
 title: "f43-reference"
 doc-id: "mb-6e45109d"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-6e45109d"]
 ---
 # Step 43 — Client Instance Check: Reference
 

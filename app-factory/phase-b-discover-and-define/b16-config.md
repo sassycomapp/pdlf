@@ -2,6 +2,9 @@
 title: "b16-config"
 doc-id: "mb-e2e6e760"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "documents"]
+aliases: ["mb-e2e6e760"]
 ---
 # Step 16 — Domain Modeling: Configuration
 

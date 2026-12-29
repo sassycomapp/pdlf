@@ -2,6 +2,8 @@
 title: "f45-explainer"
 doc-id: "mb-b969afeb"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-b969afeb"]
 ---
 # Step 45 — Production Check: Explainer
 

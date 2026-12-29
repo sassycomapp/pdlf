@@ -2,6 +2,8 @@
 title: "a10-test-spec"
 doc-id: "mb-206988a2"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-206988a2"]
 ---
 # Step 10: Update to Mgmt — Test Specification
 

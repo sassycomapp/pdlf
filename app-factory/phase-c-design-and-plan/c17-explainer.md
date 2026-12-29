@@ -2,6 +2,8 @@
 title: "c17-explainer"
 doc-id: "mb-7154c13e"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-7154c13e"]
 ---
 # Step 17 — Create Anvil Data Tables: Explainer
 

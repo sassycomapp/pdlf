@@ -2,6 +2,8 @@
 title: "e35a-reference"
 doc-id: "mb-ca3e2562"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-ca3e2562"]
 ---
 # Step 35A — Testing: Reference
 

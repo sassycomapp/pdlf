@@ -2,6 +2,8 @@
 title: "f42a-explainer"
 doc-id: "mb-7cffd04f"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-7cffd04f"]
 ---
 # Step 42A — Release Regression: Explainer
 

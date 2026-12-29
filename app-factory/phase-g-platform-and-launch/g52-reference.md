@@ -2,6 +2,8 @@
 title: "g52-reference"
 updated: "2026-12-26"
 doc-id: "mb-1a498cb5"
+type: step
+aliases: ["mb-1a498cb5"]
 ---
 # Step 52 — Launch Conditions: Reference
 

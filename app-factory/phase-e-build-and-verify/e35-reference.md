@@ -2,6 +2,8 @@
 title: "e35-reference"
 doc-id: "mb-a32fbe97"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-a32fbe97"]
 ---
 # Step 35 — Build: Reference
 

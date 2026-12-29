@@ -2,6 +2,8 @@
 title: "rebuild-pdlf-findings"
 updated: "2026-12-26"
 doc-id: "mb-06df98cf"
+type: record
+aliases: ["mb-06df98cf"]
 ---
 # Rebuild PDLF — Findings
 

@@ -2,6 +2,9 @@
 title: "a07-config"
 doc-id: "mb-0b4e0294"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "hosting"]
+aliases: ["mb-0b4e0294"]
 ---
 # Step 7 — Create App 3: Configuration
 

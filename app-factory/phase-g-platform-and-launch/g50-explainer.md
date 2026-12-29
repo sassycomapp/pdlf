@@ -2,6 +2,8 @@
 title: "g50-explainer"
 updated: "2026-12-26"
 doc-id: "mb-69c213a0"
+type: step
+aliases: ["mb-69c213a0"]
 ---
 # Step 50 — Platform of the Product: Explainer
 

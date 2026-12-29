@@ -2,6 +2,9 @@
 title: "spec-pdlf-process-tests"
 doc-id: "mb-b514a377"
 updated: "2026-12-28"
+type: specification
+tags: ["PDLF", "testing"]
+aliases: ["mb-b514a377"]
 ---
 # Spec: PDLF Process Tests
 

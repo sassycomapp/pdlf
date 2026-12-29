@@ -2,6 +2,8 @@
 title: "b15-reference"
 doc-id: "mb-cbf1cd96"
 updated: "2026-12-28"
+type: step
+aliases: ["mb-cbf1cd96"]
 ---
 # Step 15 — Engineering Review: Reference
 

@@ -2,6 +2,8 @@
 title: "e40-learnings"
 updated: "2026-12-27"
 doc-id: "mb-67301369"
+type: step
+aliases: ["mb-67301369"]
 ---
 # Step 40 — Learnings
 

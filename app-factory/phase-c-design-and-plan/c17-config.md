@@ -2,6 +2,9 @@
 title: "c17-config"
 doc-id: "mb-536f2e3d"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "database", "security"]
+aliases: ["mb-536f2e3d"]
 ---
 # Step 17 — Create Anvil Data Tables: Configuration
 

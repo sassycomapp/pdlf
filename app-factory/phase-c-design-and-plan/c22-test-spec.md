@@ -2,6 +2,8 @@
 title: "c22-test-spec"
 doc-id: "mb-868d36a0"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-868d36a0"]
 ---
 # Step 22: Screen requirements — Test Specification
 

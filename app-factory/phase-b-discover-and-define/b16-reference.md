@@ -2,6 +2,8 @@
 title: "b16-reference"
 doc-id: "mb-741c244a"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-741c244a"]
 ---
 # Step 16 — Domain Modeling: Reference
 

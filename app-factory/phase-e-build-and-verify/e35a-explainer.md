@@ -2,6 +2,8 @@
 title: "e35a-explainer"
 doc-id: "mb-ca5481a1"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-ca5481a1"]
 ---
 # Step 35A — Testing: Explainer
 

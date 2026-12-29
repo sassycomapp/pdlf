@@ -2,6 +2,8 @@
 title: "README"
 doc-id: "mb-ab3dbf19"
 updated: "2026-12-28"
+type: step
+aliases: ["mb-ab3dbf19"]
 ---
 # App Factory
 

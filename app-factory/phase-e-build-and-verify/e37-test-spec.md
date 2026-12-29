@@ -2,6 +2,8 @@
 title: "e37-test-spec"
 doc-id: "mb-5a7320b0"
 updated: "2026-12-26"
+type: test
+aliases: ["mb-5a7320b0"]
 ---
 # Step 37: Code Review — Test Specification
 

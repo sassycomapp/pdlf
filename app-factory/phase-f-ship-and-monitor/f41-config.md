@@ -2,6 +2,9 @@
 title: "f41-config"
 doc-id: "mb-dccc0401"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF", "testing", "hosting", "security"]
+aliases: ["mb-dccc0401"]
 ---
 # Step 41 — Release Readiness: Configuration
 

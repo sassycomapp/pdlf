@@ -2,6 +2,9 @@
 title: "a02-config"
 doc-id: "mb-052a9eac"
 updated: "2026-12-28"
+type: step
+tags: ["PDLF"]
+aliases: ["mb-052a9eac"]
 ---
 # Step 2 — New application, no context: Configuration
 

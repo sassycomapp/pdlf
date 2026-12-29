@@ -2,6 +2,8 @@
 title: "b14-explainer"
 doc-id: "mb-0111675e"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-0111675e"]
 ---
 # Step 14 — CEO Review: Explainer
 

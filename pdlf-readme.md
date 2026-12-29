@@ -2,6 +2,9 @@
 title: "README"
 doc-id: "mb-eba493f3"
 updated: "2026-12-28"
+type: system
+tags: ["PDLF", "documents"]
+aliases: ["mb-eba493f3"]
 ---
 # PDLF
 

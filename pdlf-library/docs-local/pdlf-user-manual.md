@@ -1,7 +1,10 @@
 ---
 title: "pdlf-user-manual"
-updated: "2026-12-28"
+updated: "2026-12-29"
 doc-id: "mb-6ea8e798"
+type: system
+tags: ["PDLF", "documents"]
+aliases: ["mb-6ea8e798"]
 ---
 # PDLF User Manual
 
@@ -47,6 +50,8 @@ How David runs PDLF. Claude does the work and solves the technical problems. Dav
 6. Answer Claude's questions. For a new project it asks the project's name.
 
 To see where every step stands, open `planned-work\devlog.md` in the project library. It shows every step, every planned stop, how many stops are behind you and what waits for you. Claude keeps it up to date; never edit it.
+
+To see how far the step under way has come, open `step-progress-log.md` at the top of the project library. It lists the tasks of that step, or the tickets while the app is built, and where each one stands. It is written anew each time a task moves, and starts again with the next step's list; never edit it.
 
 ## 3. How a run goes
 

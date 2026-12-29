@@ -1,7 +1,10 @@
 ---
 title: "b11-config"
 doc-id: "mb-ea7e8074"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: step
+tags: ["PDLF", "access and roles", "hosting"]
+aliases: ["mb-ea7e8074"]
 ---
 # Step 11 — Init: Configuration
 
@@ -170,7 +173,7 @@ What belongs in each folder:
 | `legal-local\` | The default clauses the clause builder offers the client, and Mybizz's agreements with the client |
 | `pdlf-outputs\` | One folder per PDLF step: the Step Receipt, the test evidence and a copy of every output |
 | `pdlf-tickets\` | The build tickets, one markdown file each |
-| `planned-work\` | The project's planned work, one file per task; and `devlog.md`, where every PDLF step stands |
+| `planned-work\` | The project's planned work, one file per task; and `devlog.md`, where every PDLF step stands. The tasks of the step under way are in `step-progress-log.md`, at the top of the project library; `pdlf-task.py` writes it |
 | `policy-local\`, `specifications-local\`, `standard-operating-procedures-local\`, `prompts-local\`, `templates-local\` | Policies, specifications, procedures, prompts and templates that belong to this project only |
 | `pre-project\` | The three pre-project files of a new application |
 | `reference-platform-local\` | A reference platform's source code (`source\`), its documentation (`reference\`) and David's notes on it (`notes\`). Never committed |

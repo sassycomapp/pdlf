@@ -2,6 +2,8 @@
 title: "e36-reference"
 doc-id: "mb-60ebe004"
 updated: "2026-12-26"
+type: step
+aliases: ["mb-60ebe004"]
 ---
 # Step 36 — Design Review: Reference
 

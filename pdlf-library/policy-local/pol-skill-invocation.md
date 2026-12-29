@@ -2,6 +2,9 @@
 title: "pol-skill-invocation"
 doc-id: "mb-507292ab"
 updated: "2026-12-28"
+type: policy
+tags: ["PDLF"]
+aliases: ["mb-507292ab"]
 ---
 # PDLF Policy — Skill Invocation
 

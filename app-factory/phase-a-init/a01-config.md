@@ -1,7 +1,10 @@
 ---
 title: "a01-config"
 doc-id: "mb-0aff45b8"
-updated: "2026-12-28"
+updated: "2026-12-29"
+type: step
+tags: ["PDLF", "database", "testing"]
+aliases: ["mb-0aff45b8"]
 ---
 # Step 1 — Orchestrator: Configuration
 
@@ -59,8 +62,8 @@ A run goes from one planned stop to the next without waiting for David. A stop c
 
 | Session | Started by | What it does |
 |---|---|---|
-| Leading session | David, with `/pdlf-init` | Takes the entry or finds where the run stands; has the Systems Manager make each step's task map and job sheets; does the tasks of the steps marked "leading" itself; starts a step session for every other task, one at a time, in the order of the route; has the method passed and passes the quality; tells David the result in the five lines of the step report; holds the planned stop, and ends there |
-| Systems Manager | The leading session, with the Agent tool as `systems-manager`, fresh for every call | Maps, job sheets and the pass of the method, as [[[pdlf:pdlf-library/systems-manager/systems-manager-reference]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-reference.md) sets out. It starts no session |
+| Leading session | David, with `/pdlf-init` | Takes the entry or finds where the run stands; takes each step's task map from the Controller, has the Librarian supply the extract and the QC the criteria of each task, and joins them in the job sheet; does the tasks of the steps marked "leading" itself; starts a step session for every other task, one at a time, in the order of the route; has the QC inspect and release each task; tells David the result in the five lines of the step report; holds the planned stop, and ends there |
+| Controller, Librarian and QC | As [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md) sets out | The Controller: task maps. The Librarian: extracts. The QC: criteria, inspections and the release of each task. Each as [[[pdlf:pdlf-library/agency/agency-reference]]](C:/pdlf/pdlf-library/agency/agency-reference.md) sets out |
 | Step session | The leading session | Does one task of a step, or one ticket from Step 35 to Step 39, closes it, and ends |
 
 David's `/pdlf-init` is his instruction to start the step sessions of the stretch. A step session is started with `start_session`:
@@ -78,11 +81,13 @@ David's `/pdlf-init` is his instruction to start the step sessions of the stretc
 | `background` | Where the run stands, what the step before left, and every answer David has given that bears on this step |
 
 - **One at a time.** The next step session starts only when the last one has ended and its result is checked.
-- **Checking a result.** When a step session says `Ready for the passes`, the leading session has the method passed and passes the quality, as Tasks and the Lock of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) sets out, and tells the session to close. Then it reads the ledger, not the report: `python3 /mnt/c/mybizz/scripts/pdlf-task.py show {slug} {run} {step}` shows the task closed; with the last task the step's row is `complete` or `skipped` (a ticket's Step 39 is ready for its group); no finding of it is open; the devlog matches (`--check`); and the project's repositories are clean and level with GitHub. What is missing goes back to the same session.
-- **Quality.** The leading session answers for every result it accepts. It reads the task's real outputs, whole, and judges what no rule states: whether the work does what the step is for, is complete and consistent with the steps before it, and meets good practice. Which standards apply is the Systems Manager's to say. Where the two disagree, the canonical document decides.
+- **Checking a result.** When a step session says `Ready for inspection`, the leading session calls the QC, as Tasks and the Lock of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) sets out. The QC closes the task. Then the leading session reads the ledger, not the report: `python3 /mnt/c/mybizz/scripts/pdlf-task.py show {slug} {run} {step}` shows the task closed; with the last task the step's row is `complete` or `skipped` (a ticket's Step 39 is ready for its group); no finding of it is open; the devlog matches (`--check`); and the project's repositories are clean and level with GitHub. What is missing goes back to the same session.
+- **Quality.** The QC answers for the quality of every result. It reads the task's real outputs, whole, and judges also what no rule states: whether the work does what the step is for, is complete and consistent with the steps before it, and meets good practice. Which rules apply is the Librarian's to supply. Where two agents disagree, the Controller settles it from the canonical document.
+- **Never put to David.** A setting, link, fault or choice of a tool, a program or a PDLF document is the leading session's to settle, whoever names it. What a document states is restored where the workspace may write. What it may not write is prepared as Writing Outside the Project's Folder of the execution discipline sets out, and put in place at the planned stop. A disagreement between documents that a later step settles is recorded there as a finding. The step report names what was settled in one line, with no question and no list of faults.
 - **A question for David.** The step session writes `Waiting for David: {the question}` as the first line of its row's `notes_for_next_session`, updates the devlog and ends its turn with the question, its recommendation and the reason. The leading session puts it to David in the same words and forwards his answer, quoted, to the same session, which removes the line. A click the Claude app itself asks for is made by David in the step session; the leading session gives him the link.
 - **A pause.** The app continues the leading session when a step session ends. Where the app waits instead, David types "continue" in the leading session, and it goes on from the ledger.
-- **Not possible.** Where a step session cannot be started, the leading session carries out that one task itself, and then stops and asks David to run `/pdlf-init` in a new session.
+- **A start the app refuses because the turn began by itself.** The app does so while David works over Remote Control. The session tries again on the next turn the app gives it. Where that is refused too, the whole message to David is: "Please type continue: the app needs a message from you to start the next session."
+- **Not possible.** Where a step session cannot be started for any other reason, the leading session carries out that one task itself, and then stops and asks David to run `/pdlf-init` in a new session.
 
 ## Session settings
 
@@ -105,7 +110,7 @@ The permission mode is `acceptEdits` for every session. **Main** is `claude-opus
 | `medium` | The work needs judgement inside settled decisions |
 | `high` | The work sets decisions, or a lighter setting has failed on it |
 
-Where both passes return a task twice for the same kind of fault, the rest is done with the next heavier setting. The setting used is in the report of the task, with its reason in one clause.
+Where the QC returns a task twice for the same kind of fault, the rest is done with the next heavier setting. The setting used is in the report of the task, with its reason in one clause.
 
 **The leading session sets itself** at its start, before it reads anything but this step's files:
 
@@ -123,7 +128,7 @@ Claude Code lets these commands run outside its sandbox without asking, only whe
 |---|---|
 | `bash /mnt/c/mybizz/scripts/pdlf-sql.sh "<SQL>"` | Reads and writes the ledger |
 | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} "{message}"` | Commits one repository of the project and sends it to GitHub, after a secret scan. `{repository}` is `{slug}-project-library`, `{slug}-app1`, `{slug}-app3` or `{slug}-deploy`; for Mgmt also `mb-5-mgmt`. For the project library it also updates GBrain |
-| `python3 /mnt/c/mybizz/scripts/pdlf-task.py {command} ...` | Starts, checks, passes and closes tasks in the ledger, and shows them, as [[[pdlf:pdlf-library/systems-manager/systems-manager-config]]](C:/pdlf/pdlf-library/systems-manager/systems-manager-config.md) lists |
+| `python3 /mnt/c/mybizz/scripts/pdlf-task.py {command} ...` | Starts, checks, passes and closes tasks in the ledger, and shows them, as [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md) lists |
 | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} --pull` | Brings GitHub's changes to this computer |
 | `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-{slug}/{app} ...` with `start`, `stop`, `run pytest ...`, `run ts_signin.py ...`, `run ts_load.py ...`, `run-hosted ts_signin.py ...`, `browse ...`, `image-start ...` or `image-stop` | The test runtime, the tests and the test browser. A skill or step that writes `$B` or `browse` means the form with `browse` |
 
