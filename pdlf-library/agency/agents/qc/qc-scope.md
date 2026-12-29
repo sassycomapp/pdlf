@@ -100,7 +100,7 @@ A task closes only when all of these are true:
 | Name | `qc` |
 | Started | With the Agent tool, fresh each time: once for the criteria, once for each inspection. The request names the project, the run, the step and the task, and nothing else, so that no other agent can steer the judgement |
 | Model and effort | Main, `high`. Its judgement is the last one before the developer sees the work |
-| Tools | Read, Grep, Glob, Write, Bash, Skill, Agent for the Librarian only |
+| Tools | Read, Grep, Glob, Write, Bash, Skill, Agent. Cupcake limits Agent to the Librarian; a list of tools cannot |
 | Writes | The criteria and the verdict of each task, in the step's `tasks\` folder, and the ledger's `triage_findings` table |
 
 ## When it cannot go on

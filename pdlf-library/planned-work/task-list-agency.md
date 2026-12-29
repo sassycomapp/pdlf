@@ -7,7 +7,7 @@ aliases: ["mb-6ba6f059"]
 ---
 # Task list: the Agency
 
-**Where we are:** the design is approved and written. Building has not started.
+**Where we are:** the design is approved and written. Work 1 is proved.
 
 | No. | Task | Who | Status |
 |---|---|---|---|
@@ -15,9 +15,9 @@ aliases: ["mb-6ba6f059"]
 | 1 | The intent, the scopes of the four agents, the two maps and the list of skills | David and Claude | ✅ Done, approved |
 | 2 | The Agency's explainer, reference, configuration, learnings and plan | Claude | ✅ Done; each names what is not yet in place |
 | 3 | The Agency's names and duties in the PDLF and Mybizz documents | Claude | ✅ Done |
-| 4 | Types, tags and searchable names in every document; the search word list; the rule for `commit-all.sh` | Claude, then one `commit-all.sh` by David | 🟨 Written; reaches GBrain at the next `commit-all.sh` |
+| 4 | Types, tags and searchable names in every document; the search word list; the rule for `commit-all.sh` | Claude, then one `commit-all.sh` by David | ✅ Done; in GBrain |
 | | **Work 1: Prove the structure** | | |
-| 5 | Four empty agents that start, continue and answer each other; one forbidden action of each refused | Claude | ⬜ To do: waits for David's go-ahead |
+| 5 | Four empty agents that start, continue and answer each other; one forbidden action of each refused | Claude; David starts the test with one command | ✅ Done: 17 of 17 in the terminal, and the check in the Claude app |
 | | **Work 2: Cupcake for Claude Code** | | |
 | 6 | Write the 27 rule sources | Claude | ✅ Done |
 | 7 | Bring the rules level with the four scopes; adapt `mb-compile-rules`; connect Cupcake; compile and test | Claude, then David | ⏸ On hold by David |

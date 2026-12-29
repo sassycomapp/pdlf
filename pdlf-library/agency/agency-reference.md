@@ -48,6 +48,8 @@ Every `pdlf-task.py` and `pdlf-sql.sh` command is run as a command of its own, e
 16. The subagent starts the task in the ledger, reads the rules of each piece of work before it begins that piece, does the work, and runs the evidence check until it passes.
     - Where several pieces go into one output, each is drafted in the temporary folder and joined at the end, because every rule must be opened before the first writing of the output it governs.
     - A question goes to the Orchestrator, which gets the answer from the Librarian and continues the same subagent.
+    - A continued subagent answers later. The Orchestrator ends its turn with the one word WAITING; the subagent sends its answer to the Orchestrator with SendMessage, which starts the Orchestrator again.
+    - The Controller does not message an Orchestrator that has reported WAITING. It waits for the report that begins with DONE.
     - A task that grew too big stops at a finished piece. The Controller makes a new task for the rest.
 17. Call the QC.
 
@@ -62,7 +64,7 @@ Every `pdlf-task.py` and `pdlf-sql.sh` command is run as a command of its own, e
 20. Write the verdict:
     - findings: each with the place, the rule by document and section, and what must change; none for a pass;
     - answers: one for each LOOK line, copied exactly, with the answer and its source.
-21. With findings, the Orchestrator returns them to the same subagent in one list. After the correction the evidence check runs again, and the QC inspects again.
+21. With findings, the Orchestrator returns them to the same subagent in one list. The waiting of point 16 applies. After the correction the evidence check runs again, and the QC inspects again.
 22. Without findings, record the pass and close the task.
 23. For each finding, name what let it through: a rule nobody named, a missing link, a check that does not exist. The Librarian corrects the knowledge; the Controller corrects everything else.
 

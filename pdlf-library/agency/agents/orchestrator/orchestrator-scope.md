@@ -135,7 +135,7 @@ The skills a step prescribes, such as `mb-form-builder` or `code-review`, are us
 
 | Need | Provided by |
 |---|---|
-| Proof on the PC that an agent started by the Controller can start and continue subagents of its own | Claude |
+| Proof on the PC that an agent started by the Controller can start and continue subagents of its own | In place: structure test, 2026-12-29 |
 | `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` set to 4 in Claude Code's settings. The standard value, 3, ends at a subagent's helper, and a review run by a helper needs one level more | The developer, in the settings |
 | `pdlf-task.py`: the command `sheet` accepted from the `orchestrator`, for a job sheet that points to the map, the extract and the criteria | Claude |
 | Step 1, `pdlf-init` and `spec-execution-discipline` written for the four agents, with full reading of documents replaced by the extract | Claude |
