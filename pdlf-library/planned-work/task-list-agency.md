@@ -20,13 +20,13 @@ aliases: ["mb-6ba6f059"]
 | 5 | Four empty agents that start, continue and answer each other; one forbidden action of each refused | Claude; David starts the test with one command | ✅ Done: 17 of 17 in the terminal, and the check in the Claude app |
 | | **Work 2: Cupcake for Claude Code** | | |
 | 6 | Write the 27 rule sources | Claude | ✅ Done |
-| 7 | Bring the rules level with the four scopes; adapt `mb-compile-rules`; connect Cupcake; compile and test | Claude, then David | ⏸ On hold by David |
+| 7 | Bring the rules level with the four scopes; adapt `mb-compile-rules`; connect Cupcake; compile and test the 18 rules for every session | Claude; David runs one command | ✅ Done: 117 of 117 tests in Cupcake, and a live refusal |
 | | **Work 3: The Librarian** | | |
 | 8 | The catalogue, the check of an extract, the agent and its skills | Claude | ⬜ To do: after work 1 |
 | | **Work 4: The lock** | | |
 | 9 | One pass by the QC, and the four agents' names and duties in `pdlf-task.py`, `check-task.py`, `pdlf-lock.sql`, `install-pdlf-lock.sh` and their tests | Claude, then one command by David | ⬜ To do: after work 3 |
 | | **Work 5: The other three agents** | | |
-| 10 | The Controller, the Orchestrator and the QC, with their skills | Claude | ⬜ To do: after work 4 |
+| 10 | The Controller, the Orchestrator and the QC, with their skills; then compile the 9 Cupcake rules of the agents | Claude | ⬜ To do: after work 4 |
 | 11 | Step 1, `pdlf-init` and the PDLF documents: full reading replaced by the extract; tests PR-15; `c23-config` (inputs and the GBrain answer); `spec-artifact-handover` 2.5; tool faults are never David's question | Claude | ⬜ To do: after work 4 |
 | | **Work 6: The proof of concept** | | |
 | 12 | Tests T1 to T6 on one ordinary PDLF task | Claude | ⬜ To do: after work 5 |

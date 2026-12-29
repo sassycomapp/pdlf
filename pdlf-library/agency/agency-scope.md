@@ -102,10 +102,10 @@ The Mybizz documents are finite, so completeness is a requirement and is proved 
 |---|---|---|
 | Scopes and maps | The four scopes, the two maps and the list of 23 skills, all approved | Nothing |
 | Knowledge graph | Links and topics in the documents; `docmap.md`; `sysmap.md`; GBrain; `reading-list.py`; `map-links.py` | The catalogue, and the check of an extract against its sources |
-| Skills | `mb-project-docs`, `mb-sysdoc-creator`, `mb-submit-memory`, `pdlf-init`, `mb-sentinel-review`, `mb-compile-rules` | The other 17. `pdlf-init` and `mb-compile-rules` are also adapted to the Agency and to Claude Code |
+| Skills | `mb-project-docs`, `mb-sysdoc-creator`, `mb-submit-memory`, `pdlf-init`, `mb-sentinel-review`, `mb-compile-rules` | The other 17. `pdlf-init` is also adapted to the Agency |
 | Agents | None | The four agent files |
 | Lock | In the ledger, with two separate passes | One pass, given by the QC |
-| Cupcake | The program, and 27 rule sources for Claude Code | The connection to Claude Code; the compiled and tested rules |
+| Cupcake | The program, connected to Claude Code; 27 rule sources; 18 rules in force, tested | The other 9 rules, compiled when the agents are installed |
 | PDLF documents | Each duty is named with its agent | Written throughout for the four agents, with full reading replaced by the extract |
 
 What each agent needs before it can start is listed at the end of its scope.

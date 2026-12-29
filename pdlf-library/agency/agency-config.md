@@ -90,7 +90,7 @@ The job sheet points to the map, the extract and the criteria, and copies none o
 - The four agent files.
 - In `pdlf-task.py` and `pdlf-lock.sql`: the recording by the agents named above, and the one pass of the QC. The lock holds two passes, `method` and `quality`.
 - The extract and the criteria as files that `check-task.py` reads.
-- The Cupcake rules that hold each agent to its limits: written, not compiled.
+- The 9 Cupcake rules that hold each agent to its limits: written, and compiled when the agents are installed. The 18 rules for every session are in force.
 
 ## Links
 
