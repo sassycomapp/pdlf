@@ -1,7 +1,7 @@
 ---
 title: "c23-config"
 doc-id: "mb-1cbe5e07"
-updated: "2026-12-28"
+updated: "2026-12-30"
 type: step
 tags: ["PDLF", "screens"]
 aliases: ["mb-1cbe5e07"]
@@ -30,9 +30,9 @@ The fixed values of Step 23. Agent-facing. What the agent does, in order: [[[pdl
 | Input | Where |
 |---|---|
 | Requirement index | `{slug}-project-library\docs-local\design\{run}\requirement-index.md` |
-| Screen requirements | The sections of the forms the index marks `new` or `changed`, in the `screens.md` files it names |
+| Screen requirements | The sections of the forms the index marks `new` or `changed`, in the `screens.md` files it names; for a task, those of its own features |
 | Design system | `{slug}-project-library\docs-local\DESIGN.md` |
-| Tickets, user flows and flow diagrams | `{slug}-project-library\pdlf-tickets\{run}\`; `docs-local\user-flows.md`; `pdlf-outputs\c19\` |
+| Tickets, user flows and flow diagrams | `{slug}-project-library\pdlf-tickets\{run}\`; `docs-local\user-flows.md`; `pdlf-outputs\c19\`; for a task, those of its own features |
 | Theme documentation | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\`: `base-inventory.md` and `usage-guide.md`, opened in full by every task that needs them; a component's own file in `components\` when that component is compared |
 | UI rules | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) sections 3, 12 and 13 |
 | Context pack | [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack\|Spec: Skill Context Pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) |
@@ -78,6 +78,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | Sync or send anything off this machine (the privacy stop-gate) | Decline |
 | Vendored-installation warning | Note it on the receipt; change nothing |
 | Cross-project learnings | Keep learnings to this project |
+| Save the result to GBrain, or log learnings to it | Decline: memory is written at a planned stop, with David's approval |
 | Question tuning | Write no tuning preference |
 | Areas to focus on | All seven design dimensions |
 | Visual mock-ups, comparison board, mock-up updates, "show me what 10/10 looks like" | Skip: text only |

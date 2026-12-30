@@ -1,18 +1,18 @@
 ---
 title: "a01-reference"
 doc-id: "mb-a0973e59"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: step
 aliases: ["mb-a0973e59"]
 ---
 # Step 1 — Orchestrator: Reference
 
-What the orchestrator does, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md). Every step it runs follows [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md); every gate follows [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md). The ledger is read and written through `pdlf-sql.sh`, as the configuration sets out.
+What the Orchestrator does, in order. Agent-facing. Where an item speaks with David, the Orchestrator ends its turn with the question and the Controller puts it to him; where an item needs work on the application, a subagent does it. Fixed values: [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md). Every step it runs follows [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md); every gate follows [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md). The ledger is read and written through `pdlf-sql.sh`, as the configuration sets out.
 
 ## 1. Start
 
 1. Check the session was started in a project workspace, `/home/dev-p/claude-workspace/Projects-<name>`, and take the slug from its `.claude/settings.local.json`: the one folder `/mnt/c/dev/dev-{slug}` in `additionalDirectories`. If there is no such workspace or folder: stop, and ask David to start a new session in the project's workspace and run `/pdlf-init` again. From here, write every file of the project through its real path, `/mnt/c/dev/dev-{slug}/...`; a step's paths written as `C:\dev\dev-{slug}\...` mean the same place.
-2. Check the ledger answers. If it does not: stop and raise a deviation. Then set this session, the leading session, as "Session settings" of the configuration sets out (test PR-12).
+2. Check the ledger answers. If it does not: stop and raise a deviation. The settings of the agents are in "Session settings" of the configuration (test PR-12).
 
 ## 2. The resume check
 
@@ -40,16 +40,16 @@ What the orchestrator does, in order. Agent-facing. Fixed values: [[[pdlf:app-fa
 
 12. Take the step the resume check gives. A step outside the run's route is never taken.
 13. Check its dependencies in the configuration are `complete` or `skipped`, and every gate before it in the route is passed for the run (test PR-01). If the step is Step 50, also check no other run of the app is active. If the run is waiting: report which wait, and stop. If any other check fails: find out why, and correct what a step before left undone; stop only where the correction is David's to decide.
-14. Take the step's task map from the Controller. Then, for each task in turn, prepare its job sheet with the Librarian's extract and the QC's criteria, as Tasks and the Lock of the execution discipline sets out (test PR-15), and have it done: where "Session settings" of the configuration says the step runs in the leading session, read its configuration, reference and test specification in its phase folder, and do the task under the execution discipline, from substep 0. Otherwise choose the model and effort, start a step session, as "How the sessions run" sets out, and end the turn. When it has ended, have the QC inspect and close the task as that section sets out, then prepare the next job sheet. For the tickets, this is one step session for each ticket of the group, one after the other. A step already under way without a task map gets its map first, and its unfinished work is the first task.
-15. Give David the step report. Then:
-    1. **The next step belongs to the same stretch:** go to item 12 with it, without waiting.
-    2. **A planned stop is reached:** hold it, as At a Planned Stop of the execution discipline sets out, and end the session's work. The next stretch starts with `/pdlf-init` in a new session.
+14. Take the step's task map from the Controller. Then, for each task in turn, prepare its job sheet with the Librarian's extract and the QC's criteria, as Tasks and the Lock of the execution discipline sets out (test PR-15), and have it done: choose the model and effort as "Session settings" of the configuration sets out, and start a subagent for it. When it has ended, have the QC inspect and close the task, then prepare the next job sheet. For the tickets, this is one subagent for each ticket of the group, one after the other. A step already under way without a task map gets its map first, and its unfinished work is the first task.
+15. End with the step report, which the Controller gives to David. Then:
+    1. **The next step belongs to the same stretch:** the Controller starts a fresh Orchestrator at item 12 with it, without waiting.
+    2. **A planned stop is reached:** it is held as At a Planned Stop of the execution discipline sets out, and the session's work ends. The next stretch starts with `/pdlf-init` in a new session.
     3. **The route has no further step:** say the run is finished.
 
 ## 5. At a gate
 
-16. Only the leading session offers a gate. When the step's reference reaches its gate, after its gate summary and David's yes: give David the command of the configuration for the gate, with the slug, the run and, for `build-verified`, every ticket he approved, and wait until he confirms it ran. Never run it, and never write to the `gates` table.
-17. Read the `gates` row for the gate and the run. If it is not there and passed: tell David and stop. Otherwise the step continues past its gate (test PR-03).
+16. Only the Controller offers a gate. When the step's reference reaches its gate, after its gate summary and David's yes, the Controller gives David the command of the configuration for the gate, with the slug, the run and, for `build-verified`, every ticket he approved, and waits until he confirms it ran. No agent runs it or writes to the `gates` table.
+17. The Orchestrator reads the `gates` row for the gate and the run. If it is not there and passed: tell David and stop. Otherwise the step continues past its gate (test PR-03).
 
 ## 6. Re-running part of a run
 

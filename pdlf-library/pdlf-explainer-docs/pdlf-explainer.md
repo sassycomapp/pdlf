@@ -1,7 +1,7 @@
 ---
 title: "pdlf-explainer"
 doc-id: "mb-4ba5a053"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: system
 tags: ["PDLF", "documents"]
 aliases: ["mb-4ba5a053"]
@@ -98,13 +98,13 @@ Why the same pattern everywhere: a pattern written once and run by the orchestra
 
 ### Sessions and planned stops
 
-David starts a session and types `/pdlf-init`. That leading session has each step cut into tasks, starts a session for each task with the lightest model and effort that do it well, has the result passed and starts the next. It goes on until a planned stop: a gate, the end of a group of tickets, or a point in a release where David acts. In between, David is asked only about intent, or for something only he can do. After each planned stop he starts a new leading session. The stops are listed in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), and `planned-work\devlog.md` in the project library shows how far the run is.
+David opens a session and types `/pdlf-init`. That session is the Controller. It cuts each step into tasks, and the Orchestrator gives each task to a subagent with the lightest model and effort that do it well, has the result passed and starts the next. It goes on until a planned stop: a gate, the end of a group of tickets, or a point in a release where David acts. In between, David is asked only about intent, or for something only he can do. After each planned stop he opens a new session. The stops are listed in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), and `planned-work\devlog.md` in the project library shows how far the run is.
 
 Why: David always knows what was done without having to steer it, and no session grows so long that it forgets.
 
 ### The ticket
 
-The application is built one ticket at a time. One ticket runs in one session, from Step 35 to Step 39, in the order 35, 35A, 40, 40B, 36, 37, 38, 38A, 39. The agent builds the server code and the forms and connects them itself. About six tickets that follow each other form a group; when all of them are ready, David tries their features in the browser and signs them off at one gate. Every review runs in a helper, a separate agent with an empty memory, so the agent that wrote the code never reviews it. Findings from the reviews are fixed together at Step 39.
+The application is built one ticket at a time. One ticket is done by one subagent, from Step 35 to Step 39, in the order 35, 35A, 40, 40B, 36, 37, 38, 38A, 39. The subagent builds the server code and the forms and connects them itself. About six tickets that follow each other form a group; when all of them are ready, David tries their features in the browser and signs them off at one gate. Every review runs in a helper, a separate agent with an empty memory, so the agent that wrote the code never reviews it. Findings from the reviews are fixed together at Step 39.
 
 ### Gates
 

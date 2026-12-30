@@ -1,7 +1,7 @@
 ---
 title: "f45-reference"
 doc-id: "mb-eac0114b"
-updated: "2026-12-26"
+updated: "2026-12-30"
 type: step
 aliases: ["mb-eac0114b"]
 ---
@@ -23,7 +23,7 @@ What the agent does at Step 45, in order. Agent-facing. Fixed values: [[[pdlf:ap
 7. Run the post-release part of the assessment plan with `security-audit-methodology`.
 8. Write the periodic checks into the security calendar. Where a line was added or changed, give David this hand action, and do not wait for the checks:
     - David: in Mgmt, open **Company**, choose the product (or Mgmt) and enter the date of each of the eight checks.
-9. While the watch period has not passed: the row stays `in_progress`, its `notes_for_next_session` begins `Waiting for David: come back after {date and time}`, and the step is saved. The leading session tells David the date and time and ends; the next `/pdlf-init` after it goes on here.
+9. While the watch period has not passed: the row stays `in_progress`, its `notes_for_next_session` begins `Waiting for David: come back after {date and time}`, and the step is saved. The Controller tells David the date and time and ends; the next `/pdlf-init` after it goes on here.
 10. When it has passed: run item 4 again; for a product, `/canary` runs with `--quick`.
 11. Write the production report. Run `mb-sentinel-review` for Step 45 at Medium scrutiny. On Flag or Escalate: stop and present it to David. Check the review's `triage_findings` row exists (test PR-04).
 12. Record every test in the checks file, naming its evidence.

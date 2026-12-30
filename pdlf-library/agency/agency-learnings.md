@@ -8,7 +8,7 @@ aliases: ["mb-54e27599"]
 ---
 # Agency: Learnings
 
-What adds to the standard, and why. Each agent reads it in full before its work.
+What adds to the standard, and why. The skills of the agents hold what follows from each.
 
 | ID | Learning | Why it holds | Source | Matters most to |
 |---|---|---|---|---|
@@ -22,10 +22,6 @@ What adds to the standard, and why. Each agent reads it in full before its work.
 | L8 | The Librarian names a passage, and a program copies it | A passage that no agent types cannot be altered or shortened. In every trial extract, each passage equalled its source | Trials of the Librarian, 2026-12-29 | Librarian, QC |
 | L9 | The time of an agent is mostly the waiting for the model's replies, so the number of its messages decides its speed. What it needs is fetched in one message, and a program answers in one call | In two slow trials, 276 of 340 and 436 of 505 seconds were waiting for replies; the tools took 64 and 69 | The same | All |
 | L10 | What must never be forgotten is required by a program, not asked for in a skill | The Librarian twice left out a rule on languages that its reading list named, the second time although its skill asked for the check. When the program refused an extract without the check, the rule was found | Three trials on one ticket, 2026-12-29 and 2026-12-30 | All |
-
-## Not yet in place
-
-What the building and the proof of the Agency teach is added here as it is learned.
 
 ## Links
 

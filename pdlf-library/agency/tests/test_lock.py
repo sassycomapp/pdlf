@@ -380,6 +380,21 @@ class Lock(unittest.TestCase):
             self.refused(self.run_as("lead", "map", self.file("bad-map.yaml", {**full, "tasks": [task]})), said)
         self.refused(self.run_as("lead", "map", self.file("bad-map.yaml", {**full, "tasks": [{**full["tasks"][0], "needs": [1]}]})), "a list of earlier tasks")
 
+    def test_a_task_with_a_new_title(self):
+        full = yaml.safe_load(open(self.map, encoding="utf-8"))
+        def renamed(title):
+            return self.file("new-map.yaml", {**full, "tasks": [{**full["tasks"][0], "title": title}, *full["tasks"][1:]]})
+        title = lambda: self.agent("SELECT title FROM tasks WHERE step_number = '33' AND task_no = 1").stdout
+        self.good(self.run_as("lead", "map", self.map))
+        self.good(self.run_as("lead", "map", renamed("Sign-in | David's second title")))
+        self.assertIn("Sign-in | David's second title", title())
+        code, said = self.run_as("lead", "map", renamed("Sign-in | David's second title"))
+        self.assertEqual(code, 0, said); self.assertIn("0 with a new title", said)
+        self.good(self.run_as("lead", "map", self.map))
+        self.good(self.run_as("lead/o1", "sheet", self.sheet)); self.good(self.run_as("lead/w1", "start", self.sheet))
+        self.worked(); self.passed(); self.good(self.close())
+        self.refused(self.run_as("lead", "map", renamed("Another title")), "the title of closed tasks: [1]")
+
     def test_a_job_sheet_that_is_not_complete(self):
         self.good(self.run_as("lead", "map", self.map))
         record = lambda **changes: self.run_as("lead/o1", "sheet", self.write_sheet(**changes))

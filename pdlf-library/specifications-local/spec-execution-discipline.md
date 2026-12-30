@@ -1,7 +1,7 @@
 ---
 title: "spec-execution-discipline"
 doc-id: "mb-913cd6af"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: specification
 tags: ["PDLF"]
 aliases: ["mb-913cd6af"]
@@ -12,8 +12,7 @@ aliases: ["mb-913cd6af"]
 step file (01 through 52) references this document rather than inlining
 the execution sequence. When a step file says "Follow the execution sequence in `spec-execution-discipline`," the agent loads this file and runs the procedure below.
 
-**Use:** The orchestrator loads this file at every step. The agent applies the execution
-sequence to the current step and does not skip a substep without a deviation request.
+**Use:** The four agents of the Agency run a step by this file, each with its own skills, and the subagent that does a task follows it. A substep is not skipped without a deviation request.
 
 ---
 
@@ -21,11 +20,11 @@ sequence to the current step and does not skip a substep without a deviation req
 
 Every step follows this sequence. The agent never skips a substep without a deviation request.
 
-0. Open the step's `steps` row with `status = 'in_progress'` and `started_at`, or, when the row exists from an earlier attempt or an earlier task of the same run, set it back to `in_progress` or leave it so. The open row is how the orchestrator resumes a run that stopped part-way through a step, and the row a gate's approval refers to. Then start the task, as Tasks and the Lock, below, sets out, and update the devlog (The Devlog, below).
-1. Read the step's own `-config.md`, `-reference.md`, `-explainer.md`, `-learnings.md` and `-test-spec.md` in full, then the task's job sheet and every document it lists under `full`. Then work through the job sheet, item by item:
-   - Open the rules that govern the item, at their source, before the item is begun, as Reading Canonical Sources, below, sets out.
-   - Make the job sheet's GBrain searches, and search again at the start of every item whose subject is new. Open the file a result points to. GBrain is advisory; where a result differs from its file, follow the file and report the difference.
-   - Application code is read directly from the app folder, never through GBrain.
+0. Open the step's `steps` row with `status = 'in_progress'` and `started_at`, or, when the row exists from an earlier attempt or an earlier task of the same run, set it back to `in_progress` or leave it so. The open row is how the orchestrator resumes a run that stopped part-way through a step, and the row a gate's approval refers to. Then update the devlog (The Devlog, below), and have each task done, as Tasks and the Lock, below, sets out.
+1. Read the task's job sheet, its extract and criteria, and every document it lists under `full`, which holds the step's own `-config.md`, `-reference.md` and `-learnings.md`. Then work through the job sheet, item by item:
+   - The passages of the extract that govern the item are read before the item is begun, as Reading Canonical Sources, below, sets out.
+   - A rule or a fact that the job sheet does not hold is asked of the Librarian, through the Orchestrator. No library is searched.
+   - Application code is read directly from the app folder.
 1a. Every statement in a canonical document is a requirement. Never treat one as prior material, never summarise it in place of carrying it, and never drop or reinterpret a statement. A conflict between canonical documents is a fault of the system: the documents settle it, and the wrong one is corrected in this step. Only what they do not settle, a question of intent, is put to David, with a recommended resolution. Where a skill's output differs from a canonical document, the document holds.
 2. Check step type: SKILL / MANUAL / OPTIONAL / GATE.
 3. If OPTIONAL: run or skip it by the condition its configuration names, and record the reason.
@@ -45,10 +44,10 @@ Every step follows this sequence. The agent never skips a substep without a devi
    4. **Copies** to the step's output folder ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 4).
    5. **Secret scan** of everything the step wrote that will be committed (`gitleaks`), before any commit command is given. A secret found is removed and the scan run again.
 7. Run the BFT checkpoint at the step's assigned level (Full / Light / None) per [[[pdlf:pdlf-library/specifications-local/spec-bft]]](C:/pdlf/pdlf-library/specifications-local/spec-bft.md).
-8. When the step's last task has closed, complete the `steps` ledger row opened at substep 0; the ledger refuses it before. Write it per [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md): `step_number`, `run`, `ticket` (Steps 35 to 40B only), `app_number`, `step_type` and `skill_family` in their allowed lowercase values, `status`, `artifact_path`, `synthesized`, and `inputs_used` listing every earlier step whose output this step used, so that input notices reach every later step. A gate step's row stays `in_progress` until its gate is passed ([[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md)). Then update the devlog.
-9. Check every test of the step's test specification has its result in the step's output folder, recorded as [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) section 5 sets out. Generate and save the Step Receipt, with the table `ts_report.py` prints for this run's evidence in the step's output folder, under the name set in [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 4.
+8. When the step's last task has closed, the Orchestrator completes the `steps` ledger row opened at substep 0; the ledger refuses it before. Write it per [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md): `step_number`, `run`, `ticket` (Steps 35 to 40B only), `app_number`, `step_type` and `skill_family` in their allowed lowercase values, `status`, `artifact_path`, `synthesized`, and `inputs_used` listing every earlier step whose output this step used, so that input notices reach every later step. A gate step's row stays `in_progress` until its gate is passed ([[[pdlf:pdlf-library/specifications-local/spec-gate-procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md)). Then update the devlog.
+9. Check every test of the step's test specification has its result in the step's output folder, recorded as [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) section 5 sets out. The subagent of the task that writes the receipt does this before its evidence check, so before substep 8. Generate and save the Step Receipt from the `steps` row as it then stands (`in_progress`, without a completion time) and from the BFT record, with the table `ts_report.py` prints for this run's evidence in the step's output folder, under the name set in [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 4.
 10. Have the task inspected and closed, as Tasks and the Lock, below, sets out, and, with the last task, close the step, as Closing a Step, below, sets out.
-11. End with the step report. A step session then ends its turn; the leading session goes on to the next step of the stretch, or holds the planned stop.
+11. End with the step report. The Controller gives it to David and goes on to the next step of the stretch, or holds the planned stop.
 
 Every step follows this sequence, including agent-native steps. Steps 35 to 38A of a ticket leave out substeps 10 and 11: the ticket is closed once, at Step 39.
 
@@ -56,32 +55,51 @@ Every step follows this sequence, including agent-native steps. Steps 35 to 38A 
 
 ## Tasks and the Lock
 
-A step belongs to PDLF and is the same for every product. Its tasks belong to the project: the Controller of the Agency ([[[pdlf:pdlf-library/agency/agency-explainer]]](C:/pdlf/pdlf-library/agency/agency-explainer.md)) cuts them from what the project holds, each to fit one session. Every step from Step 11 on has at least one task. Steps 02 to 10 are David's own answers and have none.
+A step belongs to PDLF and is the same for every product. Its tasks belong to the project: the Controller cuts them from what the project holds, each to fit one subagent. What each of the four agents does, in order, is in [[[pdlf:pdlf-library/agency/agency-reference]]](C:/pdlf/pdlf-library/agency/agency-reference.md). Every step from Step 11 on has at least one task. Steps 02 to 10 are David's own answers and have none.
 
-1. **Map and job sheet.** The Controller records the step's task map. For each task, when the one before it has closed, the orchestrator obtains the extract from the Librarian, which holds every rule that governs the task, and then the acceptance criteria from the QC. It joins them in the job sheet and records it.
-2. **Start.** The session that does the task starts it: `python3 /mnt/c/mybizz/scripts/pdlf-task.py start SHEET`. The ledger refuses a start without a job sheet.
-3. **Work.** The session does every item of the job sheet, records its tests, and with the last task writes the receipt: substeps 1 to 7 and 9.
-4. **Evidence.** The same session runs `python3 /mnt/c/mybizz/scripts/pdlf-task.py check SHEET`. The program compares the job sheet with the session's own record and tests the finished work. It names whatever is missing. The session puts that right and runs the check again. Then it ends its turn: `Ready for inspection`.
-5. **Inspection.** The orchestrator calls the QC fresh. It reads the finished work itself, whole: does it follow its rules, does it do what the step is for, and is it good work. It passes the work or returns its findings.
-6. **Return.** Findings go to the same session, all in one list. It corrects them, runs the evidence check again, and the QC inspects again, because a pass holds only for the exact content that was read. What let a finding through, a missing link, rule or check, is corrected as well.
-7. **Close.** With the evidence check and its own pass, the QC runs `python3 /mnt/c/mybizz/scripts/pdlf-task.py close SHEET`. With the last task closed, the session that did it completes the step's row and closes the step.
+1. **Map and job sheet.** The Controller records the step's task map. For each task, when the one before it has closed, the Orchestrator obtains the extract from the Librarian, which holds every rule that governs the task, and then the acceptance criteria from the QC. It joins them in the job sheet and records it.
+2. **Start.** The subagent that does the task starts it: `python3 /mnt/c/mybizz/scripts/pdlf-task.py start SHEET`. The ledger refuses a start without a job sheet.
+3. **Work.** The subagent does every item of the job sheet, records its tests, and with the last task writes the receipt: substeps 1 to 7 and 9.
+4. **Evidence.** The same subagent runs `python3 /mnt/c/mybizz/scripts/pdlf-task.py check SHEET`. The program compares the job sheet with the subagent's own record and tests the finished work. It names whatever is missing. The subagent puts that right and runs the check again. Then it ends its turn with `READY`.
+5. **Inspection.** The Orchestrator calls the QC fresh. The QC reads the finished work itself, whole: does it follow its rules, does it do what the step is for, and is it good work. It passes the work or returns its findings.
+6. **Return.** Findings go to the same subagent, all in one list. It corrects them, runs the evidence check again, and the QC inspects again, because a pass holds only for the exact content that was read. What let a finding through, a missing link, rule or check, is corrected as well.
+7. **Close.** With the evidence check and its own pass, the QC runs `python3 /mnt/c/mybizz/scripts/pdlf-task.py close SHEET`. With the last task closed, the Orchestrator completes the step's row and closes the step.
 
-- No session passes its own work, and no pass is written by a plain ledger command.
+- No agent passes its own work, and no pass is written by a plain ledger command.
 - A task that grows too big stops at a finished item. The Controller gives the rest its own task.
 - A ticket of the build loop is one task, recorded under Step 39 and covering Steps 35 to 39. It is under way while Steps 35 to 38A, 40 and 40B close, and closes before the group review. A no at the review, or a later correction, adds a new task to the ticket's map.
 - A gate step's tasks close before the gate is offered.
 - A step opened again loses its tasks, and its map is made again.
-- What the ledger and its programs do not yet do in this form is listed in [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md), Not yet in place.
 - When the check itself has a fault, the task stays open. That is a flag (Failure and Flag Rules, below), and only David can release the task by hand.
+
+---
+
+## Who Does What a Step Names
+
+The references of the steps describe the work and speak of "the agent". Who that is depends on the action, the same for every step:
+
+| Where a step's reference or configuration says | It is done by | How |
+|---|---|---|
+| Any work, a skill to run, a helper to start, a test, a file to write in the project | The subagent that has the task | A helper is started with the Agent tool, with an empty memory |
+| Read the canonical folders, the context pack or a document in full; search GBrain | The Librarian, in the extract | The subagent reads its job sheet, the extract and the documents under `full`. For anything else it ends its turn with `QUESTION` |
+| Read or write a ledger row, a BFT record, a finding, a deviation or the devlog | The Orchestrator | The subagent ends its turn with `RECORD` and the exact content, and is continued |
+| Read the entry record | The Orchestrator | It stands in the entry's row of the ledger, and comes to the subagent in its first message |
+| Save a repository with `pdlf-commit.sh` | The Orchestrator | The same, with the repository and the message |
+| A Sentinel review | The QC | Called by the Orchestrator |
+| Ask, show or tell David something; an action only he can do; his approval; a gate | The Controller | `QUESTION`, through the Orchestrator. His answer comes back in his own words |
+| Start a session | The Agent tool | No agent starts a session of the app |
+| Steps 02 to 10 | The Orchestrator, with the Controller for David's answers | They have no tasks |
+
+A subagent does not write to a step's `tasks\` or `librarian\` folder, the devlog or the step progress log. Cupcake refuses it.
 
 ---
 
 ## Closing a Step
 
-Done by the session that carried out the step's last task, without asking David. A session whose task is not the step's last does items 2 to 4, with `Step {step}, task {n}: {title}` as the message:
+Done by the Orchestrator when the step's last task has closed, without asking David. After every other task it does items 3 and 4, with `Step {step}, task {n}: {title}` as the message:
 
 1. **Nothing is open.** Everything the step surfaced (finding, gap, conflict, change to another document, question) is fixed in this step, or put to David before it closes and then applied. No note carries work to a later step or stop. Every test passes. A finding is declined only with the evidence that it is no fault. In a ticket, the findings of Steps 36 to 38A are closed at Step 39. A matter that cannot be done yet, because the thing it needs does not exist or David has decided to wait, is a row in `triage_findings` with the label `ready-for-human`, stating what releases it, and a file in `planned-work\` that names the finding's `finding_id`, so that the devlog shows the step with open issues.
-2. **The session page.** Write `sessions\<YYYY-MM-DD>-<slug>.md` in the project library, as Step 1 of the skill `mb-close-out` sets out. Under `## Facts for approval` it lists each durable rule, decision or lesson of the session that no committed document states yet, one claim each. Nothing is sent to GBrain or the memory governor here.
+2. **The session page.** Write `sessions\<YYYY-MM-DD>-<slug>-step-<step>.md` in the project library: what was done and the evidence, what David decided, what was found out, what is open. One screen, body only. Under `## Facts for approval` it lists each durable rule, decision or lesson of the session that no committed document states yet, one claim each. Nothing is sent to GBrain or the memory governor here.
 3. **The devlog** is updated (The Devlog, below).
 4. **Saved.** Scan for secrets, then save each repository of the project that changed with `pdlf-commit.sh`, the message `Step {step}: {name}`, or the ticket's name for a ticket. When it says `STOPPED`, find the cause and correct it: a refused commit check by correcting the document it names; the same lines changed on GitHub by joining the two versions so that neither loses work. The step is closed only when every repository says `SAVED`.
 
@@ -102,14 +120,14 @@ Next: {the next step, or the planned stop}
 
 ## At a Planned Stop
 
-Which stops there are is in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), The planned stops. The leading session holds the stop, in this order:
+Which stops there are is in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), The planned stops. The Orchestrator prepares the stop and finishes it; the Controller holds it with David. In this order:
 
-1. **Check** that every step of the stretch is closed, no technical finding is open, and every repository of the project is clean and level with GitHub. What is not, is put right first.
-2. **Show David** what the stop is for: the gate block, the group review, or the result to read; then every question of the stretch that waits for him, in one numbered list, each with a recommendation.
+1. **Check** (Orchestrator) that every step of the stretch is closed, no technical finding is open, and every repository of the project is clean and level with GitHub. What is not, is put right first.
+2. **Show David** (Controller) what the stop is for: the gate block, the group review, or the result to read; then the facts of every session page since the last stop and the changes of the project's documents, both prepared by the Librarian; then every question of the stretch that waits for him, each with a recommendation. He answers once for the whole.
 3. **On his answer,** carry out what follows from it: at a gate, [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md). A no is corrected in this stretch, and the stop is held again.
-4. **Close out the stretch** by the section In a PDLF run of the skill `mb-close-out`: the facts of every session page since the last stop and the project's documents, in one approval.
-5. **Update the devlog and save** the project library.
-6. **Report** in the five lines, for the whole stretch. "You" names what David does next: start a new session and type `/pdlf-init`. End.
+4. **Close out the stretch** (Librarian): the approved facts by `mb-submit-memory`, the project's documents by `mb-project-docs`, the catalogue and the maps.
+5. **Update the devlog and save** the project library (Orchestrator).
+6. **Report** in the five lines, for the whole stretch. "You" names what David does next: open a new session and type `/pdlf-init`. End.
 
 ---
 
@@ -117,29 +135,30 @@ Which stops there are is in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 C
 
 Which documents are canonical is set in [[[pdlf:pdlf-library/policy-local/pol-memory-and-knowledge|Policy: Memory and Knowledge]]](C:/pdlf/pdlf-library/policy-local/pol-memory-and-knowledge.md). No task depends on what a session read earlier. A rule is opened at its source, at the point of need:
 
-- **The job sheet names what governs.** It comes from the reading list, which follows the links and lists the canonical folders of the step's configuration on the disk. A GBrain search adds to it and never decides alone what is read. A governing document the job sheet does not name is reported to the orchestrator, and the Librarian adds it.
-- **Before each item,** the rules named for that item are opened at their headings, before anything the item produces is written. Documents under `full` are opened in full before the first item.
-- **After a memory clear** the rules of the item in hand are opened again before the work goes on. A summary of an earlier part is no source.
-- **Read, not searched.** A rule is opened with the Read tool, the whole section. A search that shows one line of it does not count.
-- Documents under `pointers` are opened when the work touches them. `anvil-docs` is searched, and the page that answers is opened.
-- Features are taken one at a time: each one's documents are opened and its part of the output written before the next is opened.
-- A skill run in the same session is given the job sheet's rules by document and section.
+- **The extract holds what governs.** The Librarian makes it for the task: every governing passage, word for word, with its address. A program copies the passages from their sources and compares them again at every check, so reading a passage in the extract is reading it at its source. A governing document that the extract lacks is reported to the Orchestrator, and the Librarian adds it.
+- **Before each item,** the passages named for that item are read, before anything the item produces is written. Documents under `full` are read in full before the first item. No other document is read in full.
+- **After a memory clear** the passages of the item in hand are read again before the work goes on. A summary of an earlier part is no source.
+- **Read, not searched.** A passage is opened whole with the Read tool. A search that shows one line of it does not count.
+- Documents under `pointers` are opened when the work touches them.
+- Features are taken one at a time: each one's passages are read and its part of the output written before the next is opened.
+- A skill run in the task is given the passages of the extract and the documents under `full`.
+- Where a step's configuration or reference orders canonical folders, a context pack or whole documents to be read, it names what the extract must cover. The Librarian reads them; the subagent reads the extract.
 
 ---
 
 ## The Ticket Run
 
-In Steps 35 to 40B one ticket runs in one step session, from Step 35 to the end of Step 39, in the order set by [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
+In Steps 35 to 40B one ticket is done by one subagent, from Step 35 to the end of Step 39, in the order set by [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md).
 
-- Steps 35 to 38A each write their ledger row, BFT record (every step except 38A) and Step Receipt, and go straight on.
+- Steps 35 to 38A each have their ledger row, BFT record (every step except 38A) and Step Receipt. At the end of each step the subagent has the Orchestrator record it, save the app and call the QC where the step has a Sentinel review, and goes straight on.
 - The agent builds, wires, commits, reviews, tests and corrects the ticket without a planned stop. It stops only for the reasons of substep 5a.
 - A Sentinel Flag or Escalate is recorded with its label, corrected in Step 35 or carried to Step 39, and shown on the gate block. It does not stop the run. In Step 34 it is corrected before the gate is offered, because that gate allows no open finding.
 - Technical choices of the build phase are the agent's: the plan of the code, which weak tests to strengthen or remove, and which code improvements to make. David is shown a short plain list of them at the group review. Removing something made before PDLF, or changing what the app does, needs David's yes. No test is ever made easier to pass: test PR-07 of [[[pdlf:pdlf-library/specifications-local/spec-pdlf-process-tests|Spec: PDLF Process Tests]]](C:/pdlf/pdlf-library/specifications-local/spec-pdlf-process-tests.md).
-- **Ready for the group.** A ticket whose Step 39 has nothing left to do but the gate keeps that row `in_progress`, and the first line of its `notes_for_next_session` is `Ready for the group review`. The next ticket of the group then starts in a new step session.
+- **Ready for the group.** A ticket whose Step 39 has nothing left to do but the gate keeps that row `in_progress`, and the first line of its `notes_for_next_session` is `Ready for the group review`. The next ticket of the group then starts with a new subagent.
 
 ### The Group Review
 
-When every ticket of a group is ready, the leading session holds the planned stop. David tries the finished features of the whole group in the browser and answers once, for all or for single tickets. The review, the gate and the closing of each ticket are in [[[pdlf:app-factory/phase-e-build-and-verify/e39-reference|Step 39 Reference]]](C:/pdlf/app-factory/phase-e-build-and-verify/e39-reference.md). No ticket of the next group starts before every ticket of this group has passed its gate.
+When every ticket of a group is ready, the Controller holds the planned stop. David tries the finished features of the whole group in the browser and answers once, for all or for single tickets. The review, the gate and the closing of each ticket are in [[[pdlf:app-factory/phase-e-build-and-verify/e39-reference|Step 39 Reference]]](C:/pdlf/app-factory/phase-e-build-and-verify/e39-reference.md). No ticket of the next group starts before every ticket of this group has passed its gate.
 
 ### Reviews Run in Helpers
 
@@ -159,8 +178,8 @@ Every review of a ticket's code, forms or design runs in a helper: a separate ag
 
 ## Long Steps and Resuming
 
-- A step that handles many features works one feature at a time. Its ticket list, index or report shows which features are finished. It may take several sessions: a session that has come far writes down where it stands and ends, and the leading session starts another for the same step, without David. A step resumed this way starts again at the first unfinished feature, not at its beginning.
-- After each numbered item of its reference, and at each stop, a step records the last finished item in the row's `notes_for_next_session`, and resumes after it. Files already there are checked, not made again.
+- A step that handles many features works one feature at a time. Its ticket list, index or report shows which features are finished. The task map gives each feature, or a few small ones, a task of its own. A task that grows too big stops at a finished item, and the Controller makes a new task for the rest, without David. A step resumed starts at the first task that is not closed, not at its beginning.
+- After each task, and at each stop, the Orchestrator records the last finished item in the row's `notes_for_next_session`, and the step resumes after it. Files already there are checked, not made again.
 
 A stopped ticket (Steps 35 to 39) resumes where this table says, not at the beginning of its step. Its waiting and review rows hold for every step:
 
@@ -171,7 +190,7 @@ A stopped ticket (Steps 35 to 39) resumes where this table says, not at the begi
 | Between two steps | At the first step of the ticket that is not `complete` or `skipped` |
 | During a review | That review starts again, because a helper keeps nothing and writes its findings file only when it ends |
 | In a fix round | At the first step set back to `pending` |
-| Ready for the group review | The leading session holds the group review, once every ticket of the group is ready |
+| Ready for the group review | The Controller holds the group review, once every ticket of the group is ready |
 | After a no at the group review | At Step 39's item on a no, with David's words from the row's `blockers` |
 
 ## The Devlog
@@ -220,7 +239,7 @@ These rules apply at every substep of every step.
 
 1. **Fix it until it is fixed.** When a check or test fails, the agent finds the root cause with `diagnosing-bugs` before it changes anything, corrects the cause, and runs the check again. Each further attempt rests on a cause newly found, never on a guess. After three causes corrected and the check still failing, a helper with an empty memory is given the failure, the evidence and what was tried, and finds the cause anew. Only when that also fails is a flag raised.
 2. **Trials stay harmless.** To find a cause the agent may write trial scripts and start the local runtime. Trial files are kept in the session's own temporary folder and never in a repository. Nothing is tried on a client instance, on App 2, on a live service or with David's own accounts. No program is installed or upgraded.
-3. **Shared tools and documents.** The agent never writes to `/mnt/c/pdlf` or `/mnt/c/mybizz`. When one of them is wrong or missing something, the agent prepares the corrected file as Writing Outside the Project's Folder, below, sets out. The change is put in place before the step closes.
+3. **Shared tools and documents.** No agent of a run writes to `/mnt/c/pdlf` or `/mnt/c/mybizz`. When one of them is wrong or missing something, the Orchestrator reports it, and the Controller prepares the corrected file as Writing Outside the Project's Folder, below, sets out. The change is put in place before the step closes. A fault of a tool, a setting, a program or a PDLF document is never a question for David.
 4. **Never made to pass.** A check is never weakened, skipped or worked around, and a document never changed to match a fault.
 5. **The flag.** The last resort, when rule 1 is used up. A flag is this block, and the agent then waits:
 
@@ -233,7 +252,7 @@ Tried: <each cause found and what was corrected, the helper's finding included>
 State: <what is running, what was changed>
 ```
 
-The devlog shows the step as blocked. The developer takes the flag to the engineer. The fix is made at its source, and the agent continues from the item that failed.
+The devlog shows the step as blocked. The Controller finds the cause and has it corrected at its source, and the work continues from the item that failed. David is told in one plain line, and asked only for an action that he alone can do.
 
 ---
 
@@ -317,9 +336,9 @@ This keeps a shortcut visible at every step downstream of it.
 
 ## Commits and Memory
 
-GBrain searching runs automatically at substep 1. Searching is read-only and has no side effects.
+Only the Librarian searches GBrain.
 
-The agent saves the project's own repositories with `pdlf-commit.sh` and in no other way: when a step is closed, and where a step's reference says so. It never commits or pushes App 2, never makes or pushes a tag, and never saves a repository outside the project; those are David's. New knowledge and every lesson reach GBrain only through the memory governor and `mb-submit-memory`, after David's approval at a planned stop.
+The Orchestrator saves the project's own repositories with `pdlf-commit.sh` and in no other way: when a step is closed, and where a step's reference says so. It never commits or pushes App 2, never makes or pushes a tag, and never saves a repository outside the project; those are David's. New knowledge and every lesson reach GBrain only through the memory governor and `mb-submit-memory`, after David's approval at a planned stop.
 
 ---
 
@@ -333,8 +352,9 @@ Every artifact is written to its canonical place, and where that place is outsid
 
 The ledger row, the BFT record and the Step Receipt are the complete checkpoint. No other
 register is kept; the devlog is a view made from the ledger. The Step Receipt
-is generated from the ledger row just written — it IS the ledger row, formatted for reading.
-Never compose a receipt separately.
+is generated from the ledger row as it stands when the receipt is written — it IS the ledger row,
+formatted for reading. The completion time comes later and stands in the ledger, and the commits of
+the close stand in the repositories; the receipt is not written again for them. Never compose a receipt separately.
 
 ## Links
 

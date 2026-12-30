@@ -1,7 +1,7 @@
 ---
 title: "pdlf-build-plan"
 doc-id: "mb-64817b10"
-updated: "2026-12-26"
+updated: "2026-12-30"
 type: step
 aliases: ["mb-64817b10"]
 ---
@@ -215,7 +215,7 @@ The one deliberate exception is nomenclature. All names are defined in a single 
 
 **The ledger.** PDLF keeps one database record of every build: database `pdlf` on the Windows PostgreSQL 15 server, port 5433. It holds the projects, the steps, the gates, the deviations, the thinking checkpoints and the triage findings. The ledger is control, not ceremony: it lets the orchestrator refuse to pass a gate that was never approved, and lets a build resume or re-enter where it left off. Its connection details live in `.env`, which never leaves the computer. Detail: [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md).
 
-**Close-out and commits.** Every step is closed by the agent: its session page, the devlog, and its work saved in the project's own repositories with `pdlf-commit.sh`. At each planned stop the leading session closes out the stretch by the rules of the mybizz-os skill `mb-close-out`, and David approves the lasting facts once. App 2, release tags and every shared repository are committed by David only.
+**Close-out and commits.** Every step is closed by the agent: its session page, the devlog, and its work saved in the project's own repositories with `pdlf-commit.sh`. At each planned stop the Controller has the stretch closed out, and David approves the lasting facts once. App 2, release tags and every shared repository are committed by David only.
 
 **What PDLF refuses.** Ceremony: reports and logs nobody reads, duplicate records, steps that exist only to look careful (the planned stops and the checks are not ceremony; they are how David knows and controls what is built). Unearned skills. Silent decisions. Shared databases.
 

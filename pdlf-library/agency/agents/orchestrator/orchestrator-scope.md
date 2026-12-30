@@ -64,7 +64,7 @@ It does not do the work of a task, and it does not decide whether the work is go
 | 3 | The extract is written | Librarian |
 | 4 | The acceptance criteria are written, from the extract and the intent | QC |
 | 5 | The job sheet is joined and recorded; the ledger refuses a start without it | Orchestrator |
-| 6 | The subagent starts the task in the ledger, does it, and runs the evidence check | Subagent |
+| 6 | The subagent starts the task in the ledger, does it, and runs the evidence check. What must be recorded or saved meanwhile, it asks of the Orchestrator | Subagent |
 | 7 | The finished work is inspected | QC |
 | 8 | Findings are corrected and inspected again, until none is open | Subagent, QC |
 | 9 | The task is closed in the ledger | QC |
@@ -136,10 +136,10 @@ The skills a step prescribes, such as `mb-form-builder` or `code-review`, are us
 | Need | Provided by |
 |---|---|
 | Proof on the PC that an agent started by the Controller can start and continue subagents of its own | In place: structure test, 2026-12-29 |
-| `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` set to 4 in Claude Code's settings. The standard value, 3, ends at a subagent's helper, and a review run by a helper needs one level more | The developer, in the settings |
+| `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` set to 4 in Claude Code's settings. The standard value, 3, ends at a subagent's helper, and a review run by a helper needs one level more | In place |
 | `pdlf-task.py`: the command `sheet` accepted from the `orchestrator`, for a job sheet that points to the map, the extract and the criteria | In place |
-| Step 1, `pdlf-init` and `spec-execution-discipline` written for the four agents, with full reading of documents replaced by the extract | Claude |
-| The agent file `orchestrator.md`, and its four new skills | Claude prepares; the developer installs |
+| Step 1, `pdlf-init` and `spec-execution-discipline` written for the four agents, with full reading of documents replaced by the extract | In place |
+| The agent file `orchestrator.md`, and its five skills | In place |
 
 ## Links
 

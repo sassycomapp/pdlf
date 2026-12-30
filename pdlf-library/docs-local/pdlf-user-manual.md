@@ -1,6 +1,6 @@
 ---
 title: "pdlf-user-manual"
-updated: "2026-12-29"
+updated: "2026-12-30"
 doc-id: "mb-6ea8e798"
 type: system
 tags: ["PDLF", "documents"]
@@ -46,8 +46,7 @@ How David runs PDLF. Claude does the work and solves the technical problems. Dav
 | A new feature in Mgmt | 09 |
 | A change or a fault in Mgmt | 10 |
 
-5. **Claude app:** Claude sets the model, the effort and the accept-edits mode for this session and for every session it starts. Where the app shows a card for this, approve it.
-6. Answer Claude's questions. For a new project it asks the project's name.
+5. Answer Claude's questions. For a new project it asks the project's name.
 
 To see where every step stands, open `planned-work\devlog.md` in the project library. It shows every step, every planned stop, how many stops are behind you and what waits for you. Claude keeps it up to date; never edit it.
 
@@ -55,8 +54,8 @@ To see how far the step under way has come, open `step-progress-log.md` at the t
 
 ## 3. How a run goes
 
-1. You start one session and type `/pdlf-init`. This is the leading session.
-2. It starts a session for each task of a step, has the result checked and starts the next one. You see them in the side bar. You do nothing with them.
+1. You open one session and type `/pdlf-init`. You speak with this session only. It is the Controller.
+2. It has other agents do each task of a step, has the result checked and starts the next one. They work inside this session. You do nothing with them.
 3. After every step you get a report of five lines: **Done**, **Fixed**, **Open**, **You**, **Next**.
 4. It goes on until a planned stop. There it tells you what to look at and asks for your answer.
 5. After the stop: start a new session and type `/pdlf-init`.

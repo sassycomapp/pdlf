@@ -1,7 +1,7 @@
 ---
 title: "pdlf-spec-artifact-handover"
 doc-id: "mb-f1745959"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: specification
 tags: ["PDLF", "documents"]
 aliases: ["mb-f1745959"]
@@ -69,12 +69,12 @@ pointing at the approved design doc.
 
 ## 2. The handoff contract
 
-2.1 **Paste-in-full.** The orchestrator puts the full text of every
-incoming artifact into the skill's invocation prompt. A later step
-never depends on a skill locating a prior skill's file on disk. A skill run in
-the same session as the step is told which files have already been read in full,
-by name, and is not given their text a second time; a skill run in a separate
-agent is given the full text.
+2.1 **The skill gets what the job sheet holds.** A skill is given the extract of
+the task, every document under `full` of its job sheet, and the incoming
+artifacts named there, by their paths, as already read in this session. A
+helper, which starts with an empty memory, is given the paths and reads them
+first. A later step never depends on a skill locating a prior skill's file on
+disk, and no document is given to a skill that the job sheet does not hold.
 
 2.2 **State what exists, explicitly.** Where a skill runs its own
 file-existence check regardless of what is pasted (the plan reviews glob
@@ -91,16 +91,16 @@ skill wrote them. Copies (§4) are separate files; the native file is never
 renamed, moved, or edited by PDLF.
 
 2.5 **GStack skills start from the project library.** Every GStack skill PDLF
-invokes in Phase B is started from the project library,
+invokes in Phases B and C is started from the project library,
 `C:\dev\dev-{slug}\{slug}-project-library`. Its GStack slug is therefore always
 `sassycomapp-{slug}-project-library`, and every GStack skill finds the others'
 files in the same place. The code of an existing application reaches the skill
 by being pasted in, never through the skill's own audit of a code repository.
-Why: Phase B produces documents, not code, and the project library is where
+Why: Phases B and C produce documents, not code, and the project library is where
 those documents belong.
 
-2.6 **The context pack.** Every skill invocation also receives, after the step's
-own handoff material, the files listed in
+2.6 **The context pack.** The extract of a task that runs a skill also holds the
+passages that bear on it from the files listed in
 [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack|Spec: Skill Context Pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md).
 
 2.7 **The GStack copy of the design doc.** GStack's plan reviews find their
@@ -157,7 +157,7 @@ Every project library holds `pdlf-outputs\`, with one folder per step, named as 
 
 **The app's commit.** The receipts of Steps 17, 18, 32, 33 and 39 record the app's commit, and so does the entry of a correction. A later step compares with that record.
 
-**Copies and originals.** A document that a later step may correct lives in the project library proper (`docs-local\`, `pdlf-tickets\`), and the step folder holds only a copy. A step-folder copy is a snapshot of that step's state: a later step never changes it, except that a step which appends to a skill's own file updates the copy after its append. It is the copy a later step reads when a skill's own save location is unavailable or depends on the skill's mode.
+**Copies and originals.** A document that a later step may correct lives in the project library proper (`docs-local\`, `pdlf-tickets\`), and the step folder holds only a copy. The copy equals its original, a Links section included. A step-folder copy is a snapshot of that step's state: a later step never changes it, except that a step which appends to a skill's own file updates the copy after its append. It is the copy a later step reads when a skill's own save location is unavailable or depends on the skill's mode.
 
 ## 5. No outputs in PDLF
 

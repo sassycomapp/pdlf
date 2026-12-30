@@ -98,7 +98,7 @@ A task closes only when all of these are true:
 | Item | Value |
 |---|---|
 | Name | `qc` |
-| Started | With the Agent tool, fresh each time: once for the criteria, once for each inspection. The request names the project, the run, the step and the task, and nothing else, so that no other agent can steer the judgement |
+| Started | With the Agent tool, fresh each time: once for the criteria, once for each inspection, and once for each Sentinel review inside a ticket. The request names the project, the run, the step and the task, and nothing else, so that no other agent can steer the judgement |
 | Model and effort | Main, `high`. Its judgement is the last one before the developer sees the work |
 | Tools | Read, Grep, Glob, Write, Bash, Skill, Agent. Cupcake limits Agent to the Librarian; a list of tools cannot |
 | Writes | The criteria and the verdict of each task, in the step's `tasks\` folder, and the ledger's `triage_findings` table |
@@ -128,7 +128,7 @@ A task closes only when all of these are true:
 |---|---|
 | The lock: the evidence check and one pass; the pass and `close` accepted from the `qc` alone | In place: `pdlf-lock.sql`, `pdlf-task.py` |
 | A form for the criteria and the verdict, read by the evidence program | In place: `check-task.py` |
-| The agent file `qc.md`, and its five new skills | Claude prepares; the developer installs |
+| The agent file `qc.md`, and its five new skills | In place |
 
 ## Links
 

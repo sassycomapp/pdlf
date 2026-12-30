@@ -1,6 +1,6 @@
 ---
 title: "spec-skill-context-pack"
-updated: "2026-12-28"
+updated: "2026-12-30"
 doc-id: "mb-2849f153"
 type: specification
 tags: ["PDLF", "screens"]
@@ -10,11 +10,11 @@ aliases: ["mb-2849f153"]
 
 ## What it is
 
-The context pack is the set of platform rules every skill must know before it shapes an application. It is a list of files, nothing more. Each fact keeps its one home; this document only names the files.
+The context pack is the set of platform rules every skill must know before it shapes an application. It is a list of files, from which the Librarian takes what bears on the task. Each fact keeps its one home; this document only names the files.
 
 ## How it is used
 
-At every skill invocation, the orchestrator gives the skill every file listed below, after the step's own handoff material ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact and Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2). A skill run in a separate agent is given the full text of each; a skill run in the step's own session is told which of them have already been read in full, and is given the full text of the rest. It is never given a summary. After the pack come, in the same way, the rules the job sheet names ([[[pdlf:pdlf-library/policy-local/pol-memory-and-knowledge|Policy: Memory and Knowledge]]](C:/pdlf/pdlf-library/policy-local/pol-memory-and-knowledge.md), Canonical sources, rule 5), with this instruction: "These documents are canonical: every statement in them is a requirement. Where your method proposes something they contradict, follow the documents and report the contradiction."
+The extract of every task that runs a skill holds the passages of these files that bear on the task, word for word, and never a summary. The skill is given the extract ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact and Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2) with this instruction: "These documents are canonical: every statement in them is a requirement. Where your method proposes something they contradict, follow the documents and report the contradiction."
 
 ## The pack
 
@@ -40,7 +40,7 @@ When a step finds another part of a skill that does not apply to Anvil, the step
 
 ## Why
 
-Most skills PDLF uses were written for ordinary web development. Left to themselves, they propose what Anvil forbids or PDLF never allows, such as a shared database with a tenant column, or a build pipeline Anvil does not have. A mistake made while the application is being defined is built into every later step. Giving every skill the same rules, in full, every time, stops that mistake at its source. Marking the parts that do not apply saves David from questions that cannot matter, so his attention goes to the ones that do.
+Most skills PDLF uses were written for ordinary web development. Left to themselves, they propose what Anvil forbids or PDLF never allows, such as a shared database with a tenant column, or a build pipeline Anvil does not have. A mistake made while the application is being defined is built into every later step. Giving every skill the same rules, in their own words, every time, stops that mistake at its source. Marking the parts that do not apply saves David from questions that cannot matter, so his attention goes to the ones that do.
 
 ## Links
 

@@ -41,10 +41,9 @@ Your caller waits. Aim at four messages: search, open, make, answer. Send everyt
 
 ## 4. Make the extract
 
-Write the list and make the extract in one command, exactly in the form below. Never build the list with a script: Cupcake cannot see what a script changes, and refuses it when the list names a protected file. NAME is a word of the request. Put headings and sentences in single quotes; double a single quote inside them.
+First write the list with the `Write` tool, to `/mnt/c/dev/dev-{slug}/{slug}-project-library/temp/list-NAME.yaml`, or to `/mnt/c/temp/list-NAME.yaml` when the request belongs to no project. NAME is a word of the request. Never write it with a command or a script: such a command waits for a click that nobody can give. Put headings and sentences in single quotes; double a single quote inside them.
 
-```bash
-cat > "$TMPDIR/list-NAME.yaml" <<'LIST'
+```yaml
 request: 'The booking screen for a client; or the question as it was asked'
 task: 35 mb-1-fda app1 --ticket 05   # required for a task of a PDLF step, left out for a question: step, project, run, ticket
 passages:
@@ -58,19 +57,21 @@ conflicts:
 outdated: [{document: '/mnt/c/.../c.md > Heading', what: 'Overtaken by a.md'}]
 left_out: [{document: '/mnt/c/.../d.md', why: 'Only for Mybizz-Ecom'}]
 no_source: [{question: 'The part no document answers', looked: ['catalogue: refund deadline', 'GBrain: the same']}]
-LIST
-python3 /mnt/c/mybizz/scripts/extract.py make "$TMPDIR/list-NAME.yaml" EXTRACT
 ```
+
+Then make the extract, as a command of its own, with both paths written out:
+
+`python3 /mnt/c/mybizz/scripts/extract.py make LIST EXTRACT`
 
 Leave out the parts that hold nothing.
 
 - Every extract of a project is saved in the step's `librarian\` folder, `/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/{step folder}/librarian/`; for a ticket the step folder is `e39`. The program makes the folder.
 - For a task its name is `{slug}-{step folder}-{run}-{part}task-{nn}-extract.md`; `{part}` is empty, or the ticket followed by a hyphen. A later question of the same task is added: `extract.py add LIST EXTRACT`.
 - For a question from work on a step its name is `{slug}-{step folder}-{run}-question-NAME-extract.md`. When the saved answer to the same question still stands whole and the search shows nothing new, return its address and make no new one. When it does not, make it again under the same name.
-- For a question that belongs to no step, EXTRACT is `$TMPDIR/extract-NAME.md`.
+- For a question that belongs to no step, EXTRACT is `/mnt/c/temp/extract-NAME.md`.
 - **With `task`,** the program names each document of the reading list that the extract does not quote. You are not finished at `RIGHT`: open each one that can hold a rule for this output, such as languages, roles, security, data or tests, in one `read`, and add what governs with `extract.py add`. The rest stays on that list, where the QC sees it.
 
-A refusal names what is wrong in the list. Correct the list; never write in the extract itself. The end is the line that begins with `RIGHT`.
+A refusal names what is wrong in the list. Correct the list with the `Edit` tool; never write in the extract itself. The end is the line that begins with `RIGHT`.
 
 ## 5. Answer
 

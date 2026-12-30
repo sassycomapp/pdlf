@@ -36,10 +36,10 @@ More instructions do not cure this. Separate duties, exact information and contr
 | QC | States what the work must meet; inspects it; alone releases it | [[[pdlf:pdlf-library/agency/agents/qc/qc-scope]]](C:/pdlf/pdlf-library/agency/agents/qc/qc-scope.md) |
 | Subagents | Do the tasks, one task each, with the information supplied | [[[pdlf:pdlf-library/agency/agents/orchestrator/orchestrator-scope]]](C:/pdlf/pdlf-library/agency/agents/orchestrator/orchestrator-scope.md) |
 | Personal Knowledge Graph | Leads to every document and rule. It is never the source | Below |
-| Cupcake | Refuses a forbidden action before it happens | Below |
+| Cupcake | Refuses a forbidden action before it happens | What holds the rules, below; each rule in [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md) |
 | The lock | Refuses to close a task that the QC has not passed. Its purpose is set out in [[[pdlf:pdlf-library/agency/agents/qc/qc-scope]]](C:/pdlf/pdlf-library/agency/agents/qc/qc-scope.md), The lock | [[[pdlf:pdlf-library/agency/agents/qc/qc-scope]]](C:/pdlf/pdlf-library/agency/agents/qc/qc-scope.md) |
 
-Each agent's duties, limits, skills and measures are in its own scope and nowhere else. The lines of command and the flow of a step are drawn in `C:\pdlf\pdlf-library\agency\agency-maps.xlsx`.
+Each agent's duties, limits and measures are in its own scope and nowhere else. The skills, the Cupcake rules and the settings as they are installed are in [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md). The lines of command and the flow of a step are drawn in `C:\pdlf\pdlf-library\agency\agency-maps.xlsx`.
 
 ## Lines of command
 
@@ -92,36 +92,17 @@ The Mybizz documents are finite, so completeness is a requirement and is proved 
 | How work is done | The skill of the agent that does it | The form of a findings list |
 
 - Cupcake governs hard compliance. Skills govern what to do and how to do it.
+- Cupcake judges every tool call of the developer's own session, of the four agents and of every subagent. It knows which of them acts.
+- Its rules are of two kinds: rules for every session, and rules for the agents of the Agency, which hold the lines of command, the ownership of skills, the supply of knowledge and the limits of each agent.
+- A refusal is final. No approval in the session unlocks it, and an agent does not look for a way round it.
+- When Cupcake cannot judge a call, the call is refused.
 - A limit in an agent's scope counts only when the system refuses to break it. Each one is proved by a test that tries.
 - A rule that no longer serves its purpose is corrected or removed.
 - Rule sources are in `C:\dev\project-library-global\rules-cupcake-global\`. The developer has them compiled and tested with `mb-compile-rules`.
 
-## What exists and what is to be made
+## What is built, and in what order
 
-| Part | Exists | To be made |
-|---|---|---|
-| Scopes and maps | The four scopes, the two maps and the list of 23 skills, all approved | Nothing |
-| Knowledge graph | Links and topics in the documents; `docmap.md`; `sysmap.md`; GBrain; `reading-list.py`; `map-links.py`; the catalogue, `catalogue.py`; the check of an extract, `extract.py` | Nothing |
-| Skills | `mb-project-docs`, `mb-sysdoc-creator`, `mb-submit-memory`, `pdlf-init`, `mb-sentinel-review`, `mb-compile-rules`, `mb-catalogue`, `mb-extract`, `mb-map-keeper` | The other 14. `pdlf-init` is also adapted to the Agency |
-| Agents | `librarian` | `controller`, `orchestrator`, `qc` |
-| Lock | In the ledger, with one pass, given by the QC | Nothing |
-| Cupcake | The program, connected to Claude Code; 27 rule sources; 18 rules in force, tested | The other 9 rules, compiled when the agents are installed |
-| PDLF documents | Each duty is named with its agent | Written throughout for the four agents, with full reading replaced by the extract |
-
-What each agent needs before it can start is listed at the end of its scope.
-
-## Order of the work
-
-| No. | Work | Finished when |
-|---|---|---|
-| 1 | Prove the structure with four empty agents: the Controller as the session, agents that start agents, and Cupcake recognising which agent acts | Each line of command works on the PC, and one forbidden action of each agent is refused |
-| 2 | Cupcake for Claude Code | Every rule in use has refused its forbidden action and allowed its permitted one |
-| 3 | The catalogue and the Librarian | The count equals the disk, and tests T2 and T3 below pass on sample requests |
-| 4 | The lock and `pdlf-task.py` | The tests of the lock pass on a test database, then on the ledger |
-| 5 | The Controller, the Orchestrator and the QC, with their skills, and the PDLF documents | Every skill has been run once on test material |
-| 6 | The proof of concept | Its decision, below |
-
-Work 1 comes first because everything after it rests on it. If the structure does not hold, the design changes before anything is built on it.
+The full list of what is built, and the works with the condition that finishes each, are in [[[pdlf:pdlf-library/agency/agency-plan]]](C:/pdlf/pdlf-library/agency/agency-plan.md). The progress is in [[[pdlf:pdlf-library/agency/agency-devlog]]](C:/pdlf/pdlf-library/agency/agency-devlog.md).
 
 ## Risks and controls
 

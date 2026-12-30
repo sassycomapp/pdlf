@@ -1,7 +1,7 @@
 ---
 title: "d33-config"
 doc-id: "mb-273c04d9"
-updated: "2026-12-28"
+updated: "2026-12-30"
 type: step
 tags: ["PDLF"]
 aliases: ["mb-273c04d9"]
@@ -16,7 +16,7 @@ The fixed values of Step 33. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 33, Pull to local |
 | Phase | D, Scaffold and Assemble |
-| Carried out by | David runs the pull; Claude Code checks it |
+| Carried out by | Claude Code, which runs the pull and checks it |
 | Runs for | Every run that reached Step 32. When Step 32 pushed nothing, it checks only that the app is level with GitHub |
 | Previous step | 32 |
 | Next step | 34 |

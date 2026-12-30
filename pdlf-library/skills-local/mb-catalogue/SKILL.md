@@ -33,3 +33,7 @@ A project's workspace may write only in the project and in `project-library-glob
 ## Answer
 
 Each document you changed, with the change in one line; the last line of `prove`; what could not be done and why.
+
+## A document outside the documentation repositories
+
+`map-links.py` answers `no such document in the documentation repositories`. The catalogue does not hold that document, and that is no fault. Check its Links section against the files it names, report it as not catalogued, and go on.

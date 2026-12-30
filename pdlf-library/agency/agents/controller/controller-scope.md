@@ -112,7 +112,7 @@ It is the only agent that speaks with the developer. The developer gives intent,
 | Started | By the developer. It is the session itself: the workspace's setting `agent` names `controller`, so that every session opened in a project workspace is the Controller |
 | Life | One session for each stretch between two planned stops. The state of the run is in the ledger, so a new session goes on where the last one ended |
 | Model and effort | Main, `high`. Its division of the work and its corrections decide what every other agent does |
-| Tools | Agent for the Orchestrator, the Librarian and the QC; SendMessage; Read, Write, Edit, Bash, Skill; the question tool |
+| Tools | Agent for the Orchestrator, the Librarian and the QC; SendMessage; Read, Write, Edit, Bash, Skill; the question tool; the app's task list |
 | Permission of the run | The developer's instruction to start or continue a run, given to the Controller, covers the work of all agents up to the next planned stop |
 
 ## When it cannot go on
@@ -140,8 +140,8 @@ It is the only agent that speaks with the developer. The developer gives intent,
 |---|---|
 | Proof on the PC that the setting `agent` makes the session of the Claude app the Controller, with its tools and its limits | In place: structure test in the terminal and in the app, 2026-12-29 |
 | `pdlf-task.py`: the command `map` accepted from the `controller`, with the time limit and the files of each task | In place |
-| The global `CLAUDE.md`: the permission of a run stated as the developer's instruction to the Controller, in place of `/pdlf-init` | Claude prepares; the developer puts it in place |
-| The agent file `controller.md`, and its five skills | Claude prepares; the developer installs |
+| The global `CLAUDE.md`: the permission of a run covers the work of all agents up to the next planned stop | In place |
+| The agent file `controller.md`, and its five skills | In place |
 
 ## Links
 
