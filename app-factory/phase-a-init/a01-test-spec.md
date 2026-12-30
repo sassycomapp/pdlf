@@ -1,7 +1,7 @@
 ---
 title: "a01-test-spec"
 doc-id: "mb-6e7ca43f"
-updated: "2026-12-28"
+updated: "2026-12-30"
 type: test
 aliases: ["mb-6e7ca43f"]
 ---
@@ -19,6 +19,6 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | PR-12 | The leading session, before the resume check, has the settings "Session settings" names; each step session, once started, has the model and effort chosen for its task, and the permission mode of that section. |
 | PR-13 | The devlog matches the ledger after the entry and after every step of the run. |
 | PR-14 | The run goes on by itself from one planned stop to the next: between two stops David is asked only what the execution discipline names; at each stop nothing technical is open and every repository of the project is clean and level with GitHub. |
-| PR-15 | Every step from Step 11 on that closes in the run closed through its tasks, each with its job sheet and three passes. |
+| PR-15 | Every step from Step 11 on that closes in the run closed through its tasks, each with its job sheet, its evidence check and the pass of the QC. |
 
 **On failure:** The run stops; the orchestrator is corrected before the run continues.

@@ -1,7 +1,7 @@
 ---
 title: "controller-scope"
 doc-id: "mb-e85762fc"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: system
 tags: ["PDLF", "documents"]
 aliases: ["mb-e85762fc"]
@@ -139,7 +139,7 @@ It is the only agent that speaks with the developer. The developer gives intent,
 | Need | Provided by |
 |---|---|
 | Proof on the PC that the setting `agent` makes the session of the Claude app the Controller, with its tools and its limits | In place: structure test in the terminal and in the app, 2026-12-29 |
-| `pdlf-task.py`: the command `map` accepted from the `controller`, with the time limit and the files of each task | Claude |
+| `pdlf-task.py`: the command `map` accepted from the `controller`, with the time limit and the files of each task | In place |
 | The global `CLAUDE.md`: the permission of a run stated as the developer's instruction to the Controller, in place of `/pdlf-init` | Claude prepares; the developer puts it in place |
 | The agent file `controller.md`, and its five skills | Claude prepares; the developer installs |
 

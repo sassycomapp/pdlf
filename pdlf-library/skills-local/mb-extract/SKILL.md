@@ -15,6 +15,7 @@ Your caller waits. Aim at four messages: search, open, make, answer. Send everyt
 - Two or three searches in the one command, divided by ` / `, each of 2 to 6 words that name a part of the subject. Everyday words are widened by the program.
 - `--text` prints the best sections with their line numbers. A section printed whole has been read; it is not opened again.
 - For one project add `--project SLUG`, for example `mb-3-cs`.
+- **For a project**, in the same message: `python3 /mnt/c/mybizz/scripts/extract.py saved SLUG WORDS / OTHER WORDS`. It shows what earlier answers of every step hold on these words. A passage marked `STANDS` is still the exact text of its document at the lines given: name it in your list without opening it again. One marked `CHANGED` is not used; open its document. What once had no source is searched again. A saved answer knows no document written after it, so the search above is made every time.
 - **For a task of a PDLF step**, in the same message: `python3 /mnt/c/mybizz/scripts/reading-list.py STEP PROJECT RUN`, for a ticket with `--ticket NUMBER`.
 
 ## 2. Open, in one command
@@ -63,8 +64,10 @@ python3 /mnt/c/mybizz/scripts/extract.py make "$TMPDIR/list-NAME.yaml" EXTRACT
 
 Leave out the parts that hold nothing.
 
-- For a task, EXTRACT is the file the caller names, in the step's `tasks\` folder: `{slug}-{step folder}-{run}-task-{nn}-extract.md`. A later question of the same task is added: `extract.py add LIST EXTRACT`.
-- For a question without a task, EXTRACT is `$TMPDIR/extract-NAME.md`.
+- Every extract of a project is saved in the step's `librarian\` folder, `/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/{step folder}/librarian/`; for a ticket the step folder is `e39`. The program makes the folder.
+- For a task its name is `{slug}-{step folder}-{run}-{part}task-{nn}-extract.md`; `{part}` is empty, or the ticket followed by a hyphen. A later question of the same task is added: `extract.py add LIST EXTRACT`.
+- For a question from work on a step its name is `{slug}-{step folder}-{run}-question-NAME-extract.md`. When the saved answer to the same question still stands whole and the search shows nothing new, return its address and make no new one. When it does not, make it again under the same name.
+- For a question that belongs to no step, EXTRACT is `$TMPDIR/extract-NAME.md`.
 - **With `task`,** the program names each document of the reading list that the extract does not quote. You are not finished at `RIGHT`: open each one that can hold a rule for this output, such as languages, roles, security, data or tests, in one `read`, and add what governs with `extract.py add`. The rest stays on that list, where the QC sees it.
 
 A refusal names what is wrong in the list. Correct the list; never write in the extract itself. The end is the line that begins with `RIGHT`.

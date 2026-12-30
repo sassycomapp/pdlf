@@ -1,7 +1,7 @@
 ---
 title: "spec-postgres-ledger"
 doc-id: "mb-dcf9c65e"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: specification
 tags: ["PDLF", "database"]
 aliases: ["mb-dcf9c65e"]
@@ -130,11 +130,10 @@ One row for each task of a step's task map ([[[pdlf:pdlf-library/agency/agency-e
 | `project_slug`, `run`, `step_number`, `ticket`, `task_no` | text, `task_no` integer | The task's name. For a ticket of the build loop `step_number` is `39` |
 | `title` | text | From the task map |
 | `status` | text | `pending`, `in_progress`, `complete`, `superseded` (CHECK) |
-| `sheet`, `sheet_hash` | text | The job sheet, and its content when it was recorded. A changed sheet empties every pass |
+| `sheet`, `sheet_hash` | text | The job sheet, and its content with that of its extract and criteria when it was recorded. A change recorded again empties the evidence and the pass |
 | `session`, `started_at` | text, timestamptz | Who does the task, from Claude Code's record, and since when |
 | `evidence_at`, `evidence_hash` | timestamptz, text | The evidence check passed, on this content |
-| `method_at`, `method_by`, `method_hash` | timestamptz, text | The first of the two passes the table holds: the work follows its rules. The QC gives it |
-| `quality_at`, `quality_by`, `quality_hash` | timestamptz, text | The second: the work does what it is for. [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md), Not yet in place, names the change that makes the two one pass of the QC |
+| `qc_at`, `qc_by`, `qc_hash` | timestamptz, text | The QC passed the work, which QC, and on what content |
 | `released_at`, `release_reason` | timestamptz, text | A release by hand. Only `pdlf_developer` writes these, with `pdlf-release.sh` |
 | `completed_at` | timestamptz | When it closed |
 
@@ -144,7 +143,7 @@ Three rules in the database, from `C:\mybizz\scripts\pdlf-lock.sql`. They hold f
 
 | Rule | What it refuses or does |
 |---|---|
-| `tasks_guard` | A start without a job sheet; a close without all three passes, by three different hands, on the same content, or with an open finding that is not `ready-for-human`; any change of a closed task |
+| `tasks_guard` | A start without a job sheet; a close without the evidence check and the pass of the QC on the same content; a pass by the agent that did the task; a close with an open finding that is not `ready-for-human`; any change of a closed task |
 | `steps_guard` | A step from Step 11 on that becomes `complete` or `skipped` without a task map or with a task not closed. Steps 35 to 38A, 40 and 40B of a ticket need the ticket's task under way or closed |
 | `steps_reopened` | Makes the tasks of a step that is opened again, renamed or removed `superseded`, so that they are done again |
 

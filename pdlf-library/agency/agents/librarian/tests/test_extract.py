@@ -50,4 +50,25 @@ refuse('a task that does not exist',{'request':'x','task':'99 nowhere app1','pas
 K=T+'/x-e35-app1-task-01-extract.md'; r=run('make',lst(good),K); say('an extract of a task without its reading list',r.returncode==1 and "'task' is missing" in r.stdout and not os.path.exists(K),r.stdout+r.stderr)
 r=run('make',lst(dict(good,task='35 mb-1-fda app1 --ticket 05')),K); say('an extract of a task with it',r.returncode==0 and 'spec-translation.md' in r.stdout,r.stdout+r.stderr)
 g=open(K).read(); open(K,'w').write(g.replace('- Task: 35 mb-1-fda app1 --ticket 05\n','')); r=run('check',K); say('the task line taken out',r.returncode==1,r.stdout)
+# saved extracts, in a project made for the test and removed after it
+PR='/mnt/c/dev/dev-zz-extract-test'; LIB=PR+'/zz-extract-test-project-library'; assert not os.path.exists(PR)
+try:
+    os.makedirs(LIB+'/pdlf-outputs/c23'); os.makedirs(LIB+'/pdlf-outputs/d33'); DOC=LIB+'/rule.md'
+    RULES='# Rules\n\n## Refunds\n\nA client gets the money back within five days.\n\n## Rooms\n\nA room holds one meeting at a time.\n'
+    open(DOC,'w').write(RULES)
+    K1=LIB+'/pdlf-outputs/c23/librarian/zz-c23-app1-question-refund-extract.md'
+    r=run('make',lst({'request':'When is money refunded','passages':[{'from':DOC,'heading':'Refunds','why':'the refund'},{'from':DOC,'heading':'Rooms','why':'the room'}],'no_source':[{'question':'Refund in cash','looked':['catalogue: cash']}]}),K1); say('the librarian folder is made with the first extract',r.returncode==0 and os.path.exists(K1),r.stdout+r.stderr)
+    r=run('make',lst({'request':'x','passages':[{'from':DOC,'heading':'Rooms','why':'y'}]}),LIB+'/pdlf-outputs/nowhere/librarian/a-extract.md'); say('no folder for a step that does not exist',r.returncode!=0 and not os.path.exists(LIB+'/pdlf-outputs/nowhere'),r.stdout+r.stderr)
+    see=lambda *w: run('saved','zz-extract-test',*w).stdout
+    o=see('drones','/','refunded','money'); say('found from another step, by other forms of the words',K1 in o and o.count('STANDS')==2 and 'SEARCH AGAIN' in o,o)
+    o=see('telephone','numbers'); say('another subject finds nothing',K1 not in o and 'No saved extract' in o,o)
+    open(DOC,'w').write('---\ntitle: "rule"\n---\n'+RULES); o=see('refund'); say('a text that only moved still stands, at its new lines',o.count('STANDS')==2 and 'lines 6-8' in o,o)
+    open(DOC,'w').write(RULES.replace('five','ten')); o=see('refund'); say('a changed rule is named, the other stands',o.count('CHANGED')==1 and o.count('STANDS')==1 and 'something else now' in o,o)
+    os.remove(DOC); o=see('refund'); say('a document that is gone',o.count('CHANGED')==2 and 'is gone' in o,o); open(DOC,'w').write(RULES)
+    r=run('make',lst({'request':'x','passages':[{'from':K1,'heading':'Request','why':'y'}]}),T+'/c.md'); say('a saved extract is never a source',r.returncode==1 and 'never a source' in r.stdout,r.stdout+r.stderr)
+    s=open(K1).read(); open(K1,'w').write(s.replace('five','six')); o=see('refund'); say('a tampered passage does not stand',o.count('CHANGED')==1,o)
+    open(K1,'w').write(s+'\nOwn words.\n'); o=see('refund'); say('own words in a saved extract make it unusable','NOT USABLE' in o,o)
+    r=run('saved','../x','a'); say('a project that is no project',r.returncode==2,r.stdout)
+finally:
+    shutil.rmtree(PR)
 shutil.rmtree(SRC); print('WRONG:',bad)

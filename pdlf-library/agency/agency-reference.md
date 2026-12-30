@@ -26,12 +26,12 @@ Every `pdlf-task.py` and `pdlf-sql.sh` command is run as a command of its own, e
 
 ## Part 2: The Librarian supplies the extract
 
-5. Take the task and its output from the Orchestrator. Run `python3 /mnt/c/mybizz/scripts/reading-list.py STEP PROJECT RUN`; for a ticket add `--ticket NUMBER`.
-6. Search the catalogue on the subject, `python3 /mnt/c/mybizz/scripts/catalogue.py find WORDS / OTHER WORDS --text`, and add each document that bears on the task. Search GBrain with the tool `search` only for what the catalogue does not settle, worded as [[[default:specifications-global/spec-search-lexicon]]](C:/dev/project-library-global/specifications-global/spec-search-lexicon.md) sets out, and add what the list does not hold. A document found only this way lacks a link; add the link.
+5. Take the task and its output from the Orchestrator. Run `python3 /mnt/c/mybizz/scripts/reading-list.py STEP PROJECT RUN`; for a ticket add `--ticket NUMBER`, once for each ticket.
+6. See what is saved: `python3 /mnt/c/mybizz/scripts/extract.py saved PROJECT WORDS / OTHER WORDS` lists the extracts of every step on the subject. A passage it marks `STANDS` is used without opening its document again; one it marks `CHANGED` is not used. Then, every time, search the catalogue on the subject, `python3 /mnt/c/mybizz/scripts/catalogue.py find WORDS / OTHER WORDS --text`, and add each document that bears on the task. Search GBrain with the tool `search` only for what the catalogue does not settle, worded as [[[default:specifications-global/spec-search-lexicon]]](C:/dev/project-library-global/specifications-global/spec-search-lexicon.md) sets out, and add what the list does not hold. A document found only this way lacks a link; add the link.
 7. For each piece of work in the task, name every passage that governs it, by its file and its heading or lines. `extract.py make LIST EXTRACT` copies each one from its file, word for word, with its address.
 8. Account for the reading list. The program names in the extract each document of the list that is not quoted. Open each one that can hold a rule for this output, and add what governs. Name what was considered and left out, and why.
 9. Name each conflict between two documents, with both addresses.
-10. Write the extract, and return its address.
+10. Write the extract in the step's `librarian\` folder, and return its address.
 
 ## Part 3: The QC states the criteria
 
@@ -39,6 +39,8 @@ Every `pdlf-task.py` and `pdlf-sql.sh` command is run as a command of its own, e
 12. Write the criteria. Each names its source and how it is proved: by a program, by a test or by reading.
     - Every rule of the extract has at least one criterion.
     - Every test of the test specification that concerns the task has one.
+    - A passage that states no rule is named with the reason.
+    - `python3 /mnt/c/mybizz/scripts/check-task.py criteria CRITERIA EXTRACT` passes.
 13. Name a governing rule that the extract lacks. The Librarian adds it before the work starts.
 
 ## Part 4: The Orchestrator has the work done
@@ -62,10 +64,10 @@ Every `pdlf-task.py` and `pdlf-sql.sh` command is run as a command of its own, e
     - work that is complete in form and wrong in sense;
     - something the scope asks for that nobody made.
 20. Write the verdict:
-    - findings: each with the place, the rule by document and section, and what must change; none for a pass;
+    - findings: each with its place, its rule by document and section, and its correction; none for a pass;
     - answers: one for each LOOK line, copied exactly, with the answer and its source.
 21. With findings, the Orchestrator returns them to the same subagent in one list. The waiting of point 16 applies. After the correction the evidence check runs again, and the QC inspects again.
-22. Without findings, record the pass and close the task.
+22. Record the verdict with `python3 /mnt/c/mybizz/scripts/pdlf-task.py pass SHEET VERDICT`. Findings empty the pass. Without findings, close the task with `pdlf-task.py close SHEET`.
 23. For each finding, name what let it through: a rule nobody named, a missing link, a check that does not exist. The Librarian corrects the knowledge; the Controller corrects everything else.
 
 ## Part 6: The Librarian brings the knowledge level

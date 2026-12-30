@@ -1,7 +1,7 @@
 ---
 title: "spec-pdlf-process-tests"
 doc-id: "mb-b514a377"
-updated: "2026-12-28"
+updated: "2026-12-30"
 type: specification
 tags: ["PDLF", "testing"]
 aliases: ["mb-b514a377"]
@@ -30,7 +30,7 @@ The PR tests prove that PDLF ran a step correctly and that its records are true.
 | PR-12 | Each session is set for its work | `get_session` shows, for the leading session, the settings Session settings names, and for each step session the model and effort the leading session chose for the task and that section's permission mode | D · Claude app | [[[pdlf:app-factory/phase-a-init/a01-config\|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), Session settings |
 | PR-13 | The devlog matches the ledger | The ledger is read with `pdlf-devlog.sql`, and `pdlf-devlog.py {slug} --check` passes | 0 · ledger, project library | [[[pdlf:app-factory/phase-a-init/a01-config\|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), The devlog |
 | PR-14 | The run goes on by itself to the next planned stop | Between two planned stops David was asked only what substep 5a of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline\|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) names; at the stop no technical finding is open, and every repository of the project is clean and level with GitHub | D · ledger, Git | [[[pdlf:app-factory/phase-a-init/a01-config\|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), The planned stops |
-| PR-15 | No task or step closes unproven | `pdlf-task.py show` lists every task of the step as `complete`, with its evidence, method and quality passed by three different hands on the same content, or with David's release and its reason | D · ledger | [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md), The lock |
+| PR-15 | No task or step closes unproven | `pdlf-task.py show` lists every task of the step as `complete`, with its evidence and the pass of the QC on the same content, or with David's release and its reason | D · ledger | [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md), The lock |
 
 ## Why it works this way
 

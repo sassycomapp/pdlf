@@ -32,7 +32,7 @@ All are in `/mnt/c/mybizz/scripts/`.
 | Program | What it does | Who runs it |
 |---|---|---|
 | `catalogue.py` | Lists, searches and proves by count every document of the documentation repositories, from the files as they are at that moment | Librarian |
-| `extract.py` | Copies each named passage from its source into an extract, and compares an extract with its sources, word for word | Librarian makes; any agent checks |
+| `extract.py` | Copies each named passage from its source into an extract, compares an extract with its sources, word for word, and finds the saved extracts of a project | Librarian makes; any agent checks |
 | `reading-list.py` | Lists the documents that govern a step or its tickets, for one project and run | Librarian |
 | `map-links.py` | Shows the links of a document, and which projects use it | Librarian |
 | `build-docmap.py`, `build-sysmap.py` | Build the maps | Librarian |
@@ -41,7 +41,7 @@ All are in `/mnt/c/mybizz/scripts/`.
 | `pdlf-task.py` | Records maps, job sheets, starts, passes and closes in the ledger, from evidence, and writes `step-progress-log.md`, the view the developer reads | As the next table |
 | `pdlf-release.sh` | Releases one task by hand | Developer only |
 | `install-agency.sh` | Puts agent files and PDLF's own skills in place | Developer only |
-| `install-pdlf-lock.sh` | Puts the lock, the agents and the settings in place | Developer only |
+| `install-pdlf-lock.sh` | Puts the lock, its programs and the settings in place, and proves the lock on the ledger | Developer only |
 
 `pdlf-task.py` reaches the ledger as `pdlf_checker`, whose password Windows holds and no agent reads.
 
@@ -55,17 +55,18 @@ All are in `/mnt/c/mybizz/scripts/`.
 
 ## Files
 
-All are in the project library, `pdlf-outputs\{step folder}\tasks\`; for a ticket, `pdlf-outputs\e39\tasks\`. `{part}` is empty, or the ticket followed by a hyphen. Each name starts with `{slug}-{step folder}-{run}-{part}`.
+All are in the project library, `pdlf-outputs\{step folder}\`: the extracts in its folder `librarian\`, the others in `tasks\`. For a ticket the step folder is `e39`. `{part}` is empty, or the ticket followed by a hyphen. Each name starts with `{slug}-{step folder}-{run}-{part}`.
 
 | File | Name ends with | Written by |
 |---|---|---|
 | Task map | `map.yaml` | Controller |
-| Extract | `task-{nn}-extract.md` | Librarian |
+| Extract of a task | `task-{nn}-extract.md` | Librarian |
+| Extract of a question | `question-{name}-extract.md` | Librarian |
 | Criteria | `task-{nn}-criteria.yaml` | QC |
 | Job sheet | `task-{nn}.yaml` | Orchestrator |
 | Verdict | `task-{nn}-verdict.yaml` | QC |
 
-The job sheet points to the map, the extract and the criteria, and copies none of them.
+The job sheet points to the map, the extract and the criteria, and copies none of them. The form of each file stands at the top of `check-task.py`, which refuses one that is not complete.
 
 ## Limits
 
@@ -82,6 +83,8 @@ The job sheet points to the map, the extract and the criteria, and copies none o
 |---|---|
 | Where | The ledger, table `tasks` and the rules `tasks_guard`, `steps_guard` and `steps_reopened`, from `pdlf-lock.sql` |
 | A task starts | Only with a recorded job sheet |
+| Who records | Claude Code's own record of the session names the agent and who started it. The QC counts only when the Orchestrator or the Controller called it |
+| A changed job sheet, extract or criteria | Is recorded again by the Orchestrator, which empties the evidence and the pass |
 | A task closes | Only with the evidence check and the pass of the QC on the same content, given by another agent than the one that did the task, and with no open finding. A finding that waits for something that does not exist yet has the label `ready-for-human` and is named in a file of `planned-work` |
 | A step closes or is skipped | Only when every task of its map is closed. Steps 02 to 10 are the developer's own answers and have no task |
 | Steps 35 to 38A, 40 and 40B of a ticket | Close while the ticket's task is under way; Step 39 closes when that task has closed |
@@ -91,8 +94,6 @@ The job sheet points to the map, the extract and the criteria, and copies none o
 ## Not yet in place
 
 - The agent files `controller`, `orchestrator` and `qc`. `librarian` is in place.
-- In `pdlf-task.py` and `pdlf-lock.sql`: the recording by the agents named above, and the one pass of the QC. The lock holds two passes, `method` and `quality`.
-- The extract and the criteria as files that `check-task.py` reads.
 - The 9 Cupcake rules that hold each agent to its limits: written, and compiled when the agents are installed. The 18 rules for every session are in force.
 
 ## Links

@@ -104,7 +104,7 @@ The Mybizz documents are finite, so completeness is a requirement and is proved 
 | Knowledge graph | Links and topics in the documents; `docmap.md`; `sysmap.md`; GBrain; `reading-list.py`; `map-links.py`; the catalogue, `catalogue.py`; the check of an extract, `extract.py` | Nothing |
 | Skills | `mb-project-docs`, `mb-sysdoc-creator`, `mb-submit-memory`, `pdlf-init`, `mb-sentinel-review`, `mb-compile-rules`, `mb-catalogue`, `mb-extract`, `mb-map-keeper` | The other 14. `pdlf-init` is also adapted to the Agency |
 | Agents | `librarian` | `controller`, `orchestrator`, `qc` |
-| Lock | In the ledger, with two separate passes | One pass, given by the QC |
+| Lock | In the ledger, with one pass, given by the QC | Nothing |
 | Cupcake | The program, connected to Claude Code; 27 rule sources; 18 rules in force, tested | The other 9 rules, compiled when the agents are installed |
 | PDLF documents | Each duty is named with its agent | Written throughout for the four agents, with full reading replaced by the extract |
 

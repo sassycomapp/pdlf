@@ -55,14 +55,14 @@ The Mybizz documents are a closed and countable body of knowledge. An answer is 
 
 | No. | Action |
 |---|---|
-| 1 | Look up the work in the catalogue: the step, the feature, the topic, the output |
+| 1 | Look at the extracts saved in every step of the project. A program says which of their passages still stand. Look up the work in the catalogue as well, because a saved extract knows no document written after it: the step, the feature, the topic, the output |
 | 2 | Run `reading-list.py` for the step, and follow the links with `map-links.py` |
 | 3 | Search GBrain, only for what the first two did not settle. Read `spec-search-lexicon`, replace everyday words with the documents' words, name the types wanted, and use the tool `search`, never `query`. A document found only this way lacks a link; the link is added |
 | 4 | Open each passage in its file, at its heading. The file is the source; the catalogue and GBrain only lead to it |
 | 5 | Where two sources disagree, return both. The order of authority of the documents decides; the conflict goes to the Controller for correction |
-| 6 | Write the extract to one file in the step's `tasks\` folder, and return its address with a list of its contents |
+| 6 | Write the extract to one file in the step's `librarian\` folder, for a task and for a question, and return its address with a list of its contents |
 
-An extract is a file, so that its text passes from the source to the worker unchanged and does not fill the memory of the agents between them.
+An extract is a file, so that its text passes from the source to the worker unchanged and does not fill the memory of the agents between them. It is saved, so that a later request is answered without the same work.
 
 ## What it receives and delivers
 
@@ -78,7 +78,7 @@ An extract is a file, so that its text passes from the source to the worker unch
 | The Librarian never | Held by |
 |---|---|
 | Builds, records, inspects or directs | Cupcake |
-| Writes in an app repository, a deploy repository or a step's output, except the extract files in `tasks\` | Cupcake |
+| Writes in an app repository, a deploy repository or a step's output, except the extract files in `librarian\` | Cupcake |
 | Paraphrases, shortens or completes a rule from its own knowledge | A program that compares each passage with its source, word for word |
 | Gives an answer without an address | The same program |
 | Changes what a rule says. It reports a wrong rule; the Controller corrects it | QC |
@@ -120,7 +120,7 @@ An extract is a file, so that its text passes from the source to the worker unch
 
 | Need | Provided by |
 |---|---|
-| The check of an extract, `extract.py check`, run when a job sheet is recorded | Claude, with the lock |
+| The check of an extract, `extract.py check`, run when a job sheet is recorded | In place |
 | Leave for the project workspaces to write `docmap.md` and `sysmap.md`. Without it, changes to them are prepared in the step's `outside\` folder and put in place at the planned stop | The developer, in the workspace settings |
 
 ## Links

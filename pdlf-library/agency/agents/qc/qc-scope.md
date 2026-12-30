@@ -1,7 +1,7 @@
 ---
 title: "qc-scope"
 doc-id: "mb-74a7dd03"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: system
 tags: ["PDLF", "testing"]
 aliases: ["mb-74a7dd03"]
@@ -126,9 +126,8 @@ A task closes only when all of these are true:
 
 | Need | Provided by |
 |---|---|
-| The lock changed to the evidence check and one pass, given by the `qc`, in place of the separate passes for method and quality | Claude prepares and proves it on a test database; the developer runs one command |
-| `pdlf-task.py`: the pass and `close` accepted from the `qc` alone | Claude |
-| A form for the criteria and the verdict, read by the evidence program | Claude |
+| The lock: the evidence check and one pass; the pass and `close` accepted from the `qc` alone | In place: `pdlf-lock.sql`, `pdlf-task.py` |
+| A form for the criteria and the verdict, read by the evidence program | In place: `check-task.py` |
 | The agent file `qc.md`, and its five new skills | Claude prepares; the developer installs |
 
 ## Links
