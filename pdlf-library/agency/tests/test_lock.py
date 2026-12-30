@@ -390,7 +390,9 @@ class Lock(unittest.TestCase):
         source = self.rule_text(1).split("\n")[2]
         self.file("x-task-01-extract.md", self.extract.replace(source, source + " and more"))
         self.refused(record(), "the extract: passage 1", "something else")
-        self.file("x-task-01-extract.md", re.sub(r"(?m)^- C:.*d33-config\.md.*\n", "", self.extract))
+        short = re.sub(r"(?m)^- `C:.*d33-config\.md.*\n", "", self.extract)
+        self.assertNotEqual(short, self.extract)
+        self.file("x-task-01-extract.md", short)
         self.refused(record(), "not accounted for in the extract", "d33-config.md")
 
     def test_criteria_that_are_not_complete(self):

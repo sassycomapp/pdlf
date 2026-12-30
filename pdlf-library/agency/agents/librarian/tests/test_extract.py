@@ -50,6 +50,16 @@ refuse('a task that does not exist',{'request':'x','task':'99 nowhere app1','pas
 K=T+'/x-e35-app1-task-01-extract.md'; r=run('make',lst(good),K); say('an extract of a task without its reading list',r.returncode==1 and "'task' is missing" in r.stdout and not os.path.exists(K),r.stdout+r.stderr)
 r=run('make',lst(dict(good,task='35 mb-1-fda app1 --ticket 05')),K); say('an extract of a task with it',r.returncode==0 and 'spec-translation.md' in r.stdout,r.stdout+r.stderr)
 g=open(K).read(); open(K,'w').write(g.replace('- Task: 35 mb-1-fda app1 --ticket 05\n','')); r=run('check',K); say('the task line taken out',r.returncode==1,r.stdout)
+# the save program changes nothing in an extract but its front matter
+import importlib.util; sys.dont_write_bytecode=True
+S=importlib.util.spec_from_file_location('mdc','/mnt/c/mybizz/scripts/mb-doc-check.py'); mdc=importlib.util.module_from_spec(S); sys.modules['mdc']=mdc; S.loader.exec_module(mdc)
+W='see /mnt/c/dev/project-library-global/specifications-global/spec-translation.md, [[spec-translation]], `C:\\dev\\project-library-global\\specifications-global\\spec-ui-standards.md` and specifications-global/spec-ui-standards.md or [this]('+LEX+')'
+r=run('make',lst({'request':'What does '+F31+' say','passages':[{'from':F31,'heading':'1.6 Reschedule and cancel','why':W}],'conflicts':[{'between':[F31+' > 1.6 Reschedule and cancel',LEX],'what':W}],'left_out':[{'document':LEX,'why':W}],'outdated':[{'document':LEX+' > Types','what':W}],'no_source':[{'question':W,'looked':[W]}]}),T+'/save.md'); s=open(T+'/save.md').read()
+say('paths of every form in every part',r.returncode==0,r.stdout+r.stderr)
+def loose(s): return [m[0] for rx in (mdc.WIKI_RE,mdc.PLAIN_RE,mdc.ABS_START,mdc.REL_PATH) for m in rx.finditer(s) if not mdc._in(mdc.protected_ranges(s),m.start())]
+say('control: the same text outside an extract is found',len(loose(W))>=4 and loose('see '+F31),str(loose(W)))
+say('nothing the save program could turn into a link stands outside code',not loose(s),str(loose(s)[:3]))
+F='---\ntitle: "x"\ndoc-id: "mb-12345678"\n---\n'; open(T+'/save.md','w').write(F+s); r=run('add',lst({'request':'More','passages':[{'from':LEX,'heading':'The words','why':'words'}]}),T+'/save.md'); say('an extract added to keeps its front matter',r.returncode==0 and open(T+'/save.md').read().startswith(F+'# Extract'),r.stdout+r.stderr)
 # saved extracts, in a project made for the test and removed after it
 PR='/mnt/c/dev/dev-zz-extract-test'; LIB=PR+'/zz-extract-test-project-library'; assert not os.path.exists(PR)
 try:
