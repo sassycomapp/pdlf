@@ -36,3 +36,11 @@ Run `agency-watch.py` once more and compare:
 | Rounds of correction | One |
 
 Over a limit: find the cause, and correct it by `mb-fault-correction` before the next step of the same kind. Under it: say nothing. No report is written; the ledger and the record hold the figures.
+
+## The limit on agents
+
+A session may start 5 agents, none on Opus, until the developer raises it. Before a stretch of work:
+
+1. Count what it needs from the task map: the Orchestrator, and for each task its extract, its worker and its `qc` for the criteria and the inspection. Put small tasks that share their rules into one.
+2. Tell the developer the number, the models and what the work gives, and the one command that allows it: `bash /mnt/c/mybizz/scripts/agent-limits.sh {number}`, with the word `opus` only where a task needs it.
+3. Start when the developer says that it is set. At a refusal, stop and say what is done, what is left and what it needs.

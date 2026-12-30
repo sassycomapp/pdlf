@@ -10,8 +10,8 @@ aliases: ["mb-a6ad6d74"]
 
 The log of the work on the Agency, in the order in which it is done. The date is the day on which the step was finished, tested or saved.
 
-**Now at:** step 37, of 57 steps in all
-**Done:** 33 · **Failed or not proven, and replaced:** 5 · **To do:** 19
+**Now at:** step 37, of 58 steps in all
+**Done:** 34 · **Failed or not proven, and replaced:** 5 · **To do:** 19
 **Waits for:** David to run `commit-all.sh`
 **Agents started so far:** 71. The Controller is the session itself and is not counted
 
@@ -57,7 +57,8 @@ The log of the work on the Agency, in the order in which it is done. The date is
 | 35b | 2026-12-30 | Correct what the test of step 35a showed, and install the corrections | Claude | None | ✅ | The verdict of each round has its own file and holds the cause. 4 skills and 2 documents corrected |
 | 35c | 2026-12-30 | Decide where the planned stop and the security review are proven (`mb-planned-stop`, `mb-sentinel-review`) | David | None | ✅ | In the proof of concept: steps 38 and 42 |
 | 36 | 2026-12-30 | Bring the Agency documents and the maps up to date | Claude | None | ✅ | Every document has one purpose; links and tables checked, no faults. 6 Mybizz documents corrected that named the closed task list |
-| **37** | | **Save everything with `commit-all.sh`** | David | None | **⬜ NEXT** | First attempt on 2026-12-30 stopped: PDLF was not saved, because this devlog had no Links section, and GBrain was not updated, because a bare shell did not find it. Both corrected; the save scripts now find GBrain however they are started |
+| 36b | 2026-12-30 | Limit the agents: 5 in a session, Opus only with permission, a model named each time; QC on Sonnet (rule `cup-agent-limits`) | Claude, David | None | ✅ | In force; 339 of 339 rule tests passed in Cupcake. The first installation failed: the rule used a function that Cupcake lacks, and two installations ran at once. Both corrected |
+| **37** | | **Save everything with `commit-all.sh`** | David | None | **⬜ NEXT** | The first attempt stopped: this devlog had no Links section, and a bare shell did not find GBrain. Both corrected. The second, at 15:07, saved everything up to step 36; the limit of step 36b is still to be saved |
 | 38 |  | Choose one ordinary PDLF task for the proof of concept, in a step that has a security review and ends at a planned stop | Claude | None | ⬜ |  |
 | 39 |  | Approve that task | David | None | ⬜ |  |
 | 40 |  | Test that forbidden actions are refused and permitted actions are allowed | Claude, on David's word | To be started | ⬜ |  |

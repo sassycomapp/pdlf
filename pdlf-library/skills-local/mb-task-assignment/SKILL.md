@@ -61,6 +61,10 @@ The lightest that does the work well, from `difficulty` in the map. Your use of 
 | `medium` | Judgement inside settled decisions |
 | `high` | The work sets decisions, or a lighter setting failed on it |
 
+`qc` runs on Sonnet. For a task of the `opus` row, start it with `model` `opus`, for the criteria and for each inspection.
+
+The number of agents in a session and the use of Opus have a limit that only the developer sets. A refusal under it: `STOPPED` to the Controller, with what is done, what is left and how many agents that needs. Never get the work done another way.
+
 ## 5. Start the subagent
 
 With the Agent tool, `subagent_type` `general-purpose`, in the foreground, with this message, filled in:

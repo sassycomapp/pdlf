@@ -28,7 +28,7 @@ The fixed values of the Agency and the lock. Agent-facing. What happens, in orde
 | Controller | `controller` | `claude-opus-5-6` | high | The session itself | Yes | [[[pdlf:pdlf-library/agency/agents/controller/controller-scope]]](C:/pdlf/pdlf-library/agency/agents/controller/controller-scope.md) |
 | Librarian | `librarian` | `claude-sonnet-5-6` | medium | Fresh for each request | Yes | [[[pdlf:pdlf-library/agency/agents/librarian/librarian-scope]]](C:/pdlf/pdlf-library/agency/agents/librarian/librarian-scope.md) |
 | Orchestrator | `orchestrator` | `claude-sonnet-5-6` | high | Fresh for each step | Yes | [[[pdlf:pdlf-library/agency/agents/orchestrator/orchestrator-scope]]](C:/pdlf/pdlf-library/agency/agents/orchestrator/orchestrator-scope.md) |
-| QC | `qc` | `claude-opus-5-6` | high | Fresh for each request | Yes | [[[pdlf:pdlf-library/agency/agents/qc/qc-scope]]](C:/pdlf/pdlf-library/agency/agents/qc/qc-scope.md) |
+| QC | `qc` | `claude-sonnet-5-6`; Opus for a task whose work is on Opus | high | Fresh for each request | Yes | [[[pdlf:pdlf-library/agency/agents/qc/qc-scope]]](C:/pdlf/pdlf-library/agency/agents/qc/qc-scope.md) |
 
 | Item | Value |
 |---|---|
@@ -153,6 +153,7 @@ The job sheet points to the map, the extract and the criteria, and copies none o
 |---|---|---|
 | `agent` | `controller`: every session opened in a project workspace is the Controller | `settings.local.json` of each `Projects-{name}` workspace of an application |
 | `env.CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | `4`: the Orchestrator, its subagent, a helper and a helper of that helper | `~/.claude/settings.json` |
+| Agents in one session | 5, no Opus. The developer raises it for 5 hours: `agent-limits.sh {number}`, with `opus` where Opus is allowed | `C:\mybizz\scripts\agent-limits.json` |
 
 ## The Cupcake rules
 
@@ -187,13 +188,14 @@ Every rule refuses. No approval in the session unlocks it. The exact text of eac
 | 25 | `cup-orchestrator-limits` | Orchestrator | Writing to an app; writing a task map, criteria, a verdict or an extract; passing or closing a task |
 | 26 | `cup-qc-limits` | QC | Writing outside the step's `tasks\` folder; writing a task map or a job sheet; starting a task; saving a repository |
 | 27 | `cup-subagent-limits` | Subagents | Writing to the ledger beyond its own task; writing to the records of the step; saving a repository; starting a session; questioning the developer |
+| 28 | `cup-agent-limits` | Every session | Starting an agent above the number the developer allows, on Opus without permission, or without a named model |
 
 | Item | Value |
 |---|---|
 | Source of a rule | `C:\dev\project-library-global\rules-cupcake-global\{rule}.md` |
 | Compiled rule | `C:\dev\project-library-global\rules-cupcake-global\compiled\{rule}.rego` |
 | Installed rule | `~/.config/cupcake/policies/claude/{rule}.rego` |
-| In force | All 27 |
+| In force | All 28 |
 | Program, connection, tests and proof | [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md), Claude Code |
 
 ## Links
