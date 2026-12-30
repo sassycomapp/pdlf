@@ -1,6 +1,6 @@
 ---
 title: "agency-reference"
-updated: "2026-12-29"
+updated: "2026-12-30"
 doc-id: "mb-6dc4bc43"
 type: system
 tags: ["PDLF", "documents"]
@@ -27,9 +27,9 @@ Every `pdlf-task.py` and `pdlf-sql.sh` command is run as a command of its own, e
 ## Part 2: The Librarian supplies the extract
 
 5. Take the task and its output from the Orchestrator. Run `python3 /mnt/c/mybizz/scripts/reading-list.py STEP PROJECT RUN`; for a ticket add `--ticket NUMBER`.
-6. Open each folder the list names, and add each document that bears on the task. Search GBrain on the subject with the tool `search`, worded as [[[default:specifications-global/spec-search-lexicon]]](C:/dev/project-library-global/specifications-global/spec-search-lexicon.md) sets out, and add what the list does not hold. A document found only this way lacks a link; add the link.
-7. For each piece of work in the task, take every passage that governs it from its file, at its heading, word for word, with its address.
-8. Name what was considered and left out, and why. Open it before saying so.
+6. Search the catalogue on the subject, `python3 /mnt/c/mybizz/scripts/catalogue.py find WORDS / OTHER WORDS --text`, and add each document that bears on the task. Search GBrain with the tool `search` only for what the catalogue does not settle, worded as [[[default:specifications-global/spec-search-lexicon]]](C:/dev/project-library-global/specifications-global/spec-search-lexicon.md) sets out, and add what the list does not hold. A document found only this way lacks a link; add the link.
+7. For each piece of work in the task, name every passage that governs it, by its file and its heading or lines. `extract.py make LIST EXTRACT` copies each one from its file, word for word, with its address.
+8. Account for the reading list. The program names in the extract each document of the list that is not quoted. Open each one that can hold a rule for this output, and add what governs. Name what was considered and left out, and why.
 9. Name each conflict between two documents, with both addresses.
 10. Write the extract, and return its address.
 
@@ -90,7 +90,6 @@ The Orchestrator then takes the next task, or closes the step and reports to the
 ## Not yet in place
 
 - Parts 1 to 6 run when the agents, the programs and the lock are as [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md) lists them. That document names what is still to be made.
-- The catalogue. Until it exists, the Librarian's part rests on `reading-list.py`, the links and the folders.
 
 ## Authoritative sources
 

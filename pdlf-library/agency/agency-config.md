@@ -1,6 +1,6 @@
 ---
 title: "agency-config"
-updated: "2026-12-29"
+updated: "2026-12-30"
 doc-id: "mb-258af7f5"
 type: system
 tags: ["PDLF", "documents", "database"]
@@ -31,6 +31,8 @@ All are in `/mnt/c/mybizz/scripts/`.
 
 | Program | What it does | Who runs it |
 |---|---|---|
+| `catalogue.py` | Lists, searches and proves by count every document of the documentation repositories, from the files as they are at that moment | Librarian |
+| `extract.py` | Copies each named passage from its source into an extract, and compares an extract with its sources, word for word | Librarian makes; any agent checks |
 | `reading-list.py` | Lists the documents that govern a step or its tickets, for one project and run | Librarian |
 | `map-links.py` | Shows the links of a document, and which projects use it | Librarian |
 | `build-docmap.py`, `build-sysmap.py` | Build the maps | Librarian |
@@ -38,6 +40,7 @@ All are in `/mnt/c/mybizz/scripts/`.
 | `check-task.py` | Compares a job sheet with the record of the agent that did the task, and tests the finished work | Any agent; it records nothing |
 | `pdlf-task.py` | Records maps, job sheets, starts, passes and closes in the ledger, from evidence, and writes `step-progress-log.md`, the view the developer reads | As the next table |
 | `pdlf-release.sh` | Releases one task by hand | Developer only |
+| `install-agency.sh` | Puts agent files and PDLF's own skills in place | Developer only |
 | `install-pdlf-lock.sh` | Puts the lock, the agents and the settings in place | Developer only |
 
 `pdlf-task.py` reaches the ledger as `pdlf_checker`, whose password Windows holds and no agent reads.
@@ -87,7 +90,7 @@ The job sheet points to the map, the extract and the criteria, and copies none o
 
 ## Not yet in place
 
-- The four agent files.
+- The agent files `controller`, `orchestrator` and `qc`. `librarian` is in place.
 - In `pdlf-task.py` and `pdlf-lock.sql`: the recording by the agents named above, and the one pass of the QC. The lock holds two passes, `method` and `quality`.
 - The extract and the criteria as files that `check-task.py` reads.
 - The 9 Cupcake rules that hold each agent to its limits: written, and compiled when the agents are installed. The 18 rules for every session are in force.

@@ -1,7 +1,7 @@
 ---
 title: "task-list-agency"
 doc-id: "mb-6ba6f059"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: record
 aliases: ["mb-6ba6f059"]
 ---
@@ -22,11 +22,11 @@ aliases: ["mb-6ba6f059"]
 | 6 | Write the 27 rule sources | Claude | ✅ Done |
 | 7 | Bring the rules level with the four scopes; adapt `mb-compile-rules`; connect Cupcake; compile and test the 18 rules for every session | Claude; David runs one command | ✅ Done: 117 of 117 tests in Cupcake, and a live refusal |
 | | **Work 3: The Librarian** | | |
-| 8 | The catalogue, the check of an extract, the agent and its skills | Claude | ⬜ To do: after work 1 |
+| 8 | The catalogue, the check of an extract, the agent and its skills | Claude; David runs one command | ✅ Done: 3 of 3 "no source"; every passage of every extract right; each task extract accounts for its whole reading list |
 | | **Work 4: The lock** | | |
 | 9 | One pass by the QC, and the four agents' names and duties in `pdlf-task.py`, `check-task.py`, `pdlf-lock.sql`, `install-pdlf-lock.sh` and their tests | Claude, then one command by David | ⬜ To do: after work 3 |
 | | **Work 5: The other three agents** | | |
-| 10 | The Controller, the Orchestrator and the QC, with their skills; then compile the 9 Cupcake rules of the agents | Claude | ⬜ To do: after work 4 |
+| 10 | The Controller, the Orchestrator and the QC, with their skills; then compile the 9 Cupcake rules of the agents, and add `catalogue.py` and `extract.py` to the protected check programs | Claude | ⬜ To do: after work 4 |
 | 11 | Step 1, `pdlf-init` and the PDLF documents: full reading replaced by the extract; tests PR-15; `c23-config` (inputs and the GBrain answer); `spec-artifact-handover` 2.5; tool faults are never David's question | Claude | ⬜ To do: after work 4 |
 | | **Work 6: The proof of concept** | | |
 | 12 | Tests T1 to T6 on one ordinary PDLF task | Claude | ⬜ To do: after work 5 |

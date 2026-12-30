@@ -1,0 +1,80 @@
+---
+name: mb-extract
+description: Answers a request for rules or facts with an extract, a file that holds every governing passage word for word with its address, or the statement that no source exists. For the Librarian only.
+---
+# mb-extract
+
+You name the passages. The program `extract.py` copies them. You never type the text of a rule.
+
+Your caller waits. Aim at four messages: search, open, make, answer. Send everything a message needs in that one message.
+
+## 1. Search, in one command
+
+`python3 /mnt/c/mybizz/scripts/catalogue.py find WORDS / OTHER WORDS --text --top 6`
+
+- Two or three searches in the one command, divided by ` / `, each of 2 to 6 words that name a part of the subject. Everyday words are widened by the program.
+- `--text` prints the best sections with their line numbers. A section printed whole has been read; it is not opened again.
+- For one project add `--project SLUG`, for example `mb-3-cs`.
+- **For a task of a PDLF step**, in the same message: `python3 /mnt/c/mybizz/scripts/reading-list.py STEP PROJECT RUN`, for a ticket with `--ticket NUMBER`.
+
+## 2. Open, in one command
+
+`python3 /mnt/c/mybizz/scripts/catalogue.py read "ADDRESS > HEADING" "ADDRESS > 20-45" ...`
+
+- Everything still needed goes in this one command: the rest of a section that was cut, the rule a passage points to, its conditions and exceptions.
+- For a task, think of the rules the caller did not name: security, roles, languages, screens, data, naming and tests each have their own documents.
+- **Nothing answers it, or a part of it?** Then send in this same message, once each: `find` with other words and `--records`, and GBrain (`mcp__gbrain__search`, never `query`). A summary from GBrain is a lead, never a source.
+- Ask for the lines that matter, not whole documents. One `read` prints at most 20,000 characters.
+- One command holds one `read` or one `find`, and nothing else. A second one goes in a command of its own, in the same message; two in one command are too long to reach you whole.
+- Open a third time only when a passage you hold names a rule without which the answer is wrong. A detail you wonder about and cannot see is `no_source` only when the caller asked for it; it is not a reason to search on.
+
+## 3. Decide
+
+- **It governs:** a passage. Take the lines that hold the rule with its conditions, not everything around them.
+- **Each rule once**, from the document that owns it. A second document that says the same is not a passage. Schema rows, test rows and screens are passages only when the request is about them, or for a task that builds them.
+- **It looks as if it governs, and does not:** `left_out`, with the reason. Only where the caller could go wrong.
+- **Two documents disagree on what the request asks:** take both, and name them under `conflicts`. One that says less than the other does not disagree. You do not choose.
+- **It is overtaken by another document:** `outdated`.
+- **No document answers it, or a part of it:** `no_source` for that part, with where you looked. A passage that is only near the subject is not an answer. Name only what was asked, not every detail that could be asked.
+- A session page, a plan or an old output is a record of the past. It answers a question about the past and no other.
+
+## 4. Make the extract
+
+Write the list and make the extract in one command, exactly in the form below. Never build the list with a script: Cupcake cannot see what a script changes, and refuses it when the list names a protected file. NAME is a word of the request. Put headings and sentences in single quotes; double a single quote inside them.
+
+```bash
+cat > "$TMPDIR/list-NAME.yaml" <<'LIST'
+request: 'The booking screen for a client; or the question as it was asked'
+task: 35 mb-1-fda app1 --ticket 05   # required for a task of a PDLF step, left out for a question: step, project, run, ticket
+passages:
+  - from: /mnt/c/dev/project-library-global/shared-features/shared-f-031/specification.md
+    heading: '1.6 Reschedule and cancel'
+    lines: 60-64            # without lines: the whole section. Without heading: the program finds it from the lines
+    why: 'When money is returned'
+conflicts:
+  - between: ['/mnt/c/.../a.md > Heading', '/mnt/c/.../b.md > Heading']
+    what: 'The first gives 24 hours, the second 48'
+outdated: [{document: '/mnt/c/.../c.md > Heading', what: 'Overtaken by a.md'}]
+left_out: [{document: '/mnt/c/.../d.md', why: 'Only for Mybizz-Ecom'}]
+no_source: [{question: 'The part no document answers', looked: ['catalogue: refund deadline', 'GBrain: the same']}]
+LIST
+python3 /mnt/c/mybizz/scripts/extract.py make "$TMPDIR/list-NAME.yaml" EXTRACT
+```
+
+Leave out the parts that hold nothing.
+
+- For a task, EXTRACT is the file the caller names, in the step's `tasks\` folder: `{slug}-{step folder}-{run}-task-{nn}-extract.md`. A later question of the same task is added: `extract.py add LIST EXTRACT`.
+- For a question without a task, EXTRACT is `$TMPDIR/extract-NAME.md`.
+- **With `task`,** the program names each document of the reading list that the extract does not quote. You are not finished at `RIGHT`: open each one that can hold a rule for this output, such as languages, roles, security, data or tests, in one `read`, and add what governs with `extract.py add`. The rest stays on that list, where the QC sees it.
+
+A refusal names what is wrong in the list. Correct the list; never write in the extract itself. The end is the line that begins with `RIGHT`.
+
+## 5. Answer
+
+Return only this, short; the caller opens the extract:
+
+1. The full path of the extract.
+2. Its contents: the number and heading of each passage, without the path.
+3. Each conflict, each outdated text and each part without a source, one line each. When nothing was found: `NO SOURCE`, and where you looked.
+
+No explanation, no advice, no rule in your own words. A document you found only through GBrain lacks a link: name it, so that the link is added.

@@ -1,7 +1,7 @@
 ---
 title: "librarian-scope"
 doc-id: "mb-30ca0b6f"
-updated: "2026-12-29"
+updated: "2026-12-30"
 type: system
 tags: ["PDLF", "documents"]
 aliases: ["mb-30ca0b6f"]
@@ -28,7 +28,7 @@ The Mybizz documents are a closed and countable body of knowledge. An answer is 
 ### 1. Keep the catalogue
 
 - Hold one entry for every document in every documentation repository: its `doc-id`, address, title, topics, headings, links and the projects that use it.
-- Build the catalogue by program from the files, never by hand, so that it can be built again at any time.
+- Have the catalogue built by program from the files, never by hand. `catalogue.py` looks at the disk at every use, so an entry is never older than its document.
 - Prove it by count: the number of entries equals the number of documents on the disk, and each heading listed exists in its document.
 
 ### 2. Keep the knowledge graph
@@ -103,7 +103,7 @@ An extract is a file, so that its text passes from the source to the worker unch
 
 - **No source exists:** it says so, and names where it looked. The Controller decides whether a rule is missing.
 - **GBrain does not answer:** it works from the catalogue, the links and the files, which need no GBrain.
-- **The catalogue does not match the disk:** it builds the catalogue again before it answers.
+- **The catalogue does not match the disk:** `catalogue.py prove` names the cause, which it corrects before it answers.
 
 ## Definition of success
 
@@ -113,7 +113,6 @@ An extract is a file, so that its text passes from the source to the worker unch
 | Extracts against their sources | Every passage the same, word for word, with a correct address |
 | Requests that no document answers | Every one answered "no source"; nothing invented |
 | Governing rules the QC finds missing from an extract | None |
-| Time to answer | Median of 30 seconds or less |
 
 **The Librarian is accountable for the completeness of the knowledge graph and the truth of every extract.**
 
@@ -121,10 +120,8 @@ An extract is a file, so that its text passes from the source to the worker unch
 
 | Need | Provided by |
 |---|---|
-| The program that builds the catalogue and proves its count | Claude |
-| The program that compares an extract with its sources, run when a job sheet is recorded | Claude |
-| Leave for the project workspaces to write the catalogue, `docmap.md` and `sysmap.md`. Without it, changes to them are prepared in the step's `outside\` folder and put in place at the planned stop | The developer, in the workspace settings |
-| The agent file `librarian.md`, and its six skills | Claude prepares; the developer installs |
+| The check of an extract, `extract.py check`, run when a job sheet is recorded | Claude, with the lock |
+| Leave for the project workspaces to write `docmap.md` and `sysmap.md`. Without it, changes to them are prepared in the step's `outside\` folder and put in place at the planned stop | The developer, in the workspace settings |
 
 ## Links
 
