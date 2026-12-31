@@ -1,7 +1,7 @@
 ---
 title: "agency-devlog"
 doc-id: "mb-a6ad6d74"
-updated: "2026-12-30"
+updated: "2026-12-31"
 type: system
 tags: ["PDLF", "documents"]
 aliases: ["mb-a6ad6d74"]
@@ -10,10 +10,10 @@ aliases: ["mb-a6ad6d74"]
 
 The log of the work on the Agency, in the order in which it is done. The date is the day on which the step was finished, tested or saved.
 
-**Now at:** step 37, of 58 steps in all
-**Done:** 34 · **Failed or not proven, and replaced:** 5 · **To do:** 19
-**Waits for:** David to run `commit-all.sh`
-**Agents started so far:** 71. The Controller is the session itself and is not counted
+**Now at:** step 42e, of 63 steps in all
+**Done:** 42 · **Failed or not proven, and replaced:** 7 · **To do:** 14
+**Waits for:** David's word on step 42e
+**Agents started so far:** 79. The Controller is the session itself and is not counted
 
 ✅ done · ❌ failed or not proven, replaced by a later step · 🔶 in progress · ⬜ to do
 
@@ -55,18 +55,23 @@ The log of the work on the Agency, in the order in which it is done. The date is
 | 34 | 2026-12-30 | Install the corrections | Claude | None | ✅ | Installed copies equal their sources |
 | 35a | 2026-12-30 | Prove the correction round on one task: the QC finds a planted fault, reports it and traces its cause, the worker corrects it, and the QC closes the task (`mb-findings-report`, `mb-fault-tracing`, `mb-correction-round`) | Agents, on David's word | 5: 1 Orchestrator, 1 worker, 2 QC, 1 Librarian | ✅ | Passed. Fault found, corrected by the same worker, task closed in the ledger. The order of work corrected in step 33 held. Tracing a hidden cause is not proven: step 45 |
 | 35b | 2026-12-30 | Correct what the test of step 35a showed, and install the corrections | Claude | None | ✅ | The verdict of each round has its own file and holds the cause. 4 skills and 2 documents corrected |
-| 35c | 2026-12-30 | Decide where the planned stop and the security review are proven (`mb-planned-stop`, `mb-sentinel-review`) | David | None | ✅ | In the proof of concept: steps 38 and 42 |
+| 35c | 2026-12-30 | Decide where the planned stop and the security review are proven (`mb-planned-stop`, `mb-sentinel-review`) | David | None | ✅ | Decided for the proof of concept. No open task has both; they are proven in the FDA run: the planned stop at Step 26, the security review at Step 34 |
 | 36 | 2026-12-30 | Bring the Agency documents and the maps up to date | Claude | None | ✅ | Every document has one purpose; links and tables checked, no faults. 6 Mybizz documents corrected that named the closed task list |
 | 36b | 2026-12-30 | Limit the agents: 5 in a session, Opus only with permission, a model named each time; QC on Sonnet (rule `cup-agent-limits`) | Claude, David | None | ✅ | In force; 339 of 339 rule tests passed in Cupcake. The first installation failed: the rule used a function that Cupcake lacks, and two installations ran at once. Both corrected |
-| **37** | | **Save everything with `commit-all.sh`** | David | None | **⬜ NEXT** | The first attempt stopped: this devlog had no Links section, and a bare shell did not find GBrain. Both corrected. The second, at 15:07, saved everything up to step 36; the limit of step 36b is still to be saved |
-| 38 |  | Choose one ordinary PDLF task for the proof of concept, in a step that has a security review and ends at a planned stop | Claude | None | ⬜ |  |
-| 39 |  | Approve that task | David | None | ⬜ |  |
-| 40 |  | Test that forbidden actions are refused and permitted actions are allowed | Claude, on David's word | To be started | ⬜ |  |
-| 41 |  | Test that 3 requests that no document answers get "no source" | Claude, on David's word | To be started | ⬜ |  |
-| 42 |  | Carry out the chosen task with all 4 agents, the security review and the planned stop included | Agents, on David's word | To be started | ⬜ |  |
+| 37 | 2026-12-30 | Save everything with `commit-all.sh` | David | None | ✅ | Saved and on GitHub, GBrain updated, no errors. The first attempt at 14:48 stopped: this devlog had no Links section, and a bare shell did not find GBrain. Both corrected |
+| 38 | 2026-12-30 | Choose one ordinary PDLF task for the proof of concept | Claude | None | ✅ | Mybizz-FDA, run app1, Step 23, task 1: the design review of 13 forms. It is written, and no QC has released it |
+| 39 | 2026-12-30 | Approve that task, with at most 7 agents on Sonnet | David | None | ✅ | Approved. The task's papers of 2026-12-28 lack the map, the extract and the criteria of today's form; the agents make them in step 42 |
+| 40 | 2026-12-30 | Test that forbidden actions are refused and permitted actions are allowed | Claude, David | None | ✅ | 339 of 339 rule tests passed in Cupcake |
+| 41 | 2026-12-29 | Test that 3 requests that no document answers get "no source" | Claude | Counted in step 9 | ✅ | All 3 answered with "no source": drone delivery, telephone support hours, holiday pay |
+| 42 | 2026-12-30 | Carry out the chosen task with all 4 agents | Agents; David started it at 16:26 | 4: 1 Orchestrator, 1 Librarian, 1 QC, 1 worker, all on Sonnet | ❌ | Failed: the evidence check refused the work, and the task is not closed. The worker read 1.7 million characters, its memory was cleared twice, and it wrote without opening the rules again. The limit on agents held. Extract, criteria and corrected review are kept. Step 42a corrects what it showed; step 42b replaces it |
+| 42a | 2026-12-30 | Correct what step 42 showed: the worker loads no review skill for a written review, opens no whole program code, and opens the rules again when its memory was cleared; two check programs improved | Claude, David | None | ✅ | Installed and checked |
+| 42b | 2026-12-30 | Finish the chosen task with a fresh worker, in the same session | Agents, on David's word | 4: 1 worker, 3 QC, all on Sonnet; the Orchestrator of step 42 went on | ❌ | Failed: the task is not closed. Three inspections found 14, 7 and 12 findings; the third round holds new faults made by corrections and faults that the earlier inspections missed. Cause: 13 forms with more than 100 findings are too much for one worker and for one QC; each QC read about 1 million characters and lost its memory once. Also corrected on the way: Cupcake has 45 seconds to answer; the evidence check counts what a clearing of the memory keeps. The lock worked: nothing was closed with findings open. Steps 42d and 42e replace it |
+| 42c | 2026-12-30 | Leave the Cupcake rules and control programs to one party: only a session that David opens in the workspace `Projects-Cupcake`. Two locks: a Cupcake rule, and the sandbox, which makes the folders read-only for every session | Claude, David | None | ✅ | Installed by David at 22:31. 373 tests, 0 wrong; both places are closed to a session. The first installation at 21:47 put everything back: 11 tests compared a wrong wording |
+| 42d | 2026-12-30 | Close the documents to the worker and the QC: they work only from what the Librarian supplies, held by a Cupcake rule. The Librarian supplies the rules, and beside them one file for each type of data; it decides which types and how much. A task gets at most 120,000 tokens. Each item opens only the files it names. From the second inspection on, the QC checks the corrections and what they touch. David's mandate stands at the top of `CLAUDE.md` | Claude, David | None | ✅ | Installed with 42c. No agent has worked under it yet: step 42e proves it |
+| **42e** | | **Finish task 1 in three smaller tasks: the frame (f-010, f-006, DESIGN.md); signing in (two forms of f-001); users, account and audit (three forms of f-001). The first one alone, as the proof** | Agents, on David's word | At most 6 for the first | **⬜ NEXT** | |
 | 43 |  | Check that every rule supplied by the Librarian is word for word right | Claude | None | ⬜ |  |
 | 44 |  | Check that reading and working time stayed within their limits | Claude | None | ⬜ |  |
-| 45 |  | Test that the QC finds 5 planted faults and traces their causes | Claude, on David's word | To be started | ⬜ |  |
+| 45 | | Check independently what the QC missed in the 13 forms, and whether it named the right causes | Claude | None | ⬜ | |
 | 46 |  | Check that the QC released the task with nothing open | Claude | None | ⬜ |  |
 | 47 |  | Correct the cause of any failed test, and run that test again | Claude, on David's word | To be started | ⬜ |  |
 | 48 |  | Report the result and the cost | Claude | None | ⬜ |  |

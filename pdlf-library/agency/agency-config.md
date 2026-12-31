@@ -1,6 +1,6 @@
 ---
 title: "agency-config"
-updated: "2026-12-30"
+updated: "2026-12-31"
 doc-id: "mb-258af7f5"
 type: system
 tags: ["PDLF", "documents", "database"]
@@ -106,6 +106,7 @@ All are in the project library, `pdlf-outputs\{step folder}\`: the extracts in i
 |---|---|---|
 | Task map | `map.yaml` | Controller |
 | Extract of a task | `task-{nn}-extract.md` | Librarian |
+| Data of a task, one file for each type of data. The Librarian decides which types the task needs | `task-{nn}-{type}-extract.md` | Librarian |
 | Extract of a question | `question-{name}-extract.md` | Librarian |
 | Criteria | `task-{nn}-criteria.yaml` | QC |
 | Job sheet | `task-{nn}.yaml` | Orchestrator |
@@ -118,7 +119,7 @@ The job sheet points to the map, the extract and the criteria, and copies none o
 
 | Item | Value |
 |---|---|
-| What a task may have to open | At most 400,000 characters, about a third of an agent's memory. `check-task.py` refuses a larger job sheet |
+| What a task may have to open | At most 120,000 tokens (480,000 characters), 30% of the context window. The Librarian decides what a task needs within that: the Librarian's extract and material files, the criteria and the documents under `full`. Each file of the Librarian stays under 80,000 characters. `check-task.py` refuses a larger job sheet |
 | A line counts as opened | When its text is in the agent's record. Lines of 40 characters or more are counted |
 | A rule counts as opened in time | When all its lines reached the agent before the first writing of the output it governs, and again after each clearing of the agent's memory in which that output is written |
 | Check programs that criteria may name | `check-screens.py`. A new one is added to `PROGRAMS` in `check-task.py`, with its tests |

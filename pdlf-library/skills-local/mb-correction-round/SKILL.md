@@ -4,9 +4,11 @@ description: Has the finished work of a task inspected by the QC, returns all fi
 ---
 # mb-correction-round
 
+At most three inspections for one task. When the third ends with `FINDINGS`, the subagent corrects them and you end with `STOPPED`: the task is too large, and the Controller divides it.
+
 1. The subagent said `READY`. Start a fresh `qc`: `INSPECTION {slug} {run} {step} {ticket or -} {task}`. Nothing else, and nothing in defence of the work.
 2. **`CLOSED`:** the task is closed. Check it in the ledger: `python3 /mnt/c/mybizz/scripts/pdlf-task.py show {slug} {run} {step}`.
-3. **`FINDINGS`, with the address of the verdict:** continue the same subagent with SendMessage: "Findings on your task: `{verdict}`. Read them whole. Correct each one and everything it affects, then run the check again. End with `READY`." End your turn with the one word `WAITING`.
+3. **`FINDINGS`, with the address of the verdict:** continue the same subagent with SendMessage: "Findings on your task: `{verdict}`. Read them whole. Correct each one and everything it affects: every place that names or calls what you change. Then hold the corrections against each other, and follow one real case from beginning to end through them. Then run the check again. End with `READY`." End your turn with the one word `WAITING`.
 4. When it says `READY`, go to 1.
 5. **`CHANGED`:** the work changed after its check. Continue the subagent: "Run the check again. End with `READY`." Then 4.
 6. **`CANNOT INSPECT`:** the check itself has a fault. The task stays open. Tell the Controller: `STOPPED`, with the QC's words.

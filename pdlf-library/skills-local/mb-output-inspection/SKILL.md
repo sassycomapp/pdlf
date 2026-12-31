@@ -13,11 +13,15 @@ Your message is `INSPECTION {slug} {run} {step} {ticket or -} {task}`. You have 
 
 ## 2. The work
 
-Read the criteria, the extract and every output in full, in parts where it is long. The evidence check of your own pass is refused for an output you did not open whole.
+Read the criteria and every output in full, in parts where it is long. The evidence check of your own pass is refused for an output you did not open whole.
 
-Take the criteria one by one: `run` and `results` were proved by the program; `read` is yours. Then look for what no criterion says and no program finds:
+**From the second round on** (a file `…-round-{r}-verdict.yaml` of this task exists): read the last verdict and every output whole. Inspect each corrected place, everything that names or calls what was corrected, and one real case from beginning to end through the corrected parts. A criterion that an earlier round found met, and that no correction touches, is not proved again.
 
-- **It disagrees.** The output says one thing and another document of the project another: the access matrix, the screens, the tickets, the schema, the specification.
+The extract and the material files hold everything you need. The documents behind it are closed to you, and Cupcake refuses them. Send plain, single commands; a script of several lines goes in a file in the temporary folder, because a long command waits for a click that nobody gives.
+
+Take the criteria one by one, and for each open the passages of the extract that it names and the Librarian's file with that type of data, such as `…-screens-extract.md`; never all of them in one go: `run` and `results` were proved by the program; `read` is yours. Then look for what no criterion says and no program finds:
+
+- **It disagrees.** The output says one thing and another document of the project another, by the passages of the extract and the tickets.
 - **It allows what is forbidden,** or refuses what the rules allow, for one of the roles. Go through Owner, Manager, Admin, Staff, Customer and Visitor.
 - **It is complete in form and wrong in sense.** Follow one real case from beginning to end.
 - **Something is missing** that the intent asks for and nobody made.

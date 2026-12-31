@@ -14,9 +14,10 @@ Ask `librarian`, in one request: what Step {step} must produce for `{slug}`, run
 
 ## 2. Divide
 
-- One task fits one subagent. All it must open stays under 400,000 characters; aim at half, so that the correction fits too.
+- One task fits one subagent and one QC, which each read it once. Its extracts, its criteria and its documents under `full` stay under 120,000 tokens together (480,000 characters), 30% of the context window; the check refuses more. How much a task needs within that is for the Librarian to say. A task whose rules and material do not fit is divided. Nothing that governs is left out to make it fit.
+- For screens: three or four forms, and one only where it holds sign-in, payment or roles that differ much.
 - A broad step is divided by feature, or by a few small features together. A narrow, deep step stays one task.
-- Two tasks never write the same part of one file. Where they feed one file, each writes its own part and the last task joins them.
+- Every task writes a file of its own. Where several feed one document, each writes its part as a separate file and the last task joins them.
 - With several tasks, the last one, with the highest number, checks all parts against each other, runs the step's own tests and writes its receipt.
 - A ticket of the build loop is one task, recorded under Step 39. It covers Steps 35 to 39.
 - `needs` holds only a real dependency. Two tasks without one, that write different files, may run at the same time.

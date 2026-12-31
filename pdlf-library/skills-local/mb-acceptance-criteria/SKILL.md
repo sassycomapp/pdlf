@@ -9,7 +9,7 @@ Your message is `CRITERIA {slug} {run} {step} {ticket or -} {task}`. The files s
 ## 1. Read, in one message
 
 - The task in `tasks/…map.yaml`.
-- The extract, `librarian/…task-{nn}-extract.md`, whole.
+- The extract, `librarian/…task-{nn}-extract.md`, whole. The files beside it are named by type of data, `…task-{nn}-{type}-extract.md`: open the one that a criterion needs.
 - The step's `-config.md`, `-reference.md` and `-test-spec.md` in its phase folder under `/mnt/c/pdlf/app-factory/`. For a ticket: the test specifications of Steps 35 to 39, and the ticket.
 
 ## 2. The intent
@@ -20,8 +20,8 @@ Say to yourself in one sentence what the finished work must make possible, and f
 
 Think of what governs this output and is not in the extract: roles and access, languages, security, personal data, the theme, tooltips and help, tests, names, the documents of the same step. Look at the extract's list of documents not quoted. A rule that is missing is no reason to stop. You finish the criteria in this one start:
 
-- **You know where it stands:** open it, and name it as the source of its criterion, `"FILE > HEADING"`. The subagent opens every source that the criteria name.
-- **You do not know where it stands:** start `librarian` once, with everything you miss in one request, and the address of the extract to which it adds the passages.
+- **It stands in the step's own documents** in `/mnt/c/pdlf/app-factory/`: name it as the source of its criterion, `"FILE > HEADING"`.
+- **It stands anywhere else:** start `librarian` once, with everything you miss in one request, and the address of the extract to which it adds the passages. The other documents are closed to you and to the subagent.
 - **No document holds it:** `QUESTION`, with what it must cover.
 
 A fault of the map, such as a file missing under `writes`, stands in your answer, for the Controller.
