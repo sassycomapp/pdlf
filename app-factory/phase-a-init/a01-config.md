@@ -1,7 +1,7 @@
 ---
 title: "a01-config"
 doc-id: "mb-0aff45b8"
-updated: "2026-12-30"
+updated: "2026-12-31"
 type: step
 tags: ["PDLF", "database", "testing"]
 aliases: ["mb-0aff45b8"]
@@ -86,7 +86,8 @@ The permission mode is `acceptEdits`, from the workspace's settings. **Main** is
 
 | Agent | Model | Effort | Set by |
 |---|---|---|---|
-| Controller, QC | Main | `high` | Their agent files |
+| Controller | Main | `high` | Its agent file |
+| QC | Light; Main only for a task the task map marks for Main | `high` | Its agent file, and for a task marked Main the Orchestrator when it starts the QC |
 | Orchestrator | Light | `high` | Its agent file |
 | Librarian | Light | `medium` | Its agent file |
 | Subagent | As below | As below | The Orchestrator, when it starts the subagent |

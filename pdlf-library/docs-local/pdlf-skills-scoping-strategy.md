@@ -1,7 +1,7 @@
 ---
 title: "pdlf-skills-scoping-strategy"
 doc-id: "mb-bf8e49f0"
-updated: "2026-12-28"
+updated: "2026-12-31"
 type: system
 tags: ["PDLF"]
 aliases: ["mb-bf8e49f0"]
@@ -26,7 +26,7 @@ PDLF is built and run by two members:
 
 | Member | Role |
 |---|---|
-| David | Project manager and developer. Decides intent and approves every change. He reads code but is not a programmer |
+| David | Project manager and developer. Decides intent and gives the approvals reserved for David. Reads code but is not a programmer |
 | Claude Code and its model | Architect, engineer and worker. Designs PDLF, resolves its technical questions and carries out the steps, inside the WSL terminal |
 
 Because David does not judge code himself, PDLF carries the responsibility for correct code. The steps do the work, and the skills are what make a step's work good. A step that uses the wrong skill, or misses a skill that does its job better, builds a worse application with no one placed to notice. That is why skill scoping is done deliberately, step by step, against the whole catalog.

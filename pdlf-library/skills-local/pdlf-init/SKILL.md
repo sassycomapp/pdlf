@@ -23,7 +23,8 @@ Carry out section 3 of `a01-reference.md`. A question it puts to David ends your
 1. Read the task map; `a01-config.md` in full; and the step's `-config.md` and `-reference.md` in its phase folder under `/mnt/c/pdlf/app-factory/`.
 2. Check the step's dependencies and gates, as item 13 of `a01-reference.md` sets out.
 3. Open the step's row, by `mb-ledger-record`.
-4. For each task of the map, in order: `mb-task-assignment`, then `mb-correction-round` until the QC has closed it, then `mb-ledger-record`, After a task.
+4. Take the tasks of the map in order, in groups: up to three whose `needs` are closed and that write different files; a task on `opus` alone. For each group: `mb-task-assignment`, then `mb-correction-round` until the QC has closed every task of the group, then `mb-ledger-record`, After a group. Start the agents of a group that do the same work in one message.
+   After two groups with tasks still left, end with `DONE` and the tasks that are left: a fresh Orchestrator goes on, so that your memory is not lost.
 5. With the last task: `mb-ledger-record`, Closing a step.
 6. At a planned stop: `mb-planned-stop`. Otherwise end with `DONE` and the five lines of the step report.
 
@@ -46,7 +47,7 @@ You are continued. `ANSWER` brings David's words: go on from where you stopped. 
 
 ## Never
 
-- Never do or correct the work of a task, write its map, extract, criteria or verdict, or close it.
+- Never do or correct the work of a task, write its map, extract or verdict, or close it.
 - Never search a library. The Librarian answers.
 - Never commit, push or pull except with `pdlf-commit.sh`. Never touch App 2's repository, and never make a tag.
 - Never run `pdlf-gate.sh` or write to `gates`.

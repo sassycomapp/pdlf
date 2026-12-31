@@ -1,7 +1,7 @@
 ---
 title: "qc-scope"
 doc-id: "mb-74a7dd03"
-updated: "2026-12-30"
+updated: "2026-12-31"
 type: system
 tags: ["PDLF", "testing"]
 aliases: ["mb-74a7dd03"]
@@ -10,7 +10,7 @@ aliases: ["mb-74a7dd03"]
 
 ## Purpose
 
-The Quality Controller (QC) assures that every PDLF output does what the developer intended and obeys the rules that govern it. It states beforehand what the work must meet, inspects the finished work itself, and alone releases it.
+The Quality Controller (QC) assures that every PDLF output does what the developer intended and obeys the rules that govern it. It judges whether the criteria of the work cover its rules, inspects the finished work itself, and alone releases it.
 
 ## Place in the agency
 
@@ -41,9 +41,9 @@ A task closes only when all of these are true:
 ### 1. Acceptance criteria
 
 - Establish the intent of the task from the documents the developer approved, and from the purpose of the step.
-- Write the criteria before the work starts, from the intent, the extract and the step's test specification.
-- Give each criterion its source, and the way it is proved: by a program, by a test, or by reading.
-- Name a governing rule that the extract lacks. The Librarian adds it before the work starts.
+- Judge first, before looking at the work, whether the criteria that the Orchestrator wrote in the job sheet cover that intent and every rule that governs the work.
+- Raise a missing criterion as a finding, with its source.
+- Name a governing rule that no file of the Librarian holds. The Librarian adds it.
 
 ### 2. Inspection
 
@@ -73,7 +73,7 @@ A task closes only when all of these are true:
 
 | With | Receives | Delivers |
 |---|---|---|
-| Orchestrator | The name of the task, before the work and after it | The criteria; the findings in one list; the release |
+| Orchestrator | The name of the task, after the work | The findings in one list; the release |
 | Librarian | The extract; passages on request | Rules and links found missing |
 | Controller | Settled disagreements | The causes of faults that lie in the system |
 
@@ -85,23 +85,23 @@ A task closes only when all of these are true:
 | Passes work that it did not open whole | The evidence program, from the QC's own record |
 | Accepts a statement of an agent as evidence | The evidence program |
 | Raises a finding without a rule or an approved intent behind it | The form of the verdict, which requires the address |
-| Adds a criterion after the work has started, unless a rule or an approved intent was missed. The omission is then recorded as a fault of its own | Controller |
+| Asks for a new criterion, unless a rule or an approved intent was missed. The omission is then recorded as a fault of its own | Controller |
 | Weakens a check to let work pass | Cupcake |
 | Releases a task when a check cannot run | The lock |
 
 ## Skills
 
-`mb-acceptance-criteria`, `mb-output-inspection`, `mb-findings-report`, `mb-task-release`, `mb-fault-tracing`, `mb-sentinel-review`.
+`mb-output-inspection`, `mb-findings-report`, `mb-task-release`, `mb-fault-tracing`, `mb-sentinel-review`.
 
 ## How it runs
 
 | Item | Value |
 |---|---|
 | Name | `qc` |
-| Started | With the Agent tool, fresh each time: once for the criteria, once for each inspection, and once for each Sentinel review inside a ticket. The request names the project, the run, the step and the task, and nothing else, so that no other agent can steer the judgement |
+| Started | With the Agent tool, fresh each time: once for each inspection, and once for each Sentinel review inside a ticket. The request names the project, the run, the step and the task, and nothing else, so that no other agent can steer the judgement |
 | Model and effort | Sonnet, `high`; Opus for a task whose work is on Opus. Its judgement is the last one before the developer sees the work |
 | Tools | Read, Grep, Glob, Write, Bash, Skill, Agent. Cupcake limits Agent to the Librarian; a list of tools cannot |
-| Writes | The criteria and the verdict of each task, in the step's `tasks\` folder, and the ledger's `triage_findings` table |
+| Writes | The verdict of each task, in the step's `tasks\` folder, and the ledger's `triage_findings` table |
 
 ## When it cannot go on
 
@@ -127,8 +127,8 @@ A task closes only when all of these are true:
 | Need | Provided by |
 |---|---|
 | The lock: the evidence check and one pass; the pass and `close` accepted from the `qc` alone | In place: `pdlf-lock.sql`, `pdlf-task.py` |
-| A form for the criteria and the verdict, read by the evidence program | In place: `check-task.py` |
-| The agent file `qc.md`, and its five new skills | In place |
+| A form for the job sheet with its criteria and for the verdict, read by the evidence program | In place: `check-task.py` |
+| The agent file `qc.md`, and its skills | In place |
 
 ## Links
 

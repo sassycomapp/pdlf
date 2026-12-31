@@ -1,6 +1,6 @@
 ---
 title: "agency-scope"
-updated: "2026-12-30"
+updated: "2026-12-31"
 doc-id: "mb-93eaa820"
 type: system
 tags: ["PDLF", "documents"]
@@ -58,10 +58,10 @@ The developer speaks only with the Controller. A gate is approved by the develop
 1. The Controller divides the step into tasks.
 2. The Orchestrator states the task and its output to the Librarian.
 3. The Librarian supplies one extract: every governing passage, word for word, each with its address.
-4. The QC writes the acceptance criteria, from the extract and the developer's approved intent.
-5. The Orchestrator gives the task, the extract and the criteria to a subagent.
+4. The Orchestrator writes the acceptance criteria into the job sheet, from the Librarian's files, which hold the developer's approved intent.
+5. The Orchestrator gives the task, with its job sheet, to a subagent.
 6. The subagent does the task. A further question goes through the Orchestrator to the Librarian.
-7. A program checks the evidence; then the QC inspects the finished work itself.
+7. A program checks the evidence; then the QC judges whether the criteria cover the rules, and inspects the finished work itself.
 8. Findings go back to the same subagent, in one list. The QC inspects the corrections.
 9. The QC closes the lock on the task.
 10. The Librarian brings the knowledge graph level with what the task created or changed.

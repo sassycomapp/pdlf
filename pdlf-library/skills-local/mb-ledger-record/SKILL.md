@@ -18,11 +18,14 @@ Write the row with `status` `in_progress` and `started_at`, or set the existing 
 
 It ends with `RECORD` and says exactly what. Check that it is within its task, write it, save the repository when it asks for that, and continue it with `RECORDED` and the result. In a ticket this happens after every step from 35 to 38A: its row, its BFT record, its findings, the devlog, the commit.
 
-## After a task
+## After a group
 
-1. Start `librarian`: "Task {n} of Step {step}, {slug}, created or changed these documents: {paths}. Bring the catalogue level."
-2. Write the last finished task into the row's `notes_for_next_session`.
-3. Save each repository that changed, with the message `Step {step}, task {n}: {title}`.
+Only when no task is under way: saving changes the form of a file that a subagent may still be writing.
+
+1. Write the finished tasks into the row's `notes_for_next_session`.
+2. Save each repository that changed, with the message `Step {step}, tasks {n, n}: {titles}`.
+
+The catalogue and the maps are brought level at the planned stop.
 
 ## Closing a step
 

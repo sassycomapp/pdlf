@@ -6,7 +6,7 @@ description: Keeps the catalogue, the links, the topics and the search words lev
 
 The catalogue is made by `python3 /mnt/c/mybizz/scripts/catalogue.py` from the files, at every use. Nobody writes an entry. What you keep is what the files must say for it to be complete: the Links section of each document.
 
-## After a task that created, changed, moved or removed a document
+## After documents were created, changed, moved or removed
 
 1. `catalogue.py show DOCUMENT` for each one, in one message.
 2. Read the document. Its section `## Links` is the last one and holds:
@@ -28,7 +28,7 @@ Add the word to the table "The words" in `/mnt/c/dev/project-library-global/spec
 
 ## Where a folder may not be written
 
-A project's workspace may write only in the project and in `project-library-global`. Prepare any other document whole in the step's `outside\` folder and name it to the Controller, who has it put in place at the planned stop.
+A project's workspace may write in the project and in `project-library-global`, and you may correct a document of PDLF or Mybizz-OS at its source: right for all five applications, without a project's name or facts. Prepare any other file whole in the step's `outside\` folder and name it to the Controller, who has it put in place at the planned stop.
 
 ## Answer
 

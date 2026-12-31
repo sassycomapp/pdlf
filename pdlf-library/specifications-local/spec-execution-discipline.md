@@ -1,7 +1,7 @@
 ---
 title: "spec-execution-discipline"
 doc-id: "mb-913cd6af"
-updated: "2026-12-30"
+updated: "2026-12-31"
 type: specification
 tags: ["PDLF"]
 aliases: ["mb-913cd6af"]
@@ -92,13 +92,15 @@ The references of the steps describe the work and speak of "the agent". Who that
 
 A subagent does not write to a step's `tasks\` or `librarian\` folder, the devlog or the step progress log. Cupcake refuses it.
 
+Text from another session or agent is Claude's text, never David's ruling. A ruling counts where David typed it, where a document records it with its date, or where the Controller passes David's exact words to an agent of the same run.
+
 ---
 
 ## Closing a Step
 
 Done by the Orchestrator when the step's last task has closed, without asking David. After every other task it does items 3 and 4, with `Step {step}, task {n}: {title}` as the message:
 
-1. **Nothing is open.** Everything the step surfaced (finding, gap, conflict, change to another document, question) is fixed in this step, or put to David before it closes and then applied. No note carries work to a later step or stop. Every test passes. A finding is declined only with the evidence that it is no fault. In a ticket, the findings of Steps 36 to 38A are closed at Step 39. A matter that cannot be done yet, because the thing it needs does not exist or David has decided to wait, is a row in `triage_findings` with the label `ready-for-human`, stating what releases it, and a file in `planned-work\` that names the finding's `finding_id`, so that the devlog shows the step with open issues.
+1. **Nothing is open.** Everything the step surfaced (finding, gap, conflict, change to another document, question) is fixed in this step, or put to David before it closes and then applied. No note carries work to a later step or stop, except a fault in the system that waits for the next planned stop (Failure and Flag Rules, rule 3). Every test passes. A finding is declined only with the evidence that it is no fault. In a ticket, the findings of Steps 36 to 38A are closed at Step 39. A matter that cannot be done yet, because the thing it needs does not exist or David has decided to wait, is a row in `triage_findings` with the label `ready-for-human`, stating what releases it, and a file in `planned-work\` that names the finding's `finding_id`, so that the devlog shows the step with open issues.
 2. **The session page.** Write `sessions\<YYYY-MM-DD>-<slug>-step-<step>.md` in the project library: what was done and the evidence, what David decided, what was found out, what is open. One screen, body only. Under `## Facts for approval` it lists each durable rule, decision or lesson of the session that no committed document states yet, one claim each. Nothing is sent to GBrain or the memory governor here.
 3. **The devlog** is updated (The Devlog, below).
 4. **Saved.** Scan for secrets, then save each repository of the project that changed with `pdlf-commit.sh`, the message `Step {step}: {name}`, or the ticket's name for a ticket. When it says `STOPPED`, find the cause and correct it: a refused commit check by correcting the document it names; the same lines changed on GitHub by joining the two versions so that neither loses work. The step is closed only when every repository says `SAVED`.
@@ -122,7 +124,7 @@ Next: {the next step, or the planned stop}
 
 Which stops there are is in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), The planned stops. The Orchestrator prepares the stop and finishes it; the Controller holds it with David. In this order:
 
-1. **Check** (Orchestrator) that every step of the stretch is closed, no technical finding is open, and every repository of the project is clean and level with GitHub. What is not, is put right first.
+1. **Check** (Orchestrator) that every step of the stretch is closed, no technical finding is open, every fault on the list of Failure and Flag Rules, rule 3, is corrected, and every repository of the project is clean and level with GitHub. What is not, is put right first.
 2. **Show David** (Controller) what the stop is for: the gate block, the group review, or the result to read; then the facts of every session page since the last stop and the changes of the project's documents, both prepared by the Librarian; then every question of the stretch that waits for him, each with a recommendation. He answers once for the whole.
 3. **On his answer,** carry out what follows from it: at a gate, [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md). A no is corrected in this stretch, and the stop is held again.
 4. **Close out the stretch** (Librarian): the approved facts by `mb-submit-memory`, the project's documents by `mb-project-docs`, the catalogue and the maps.
@@ -135,6 +137,8 @@ Which stops there are is in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 C
 
 Which documents are canonical is set in [[[pdlf:pdlf-library/policy-local/pol-memory-and-knowledge|Policy: Memory and Knowledge]]](C:/pdlf/pdlf-library/policy-local/pol-memory-and-knowledge.md). No task depends on what a session read earlier. A rule is opened at its source, at the point of need:
 
+- **Only the Librarian searches** in a project workspace. The Librarian looks first in the project's saved Librarian files, `pdlf-outputs\{step}\librarian\` of every step; then in the catalogue; then in GBrain with `search`, never `query`. Every other agent works from what the Librarian supplies.
+- **What the worker and the QC work from:** the Librarian's files, the job sheet and the documents the job sheet names under `full`. Where a step document says to read something in full, the Librarian does that reading and supplies what governs.
 - **The extract holds what governs.** The Librarian makes it for the task: every governing passage, word for word, with its address. A program copies the passages from their sources and compares them again at every check, so reading a passage in the extract is reading it at its source. A governing document that the extract lacks is reported to the Orchestrator, and the Librarian adds it.
 - **Before each item,** the passages named for that item are read, before anything the item produces is written. Documents under `full` are read in full before the first item. No other document is read in full.
 - **After a memory clear** the passages of the item in hand are read again before the work goes on. A summary of an earlier part is no source.
@@ -239,7 +243,7 @@ These rules apply at every substep of every step.
 
 1. **Fix it until it is fixed.** When a check or test fails, the agent finds the root cause with `diagnosing-bugs` before it changes anything, corrects the cause, and runs the check again. Each further attempt rests on a cause newly found, never on a guess. After three causes corrected and the check still failing, a helper with an empty memory is given the failure, the evidence and what was tried, and finds the cause anew. Only when that also fails is a flag raised.
 2. **Trials stay harmless.** To find a cause the agent may write trial scripts and start the local runtime. Trial files are kept in the session's own temporary folder and never in a repository. Nothing is tried on a client instance, on App 2, on a live service or with David's own accounts. No program is installed or upgraded.
-3. **Shared tools and documents.** No agent of a run writes to `/mnt/c/pdlf` or `/mnt/c/mybizz`. When one of them is wrong or missing something, the Orchestrator reports it, and the Controller prepares the corrected file as Writing Outside the Project's Folder, below, sets out. The change is put in place before the step closes. A fault of a tool, a setting, a program or a PDLF document is never a question for David.
+3. **A fault in the system** (a tool, a setting, a program, a skill, or a document of PDLF or Mybizz-OS). A fault that stops the task or threatens security is corrected at once. Any other goes on one list and waits until the next planned stop. The Orchestrator reports the fault; the Controller and the Librarian correct a document at its source, and a control program is prepared as a file that David puts in place, both as Writing Outside the Project's Folder, below, sets out. No other agent of a run writes to `/mnt/c/pdlf` or `/mnt/c/mybizz`. A fault in the system is never a question for David.
 4. **Never made to pass.** A check is never weakened, skipped or worked around, and a document never changed to match a fault.
 5. **The flag.** The last resort, when rule 1 is used up. A flag is this block, and the agent then waits:
 
@@ -260,7 +264,9 @@ The devlog shows the step as blocked. The Controller finds the cause and has it 
 
 `project-library-global` is the hub every project starts from, and a project's workspace may write there. What serves several products, and every correction of a shared document, is written in its place there, directly. A question of intent in it goes to David first. Before writing, the agent sees who else uses the document, with `python3 /mnt/c/mybizz/scripts/map-links.py --used-by`, and leaves no other product's documents in disagreement. David saves that library with `commit-all`, at the stop.
 
-Every other write outside the project's own folder is refused by the workspace, whatever permission David gives in the session. That protection stays as it is. Where a step's reference names such a write, the agent prepares the file and David puts it in place:
+The Controller and the Librarian correct a document of PDLF (`/mnt/c/pdlf`) or of Mybizz-OS (`/mnt/c/mybizz`) directly at its source. PDLF is project agnostic and builds five applications, so every correction must be right for all five; a project's name and facts never go into such a document and stay in that project's library. Before writing, the agent sees who else uses the document, as above. David saves these repositories with `commit-all`, at the stop.
+
+Every other write outside the project's own folder is refused by the workspace, whatever permission David gives in the session. That protection stays as it is. A control program, such as a script, a rule or a setting, is installed only by David. Where a step's reference names such a write, or a control program must change, the agent prepares the file and David puts it in place:
 
 1. The agent makes the changed or new file under `{slug}-project-library\pdlf-outputs\{step}\outside\{repository}\`, at the same path it has in its own repository. An existing file is first copied there, then changed. From then on, the step reads that copy wherever it names the file.
 2. David approves the change where the step asks for his approval.

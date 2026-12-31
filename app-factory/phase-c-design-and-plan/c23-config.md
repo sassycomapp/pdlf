@@ -1,7 +1,7 @@
 ---
 title: "c23-config"
 doc-id: "mb-1cbe5e07"
-updated: "2026-12-30"
+updated: "2026-12-31"
 type: step
 tags: ["PDLF", "screens"]
 aliases: ["mb-1cbe5e07"]
@@ -33,7 +33,7 @@ The fixed values of Step 23. Agent-facing. What the agent does, in order: [[[pdl
 | Screen requirements | The sections of the forms the index marks `new` or `changed`, in the `screens.md` files it names; for a task, those of its own features |
 | Design system | `{slug}-project-library\docs-local\DESIGN.md` |
 | Tickets, user flows and flow diagrams | `{slug}-project-library\pdlf-tickets\{run}\`; `docs-local\user-flows.md`; `pdlf-outputs\c19\`; for a task, those of its own features |
-| Theme documentation | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\`: `base-inventory.md` and `usage-guide.md`, opened in full by every task that needs them; a component's own file in `components\` when that component is compared |
+| Theme documentation | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\`: `base-inventory.md` and `usage-guide.md`, read in full by the Librarian, who supplies what governs to every task that needs them; a component's own file in `components\` is supplied when that component is compared |
 | UI rules | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) sections 3, 12 and 13 |
 | Context pack | [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack\|Spec: Skill Context Pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) |
 
@@ -123,6 +123,6 @@ All paths without a repository name are inside `{slug}-project-library\`.
 ## Links
 
 - **Governs:** [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) (context pack); [[[default:specifications-global/spec-ui-standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) (components, controls and accessibility); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
-- **Uses:** [[[pdlf:app-factory/phase-c-design-and-plan/c19-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md) (tickets and user flows); [[[pdlf:app-factory/phase-c-design-and-plan/c20-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c20-config.md) (design system); [[[pdlf:app-factory/phase-c-design-and-plan/c22-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c22-config.md) (screen requirements); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Uses:** [[[pdlf:app-factory/phase-c-design-and-plan/c19-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md) (tickets and user flows); [[[pdlf:app-factory/phase-c-design-and-plan/c20-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c20-config.md) (design system); [[[pdlf:app-factory/phase-c-design-and-plan/c22-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c22-config.md) (screen requirements); [[[default:specifications-global/spec-nomenclature]]](C:/dev/project-library-global/specifications-global/spec-nomenclature.md) (section 1.6, component name prefixes); [[[default:anvil-docs/api/anvil]]](C:/dev/project-library-global/anvil-docs/api/anvil.md) (property lists of the Anvil standard components, such as FlowPanel and Image alt_text); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
 - **Tested by:** [[[pdlf:app-factory/phase-c-design-and-plan/c23-test-spec]]](C:/pdlf/app-factory/phase-c-design-and-plan/c23-test-spec.md).
 - **Topics:** PDLF; screens.

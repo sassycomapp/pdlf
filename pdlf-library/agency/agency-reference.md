@@ -1,6 +1,6 @@
 ---
 title: "agency-reference"
-updated: "2026-12-30"
+updated: "2026-12-31"
 doc-id: "mb-6dc4bc43"
 type: system
 tags: ["PDLF", "documents"]
@@ -14,42 +14,41 @@ Every `pdlf-task.py` and `pdlf-sql.sh` command is run as a command of its own, e
 
 ## Part 1: The Controller divides the step
 
-1. Ask the Librarian what the step requires and what the project holds for it. An output of a later step that is missing is no fault; anything else that is missing is corrected before the step starts.
+1. Look in the saved files, then ask the Librarian what they do not answer: what the step requires and what the project holds for it. An output of a later step that is missing is no fault; anything else that is missing is corrected before the step starts.
 2. Divide the step into tasks:
-   - A task fits one subagent. What it must open stays within the limit of the configuration.
+   - A task fits one subagent. Its size and what it must open stay within the limits of the configuration.
    - A broad step is divided by feature or group of features. A narrow, deep step stays whole.
    - Two tasks never write the same part of one file.
    - The last task of a step with several tasks checks all parts together, runs the step's own tests and writes its receipt.
    - A ticket of the build loop is one task, recorded under Step 39. It covers Steps 35 to 39.
-3. State for each task its output, its scope, what makes it easy or hard, its time limit, the tasks it depends on and the files it writes.
-4. Record the task map, and start the Orchestrator for the step. A timer of the task's length then runs in the background. When it ends, `python3 /mnt/c/mybizz/scripts/agency-watch.py` shows what every agent is doing.
+3. State for each task its output, its scope, its model, effort and size, its time limit, the tasks it depends on and the files it writes.
+4. Record the task map, and start the Orchestrator for the step. While it runs, `python3 /mnt/c/mybizz/scripts/agency-watch.py` is run every 5 minutes. An agent that has stopped is told to the developer within 10 minutes.
 
-## Part 2: The Librarian supplies the extract
+## Part 2: The Librarian supplies its files
 
-5. Take the task and its output from the Orchestrator. Run `python3 /mnt/c/mybizz/scripts/reading-list.py STEP PROJECT RUN`; for a ticket add `--ticket NUMBER`, once for each ticket.
-6. See what is saved: `python3 /mnt/c/mybizz/scripts/extract.py saved PROJECT WORDS / OTHER WORDS` lists the extracts of every step on the subject. A passage it marks `STANDS` is used without opening its document again; one it marks `CHANGED` is not used. Then, every time, search the catalogue on the subject, `python3 /mnt/c/mybizz/scripts/catalogue.py find WORDS / OTHER WORDS --text`, and add each document that bears on the task. Search GBrain with the tool `search` only for what the catalogue does not settle, worded as [[[default:specifications-global/spec-search-lexicon]]](C:/dev/project-library-global/specifications-global/spec-search-lexicon.md) sets out, and add what the list does not hold. A document found only this way lacks a link; add the link.
-7. For each piece of work in the task, name every passage that governs it, by its file and its heading or lines. `extract.py make LIST EXTRACT` copies each one from its file, word for word, with its address.
-8. Account for the reading list. The program names in the extract each document of the list that is not quoted. Open each one that can hold a rule for this output, and add what governs. Name what was considered and left out, and why.
-9. Name each conflict between two documents, with both addresses.
-10. Write the extract in the step's `librarian\` folder, and return its address.
+5. Take the task and its output from the Orchestrator.
+6. See first what is saved: `python3 /mnt/c/mybizz/scripts/extract.py saved PROJECT WORDS / OTHER WORDS` lists the saved files of every step on the subject. A passage it marks `STANDS` is used without opening its document again; one it marks `CHANGED` is not used.
+7. Look only for what is missing. Search the catalogue by name, `python3 /mnt/c/mybizz/scripts/catalogue.py find WORDS / OTHER WORDS --top 6`, and run `python3 /mnt/c/mybizz/scripts/reading-list.py STEP PROJECT RUN`; for a ticket add `--ticket NUMBER`. Search GBrain with the tool `search` only for what the catalogue does not settle, worded as [[[default:specifications-global/spec-search-lexicon]]](C:/dev/project-library-global/specifications-global/spec-search-lexicon.md) sets out. A document found only this way lacks a link; add the link.
+8. For each piece of work in the task, name every passage that governs it, by its file and its heading or lines. `extract.py make LIST EXTRACT` copies each one from its file, word for word, with its address.
+9. Write small files by subject in the step's `librarian\` folder: the rules, one file for each subject; what the work is about, one file for each group; and last the extract of the task, with what governs every piece of work.
+10. Account for the reading list. The program names in the extract each document of the list that no file of the task quotes. Open each one that can hold a rule for this output, and add what governs. Name what was considered and left out, and why.
+11. Name each conflict between two documents, with both addresses, and return the address of each file.
 
-## Part 3: The QC states the criteria
+## Part 3: The Orchestrator states the criteria
 
-11. Read the extract, the documents that hold the developer's approved intent, and the step's test specification.
-12. Write the criteria. Each names its source and how it is proved: by a program, by a test or by reading.
-    - Every rule of the extract has at least one criterion.
+12. Write the criteria into the job sheet, from the extract and the files of rules. Each names its source and how it is proved: by a program, by a test or by reading.
+    - Every passage of the extract and of each file of rules has at least one criterion, or is named with the reason it states no rule.
     - Every test of the test specification that concerns the task has one.
-    - A passage that states no rule is named with the reason.
-    - `python3 /mnt/c/mybizz/scripts/check-task.py criteria CRITERIA EXTRACT` passes.
-13. Name a governing rule that the extract lacks. The Librarian adds it before the work starts.
+    - At least one states what a person can do with the result.
+13. The QC judges at inspection whether the criteria cover the rules. A criterion is never weakened or dropped to get work passed.
 
 ## Part 4: The Orchestrator has the work done
 
-14. Join the task map, the extract and the criteria in the job sheet, name the skills, and record it. A refusal names what is missing. Correct that, never by leaving out a rule that governs.
-15. Choose the lightest model and effort that does the task well, and start the subagent.
-16. The subagent starts the task in the ledger, reads the extract and the documents under `full`, and the passages of each piece of work before it begins that piece, does the work, and runs the evidence check until it passes.
-    - Where several pieces go into one output, each is drafted in the temporary folder and joined at the end, because every rule must be opened before the first writing of the output it governs.
-    - A question goes to the Orchestrator, which gets the answer from the Librarian and continues the same subagent.
+14. Complete the job sheet with the items of work, the files each item needs and the skills, and record it. A refusal names what is missing. Correct that, never by leaving out a rule that governs.
+15. Start the subagent with the model and effort of the task map.
+16. The subagent starts the task in the ledger, reads the job sheet, the extract and the documents under `full`, and the files of each piece of work before it begins that piece, does the work, and runs the evidence check until it passes.
+    - Where several pieces go into one output, each is drafted in the temporary folder and joined at the end, because every file must be open before the first writing of the output it governs.
+    - Every agent looks in the saved files before it asks. A question goes to the Orchestrator, which gets the answer from the Librarian and continues the same subagent.
     - Only a subagent and the Orchestrator are ever continued. The Librarian and the QC are started fresh for every request.
     - A continued subagent answers later. The Orchestrator ends its turn with the one word WAITING; the subagent sends its answer to the Orchestrator with SendMessage, which starts the Orchestrator again.
     - The Controller does not message an Orchestrator that has reported WAITING. It waits for the report that begins with DONE.
@@ -59,7 +58,7 @@ Every `pdlf-task.py` and `pdlf-sql.sh` command is run as a command of its own, e
 ## Part 5: The QC inspects and releases
 
 18. Run `python3 /mnt/c/mybizz/scripts/check-task.py work SHEET SESSION --since STARTED`, with the session and the start that `pdlf-task.py show` gives. It lists, as LOOK lines, what must be answered.
-19. Read every output in full, in parts where it is long, and compare it with the criteria and the rules. Look above all for what no program finds:
+19. Judge first whether the criteria cover every rule that governs the work. A missing criterion is a finding: the Orchestrator adds it and records the job sheet again. Then read every output in full, in parts where it is long, and compare it with the criteria and the rules. Look above all for what no program finds:
     - two documents that disagree, the matrix and the specifications included;
     - a person who may do on a screen what the rules forbid, or may not do what the rules allow;
     - work that is complete in form and wrong in sense;
@@ -67,15 +66,15 @@ Every `pdlf-task.py` and `pdlf-sql.sh` command is run as a command of its own, e
 20. Write the verdict:
     - findings: each with its place, its rule by document and section, and its correction; none for a pass;
     - answers: one for each LOOK line, copied exactly, with the answer and its source.
-21. With findings, the Orchestrator returns them to the same subagent in one list. The waiting of point 16 applies. After the correction the evidence check runs again, and the QC inspects again.
+21. With findings, the Orchestrator returns them to the same subagent in one list. The waiting of point 16 applies. After the correction the evidence check runs again, and a fresh QC reads the corrections and what they touch, nothing else.
 22. Record the verdict with `python3 /mnt/c/mybizz/scripts/pdlf-task.py pass SHEET VERDICT`. Findings empty the pass. Without findings, close the task with `pdlf-task.py close SHEET`.
-23. For each finding, name what let it through: a rule nobody named, a missing link, a check that does not exist. The Librarian corrects the knowledge; the Controller corrects everything else.
+23. For each finding, name what let it through: a rule nobody named, a missing link, a check that does not exist. The QC writes it in the verdict. When the task is closed, the Controller corrects the cause and has the Librarian correct the knowledge.
 
 ## Part 6: The Librarian brings the knowledge level
 
-24. Take each document that the task created or changed into the catalogue, with its links and topics, and bring the maps level. GBrain follows when `commit-all.sh` runs at the planned stop.
+24. At the planned stop, take each document that the run created or changed into the catalogue, with its links and topics, and bring the maps level. GBrain follows when `commit-all.sh` runs.
 
-The Orchestrator then takes the next task, or closes the step and reports to the Controller.
+The Orchestrator then takes the next tasks, up to three side by side when none needs another, or closes the step and reports to the Controller.
 
 ## Governance during the work: Cupcake
 
@@ -93,6 +92,7 @@ The rules, with the agent each one governs and what it refuses: [[[pdlf:pdlf-lib
 
 - Every fault and conflict goes to the Controller with a proposed correction. Only a question of what a product does, for whom or at what cost goes on to the developer.
 - A setting or fault of a tool, a program or a PDLF document is the Controller's to settle. The documents say what is right.
+- A fault that stops a task or threatens security is corrected at once. Any other goes on one list, `planned-work/system-faults.md` of the project library, and is corrected before the next planned stop.
 
 ## Checks of the Agency itself
 

@@ -1,7 +1,7 @@
 ---
 title: "README"
 doc-id: "mb-1e7a8e2e"
-updated: "2026-12-30"
+updated: "2026-12-31"
 type: system
 aliases: ["mb-1e7a8e2e"]
 ---
@@ -20,12 +20,11 @@ PDLF's own skills, one folder per skill, each holding its `SKILL.md`. A skill he
 | `mb-run-monitor` | Watches time, reading and stoppages of the agents | By the Controller, throughout a run |
 | `mb-fault-correction` | Corrects the cause of a fault at its source; traces a ruling to every document | By the Controller, when a fault or a ruling comes |
 | `mb-developer-report` | Speaks with the developer: reports, questions, planned stops, gates | By the Controller |
-| `mb-task-assignment` | Prepares a task with its rules and criteria and gives it to a subagent | By the Orchestrator, for every task |
+| `mb-task-assignment` | Prepares a task with its rules, writes its criteria, and gives it to a subagent | By the Orchestrator, for every task |
 | `mb-correction-round` | Has the work inspected and corrected until the QC closes the task | By the Orchestrator, for every task |
 | `mb-ledger-record` | Writes the ledger and the devlog, saves the repositories, closes a step | By the Orchestrator, for every task and step |
 | `mb-planned-stop` | Prepares and finishes a planned stop | By the Orchestrator, at planned stops |
-| `mb-acceptance-criteria` | States what a task must meet, before the work starts | By the QC, for every task |
-| `mb-output-inspection` | Inspects the finished work whole | By the QC, for every task |
+| `mb-output-inspection` | Judges the criteria against the rules, and inspects the finished work | By the QC, for every task |
 | `mb-findings-report` | Records a verdict with findings | By the QC, when something is wrong |
 | `mb-task-release` | Records the pass and closes the task | By the QC, when nothing is wrong |
 | `mb-fault-tracing` | Finds what let a fault through | By the QC, for every finding |

@@ -1,7 +1,7 @@
 ---
 title: "orchestrator-scope"
 doc-id: "mb-ab704b2a"
-updated: "2026-12-30"
+updated: "2026-12-31"
 type: system
 tags: ["PDLF"]
 aliases: ["mb-ab704b2a"]
@@ -20,7 +20,7 @@ It does not do the work of a task, and it does not decide whether the work is go
 |---|---|
 | Accountable to | The Controller |
 | Directs | Subagents. No other agent commands them |
-| Asks | The Librarian for extracts; the QC for criteria and inspections |
+| Asks | The Librarian for extracts; the QC for inspections |
 | Alone may do | Start, continue and stop subagents; write the `steps` rows of the ledger; save the project's repositories with `pdlf-commit.sh` |
 
 ## Responsibilities
@@ -34,8 +34,9 @@ It does not do the work of a task, and it does not decide whether the work is go
 ### 2. Preparation of each task
 
 - Take the next task from the Controller's task map.
-- Obtain the extract from the Librarian, then the acceptance criteria from the QC.
-- Join the three in one job sheet, which points to each and copies none, and record it in the ledger.
+- Obtain the extract and the files by subject from the Librarian.
+- Write the acceptance criteria into the job sheet, from those files and nothing else. A criterion is never weakened or dropped to get work passed.
+- Complete the job sheet, which points to the task map and the files and copies neither, and record it in the ledger.
 
 ### 3. Assignment
 
@@ -62,10 +63,10 @@ It does not do the work of a task, and it does not decide whether the work is go
 | 1 | The task map of the step is recorded | Controller |
 | 2 | The task and its output are stated to the Librarian | Orchestrator |
 | 3 | The extract is written | Librarian |
-| 4 | The acceptance criteria are written, from the extract and the intent | QC |
-| 5 | The job sheet is joined and recorded; the ledger refuses a start without it | Orchestrator |
+| 4 | The acceptance criteria are written into the job sheet, from the Librarian's files | Orchestrator |
+| 5 | The job sheet is completed and recorded; the ledger refuses a start without it | Orchestrator |
 | 6 | The subagent starts the task in the ledger, does it, and runs the evidence check. What must be recorded or saved meanwhile, it asks of the Orchestrator | Subagent |
-| 7 | The finished work is inspected | QC |
+| 7 | The criteria are judged against the rules, and the finished work is inspected | QC |
 | 8 | Findings are corrected and inspected again, until none is open | Subagent, QC |
 | 9 | The task is closed in the ledger | QC |
 | 10 | The knowledge graph is brought level with what the task created or changed | Librarian |
@@ -79,7 +80,7 @@ Tasks run one after the other. Two tasks run at the same time only where the tas
 |---|---|---|
 | Controller | The instruction to run; the task map; answers of the developer, in the developer's own words | The step report; questions of intent; planned stops; stoppages |
 | Librarian | The extract file | The task and its output, never a list of the documents it expects |
-| QC | The criteria; the findings; the release | The name of the task, and nothing in defence of the work |
+| QC | The findings; the release | The name of the task, and nothing in defence of the work |
 | Subagent | The finished work; questions | The job sheet; answers; findings |
 
 ## Limits
@@ -88,7 +89,7 @@ Tasks run one after the other. Two tasks run at the same time only where the tas
 |---|---|
 | Does or corrects the work of a task | Cupcake |
 | Closes a task, or passes its quality | The lock, and Cupcake |
-| Writes the task map, an extract, the criteria or a verdict | Cupcake |
+| Writes the task map, an extract or a verdict | Cupcake |
 | Chooses which rules govern the work | QC |
 | Passes a gate, or writes to the `gates` table. The developer approves every gate | The ledger, and Cupcake |
 | Decides a deviation. It sets out the options; the developer decides | QC |
@@ -137,7 +138,7 @@ The skills a step prescribes, such as `mb-form-builder` or `code-review`, are us
 |---|---|
 | Proof on the PC that an agent started by the Controller can start and continue subagents of its own | In place: structure test, 2026-12-29 |
 | `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` set to 4 in Claude Code's settings. The standard value, 3, ends at a subagent's helper, and a review run by a helper needs one level more | In place |
-| `pdlf-task.py`: the command `sheet` accepted from the `orchestrator`, for a job sheet that points to the map, the extract and the criteria | In place |
+| `pdlf-task.py`: the command `sheet` accepted from the `orchestrator`, for a job sheet that holds the criteria and points to the map and the Librarian's files | In place |
 | Step 1, `pdlf-init` and `spec-execution-discipline` written for the four agents, with full reading of documents replaced by the extract | In place |
 | The agent file `orchestrator.md`, and its five skills | In place |
 

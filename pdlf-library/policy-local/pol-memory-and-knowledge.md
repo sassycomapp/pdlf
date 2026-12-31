@@ -1,7 +1,7 @@
 ---
 title: "pol-memory-and-knowledge"
 doc-id: "mb-d07a9e52"
-updated: "2026-12-28"
+updated: "2026-12-31"
 type: policy
 tags: ["PDLF", "documents"]
 aliases: ["mb-d07a9e52"]
@@ -42,14 +42,14 @@ Each fact lives in exactly one place:
 
 A project library's `AGENTS.md` holds the library's standing rules and applies in every step; where it and a PDLF step disagree, the step wins.
 
-### GBrain: at every task, advisory
+### GBrain: advisory, searched by the Librarian
 
-Every task, not only the start of a step, begins with a GBrain search on its subject. Searching is automatic and changes nothing. GBrain is advisory: it points to files and shows related lessons; the file is the truth. The sequence is always:
+In a project workspace only the Librarian searches, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Reading Canonical Sources, sets out. For every task the Librarian looks first in the project's saved Librarian files, `pdlf-outputs\{step}\librarian\` of every step, then in the catalogue, then in GBrain with `search`. Searching changes nothing. GBrain is advisory: it points to files and shows related lessons; the file is the truth. The sequence is always:
 
-1. Search GBrain.
-2. Take the results as pointers to files, never as the content.
-3. Open the actual files, together with the canonical documents rule 1 requires.
-4. Apply what those files say.
+1. The Librarian searches.
+2. The results are pointers to files, never the content.
+3. The Librarian opens the actual files, together with the canonical documents rule 1 requires.
+4. The Librarian supplies what governs, word for word, and the agent with the task applies it.
 
 Where a GBrain result differs from the file it points to, the file is followed and the difference is reported, so GBrain is synced at the next save.
 
@@ -73,7 +73,7 @@ A lesson that belongs to one application never goes into `project-library-global
 
 ### Self-healing
 
-When a step fails, or David corrects something, the agent prepares the fix to the source that caused the problem, and proposes it at the next planned stop. It names the lesson and its home (`project-library-global`, the PDLF step, rule or specification concerned, or the application's `docs-local`). David approves or rejects it. An approved fix is made in that source, and the fact is recorded in GBrain through `mb-submit-memory` at that stop.
+When a step fails, or David corrects something, the source that caused the problem is corrected, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Failure and Flag Rules and Writing Outside the Project's Folder, set out: at once where the fault stops the task or threatens security, and otherwise at the next planned stop. The correction names the lesson and its home (`project-library-global`, the PDLF step, rule or specification concerned, or the application's `docs-local`). A question of intent goes to David first. The fact is recorded in GBrain through `mb-submit-memory` at the planned stop, with David's approval.
 
 ### Other projects
 

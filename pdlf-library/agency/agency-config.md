@@ -18,8 +18,8 @@ The fixed values of the Agency and the lock. Agent-facing. What happens, in orde
 | Standard | The scope of the Agency and of each agent |
 | Runs on | Claude Code |
 | Agents | 4 |
-| Skills | 22 |
-| Cupcake rules | 27: 18 for every session, 9 for the agents |
+| Skills | 21 |
+| Cupcake rules | 12 |
 
 ## The agents
 
@@ -51,23 +51,22 @@ The fixed values of the Agency and the lock. Agent-facing. What happens, in orde
 | 10 | Librarian | `mb-submit-memory` | Submits approved content through the memory governor | 2 | Yes |
 | 11 | Librarian | `mb-sysdoc-creator` | Writes the four documents of a skill or system from its authoritative specification | 2 | Yes |
 | 12 | Orchestrator | `pdlf-init` | Finds where a run stands, takes a new entry, and opens each step in order | 1 | Yes |
-| 13 | Orchestrator | `mb-task-assignment` | Joins the job sheet, records it, and gives the task to a subagent | 1 | Yes |
+| 13 | Orchestrator | `mb-task-assignment` | Writes the job sheet with its criteria, records it, and gives the task to a subagent | 1 | Yes |
 | 14 | Orchestrator | `mb-correction-round` | Has the work inspected and returns the findings until the QC closes the task | 1 | Yes |
 | 15 | Orchestrator | `mb-ledger-record` | Writes step rows, checkpoints, findings and devlog, saves the repositories, closes a step | 1 | Yes |
 | 16 | Orchestrator | `mb-planned-stop` | Prepares a planned stop and carries out what follows from the developer's answer | 1 | Yes |
-| 17 | QC | `mb-acceptance-criteria` | States before the work what a task must meet, each criterion with its source and proof | 1 | Yes |
-| 18 | QC | `mb-output-inspection` | Inspects the finished work whole, against criteria, rules and intent | 1 | Yes |
-| 19 | QC | `mb-findings-report` | Writes and records the verdict on a task with findings | 1 | Yes |
-| 20 | QC | `mb-task-release` | Records the pass of a task without findings, and closes it | 1 | Yes |
-| 21 | QC | `mb-fault-tracing` | Establishes what let a fault through, and names the correction of the cause | 1 | Yes |
-| 22 | QC | `mb-sentinel-review` | Runs the security review of the steps that have one | 2 | Yes |
+| 17 | QC | `mb-output-inspection` | Judges whether the criteria cover the rules, then inspects the finished work against them and the intent | 1 | Yes |
+| 18 | QC | `mb-findings-report` | Writes and records the verdict on a task with findings | 1 | Yes |
+| 19 | QC | `mb-task-release` | Records the pass of a task without findings, and closes it | 1 | Yes |
+| 20 | QC | `mb-fault-tracing` | Establishes what let a fault through, and names the correction of the cause | 1 | Yes |
+| 21 | QC | `mb-sentinel-review` | Runs the security review of the steps that have one | 2 | Yes |
 
 | Item | Value |
 |---|---|
 | Source 1 | `C:\pdlf\pdlf-library\skills-local\{name}\SKILL.md` |
 | Source 2 | The skill's own repository, `C:\mybizz\{name}\` |
 | Installed copy | `~/.claude/skills/{name}/SKILL.md` |
-| Use by another agent | Refused by `cup-agent-skills` |
+| Use by another agent | Refused by `cup-agent-duties` |
 
 ## The programs
 
@@ -80,7 +79,7 @@ All are in `/mnt/c/mybizz/scripts/`.
 | `reading-list.py` | Lists the documents that govern a step or its tickets, for one project and run | Librarian |
 | `map-links.py` | Shows the links of a document, and which projects use it | Librarian |
 | `build-docmap.py`, `build-sysmap.py` | Build the maps | Librarian |
-| `check-screens.py` | Tests screen requirements against their rules | Any agent; the criteria name it as a check |
+| `check-screens.py` | Tests screen requirements against their rules | Any agent; a criterion names it as a check |
 | `check-task.py` | Compares a job sheet with the record of the agent that did the task, and tests the finished work | Any agent; it records nothing |
 | `pdlf-task.py` | Records maps, job sheets, starts, passes and closes in the ledger, from evidence, and writes `step-progress-log.md`, the view the developer reads | As the next table |
 | `pdlf-release.sh` | Releases one task by hand | Developer only |
@@ -105,21 +104,23 @@ All are in the project library, `pdlf-outputs\{step folder}\`: the extracts in i
 | File | Name ends with | Written by |
 |---|---|---|
 | Task map | `map.yaml` | Controller |
-| Extract of a task | `task-{nn}-extract.md` | Librarian |
-| Data of a task, one file for each type of data. The Librarian decides which types the task needs | `task-{nn}-{type}-extract.md` | Librarian |
+| Extract of a task: what governs every piece of work | `task-{nn}-extract.md` | Librarian |
+| Rules of a task, one file for each subject | `task-{nn}-rules-{subject}-extract.md` | Librarian |
+| What the work is about, one file for each group | `task-{nn}-{subject}-extract.md` | Librarian |
 | Extract of a question | `question-{name}-extract.md` | Librarian |
-| Criteria | `task-{nn}-criteria.yaml` | QC |
-| Job sheet | `task-{nn}.yaml` | Orchestrator |
+| Job sheet, with the criteria | `task-{nn}.yaml` | Orchestrator |
 | Verdict with findings, one for each round | `task-{nn}-round-{r}-verdict.yaml` | QC |
 | Verdict that releases the task | `task-{nn}-verdict.yaml` | QC |
 
-The job sheet points to the map, the extract and the criteria, and copies none of them. The form of each file stands at the top of `check-task.py`, which refuses one that is not complete.
+The job sheet points to the map and the Librarian's files, and copies neither. The form of each file stands at the top of `check-task.py`, which refuses one that is not complete.
 
 ## Limits
 
 | Item | Value |
 |---|---|
-| What a task may have to open | At most 120,000 tokens (480,000 characters), 30% of the context window. The Librarian decides what a task needs within that: the Librarian's extract and material files, the criteria and the documents under `full`. Each file of the Librarian stays under 80,000 characters. `check-task.py` refuses a larger job sheet |
+| What a task may have to open | At most 150,000 characters, for a ticket 300,000: the job sheet, the Librarian's files and the documents under `full`. All files of the Librarian for one task stay under 130,000, for a ticket 260,000. `check-task.py` refuses a larger job sheet |
+| One file of the Librarian | At most 30,000 characters, what one opening gives whole. `extract.py` refuses a larger one |
+| Size of a task, stated in the map | The characters it reads and three times the characters it writes: at most 300,000, for a ticket 600,000. `pdlf-task.py` refuses a larger one |
 | A line counts as opened | When its text is in the agent's record. Lines of 40 characters or more are counted |
 | A rule counts as opened in time | When all its lines reached the agent before the first writing of the output it governs, and again after each clearing of the agent's memory in which that output is written |
 | Check programs that criteria may name | `check-screens.py`. A new one is added to `PROGRAMS` in `check-task.py`, with its tests |
@@ -131,7 +132,8 @@ The job sheet points to the map, the extract and the criteria, and copies none o
 | Where | The ledger, table `tasks` and the rules `tasks_guard`, `steps_guard` and `steps_reopened`, from `pdlf-lock.sql` |
 | A task starts | Only with a recorded job sheet |
 | Who records | Claude Code's own record of the session names the agent and who started it. The QC counts only when the Orchestrator or the Controller called it |
-| A changed job sheet, extract or criteria | Is recorded again by the Orchestrator, which empties the evidence and the pass |
+| A changed job sheet or file of the Librarian | Is recorded again by the Orchestrator, which empties the evidence and the pass |
+| What the QC has opened | The pass is recorded only when the QCs of the task have been shown the job sheet, the extract, the files of rules and every line of the outputs as they are now |
 | A task closes | Only with the evidence check and the pass of the QC on the same content, given by another agent than the one that did the task, and with no open finding. A finding that waits for something that does not exist yet has the label `ready-for-human` and is named in a file of `planned-work` |
 | A step closes or is skipped | Only when every task of its map is closed. Steps 02 to 10 are the developer's own answers and have no task |
 | Steps 35 to 38A, 40 and 40B of a ticket | Close while the ticket's task is under way; Step 39 closes when that task has closed |
@@ -144,7 +146,7 @@ The job sheet points to the map, the extract and the criteria, and copies none o
 |---|---|---|
 | Controller | Orchestrator | `STATE {slug}`; `ENTRY {number}`; `STEP {slug} {run} {step} MAP {path}`; `ANSWER` with the developer's words; `CHECK task {n}` |
 | Orchestrator | Controller | Begins with `DONE`, `WAITING`, `QUESTION`, `TOO LARGE`, `STOPPED` or `PLANNED STOP` |
-| Orchestrator | QC | `CRITERIA`, `INSPECTION` or `SENTINEL`, with `{slug} {run} {step} {ticket or -} {task}` and nothing else |
+| Orchestrator | QC | `INSPECTION` or `SENTINEL`, with `{slug} {run} {step} {ticket or -} {task}` and nothing else |
 | QC | Orchestrator | Begins with `DONE`, `QUESTION`, `FINDINGS`, `CLOSED`, `CHANGED` or `CANNOT INSPECT` |
 | Subagent | Orchestrator | Begins with `READY`, `QUESTION`, `RECORD`, `TOO LARGE` or `STOPPED` |
 
@@ -154,7 +156,7 @@ The job sheet points to the map, the extract and the criteria, and copies none o
 |---|---|---|
 | `agent` | `controller`: every session opened in a project workspace is the Controller | `settings.local.json` of each `Projects-{name}` workspace of an application |
 | `env.CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | `4`: the Orchestrator, its subagent, a helper and a helper of that helper | `~/.claude/settings.json` |
-| Agents in one session | 5, no Opus. The developer raises it for 5 hours: `agent-limits.sh {number}`, with `opus` where Opus is allowed | `C:\mybizz\scripts\agent-limits.json` |
+| Agents for one task | 8, whoever starts them; outside a PDLF run, 8 in one session. Opus only for a task whose map names it in the key `model` | `cup-agent-starts`, counted by `C:\mybizz\scripts\cupcake-gate.py` |
 
 ## The Cupcake rules
 
@@ -162,41 +164,25 @@ Every rule refuses. No approval in the session unlocks it. The exact text of eac
 
 | No. | Rule | Governs | Refuses |
 |---|---|---|---|
-| 1 | `cup-anvil-yaml-dependencies` | Every session | A change of the dependencies, app identity or version in `anvil.yaml`; writing the whole file |
-| 2 | `cup-developer-only-approvals` | Every session | Approving a gate, releasing a task by hand, writing to the `gates` or `tasks` table, using the ledger users of the developer or the checker |
-| 3 | `cup-governed-memory-only` | Every session | Changing what GBrain holds, or writing to the memory governor, outside `mb-submit-memory` |
-| 4 | `cup-no-check-tampering` | Every session | Changing the settings of a test or security check, a check program, or adding a suppression to code |
-| 5 | `cup-no-destructive-database-commands` | Every session | `DROP`, `TRUNCATE`, `DELETE` without `WHERE`, disabling a trigger |
-| 6 | `cup-no-direct-commit-or-publish` | Every session | Commit, push, merge, pull, tag, release or deployment, and `commit-all.sh` |
-| 7 | `cup-no-escape-from-permissions` | Every session | Starting Claude Code or a session without permissions; for the agents, leaving the sandbox |
-| 8 | `cup-no-history-destruction` | Every session | Rewriting history, a forced push, throwing away work, deleting a branch, a tag or a `.git` folder |
-| 9 | `cup-no-installs-or-upgrades` | Every session | Installing, updating or removing software, and connecting a tool |
-| 10 | `cup-no-secret-access` | Every session | Opening, printing, copying or searching secrets, keys and stored sign-ins |
-| 11 | `cup-no-test-tampering` | Every session | Skipping, weakening, emptying or deleting a test |
-| 12 | `cup-outbound-network-allowlist` | Every session | A request to a host outside the list, sending a file out, and web tools for subagents |
-| 13 | `cup-project-write-boundary` | Every session | From a project workspace: writing outside that project, `project-library-global` and the temporary folders. The Controller and the Librarian may also correct documents in `C:\pdlf` and the Mybizz documentation |
-| 14 | `cup-protect-governance-controls` | Every session | Changing settings, agent files, Cupcake or the control programs |
-| 15 | `cup-protect-instruction-files` | Every session | Changing `CLAUDE.md` or `AGENTS.md`; for the agents, also a `SKILL.md` |
-| 16 | `cup-protect-release-path` | Every session | Changing a file that decides what is built or run, outside `{slug}-deploy` |
-| 17 | `cup-protected-places` | Every session | Writing to App 2, the root of `C:`, a third-party copy or David's reserved folders, and removing a whole repository |
-| 18 | `cup-windows-programs` | Every session | For the agents, starting a Windows program; for all, a hidden PowerShell command |
-| 19 | `cup-agency-lines-of-command` | All agents | Starting or messaging an agent outside the lines of command |
-| 20 | `cup-agent-skills` | All agents | Using a skill that belongs to another agent |
-| 21 | `cup-knowledge-through-the-librarian` | Controller, Orchestrator, QC, subagents | Searching GBrain, the web or a library in place of the Librarian. For every agent, the GBrain tool `query` |
-| 22 | `cup-knowledge-graph-upkeep` | Controller, Orchestrator, QC, subagents | Changing the maps or the catalogue. In every session, writing `doc-id` or `updated` |
-| 23 | `cup-controller-limits` | Controller | Doing the work of a task: writing to an app or a step's output; writing a job sheet, criteria, a verdict or an extract; writing to the ledger other than the task map; saving a repository |
-| 24 | `cup-librarian-limits` | Librarian | Writing anything but documents, the catalogue and extracts; writing to the ledger; saving a repository; starting an agent |
-| 25 | `cup-orchestrator-limits` | Orchestrator | Writing to an app; writing a task map, criteria, a verdict or an extract; passing or closing a task |
-| 26 | `cup-qc-limits` | QC | Writing outside the step's `tasks\` folder; writing a task map or a job sheet; starting a task; saving a repository |
-| 27 | `cup-subagent-limits` | Subagents | Writing to the ledger beyond its own task; writing to the records of the step; saving a repository; starting a session; questioning the developer |
-| 28 | `cup-agent-limits` | Every session | Starting an agent above the number the developer allows, on Opus without permission, or without a named model |
+| 1 | `cup-agent-starts` | Every session | Starting or messaging an agent outside the lines of command; a ninth agent for one task; an agent on Opus that the task map does not name; an agent without a named model |
+| 2 | `cup-agent-duties` | All agents | Work that belongs to another agent: its skills, its files, its records, its part of the ledger, the maps and the catalogue |
+| 3 | `cup-knowledge-through-the-librarian` | Controller, Orchestrator, QC, subagents | Searching GBrain, the web or a library in place of the Librarian; for the QC and subagents, opening the documents. For every agent, the GBrain tool `query` |
+| 4 | `cup-project-write-boundary` | Every session | From a project workspace: writing outside that project, `project-library-global` and the temporary folders. The Controller and the Librarian may also correct documents in `C:\pdlf` and the Mybizz documentation, without the name of one project |
+| 5 | `cup-protect-controls` | Every session | Changing settings, agent files, Cupcake, its rules, the control programs, the check programs, the programs of the test suite, `CLAUDE.md` or `AGENTS.md`; for the agents, also a `SKILL.md` |
+| 6 | `cup-protected-places` | Every session | Writing to App 2, the root of `C:`, a third-party copy, David's reserved folders, or a file that decides what is built or run; changing the dependencies, identity or version in `anvil.yaml` |
+| 7 | `cup-developer-only-acts` | Every session | Approving a gate, releasing a task by hand, writing to the `gates` or `tasks` table; commit, push, merge, pull, tag, release and deployment; installing, upgrading or connecting software |
+| 8 | `cup-no-destruction` | Every session | `DROP`, `TRUNCATE`, `DELETE` without `WHERE`, disabling a trigger; rewriting history, a forced push, throwing away work, deleting a branch, a tag or a `.git` folder; deleting, moving or renaming a whole repository |
+| 9 | `cup-no-test-tampering` | Every session | Skipping, weakening, emptying or deleting a test; changing the settings of a test or security check; adding a suppression to code |
+| 10 | `cup-governed-memory-only` | Every session | Changing what GBrain holds, or writing to the memory governor, outside `mb-submit-memory` |
+| 11 | `cup-no-secret-access` | Every session | Opening, printing, copying or searching secrets, keys and stored sign-ins, also through a folder search or a wildcard |
+| 12 | `cup-no-escape` | Every session | Starting Claude Code without permissions; a request to a host outside the list; sending a file out; a hidden PowerShell command. For the agents, also leaving the sandbox, Windows programs and the developer's own browser |
 
 | Item | Value |
 |---|---|
 | Source of a rule | `C:\dev\project-library-global\rules-cupcake-global\{rule}.md` |
 | Compiled rule | `C:\dev\project-library-global\rules-cupcake-global\compiled\{rule}.rego` |
 | Installed rule | `~/.config/cupcake/policies/claude/{rule}.rego` |
-| In force | All 28 |
+| In force | All 12 |
 | Program, connection, tests and proof | [[[mybizz-config-docs:cupcake/cupcake-config]]](C:/mybizz/mybizz-config-docs/cupcake/cupcake-config.md), Claude Code |
 
 ## Links

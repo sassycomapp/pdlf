@@ -6,17 +6,13 @@ description: Establishes what let each fault through a PDLF task, and names the 
 
 A corrected fault comes back when its cause stays. For each finding, ask in this order and stop at the first yes:
 
-| Question | Cause | Goes to |
-|---|---|---|
-| Did the extract lack the rule? | A missing link, topic or search word | The Librarian |
-| Does the document say it wrongly, or two of them differently? | A wrong document | The Controller |
-| Does no document say it? | A missing rule | The Controller |
-| Was the rule there, and no criterion asked for it? | Your own criteria. Say so | The Controller |
-| Could a program have found it? | A missing check. Name what it would compare | The Controller |
-| Was all of that right? | The subagent did not follow a rule it had. The model, the effort or the size of the task did not fit | The Controller |
+| Question | Cause |
+|---|---|
+| Did the extract lack the rule? | A missing link, topic or search word. Name the document that was needed and the words that should have found it |
+| Does the document say it wrongly, or two of them differently? | A wrong document |
+| Does no document say it? | A missing rule |
+| Was the rule there, and no criterion asked for it? | The criteria of the job sheet |
+| Could a program have found it? | A missing check. Name what it would compare |
+| Was all of that right? | The subagent did not follow a rule it had. The model, the effort or the size of the task did not fit |
 
-For a cause in the knowledge, tell `librarian` now, with the Agent tool: the document that was needed, the task it was needed for, and the words that should have found it.
-
-Write the cause of every finding in the verdict of this round, in a line `cause:` under its `correction:`. The record of the fault is then complete in one file.
-
-The others stand in your answer under `CAUSES`, one line each: the finding, the cause, the correction of the cause. The Orchestrator passes them to the Controller with its report.
+The cause of every finding stands in the verdict, in a line `cause:` under its `correction:`, and in your answer under `CAUSES`, one line each with the correction of the cause. The Orchestrator passes them to the Controller with its report. You start nobody for them, and no document is changed while the task is open: the work would then be measured against another text than the one it was made from.

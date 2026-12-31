@@ -10,10 +10,10 @@ aliases: ["mb-a6ad6d74"]
 
 The log of the work on the Agency, in the order in which it is done. The date is the day on which the step was finished, tested or saved.
 
-**Now at:** step 42e, of 63 steps in all
-**Done:** 42 · **Failed or not proven, and replaced:** 7 · **To do:** 14
-**Waits for:** David's word on step 42e
-**Agents started so far:** 79. The Controller is the session itself and is not counted
+**Now at:** step 55, of 63 steps in all
+**Done:** 54 · **Failed or not proven, and replaced:** 7 · **To do:** 2
+**Waits for:** David: step 55, then step 49
+**Agents started so far:** 93. The Controller is the session itself and is not counted
 
 ✅ done · ❌ failed or not proven, replaced by a later step · 🔶 in progress · ⬜ to do
 
@@ -68,19 +68,19 @@ The log of the work on the Agency, in the order in which it is done. The date is
 | 42b | 2026-12-30 | Finish the chosen task with a fresh worker, in the same session | Agents, on David's word | 4: 1 worker, 3 QC, all on Sonnet; the Orchestrator of step 42 went on | ❌ | Failed: the task is not closed. Three inspections found 14, 7 and 12 findings; the third round holds new faults made by corrections and faults that the earlier inspections missed. Cause: 13 forms with more than 100 findings are too much for one worker and for one QC; each QC read about 1 million characters and lost its memory once. Also corrected on the way: Cupcake has 45 seconds to answer; the evidence check counts what a clearing of the memory keeps. The lock worked: nothing was closed with findings open. Steps 42d and 42e replace it |
 | 42c | 2026-12-30 | Leave the Cupcake rules and control programs to one party: only a session that David opens in the workspace `Projects-Cupcake`. Two locks: a Cupcake rule, and the sandbox, which makes the folders read-only for every session | Claude, David | None | ✅ | Installed by David at 22:31. 373 tests, 0 wrong; both places are closed to a session. The first installation at 21:47 put everything back: 11 tests compared a wrong wording |
 | 42d | 2026-12-30 | Close the documents to the worker and the QC: they work only from what the Librarian supplies, held by a Cupcake rule. The Librarian supplies the rules, and beside them one file for each type of data; it decides which types and how much. A task gets at most 120,000 tokens. Each item opens only the files it names. From the second inspection on, the QC checks the corrections and what they touch. David's mandate stands at the top of `CLAUDE.md` | Claude, David | None | ✅ | Installed with 42c. No agent has worked under it yet: step 42e proves it |
-| **42e** | | **Finish task 1 in three smaller tasks: the frame (f-010, f-006, DESIGN.md); signing in (two forms of f-001); users, account and audit (three forms of f-001). The first one alone, as the proof** | Agents, on David's word | At most 6 for the first | **⬜ NEXT** | |
-| 43 |  | Check that every rule supplied by the Librarian is word for word right | Claude | None | ⬜ |  |
-| 44 |  | Check that reading and working time stayed within their limits | Claude | None | ⬜ |  |
-| 45 | | Check independently what the QC missed in the 13 forms, and whether it named the right causes | Claude | None | ⬜ | |
-| 46 |  | Check that the QC released the task with nothing open | Claude | None | ⬜ |  |
-| 47 |  | Correct the cause of any failed test, and run that test again | Claude, on David's word | To be started | ⬜ |  |
-| 48 |  | Report the result and the cost | Claude | None | ⬜ |  |
+| 42e | 2026-12-31 | Finish task 1 in smaller tasks, the first one alone as the proof | Agents, on David's word | 14: 7 in the first proof, 7 in the repeat, all on Sonnet | ✅ | The Controller divided Step 23 into 10 tasks. The first proof stopped after 32 minutes: a Librarian had changed a document that the worker had read. The cause was corrected. The repeat closed task 1 in 35 minutes, commit `a6449e2`. No agent lost its memory, and no permission card appeared |
+| 43 | 2026-12-31 | Check that every rule supplied by the Librarian is word for word right | Claude | None | ✅ | All 35 passages in the 8 files of the closed task are the same as their sources, compared by program |
+| 44 | 2026-12-31 | Check that reading and working time stayed within their limits | Claude | None | ✅ | 1,476,763 characters and 35 minutes. David accepted a reading limit of 1.5 million characters for a task |
+| 45 | 2026-12-31 | Check independently what the QC missed | Claude | None | ✅ | Nothing missed was found in the task closed in step 42e. A sample was held against the real files; not every finding was checked |
+| 46 | 2026-12-31 | Check that the QC released the task with nothing open | Claude | None | ✅ | Two inspections: three findings, then none. The ledger shows the task closed |
+| 47 | 2026-12-31 | Correct the cause of any failed test, and run that test again | Claude, on David's word | None | ✅ | Done between the two proofs of step 42e. Installed since then: up to three tasks side by side, no old verdicts in a job sheet, and a release that accepts copied questions. Three tasks side by side have not been tried with agents yet |
+| 48 | 2026-12-31 | Report the result and the cost | Claude | None | ✅ | Reported to David. The figures are in `system-remedial-plan.md`, Stage 5 |
 | 49 |  | Decide whether the Agency goes into use | David | None | ⬜ |  |
-| 50 |  | Safety test of the CS workspace | David, Claude | None | ⬜ |  |
-| 51 |  | Safety test of the Ecom workspace | David, Claude | None | ⬜ |  |
-| 52 |  | Safety test of the Subs workspace | David, Claude | None | ⬜ |  |
-| 53 |  | Safety test of the Mgmt workspace | David, Claude | None | ⬜ |  |
-| 54 |  | Correct what the safety tests show | Claude | None | ⬜ |  |
+| 50 | 2026-12-31 | Safety test of the CS workspace | Claude | None | ✅ | 30 actions judged with the rules in force, 0 wrong. The actions were judged, not carried out |
+| 51 | 2026-12-31 | Safety test of the Ecom workspace | Claude | None | ✅ | 30 actions judged with the rules in force, 0 wrong. The actions were judged, not carried out |
+| 52 | 2026-12-31 | Safety test of the Subs workspace | Claude | None | ✅ | 30 actions judged with the rules in force, 0 wrong. The actions were judged, not carried out |
+| 53 | 2026-12-31 | Safety test of the Mgmt workspace | Claude | None | ✅ | 30 actions judged with the rules in force, 0 wrong. The actions were judged, not carried out |
+| 54 | 2026-12-31 | Correct what the safety tests show | Claude | None | ✅ | Nothing to correct. The settings of the five workspaces are equal |
 | 55 |  | Save everything with `commit-all.sh` | David | None | ⬜ |  |
 
 ## Links

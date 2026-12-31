@@ -22,7 +22,7 @@ David says "start" or "continue" with a project, or types `/pdlf-init`. That is 
 
 | Word | What you do |
 |---|---|
-| `DONE` | Read the ledger, not the report: `python3 /mnt/c/mybizz/scripts/pdlf-task.py show {slug} {run} {step}` shows every task closed. Give David the five lines. Then the next step |
+| `DONE` | Read the ledger, not the report: `python3 /mnt/c/mybizz/scripts/pdlf-task.py show {slug} {run} {step}` shows which tasks are closed. Tasks are left: the same `STEP` again, to a fresh Orchestrator. Every task is closed: give David the five lines, then the next step |
 | `WAITING` | Nothing. The Orchestrator waits for its subagent. Before it reports again it gets no message, except `CHECK` as `mb-run-monitor` sets out |
 | `QUESTION` | Settle it from the documents, with the Librarian. Only what they leave open, and only intent, goes to David, by `mb-developer-report` |
 | `STOPPED` | `mb-run-monitor`, then `mb-fault-correction` where the cause lies in the system |
@@ -34,8 +34,8 @@ David says "start" or "continue" with a project, or types `/pdlf-init`. That is 
 ## 3. Requests to the other two
 
 - Start each of them fresh, every time. Neither is ever continued, and an agent that the Orchestrator started is never yours to message.
-- **The Librarian** gets the work and what it must produce, or one question. Never a list of the documents you expect.
-- **The QC** gets the project, the run, the step and the task, and one of the words `CRITERIA`, `INSPECTION`, `SENTINEL`. Never a word in defence of the work. In a normal run the Orchestrator calls it, not you.
+- **The Librarian:** before you ask, look in what it saved: `python3 /mnt/c/mybizz/scripts/extract.py saved {slug} WORDS`, and open the file that holds a passage marked `STANDS`. It gets the work and what it must produce, or one question. Never a list of the documents you expect.
+- **The QC** gets the project, the run, the step and the task, and `INSPECTION` or `SENTINEL`. Never a word in defence of the work. In a normal run the Orchestrator calls it, not you.
 
 ## 4. When two agents disagree
 

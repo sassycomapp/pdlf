@@ -21,7 +21,7 @@ Only when every criterion is met, every `LOOK` line has its answer, and no findi
 
 A refusal names its reason:
 
-- An output was not opened whole: open the rest, judge it, and pass again.
+- Something was not opened: open the lines it names, judge them, and pass again.
 - The work changed after the evidence check: end with `CHANGED`. The subagent runs its check again.
 - An open finding in the ledger: it is resolved first, or it is a finding of this task.
 - The program cannot run: `CANNOT INSPECT`, with its message. The task stays open. Never look for another way to close it.

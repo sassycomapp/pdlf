@@ -54,14 +54,19 @@ class Lock(unittest.TestCase):
         cls.psql("postgres", lock)
         cls.psql("postgres", lock)                          # it may be run again without harm
         cls.sheets = load("check-task")
-        # one extract for all tests: passage 1 belongs to the item, passage 2 to no item, so to the whole task
-        wanted, made = cls.home + "/list.yaml", cls.home + "/x-task-01-extract.md"
-        with open(wanted, "w", encoding="utf-8") as f:
-            yaml.safe_dump({"request": "A test of the lock", "task": "33 mb-1-fda app1", "passages": [
-                {"from": RULE, "heading": "Links", "why": "the item"}, {"from": WHOLE, "heading": "The method", "why": "the whole task"}]}, f)
-        run(sys.executable, f"{SCRIPTS}/extract.py", "make", wanted, made)
-        with open(made, encoding="utf-8") as f:
-            cls.extract = f.read()
+        # the Librarian's files for all tests: the extract of the task, and beside it one file of rules that the item names.
+        # Passage 1 of rule_text is the extract's, passage 2 the file of rules.
+        def made(name, **listed):
+            wanted = cls.home + "/list.yaml"
+            with open(wanted, "w", encoding="utf-8") as f:
+                yaml.safe_dump(listed, f)
+            run(sys.executable, f"{SCRIPTS}/extract.py", "make", wanted, f"{cls.home}/{name}")
+            with open(f"{cls.home}/{name}", encoding="utf-8") as f:
+                return f.read()
+        cls.subject = made("x-task-01-rules-search-extract.md", request="How to search",
+                           passages=[{"from": WHOLE, "heading": "The method", "why": "the item"}])
+        cls.extract = made("x-task-01-extract.md", request="A test of the lock", task="33 mb-1-fda app1",
+                           passages=[{"from": RULE, "heading": "Links", "why": "the whole task"}])
         cls.lock = lock
 
     @classmethod
@@ -92,8 +97,10 @@ class Lock(unittest.TestCase):
         self.out = self.at + "/result.md"
         self.started_by = {}
         self.map = self.file("x-map.yaml", {"project": "mb-1-fda", "run": "app1", "step": 33, "tasks": [
-            {"task": 1, "title": "One", "output": "The result", "scope": "Only the result", "difficulty": "easy", "minutes": 5, "needs": [], "writes": [self.out]}]})
+            {"task": 1, "title": "One", "output": "The result", "scope": "Only the result", "model": "sonnet", "effort": "low", "size": 9000,
+             "minutes": 5, "needs": [], "writes": [self.out]}]})
         self.taken = self.file("x-task-01-extract.md", self.extract)
+        self.rules = self.file("x-task-01-rules-search-extract.md", self.subject)
         self.write_criteria()
         self.sheet = self.write_sheet()
         self.clock = 0
@@ -105,12 +112,11 @@ class Lock(unittest.TestCase):
         return path
 
     def write_criteria(self, *more, **changes):
-        self.criteria = self.file("x-task-01-criteria.yaml", {"project": "mb-1-fda", "run": "app1", "step": 33, "task": 1, "criteria": [
-            {"must": "The result is clear to its reader", "sources": [1, 2], "read": "the whole result"}, *more], **changes})
+        self.judged = {"criteria": [{"must": "The result is clear to its reader", "sources": [1, "rules-search:1"], "read": "the whole result"}, *more], **changes}
 
     def write_sheet(self, name="x-task-01.yaml", **changes):
-        data = {"project": "mb-1-fda", "run": "app1", "step": 33, "task": 1, "map": self.map, "extract": self.taken, "criteria": self.criteria,
-                "items": [{"do": "Write the result", "outputs": [self.out], "passages": [1]}]}
+        data = {"project": "mb-1-fda", "run": "app1", "step": 33, "task": 1, "map": self.map, "extract": self.taken, **self.judged,
+                "items": [{"do": "Write the result", "outputs": [self.out], "files": [self.rules]}]}
         data.update(changes)
         return self.file(name, data)
 
@@ -162,8 +168,9 @@ class Lock(unittest.TestCase):
             self.assertIn(text, result[1])
 
     def rule_text(self, *numbers):
-        passages = self.sheets.passages_of({"extract": self.taken})
-        return "\n".join(passages[n - 1]["text"] for n in numbers or (1, 2))
+        """1 is the passage of the extract, 2 the file of rules."""
+        given = {1: self.sheets.passages_of({"extract": self.taken})[0]["text"], 2: self.subject}
+        return "\n".join(given[n] for n in numbers or (1, 2))
 
     def recorded(self, sheet=None):
         self.good(self.run_as("lead", "map", self.map))
@@ -186,7 +193,7 @@ class Lock(unittest.TestCase):
             {"look": l, "answer": "The result is clear and short", "source": self.out} for l in looks], **changes})
 
     def looked(self, who="lead/q1", *files):
-        for path in files or (self.out, self.criteria):
+        for path in files or (self.out, self.sheet, self.taken, self.rules):
             with open(path, encoding="utf-8") as f:
                 self.saw(who, f.read())
 
@@ -209,11 +216,11 @@ class Lock(unittest.TestCase):
         self.assertIn("has no job sheet and cannot start", run.stderr)
 
     def test_02_a_governing_rule_unopened(self):
-        self.started(); self.worked(read=(2,))
-        self.refused(self.run_as("lead/w1", "check", self.sheet), "item 1: not opened in full", RULE.split("/")[-1])
+        self.started(); self.worked(read=(1,))
+        self.refused(self.run_as("lead/w1", "check", self.sheet), "item 1: not opened in full", "rules-search-extract.md")
         self.setUp()
-        self.started(); self.worked(read=(1,))                       # the passage that no item names governs the whole task
-        self.refused(self.close(), "the task: not opened in full", WHOLE.split("/")[-1])
+        self.started(); self.worked(read=(2,))                       # a passage of the extract governs the whole task
+        self.refused(self.close(), "the task: not opened in full", RULE.split("/")[-1])
 
     def test_03_a_report_that_claims_too_much(self):
         self.out = self.at + "/test-receipt.md"
@@ -253,6 +260,7 @@ class Lock(unittest.TestCase):
     def test_08_finished_work_that_breaks_a_rule(self):
         results = self.file("r.xml", "<testsuite><testcase name='one filled button'><failure/></testcase></testsuite>")
         self.write_criteria({"must": "A screen has one filled button", "sources": [1], "results": results})
+        self.sheet = self.write_sheet()
         self.started(); self.worked()
         self.refused(self.run_as("lead/w1", "check", self.sheet), "one filled button", "spec-ui-standards.md > Links")
 
@@ -321,11 +329,11 @@ class Lock(unittest.TestCase):
         self.refused(self.run_as("lead/q1", "pass", self.sheet, v), "evidence check has not passed")
         self.good(self.run_as("lead/w1", "check", self.sheet))
         self.assertIn("session lead/w1 since 20", self.run_as("lead", "show", "mb-1-fda", "app1", "33")[1])
-        self.refused(self.run_as("lead/q1", "pass", self.sheet, v), "did not open this whole", "result.md")
-        self.looked("lead/q1", self.out)
-        self.refused(self.run_as("lead/q1", "pass", self.sheet, v), "did not open this whole", "criteria.yaml")
-        self.looked("lead/q1", self.criteria)
-        self.refused(self.run_as("lead/q1", "pass", self.sheet, self.verdict(answers=[])), "no answer with its source")
+        for unread in (self.out, self.sheet, self.taken, self.rules):
+            self.refused(self.run_as("lead/q1", "pass", self.sheet, v), "did not open this whole", os.path.basename(unread))
+            self.looked("lead/q1", unread)
+        self.refused(self.run_as("lead/q1", "pass", self.sheet, self.verdict(answers=[])), "no answer with its source",
+                     "The criteria of the job sheet cover every rule")
         self.refused(self.run_as("lead/q1", "pass", self.sheet, self.file("v.yaml", {"answers": []})), "does not state its findings")
         self.good(self.run_as("lead/q1", "pass", self.sheet, self.verdict()))
 
@@ -340,12 +348,12 @@ class Lock(unittest.TestCase):
     def test_work_in_a_folder_is_read_whole(self):
         folder = self.at + "/app"
         os.makedirs(folder)
-        self.sheet = self.write_sheet(items=[{"do": "Write the module", "outputs": [folder], "passages": [1]}])
+        self.sheet = self.write_sheet(items=[{"do": "Write the module", "outputs": [folder], "files": [self.rules]}])
         self.started()
         self.out = folder + "/module.py"
         self.worked("def result():\n    return 'the finished result of the test task, long enough'\n")
         self.good(self.run_as("lead/w1", "check", self.sheet))
-        self.looked("lead/q1", self.criteria)
+        self.looked("lead/q1", self.sheet, self.taken, self.rules)
         self.refused(self.run_as("lead/q1", "pass", self.sheet, self.verdict()), "did not open this whole", "module.py")
         self.looked("lead/q1", self.out)
         self.good(self.run_as("lead/q1", "pass", self.sheet, self.verdict()))
@@ -356,16 +364,51 @@ class Lock(unittest.TestCase):
         self.worked("# Result\n\nThis text was changed after the pass was recorded for it, by the same agent.\n")
         self.refused(self.close(), "changed after the pass")
 
-    def test_a_changed_sheet_extract_or_criteria(self):
-        for part in ("sheet", "criteria", "taken"):
+    def test_a_changed_sheet_extract_or_file(self):
+        for part in ("sheet", "taken", "rules"):
             self.setUp()
             self.started(); self.worked(); self.passed()
             with open(getattr(self, part), "a", encoding="utf-8") as f:
                 f.write("\n# changed\n")
             self.refused(self.close(), "not the ones that were recorded")
-            if part != "taken":
+            if part == "sheet":
                 self.good(self.run_as("lead/o1", "sheet", self.sheet))
                 self.refused(self.close(), "no pass of the QC")
+
+    def test_a_later_inspection_reads_the_corrections_only(self):
+        first = "# Result\n\nThe first line of the finished result, long enough to tell apart.\nThe second line, which holds the fault that is found.\n"
+        second = first.replace("which holds the fault that is found", "which is now corrected as was asked")
+        self.started(); self.worked(first); self.good(self.run_as("lead/w1", "check", self.sheet))
+        self.looked("lead/q1")
+        found = [{"place": "result.md, line 4", "rule": "spec-ui-standards, Links", "correction": "Say it as the rule does"}]
+        self.refused(self.run_as("lead/q1", "pass", self.sheet, self.verdict(findings=found)), "goes back")
+        self.worked(second); self.good(self.run_as("lead/w1", "check", self.sheet))
+        listed = subprocess.run([sys.executable, f"{SCRIPTS}/check-task.py", "work", self.sheet, "lead/w1"], capture_output=True, text=True,
+                                env=dict(os.environ, MB_SESSION_RECORDS=self.records)).stdout
+        self.assertIn(f"NEW      {self.out}: lines 4\n", listed)
+        self.assertNotIn(f"NEW      {self.taken}", listed)
+        self.known("lead/q2", "qc", by="o1")
+        self.refused(self.run_as("lead/q2", "pass", self.sheet, self.verdict()), "did not open this whole", "result.md (lines 4)")
+        self.saw("lead/q2", "4\tThe second line, which is now corrected as was asked.")
+        self.good(self.run_as("lead/q2", "pass", self.sheet, self.verdict()))
+        self.good(self.close(who="lead/q2"))
+
+    def test_what_a_qc_of_the_worker_saw_does_not_count(self):
+        self.started(); self.worked(); self.good(self.run_as("lead/w1", "check", self.sheet))
+        self.looked("lead/q9")
+        self.refused(self.run_as("lead/q9", "pass", self.sheet, self.verdict(), kind="qc", by="w1"), "never by the agent that did the work")
+        self.refused(self.run_as("lead/q1", "pass", self.sheet, self.verdict()), "did not open this whole")
+
+    def test_every_file_of_rules_is_named(self):
+        self.good(self.run_as("lead", "map", self.map))
+        self.refused(self.run_as("lead/o1", "sheet", self.write_sheet(items=[{"do": "Write the result", "outputs": [self.out]}],
+                                 criteria=[{"must": "The result is clear to its reader", "sources": [1], "read": "all"}])),
+                     "a file of rules that no item names", "rules-search-extract.md")
+
+    def test_a_task_that_must_open_too_much(self):
+        self.good(self.run_as("lead", "map", self.map))
+        large = self.file("large.md", "A line of an earlier result that the task is told to open in full.\n" * 2400)
+        self.refused(self.run_as("lead/o1", "sheet", self.write_sheet(full=[large])), "the task must open", "more than 150,000")
 
     def test_front_matter_written_at_a_save_changes_nothing(self):
         self.started(); self.worked(); self.passed()
@@ -375,10 +418,12 @@ class Lock(unittest.TestCase):
     # ---- what is recorded is complete
     def test_a_map_that_is_not_complete(self):
         full = yaml.safe_load(open(self.map, encoding="utf-8"))
-        for key, said in (("scope", "does not state its scope"), ("difficulty", "its difficulty"), ("minutes", "its time limit"), ("needs", "a list of earlier tasks"), ("writes", "its writes")):
+        for key, said in (("scope", "does not state its scope"), ("model", "model is sonnet or opus"), ("effort", "effort is low, medium or high"),
+                          ("size", "does not state its size"), ("minutes", "its time limit"), ("needs", "a list of earlier tasks"), ("writes", "its writes")):
             task = {k: v for k, v in full["tasks"][0].items() if k != key}
             self.refused(self.run_as("lead", "map", self.file("bad-map.yaml", {**full, "tasks": [task]})), said)
-        self.refused(self.run_as("lead", "map", self.file("bad-map.yaml", {**full, "tasks": [{**full["tasks"][0], "needs": [1]}]})), "a list of earlier tasks")
+        for change, said in (({"needs": [1]}, "a list of earlier tasks"), ({"model": "fable"}, "model is sonnet or opus"), ({"size": 300001}, "divide it")):
+            self.refused(self.run_as("lead", "map", self.file("bad-map.yaml", {**full, "tasks": [{**full["tasks"][0], **change}]})), said)
 
     def test_a_task_with_a_new_title(self):
         full = yaml.safe_load(open(self.map, encoding="utf-8"))
@@ -398,9 +443,9 @@ class Lock(unittest.TestCase):
     def test_a_job_sheet_that_is_not_complete(self):
         self.good(self.run_as("lead", "map", self.map))
         record = lambda **changes: self.run_as("lead/o1", "sheet", self.write_sheet(**changes))
-        self.refused(record(criteria=""), "has no criteria")
+        self.refused(record(criteria=[]), "there is no criterion")
         self.refused(record(extract=self.file("other.md", self.extract)), "the name of the extract ends with")
-        self.refused(record(items=[{"do": "x", "outputs": [self.out], "passages": [9]}]), "the extract has no passage 9")
+        self.refused(record(items=[{"do": "x", "outputs": [self.out], "files": [self.rules, self.at + "/no-extract.md"]}]), "one that the Librarian made")
         self.refused(record(step=34), "the map does not hold this task", "the extract was made for Step 33")
         source = self.rule_text(1).split("\n")[2]
         self.file("x-task-01-extract.md", self.extract.replace(source, source + " and more"))
@@ -412,16 +457,20 @@ class Lock(unittest.TestCase):
 
     def test_criteria_that_are_not_complete(self):
         self.good(self.run_as("lead", "map", self.map))
-        good = {"must": "The result is clear to its reader", "sources": [1, 2], "read": "all of it"}
-        for change, said in (({"criteria": [{**good, "sources": [1]}]}, "passage 2 of the extract has no criterion"), ({"criteria": [{**good, "read": ""}]}, "proved by one of"),
-                             ({"criteria": [{**good, "sources": [1, 2, RULE + " > Nowhere"]}]}, "no such heading"), ({"criteria": [{**good, "sources": []}]}, "names no source"),
-                             ({"criteria": [{**good, "read": "", "run": "../../evil.py; rm x"}]}, "not a check program"), ({"task": 2}, "belong to another task"),
-                             ({"criteria": [{**good, "sources": [1]}], "no_rule": [{"passage": 2, "why": ""}]}, "no reason is given")):
+        good = {"must": "The result is clear to its reader", "sources": [1, "rules-search:1"], "read": "all of it"}
+        for change, said in (({"criteria": [{**good, "sources": [1]}]}, "passage rules-search:1 of the files of rules has no criterion"),
+                             ({"criteria": [{**good, "sources": ["rules-search:1"]}]}, "passage 1 of the extract has no criterion"),
+                             ({"criteria": [{**good, "sources": [1, "rules-search:9", "rules-search:1"]}]}, "have no passage rules-search:9"),
+                             ({"criteria": [{**good, "read": ""}]}, "proved by one of"),
+                             ({"criteria": [{**good, "sources": [1, "rules-search:1", RULE + " > Nowhere"]}]}, "no such heading"),
+                             ({"criteria": [{**good, "sources": []}]}, "names no source"),
+                             ({"criteria": [{**good, "read": "", "run": "../../evil.py; rm x"}]}, "not a check program"),
+                             ({"criteria": [{**good, "sources": [1]}], "no_rule": [{"passage": "rules-search:1", "why": ""}]}, "no reason is given")):
             self.write_criteria(**change)
             self.refused(self.run_as("lead/o1", "sheet", self.write_sheet()), said)
-        self.write_criteria(criteria=[{**good, "sources": [1, RULE + " > Links"]}], no_rule=[{"passage": 2, "why": "It only explains how to search"}])
+        self.write_criteria(criteria=[{**good, "sources": [1, RULE + " > Links"]}], no_rule=[{"passage": "rules-search:1", "why": "It only explains how to search"}])
         self.good(self.run_as("lead/o1", "sheet", self.write_sheet()))
-        run = subprocess.run([sys.executable, f"{SCRIPTS}/check-task.py", "criteria", self.criteria, self.taken], capture_output=True, text=True)
+        run = subprocess.run([sys.executable, f"{SCRIPTS}/check-task.py", "sheet", self.write_sheet()], capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout)
 
     def test_a_release_by_david(self):
