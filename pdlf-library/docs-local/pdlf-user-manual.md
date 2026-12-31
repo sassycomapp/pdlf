@@ -1,6 +1,6 @@
 ---
 title: "pdlf-user-manual"
-updated: "2026-12-30"
+updated: "2027-01-01"
 doc-id: "mb-6ea8e798"
 type: system
 tags: ["PDLF", "documents"]
@@ -50,12 +50,12 @@ How David runs PDLF. Claude does the work and solves the technical problems. Dav
 
 To see where every step stands, open `planned-work\devlog.md` in the project library. It shows every step, every planned stop, how many stops are behind you and what waits for you. Claude keeps it up to date; never edit it.
 
-To see how far the step under way has come, open `step-progress-log.md` at the top of the project library. It lists the tasks of that step, or the tickets while the app is built, and where each one stands. It is written anew each time a task moves, and starts again with the next step's list; never edit it.
+To see how far the step under way has come, open `step-progress-log.md` at the top of the project library. It shows that step, or the tickets while the app is built, and where each one stands. It is written anew each time the step moves; never edit it.
 
 ## 3. How a run goes
 
-1. You open one session and type `/pdlf-init`. You speak with this session only. It is the Controller.
-2. It has other agents do each task of a step, has the result checked and starts the next one. They work inside this session. You do nothing with them.
+1. You open one session and type `/pdlf-init`. You speak with this session only. It is Claude, and it does the steps itself.
+2. When a step is finished, a separate checker, the QC, looks whether the work is what was specified. Only the QC can close the step. Then the next one begins. You do nothing with it.
 3. After every step you get a report of five lines: **Done**, **Fixed**, **Open**, **You**, **Next**.
 4. It goes on until a planned stop. There it tells you what to look at and asks for your answer.
 5. After the stop: start a new session and type `/pdlf-init`.

@@ -1,7 +1,7 @@
 ---
 title: "c22-reference"
 doc-id: "mb-56ecf085"
-updated: "2026-12-26"
+updated: "2027-01-01"
 type: step
 aliases: ["mb-56ecf085"]
 ---
@@ -13,7 +13,7 @@ What the agent does at Step 22, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 1. Read the entry record and Step 21's ledger row. Check Step 21 is complete and `concept-locked` is passed for this run (test PR-01). If not: stop and raise a deviation.
 2. Carry forward every input notice of Steps 19 to 21 to this step's receipt.
-3. Read the tickets, the user flows, `DESIGN.md`, the access matrix, the glossary, the screens model, the theme's `base-inventory.md` and `usage-guide.md`, and the other rules in the configuration. Read the rest of the inputs one feature at a time, at item 5.
+3. Read the tickets, the user flows, `DESIGN.md`, the access matrix, the glossary, the screens model, the theme's `usage-guide.md` and the inventory entries of the components in use, and the other rules in the configuration, as the Librarian supplies them. Read the rest of the inputs one feature at a time, at item 5.
 
 ## 2. The requirement index
 

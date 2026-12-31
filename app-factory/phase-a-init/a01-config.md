@@ -1,7 +1,7 @@
 ---
 title: "a01-config"
 doc-id: "mb-0aff45b8"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: step
 tags: ["PDLF", "database", "testing"]
 aliases: ["mb-0aff45b8"]
@@ -16,7 +16,7 @@ The fixed values of Step 1, and the one home of the names, routes, dependencies,
 |---|---|
 | Step | 1, Orchestrator |
 | Phase | A, Init |
-| Carried out by | The Orchestrator, through the skill `pdlf-init`, directed by the Controller |
+| Carried out by | Claude, the session that David opens, through the skill `pdlf-init`. In the documents of PDLF "the orchestrator" is this session in its work of Step 1 |
 | Started by | David, with `/pdlf-init` |
 | Gate | None of its own; it stops at the planned stops |
 | BFT level | None for itself; each step at its own level; every gate Full |
@@ -31,7 +31,7 @@ The fixed values of Step 1, and the one home of the names, routes, dependencies,
 | The slug | The project folder the workspace settings add, `/mnt/c/dev/dev-{slug}`, without `dev-`: lowercase letters, digits and hyphens only |
 | A new project | David first creates `C:\dev\dev-{slug}\{slug}-app1\`, runs `git init` in it, creates the workspace `Projects-<name>` with its run settings and proves it with the governance proof test |
 | PDLF | `/mnt/c/pdlf`, read only |
-| Claude Code session | David opens one for each stretch up to the next planned stop. It is the Controller. Every other agent works inside it: "How the agents run", below |
+| Claude Code session | David opens one for each stretch up to the next planned stop. It does every step of the stretch itself: "How the session works", below |
 | Claude Code controls | `~/.claude/settings.json`, the workspace's `settings.local.json`, and `~/.claude/CLAUDE.md`; PDLF has no settings of its own |
 | Skill source | `C:\pdlf\pdlf-library\skills-local\pdlf-init\SKILL.md` |
 | Skill installed | `~/.config/opencode/skills/pdlf-init/SKILL.md`, reached by Claude Code through the link `~/.claude/skills/pdlf-init`; `commit-all.sh` copies the source over it when they differ |
@@ -56,58 +56,38 @@ A run goes from one planned stop to the next without waiting for David. A stop c
 | 46 | Closes the run | The gate is passed |
 | 48 | Sees the client template finished | The step is complete |
 
-**The groups of tickets.** A group is about six tickets that follow each other in build order, and holds what David can try together. Step 19 sets the groups in `ticket-list.md` ([[[pdlf:app-factory/phase-c-design-and-plan/c19-config|Step 19 Configuration]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md)). A correction's ticket, and a ticket Step 41 writes, is a group of its own. Where a run reaches Step 35 and its ticket list has no `## Groups`, a task of its own writes them first, as Step 19's configuration sets out.
+**The groups of tickets.** A group is about six tickets that follow each other in build order, and holds what David can try together. Step 19 sets the groups in `ticket-list.md` ([[[pdlf:app-factory/phase-c-design-and-plan/c19-config|Step 19 Configuration]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md)). A correction's ticket, and a ticket Step 41 writes, is a group of its own. Where a run reaches Step 35 and its ticket list has no `## Groups`, they are written first, as Step 19's configuration sets out.
 
-## How the agents run
+## How the session works
 
-The session that David opens in the project's workspace is the Controller. He types `/pdlf-init`, or says to start or continue the run. That is his permission for the work of all agents up to the next planned stop.
+The session that David opens in the project's workspace is Claude. David types `/pdlf-init`, or says to start or continue the run. That is his permission for the work up to the next planned stop.
 
-| Agent | Started by | What it does |
+| Who | Started by | What it does |
 |---|---|---|
-| Controller | David, by opening the session | Speaks with David; writes the task map of each step; directs the other three; settles what is technical; holds the planned stop |
-| Orchestrator | The Controller, fresh for each step | Takes the entry or finds where the run stands; opens the step; prepares each task and gives it to a subagent; records, saves and closes |
-| Librarian | Any of the other three | Supplies the extract of each task and answers questions of rule and fact |
-| QC | The Orchestrator, fresh each time | States the criteria of each task, inspects the finished work and closes the task |
-| Subagent | The Orchestrator, one for each task or ticket | Does the work |
+| Claude | David, by opening the session | Takes the entry or finds where the run stands; does each step whole, with the skill the step names; records, saves and reports; speaks with David; holds the planned stop |
+| Librarian | Claude or the QC | Puts the rules and facts of the step in the step's `librarian` folder, and answers what is missing there |
+| QC | Claude, fresh each time | Inspects the finished step against what was specified, and alone locks it |
 
-What each does, in order: [[[pdlf:pdlf-library/agency/agency-reference]]](C:/pdlf/pdlf-library/agency/agency-reference.md). Who carries out what a step's reference names: [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Who Does What a Step Names.
+How a step is done, inspected and locked: [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), One Step, One Claude, One Lock.
 
-- **One task at a time,** except where the task map says that two need nothing of each other and write different files.
-- **Checking a result.** The ledger counts, not a report: `python3 /mnt/c/mybizz/scripts/pdlf-task.py show {slug} {run} {step}` shows every task closed; the step's row is `complete` or `skipped` (a ticket's Step 39 is ready for its group); no finding of it is open; the devlog matches (`--check`); and the project's repositories are clean and level with GitHub.
-- **Quality.** The QC answers for the quality of every result. It reads the task's real outputs, whole, and judges also what no rule states: whether the work does what the step is for, is complete and consistent with the steps before it, and meets good practice. Where two agents disagree, the Controller settles it from the canonical document.
-- **Never put to David.** A setting, link, fault or choice of a tool, a program or a PDLF document is the Controller's to settle, whoever names it. What the workspace may not write is prepared as Writing Outside the Project's Folder of the execution discipline sets out, and put in place at the planned stop. The step report names what was settled in one line, with no question and no list of faults.
-- **A question for David.** While it waits, the first line of the row's `notes_for_next_session` is `Waiting for David: {the question}`, and the devlog shows it. The Controller asks him and passes on his answer in his own words; the Orchestrator then removes the line.
-- **A pause.** The app continues the Controller when an agent ends. Where the app waits instead, David types "continue", and the run goes on from the ledger.
+- **One step at a time,** in the order of the route. A step is not divided.
+- **Checking a result.** The ledger counts, not a report: `python3 /mnt/c/mybizz/scripts/pdlf-task.py show {slug} {run} {step}` shows the step locked; the step's row is `complete` or `skipped` (a ticket's Step 39 is ready for its group); no finding of it is open; the devlog matches (`--check`); and the project's repositories are clean and level with GitHub.
+- **Never put to David.** A setting, link, fault or choice of a tool, a program or a PDLF document is Claude's to settle. What the workspace may not write is prepared as Writing Outside the Project's Folder of the execution discipline sets out. The step report names what was settled in one line, with no question and no list of faults.
+- **A question for David.** While it waits, the first line of the row's `notes_for_next_session` is `Waiting for David: {the question}`, and the devlog shows it. His answer goes into the row in his own words, and the line is removed.
+- **A pause.** Where the app waits, David types "continue", and the run goes on from the ledger and the step's output file.
 - **A session that ended part-way.** David opens a new one and types `/pdlf-init`. The run goes on from the ledger.
 
 ## Session settings
 
-The permission mode is `acceptEdits`, from the workspace's settings. **Main** is `claude-opus-5-6`; **Light** is `claude-sonnet-5-6`.
+The permission mode is `acceptEdits`, from the workspace's settings.
 
-| Agent | Model | Effort | Set by |
+| Who | Model | Effort | Set by |
 |---|---|---|---|
-| Controller | Main | `high` | Its agent file |
-| QC | Light; Main only for a task the task map marks for Main | `high` | Its agent file, and for a task marked Main the Orchestrator when it starts the QC |
-| Orchestrator | Light | `high` | Its agent file |
-| Librarian | Light | `medium` | Its agent file |
-| Subagent | As below | As below | The Orchestrator, when it starts the subagent |
+| Claude | `claude-opus-5-6` | `high` | David, in the app's menu |
+| QC | `claude-sonnet-5-6` | `high` | Its agent file |
+| Librarian | `claude-sonnet-5-6` | `medium` | Its agent file |
 
-**A task** gets the lightest setting that does it well. The Orchestrator chooses from the difficulty the task map states:
-
-| Model | When |
-|---|---|
-| Light | Every job Light does well: work the rules decide, fixed checks, pulls, stubs, corrections of a named list, documents built from settled ones |
-| Main | Only where the job needs it: a decision many later steps rest on, design across several features, code with security, money or simultaneous use in it, a fault whose cause is not known |
-
-| Effort | When |
-|---|---|
-| `low` | Each action is named in the job sheet |
-| `medium` | The work needs judgement inside settled decisions |
-| `high` | The work sets decisions, or a lighter setting has failed on it |
-
-Where the QC returns a task twice for the same kind of fault, the rest is done with the next heavier setting.
-
-`python3 /mnt/c/mybizz/scripts/agency-watch.py` shows for every agent of the session its model, its time, what it read and its last action. An agent with another model than the table names is started again. When the Controller itself has another model, David chooses the right one in the app's menu.
+`python3 /mnt/c/mybizz/scripts/agency-watch.py` shows for the session and each agent its model, its time, what it read and its last action. An agent with another model than the table names is started again. When the session itself has another model, David chooses the right one in the app's menu.
 
 ## Commands that run without a click
 
@@ -118,7 +98,7 @@ Claude Code lets these commands run outside its sandbox without asking, only whe
 | `bash /mnt/c/mybizz/scripts/pdlf-sql.sh "<SQL>"` | Reads and writes the ledger |
 | `bash /mnt/c/mybizz/scripts/pdlf-sql.sh --devlog {slug}` | Reads the ledger for the devlog |
 | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} "{message}"` | Commits one repository of the project and sends it to GitHub, after a secret scan. `{repository}` is `{slug}-project-library`, `{slug}-app1`, `{slug}-app3` or `{slug}-deploy`; for Mgmt also `mb-5-mgmt`. For the project library it also updates GBrain |
-| `python3 /mnt/c/mybizz/scripts/pdlf-task.py {command} ...` | Starts, checks, passes and closes tasks in the ledger, and shows them, as [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md) lists |
+| `python3 /mnt/c/mybizz/scripts/pdlf-task.py {command} ...` | Starts and finishes a step in the lock (Claude), inspects and locks it (the QC), and shows where the steps stand, as [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md) lists |
 | `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} --pull` | Brings GitHub's changes to this computer |
 | `bash /mnt/c/dev/project-library-global/test-suite/tools/ts_local.sh /mnt/c/dev/dev-{slug}/{app} ...` with `start`, `stop`, `run pytest ...`, `run ts_signin.py ...`, `run ts_load.py ...`, `run-hosted ts_signin.py ...`, `browse ...`, `image-start ...` or `image-stop` | The test runtime, the tests and the test browser. A skill or step that writes `$B` or `browse` means the form with `browse` |
 
@@ -434,12 +414,12 @@ For every entry, 02 to 10.
 
 | Skill or tool | Used for |
 |---|---|
-| `pdlf-init` | The Orchestrator's procedure |
+| `pdlf-init` | The procedure of this step |
 | [[[pdlf:pdlf-library/operating-procedures/sop-health-check\|SOP: Health Check]]](C:/pdlf/pdlf-library/operating-procedures/sop-health-check.md) | The health check of entries 04 to 10 |
 | `ts_local.sh` | The baseline suite |
 | `pdlf-devlog.sql`, `pdlf-devlog.py` | The devlog |
 | `pdlf-commit.sh` | Every commit, push and pull of a run |
-| `agency-watch.py` | The model, time, reading and last action of every agent of the session |
+| `agency-watch.py` | The model, time, reading and last action of the session and its agents |
 | `writing-for-agents` | Writing or changing `pdlf-init`'s `SKILL.md` |
 | `pdlf-gate.sh` | David's record of a gate's approval; never run by the agent |
 

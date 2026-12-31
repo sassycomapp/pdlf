@@ -1,7 +1,7 @@
 ---
 title: "pdlf-explainer"
 doc-id: "mb-4ba5a053"
-updated: "2026-12-30"
+updated: "2027-01-01"
 type: system
 tags: ["PDLF", "documents"]
 aliases: ["mb-4ba5a053"]
@@ -85,7 +85,7 @@ The exact order of every route, what each step depends on and how runs are named
 
 The step's own files say what the step does; how every step is carried out is the same everywhere:
 
-1. **Job sheet.** The Controller cuts the step into tasks that each fit one session. For each task the Librarian supplies the rules that govern it, by document and section, and the QC states what the work must meet. The task opens each rule at its source before the work it governs. A GBrain search result is a pointer, never the source.
+1. **The rules.** The Librarian puts the rules that govern the step in the step's own folder, word for word with their address. Claude looks there first and asks the Librarian for what is missing. A GBrain search result is a pointer, never the source.
 2. **Do.** It does the step's work, using the skill the step names. Where the work is David's, it gives exact instructions and waits.
 3. **Verify.** It checks that every expected output exists, runs the security review where the step has one, and scans for secrets.
 4. **Think.** It answers the step's thinking checkpoint (section 8).
@@ -98,13 +98,13 @@ Why the same pattern everywhere: a pattern written once and run by the orchestra
 
 ### Sessions and planned stops
 
-David opens a session and types `/pdlf-init`. That session is the Controller. It cuts each step into tasks, and the Orchestrator gives each task to a subagent with the lightest model and effort that do it well, has the result passed and starts the next. It goes on until a planned stop: a gate, the end of a group of tickets, or a point in a release where David acts. In between, David is asked only about intent, or for something only he can do. After each planned stop he opens a new session. The stops are listed in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), and `planned-work\devlog.md` in the project library shows how far the run is.
+David opens a session and types `/pdlf-init`. That session is Claude. It does each step whole, has it inspected and locked by the QC, and goes on to the next. It goes on until a planned stop: a gate, the end of a group of tickets, or a point in a release where David acts. In between, David is asked only about intent, or for something only he can do. After each planned stop he opens a new session. The stops are listed in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), and `planned-work\devlog.md` in the project library shows how far the run is.
 
 Why: David always knows what was done without having to steer it, and no session grows so long that it forgets.
 
 ### The ticket
 
-The application is built one ticket at a time. One ticket is done by one subagent, from Step 35 to Step 39, in the order 35, 35A, 40, 40B, 36, 37, 38, 38A, 39. The subagent builds the server code and the forms and connects them itself. About six tickets that follow each other form a group; when all of them are ready, David tries their features in the browser and signs them off at one gate. Every review runs in a helper, a separate agent with an empty memory, so the agent that wrote the code never reviews it. Findings from the reviews are fixed together at Step 39.
+The application is built one ticket at a time. Claude does one ticket from Step 35 to Step 39, in the order 35, 35A, 40, 40B, 36, 37, 38, 38A, 39. It builds the server code and the forms and connects them itself. About six tickets that follow each other form a group; when all of them are ready, David tries their features in the browser and signs them off at one gate. The security review of Sentinel and the inspection of the whole ticket are done by the QC, a separate agent with an empty memory, and only the QC can lock the ticket. Findings from the reviews are fixed together at Step 39.
 
 ### Gates
 
@@ -144,7 +144,7 @@ A product runs to Step 41 and then waits, because the release needs Mgmt and the
 
 The ledger is PDLF's own PostgreSQL database, `pdlf`, on Windows. Claude Code reaches it through `pdlf-sql.sh`, as [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md) sets out. It holds the projects, steps, gates, deviations, thinking checkpoints and triage findings.
 
-It is control, not ceremony. Because every step, gate and deviation is a row, the orchestrator can refuse a step whose predecessors are not done, the ledger itself refuses to close a task or step whose rules were not opened and followed, the orchestrator can refuse a gate that was never approved, and resume a run exactly where it stopped. The Step Receipt David reads is produced from the row just written, so the report cannot differ from the record.
+It is control, not ceremony. Because every step, gate and deviation is a row, the orchestrator can refuse a step whose predecessors are not done, the ledger itself refuses to close a step that the QC has not locked, the orchestrator can refuse a gate that was never approved, and resume a run exactly where it stopped. The Step Receipt David reads is produced from the row just written, so the report cannot differ from the record.
 
 ## 5. Knowledge
 

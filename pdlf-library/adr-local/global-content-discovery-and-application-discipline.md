@@ -1,7 +1,7 @@
 ---
 title: "adr-global-content-discovery-and-application-discipline"
 doc-id: "mb-c0174316"
-updated: "2026-12-29"
+updated: "2027-01-01"
 type: decision
 tags: ["PDLF", "documents"]
 aliases: ["mb-c0174316"]
@@ -33,7 +33,7 @@ PDLF's steps and skills are how a building agent meets these documents. Two fail
 1. Each document states its links and their kind. From a step, a ticket or a feature, the reading list follows them to every document that governs the work.
 2. Each step's configuration names its canonical folders. The reading list lists them from the disk as well, so that a missing link cannot hide a document. The configuration names folders, never a list of files.
 3. GBrain is searched across the federated sources for what neither names. Its results are advisory pointers: the file is opened, and a document found only this way gets its link.
-4. The Librarian of the Agency ([[[pdlf:pdlf-library/agency/agency-explainer]]](C:/pdlf/pdlf-library/agency/agency-explainer.md)) turns the result into an extract for each task: which rule governs which item, word for word, by document and section. The job sheet of the task points to it.
+4. The Librarian ([[[pdlf:pdlf-library/agency/agency-explainer]]](C:/pdlf/pdlf-library/agency/agency-explainer.md)) saves the result in the step's own `librarian` folder: small files, one subject each, that hold every governing passage word for word, by document and section.
 
 **A rule is opened at the point of need.** No agent relies on what it read earlier. The section that governs an item is opened at its source before the item is begun, and again after the session's memory was cleared, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Reading Canonical Sources, sets out.
 
@@ -43,11 +43,11 @@ PDLF's steps and skills are how a building agent meets these documents. Two fail
 2. A canonical document is never summarised in place of being carried. A step's output names the document and section it applies, and the document stays the authority.
 3. A conflict between canonical documents, or between a canonical document and anything else, is a fault to correct at its source. Where the documents settle it, the agent corrects the wrong one and reports it; what they do not settle is a question of intent for David, with a recommended resolution.
 
-**Enforcement, not just instruction.** What an agent says about its own reading is no evidence. A program compares the job sheet with the session's record, the finished work is tested and read by others against its rules, and the ledger refuses to close a task or a step without those passes.
+**Enforcement, not just instruction.** What an agent says about its own reading is no evidence. A program compares the Librarian's copies with their sources, the finished work is tested, a QC that did not do the work compares it with its rules, and the ledger refuses to close a step without that QC's lock.
 
 ## Consequences
 
-- [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), substep 1 and Tasks and the Lock, carry the sequence for every step.
+- [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), substep 1, Reading Canonical Sources and One Step, One Claude, One Lock, carry the sequence for every step.
 - Every step's configuration has a Canonical folders table, written when the step is built or rebuilt.
 - Step 12 carries the project's canonical documents into the design doc by name, in its Specification and Canonical Sources sections, so every later step builds to the same documents.
 - GBrain stays in every task, and a stale GBrain result can never override a file.

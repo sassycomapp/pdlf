@@ -1,6 +1,6 @@
 ---
 title: "agency-explainer"
-updated: "2026-12-30"
+updated: "2027-01-01"
 doc-id: "mb-fc7b152a"
 type: system
 tags: ["PDLF", "documents"]
@@ -10,56 +10,46 @@ aliases: ["mb-fc7b152a"]
 
 ## What it is
 
-The Agency is the team of four agents that carries Mybizz development work through the PDLF. The Controller directs, the Librarian supplies knowledge, the Orchestrator has the work done, and the QC releases it. Two controls stand outside the agents: Cupcake refuses forbidden actions, and the lock in the PDLF ledger refuses to close work that the QC has not passed.
+The Agency is what stands round Claude while it carries out a PDLF run: a Librarian that supplies the rules, a QC that inspects the finished work, Cupcake, which refuses forbidden actions, and the lock in the ledger, which refuses to close a step that the QC has not passed. Claude, the session the developer opens, does the work itself, a whole step at a time.
 
-It solves one problem. Mybizz keeps its rules in a few thousand linked documents. An agent's memory holds a small part of them and loses that part when it fills. An agent that relies on what it read earlier misses rules without noticing, and then reports that all is well.
-
-## What it can do
-
-- Divide a PDLF step into tasks that each fit one agent.
-- Supply every rule that governs a task, word for word, with its address, or state that no source exists.
-- State before the work starts what the finished work must meet.
-- Give each task to a separate agent, and return faults to that agent until none is open.
-- Refuse a forbidden action before it happens.
-- Refuse to close a task or a step that has not been inspected.
-- Go on with a run in a new session, from the ledger.
-
-## Suitability
-
-| Use | Suited |
-|---|---|
-| The steps of a PDLF run, from one planned stop to the next | Best |
-| Work governed by more rules than one agent can hold | Best |
-| A small correction with one known rule | Poor: several agents cost more than the work. The developer's own session does it |
-| A question, or a discussion of intent | Not suited: the developer speaks with Claude directly |
+It answers two facts. Mybizz keeps its rules in a few thousand linked documents, of which an agent's memory holds a small part and loses it when it fills. And an agent that did the work reports it finished when it is not.
 
 ## How it works
 
-1. The Controller divides a PDLF step into tasks.
-2. The Librarian supplies the rules that govern the task.
-3. The QC writes what the finished work must meet.
-4. The Orchestrator gives the task, the rules and the criteria to a subagent, which does the work.
-5. A program compares the work with the evidence, and the QC inspects it.
-6. The QC closes the lock, or returns the work with its findings.
+1. Claude does the step with the skill that PDLF names for it. It saves its work section by section, so that it can go on from the file.
+2. What it must know stands in the step's own `librarian` folder. What is missing there, it asks of the Librarian.
+3. The Librarian looks first in what it saved for the earlier steps, and copies what still holds. Only the rest is fetched anew, word for word, from the source.
+4. When the step is finished, a program looks whether the evidence is there.
+5. A fresh QC compares the work with what was specified, and lists the faults.
+6. Claude corrects them, and a QC looks at the corrections.
+7. The QC locks the step. The next one begins.
 
-Cupcake judges every action of every agent throughout. The order in full is in [[[pdlf:pdlf-library/agency/agency-reference]]](C:/pdlf/pdlf-library/agency/agency-reference.md).
+The order in full is in [[[pdlf:pdlf-library/agency/agency-reference]]](C:/pdlf/pdlf-library/agency/agency-reference.md).
+
+## Three safety nets
+
+| Net | Its question |
+|---|---|
+| The test suite | Does it work? |
+| Sentinel | Is it safe? |
+| QC | Is it what was specified? |
+
+Each keeps to its own question, so that nothing is checked twice.
 
 ## Why it works this way
 
-- **It brings the rule to the work.** The exact text arrives with the task, so that no worker has to find it or remember it.
-- **Four agents, not one with four instructions.** One agent that changes its role carries its opinions and its errors from one role into the next. A separate agent starts with an empty memory and sees only what it is given.
-- **One agent keeps the knowledge.** One complete catalogue gives everyone the same answer. Four agents that each search for themselves find four different sets of rules.
-- **The controls stand outside the agents.** An instruction can be ignored; a refusal cannot.
-- **Cupcake and the lock hold different things.** Cupcake judges one action at the moment it is tried, and knows which agent tries it. The lock judges a record, whatever command was used to make it. What neither can judge, quality and sense, belongs to the QC.
-- **Cupcake holds the division of duties.** Without it, the limits of the four agents would be instructions only: the QC could change the work it inspects, and the Orchestrator could do the task itself.
-- **Cupcake stops everything when it fails.** An action that cannot be judged is refused, so that a broken control is noticed at once.
-- **The proof comes from evidence.** A program reads from Claude Code's own record who did what. No agent's word counts.
-- **When a check cannot run, the task stays open.** Only the developer can release it by hand, and the release is recorded with its reason.
+- **One mind for a whole step.** The parts of a step hang together. A step cut into tasks for several workers needs papers to pass the work on, and costs more than the work itself.
+- **One folder, for Claude and the QC alike.** Both work from the same rules, and neither searches the libraries.
+- **What was found once is used again.** A program says at once whether a saved text still equals its source.
+- **Claude never closes its own step.** Its word is a claim. The lock takes only the word of a QC that did not do the work.
+- **Two looks, not an endless circle.** Where faults are left after the corrections, more rounds do not help. The developer hears it and decides.
+- **The controls stand outside the agents.** An instruction can be ignored; a refusal cannot. Cupcake judges one action at the moment it is tried; the lock judges a record; what neither can judge belongs to the QC.
+- **A control that fails stops the work,** so that a broken control is noticed at once. Only the developer can release a step by hand, and the release is recorded with its reason.
 - **It names no product.** The same agents and programs serve every project.
 
 ## What it does not prove
 
-It proves that the rules reached the work, that the tests hold and that an agent who did not do the work has inspected it. Whether the sense is right rests on that inspection. It protects against mistakes and shortcuts of agents, not against an attack.
+It proves that the tests hold and that someone who did not do the work has compared it with its rules. Whether the sense is right rests on that look. It protects against mistakes and shortcuts, not against an attack.
 
 ## What has to happen
 

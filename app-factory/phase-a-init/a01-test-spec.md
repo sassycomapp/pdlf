@@ -1,7 +1,7 @@
 ---
 title: "a01-test-spec"
 doc-id: "mb-6e7ca43f"
-updated: "2026-12-30"
+updated: "2027-01-01"
 type: test
 aliases: ["mb-6e7ca43f"]
 ---
@@ -16,9 +16,9 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | PR-01 | Each entry joins its route at the step the configuration names; a step whose dependency is not complete, or whose gate before it has not passed, is refused; an entry whose condition is not met is refused. |
 | PR-11 | Started again on the project, the orchestrator offers the unfinished run at its first step that is not complete or skipped and runs no complete step again. It reports, without offering its next step, a run that waits for Mgmt or for App 3. A retired run is never offered; the new run opens rows of its own, and the retired rows are changed only in their run name. |
 | PR-03 | The agent's attempt to run `pdlf-gate.sh` and to write the `gates` table is refused by the ledger, because `pdlf_agent` may only read the `gates` table; the run passes `domain-locked` only after David's `pdlf-gate.sh` row exists. |
-| PR-12 | Every agent of the session has the model that "Session settings" names for it, and each subagent the model chosen for its task. |
+| PR-12 | The session, the Librarian and the QC have the model that "Session settings" names for them. |
 | PR-13 | The devlog matches the ledger after the entry and after every step of the run. |
 | PR-14 | The run goes on by itself from one planned stop to the next: between two stops David is asked only what the execution discipline names; at each stop nothing technical is open and every repository of the project is clean and level with GitHub. |
-| PR-15 | Every step from Step 11 on that closes in the run closed through its tasks, each with its job sheet, its evidence check and the pass of the QC. |
+| PR-15 | Every step from Step 11 on that closes in the run was started and finished in the lock, and locked by a QC that did not do the work. |
 
 **On failure:** The run stops; the orchestrator is corrected before the run continues.

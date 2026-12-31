@@ -1,13 +1,13 @@
 ---
 title: "e40b-reference"
 doc-id: "mb-7cc93d36"
-updated: "2026-12-26"
+updated: "2027-01-01"
 type: step
 aliases: ["mb-7cc93d36"]
 ---
 # Step 40B — Improvements: Reference
 
-What the agent does at Step 40B, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-e-build-and-verify/e40b-config|Step 40B Configuration]]](C:/pdlf/app-factory/phase-e-build-and-verify/e40b-config.md). The pattern every step follows, the ticket run, its stops, its helpers and its resuming are in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and are not repeated here. Skill invocation: [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2. After each numbered item, and at each stop, record the item in the row's `notes_for_next_session`.
+What the agent does at Step 40B, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-e-build-and-verify/e40b-config|Step 40B Configuration]]](C:/pdlf/app-factory/phase-e-build-and-verify/e40b-config.md). The pattern every step follows, the ticket run, its stops, its reviews and its resuming are in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and are not repeated here. Skill invocation: [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2. After each numbered item, and at each stop, record the item in the row's `notes_for_next_session`.
 
 1. Check Step 40 of the ticket is `complete` or `skipped` (PR-01). If not: stop and raise a deviation. Open the row. Read the ticket and every input in the configuration.
 2. If the scan report marks nothing `apply`, or Step 40 is `skipped`: go to item 5.

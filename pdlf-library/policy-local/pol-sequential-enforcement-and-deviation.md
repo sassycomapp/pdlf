@@ -1,7 +1,7 @@
 ---
 title: "pol-sequential-enforcement-and-deviation"
 doc-id: "mb-bdadd132"
-updated: "2026-12-30"
+updated: "2027-01-01"
 type: policy
 tags: ["PDLF"]
 aliases: ["mb-bdadd132"]
@@ -31,7 +31,7 @@ At each gate:
 1. the full thinking checkpoint is answered, whatever the step's usual level;
 2. the gate summary is presented in its distinct format;
 3. the agent waits for David's explicit yes or no;
-4. only after a yes does David record the gate as passed, and the Controller then has the stretch closed out and ends.
+4. only after a yes does David record the gate as passed, and Claude then closes out the stretch and ends.
 
 The agent never passes a gate without David's yes. The ledger enforces this: `pdlf_agent` may only read the `gates` table. A passed gate is never silently undone; reopening it is a recorded decision. The procedure is in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md).
 

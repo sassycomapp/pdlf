@@ -1,7 +1,7 @@
 ---
 title: "e38-explainer"
 doc-id: "mb-92dfa9e1"
-updated: "2026-12-26"
+updated: "2027-01-01"
 type: step
 aliases: ["mb-92dfa9e1"]
 ---
@@ -13,7 +13,7 @@ Step 38 tests the ticket's work the way users will use it, checks that the featu
 
 ## How it works
 
-A helper with an empty memory carries out every action listed in the spec sheets of the ticket's forms, as each kind of user and signed out, using test users only. It runs the flows of every feature the ticket changes or depends on, and the critical flows of the test plan, and measures the speed of the ticket's pages. Problems are recorded, not fixed. Sentinel reviews the findings. The step runs without stopping and goes on to Step 38A.
+The agent carries out every action listed in the spec sheets of the ticket's forms, as each kind of user and signed out, using test users only. It runs the flows of every feature the ticket changes or depends on, and the critical flows of the test plan, and measures the speed of the ticket's pages. Problems are recorded, not fixed. Sentinel reviews the findings. The step runs without stopping and goes on to Step 38A.
 
 ## Why it works this way
 

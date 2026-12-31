@@ -8,28 +8,30 @@ You name the passages. The program `extract.py` copies them. You never type the 
 
 ## 1. What is saved, first
 
-For a project: `python3 /mnt/c/mybizz/scripts/extract.py saved SLUG WORDS / OTHER WORDS`. It shows what the saved files of every step hold on these words.
+For a project, in one message:
 
-- A passage marked `STANDS` is the exact text of its document as it is now. Use it; do not open the document.
-- One marked `CHANGED` is not used: open its document. What once had no source is searched again.
+- What this step's folder already holds: list `/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/{step folder}/librarian/`. What it holds is not made again.
+- What the earlier steps hold: `python3 /mnt/c/mybizz/scripts/extract.py saved SLUG WORDS / OTHER WORDS`.
+
+A passage marked `STANDS` is the exact text of its document as it is now. Copy its file into this step's folder: `python3 /mnt/c/mybizz/scripts/extract.py copy SAVED EXTRACT`, with the name of this step (section 4). The program takes over what still stands and names what does not: `FETCH AGAIN` is fetched from its document with `extract.py add`, `SEARCH AGAIN` is searched anew. The old file stays as it is.
 
 ## 2. Only what is missing
 
 In one message:
 
-- The catalogue by name: `python3 /mnt/c/mybizz/scripts/catalogue.py find WORDS / OTHER WORDS --top 6`, with `--project SLUG` for one project. Each search is 2 to 6 words. Add `--text`, which prints the best sections, only for a subject that no saved file holds.
-- For a task of a PDLF step: `python3 /mnt/c/mybizz/scripts/reading-list.py STEP PROJECT RUN`, for a ticket with `--ticket NUMBER`.
+- The catalogue by name: `python3 /mnt/c/mybizz/scripts/catalogue.py find WORDS / OTHER WORDS --top 6`, with `--project SLUG` for one project. Each search is 2 to 6 words. A pattern for `grep` stands in single quotes: a backtick between double quotes breaks the command. Add `--text`, which prints the best sections, only for a subject that no saved file holds.
+- When a step asks for its rules the first time: `python3 /mnt/c/mybizz/scripts/reading-list.py STEP PROJECT RUN`, for a ticket with `--ticket NUMBER`. Open each document it names that can hold a rule for this output and that no saved file quotes.
 
-A saved file knows no document written after it: open a document that the search names and no saved file quotes, when it may govern. When the saved file of the same question stands whole and nothing new is found, return its address and make no file.
+A saved file knows no document written after it: open a document that the search names and no saved file quotes, when it may govern.
 
 Open with `python3 /mnt/c/mybizz/scripts/catalogue.py read "ADDRESS > HEADING" "ADDRESS > 20-45" ...`: one command, at most 20,000 characters, only the lines that matter. A second `read` or `find` is a command of its own.
 
-For a task, think of the rules nobody named: security, roles, languages, screens, data, naming and tests each have their own documents. What nothing answers: `find` with other words and `--records`, then GBrain (`mcp__gbrain__search`, never `query`). A summary from GBrain is a lead, never a source. Open again only when a passage you hold names a rule without which the answer is wrong.
+For a step, think of the rules nobody named: security, roles, languages, screens, data, naming and tests each have their own documents. What nothing answers: `find` with other words and `--records`, then GBrain (`mcp__gbrain__search`, never `query`). A summary from GBrain is a lead, never a source. Open again only when a passage you hold names a rule without which the answer is wrong.
 
 ## 3. Decide
 
 - **It governs:** a passage. The lines that hold the rule with its conditions, not everything around them.
-- **Each rule once,** from the document that owns it. Schema rows, test rows and screens are passages only when the request is about them, or for a task that builds them.
+- **Each rule once,** from the document that owns it. Schema rows, test rows and screens are passages only when the request is about them, or for a step that builds them.
 - **It looks as if it governs, and does not:** `left_out`, with the reason, where the caller could go wrong.
 - **Two documents disagree:** take both, and name them under `conflicts`. You do not choose.
 - **It is overtaken:** `outdated`.
@@ -38,19 +40,13 @@ For a task, think of the rules nobody named: security, roles, languages, screens
 
 ## 4. The files
 
-One file for each subject, so that each piece of work opens only what it needs. No file holds more than 30,000 characters; the program refuses a larger one.
+One file for each subject, so that each piece of work opens only what it needs. No file holds more than 30,000 characters; the program refuses a larger one. All stand in the folder of the step that asks: `/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/{step folder}/librarian/` (`e39` for a ticket).
 
-For a task, in this order:
+The name says what is in it, so that nobody has to open a file to know: `{slug}-{step folder}-{run}-{subject}-extract.md`, for a ticket `{slug}-{step folder}-{run}-{ticket}-{subject}-extract.md`. Subjects such as `intent` (scope, ticket, plan), `rules-roles`, `rules-buttons`, `screens-f-001`, `theme` or `data`. For screens, also the properties of the components they use and the rules for names.
 
-1. `…task-{nn}-rules-{subject}-extract.md`: the rules of one subject, such as `rules-roles` or `rules-buttons`. Each of its passages gets a criterion.
-2. `…task-{nn}-{subject}-extract.md`: what the work is about, one group at a time, such as `screens-f-001`, `theme` or `data`. For screens, also the properties of the components they use and the rules for names.
-3. `…task-{nn}-extract.md`, last, with `task:` in its list: what governs every item. It holds the approved intent of the work (scope, ticket, plan), the tests of the step's test specification that concern the task, and the rules that hold everywhere. It accounts for the reading list, the files beside it counted: open each document it names as not quoted that can hold a rule for this output, and add what governs.
+**Your files are all that Claude and the QC get.** Nothing they need is left out to save room, and nothing is put in that does not govern. A later question goes into the file of its subject with `add`, or into a new one.
 
-**Your files are all that the worker and the QC get.** Nothing they need is left out to save room. All files of a task stay under 130,000 characters together, for a ticket 260,000. When what is needed does not fit, answer `TOO LARGE`, with a division by feature or screen.
-
-For a question from work on a step the name is `…question-{subject}-extract.md`; for one that belongs to no step, `/mnt/c/temp/extract-NAME.md`. A later question of a task goes into the file of its subject with `add`, or into a new one.
-
-All stand in `/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/{step folder}/librarian/` (`e39` for a ticket). Each name starts with `{slug}-{step folder}-{run}-{part}`; `{part}` is empty, or the ticket followed by a hyphen.
+A question that belongs to no step: `/mnt/c/temp/extract-NAME.md`.
 
 ## 5. Make a file
 
@@ -58,7 +54,6 @@ Write the list with the `Write` tool, to `/mnt/c/dev/dev-{slug}/{slug}-project-l
 
 ```yaml
 request: 'The booking screen for a client; or the question as it was asked'
-task: 35 SLUG app1 --ticket 05       # only in the file task-{nn}-extract.md: step, project, run, ticket
 passages:
   - from: /mnt/c/dev/project-library-global/shared-features/shared-f-031/specification.md
     heading: '1.6 Reschedule and cancel'

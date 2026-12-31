@@ -1,7 +1,7 @@
 ---
 title: "e35-config"
 doc-id: "mb-d062d332"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: step
 tags: ["PDLF", "screens", "database", "testing"]
 aliases: ["mb-d062d332"]
@@ -18,7 +18,7 @@ The fixed values of Step 35. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 35, Build |
 | Phase | E, Build and Verify |
-| Carried out by | Claude Code, with the skills below; helpers review |
+| Carried out by | Claude Code, with the skills below |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | As "The dependencies" of Step 1 Configuration sets |
 | Next step | 35A |
@@ -81,7 +81,7 @@ Not used: Matt Pocock's `implement`, because it commits its own work.
 | The app and its test settings | `C:\dev\dev-{slug}\{app}`; `tests\ts-config.yaml`, `tests\component-inventory.yaml` |
 | Theme components | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\` |
 | Method | [[[default:docs-platform/mo-ui-production\|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md), section 4 |
-| Standards, also given to helpers | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:specifications-global/spec-anvil-platform-standards\|Anvil Platform Standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) sections 2, 3, 6 and 9; [[[default:specifications-global/spec-testing-methodology-standards\|Testing Methodology Standards]]](C:/dev/project-library-global/specifications-global/spec-testing-methodology-standards.md) |
+| Standards, also for the reviews | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md); [[[default:specifications-global/spec-anvil-platform-standards\|Anvil Platform Standards]]](C:/dev/project-library-global/specifications-global/spec-anvil-platform-standards.md) sections 2, 3, 6 and 9; [[[default:specifications-global/spec-testing-methodology-standards\|Testing Methodology Standards]]](C:/dev/project-library-global/specifications-global/spec-testing-methodology-standards.md) |
 
 ## For a correction
 
@@ -155,9 +155,9 @@ The review notes have these headings:
 
 | Heading | Holds |
 |---|---|
-| `## Start check` | The start-check helper's findings, and what was corrected |
-| `## Code and forms review` | The helper's findings and each outcome |
-| `## Wiring review` | The helper's findings and each outcome |
+| `## Start check` | The findings of the start check, and what was corrected |
+| `## Code and forms review` | The findings and each outcome |
+| `## Wiring review` | The findings and each outcome |
 | `## Choices` | The technical choices to show at the group review |
 | `## For the gate block` | New server functions, functions missing from the access matrix, Sentinel findings carried to Step 39 |
 

@@ -1,7 +1,7 @@
 ---
 title: "pdlf-build-plan"
 doc-id: "mb-64817b10"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: step
 aliases: ["mb-64817b10"]
 ---
@@ -32,7 +32,7 @@ PDLF is built and run by a team of three:
 | David | Project manager and developer. Decides intent, gives the approvals reserved for David, and saves everything outside the project's own repositories. |
 | Claude Code and its model | Architect, engineer and worker. Designs PDLF, resolves its technical questions and carries out the steps. |
 
-Claude Code works inside fences on David's computer: its sandbox and permission rules allow, ask about or block every command and file write, and limit where each may write ([[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Writing Outside the Project's Folder). In a run, the Orchestrator saves the project's own repositories through one script, `pdlf-commit.sh`, which refuses App 2 and every other repository. David runs every gate command, and every commit and tag of a release, himself.
+Claude Code works inside fences on David's computer: its sandbox and permission rules allow, ask about or block every command and file write, and limit where each may write ([[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Writing Outside the Project's Folder). In a run, Claude saves the project's own repositories through one script, `pdlf-commit.sh`, which refuses App 2 and every other repository. David runs every gate command, and every commit and tag of a release, himself.
 
 David is a project manager acting as developer. He reads code but is not a programmer, so he depends on PDLF and its agents to make the code correct. PDLF therefore carries the responsibility for correct code, and it explains every decision to David in plain language, so that he stays in control without having to judge code himself.
 
@@ -60,7 +60,7 @@ The project slug is the project's short name as recorded at Step 11, all lowerca
 
 ### 2. Control and gates
 
-PDLF never starts on its own: David says when a run starts or continues. That word is the permission up to the next planned stop, for the Controller and every agent it directs. Outside a run, one approval covers a whole named list of files until that work is done. A removal is always asked separately, and auto mode is never used. What reaches David is intent, reserved decisions, gates, money, passwords and actions only David can do; every technical matter is settled without David.
+PDLF never starts on its own: David says when a run starts or continues. That word is the permission up to the next planned stop, for Claude and the two agents it starts, the Librarian and the QC. Outside a run, one approval covers a whole named list of files until that work is done. A removal is always asked separately, and auto mode is never used. What reaches David is intent, reserved decisions, gates, money, passwords and actions only David can do; every technical matter is settled without David.
 
 The gates are essential. A gate is a hard stop at which David approves a commitment before anything is built on it. PDLF never passes a gate without that approval, and never oversteps or jumps one. There are seven gates, set out in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md). The ledger enforces them: only `pdlf_developer`, whose password David alone holds, can write a `gates` row. That the ledger refuses the agent while PDLF runs is proven by a deliberate test (section 9), not assumed.
 
@@ -181,7 +181,7 @@ Why: an update or a feature on an app that is already defined does not need the 
 
 PDLF runs inside Claude Code, in a session started in the project's workspace.
 
-**The orchestrator** is Step 1, started by the skill `pdlf-init` (source `C:\pdlf\pdlf-library\skills-local\pdlf-init\SKILL.md`), which points the agent at the orchestrator's own reference and configuration and, for every step, at that step's. The Controller starts the Orchestrator, which offers the entry points, carries the steps of the chosen route through in order, has each task done by a subagent with the model and effort set for it, and stops at every planned stop. When it starts, it reads the ledger and offers to continue any unfinished run at the step where it stopped, so that a run is never begun again from the start. A run that waits for Mgmt or for App 3 is reported, not offered.
+**The orchestrator** is Step 1, started by the skill `pdlf-init` (source `C:\pdlf\pdlf-library\skills-local\pdlf-init\SKILL.md`), which points the agent at the orchestrator's own reference and configuration and, for every step, at that step's. Claude, the session David opened, offers the entry points, does the steps of the chosen route itself, in order, has each one inspected and locked by the QC, and stops at every planned stop. When it starts, it reads the ledger and offers to continue any unfinished run at the step where it stopped, so that a run is never begun again from the start. A run that waits for Mgmt or for App 3 is reported, not offered.
 
 **Steps.** Every step lives in `app-factory/`, in the folder of its phase: `phase-a-init` (1 to 10), `phase-b-discover-and-define` (11 to 16), `phase-c-design-and-plan` (17 to 28), `phase-d-scaffold-and-assemble` (29 to 34), `phase-e-build-and-verify` (35 to 40b), `phase-f-ship-and-monitor` (41 to 46) and `phase-g-platform-and-launch` (47 to 52). A step's number is its name, not its place: only the routes set the order. Numbers are never renumbered, because the number is the step's identity in the ledger, the gates, the receipts and every document. Steps 13, 24, 25, 27, 28, 29 and 30 are not used; each has a placeholder file. Inserted steps carry a lowercase letter after the number: 35a, 38a, 40b and 42a. A new session starts after each planned stop. Anything several steps need about how PDLF itself works lives once, in `pdlf-library`.
 
@@ -213,7 +213,7 @@ The one deliberate exception is nomenclature. All names are defined in a single 
 
 **The ledger.** PDLF keeps one database record of every build: database `pdlf` on the Windows PostgreSQL 15 server, port 5433. It holds the projects, the steps, the gates, the deviations, the thinking checkpoints and the triage findings. The ledger is control, not ceremony: it lets the orchestrator refuse to pass a gate that was never approved, and lets a build resume or re-enter where it left off. Its connection details live in `.env`, which never leaves the computer. Detail: [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md).
 
-**Close-out and commits.** Every step is closed by the agent: its session page, the devlog, and its work saved in the project's own repositories with `pdlf-commit.sh`. At each planned stop the Controller has the stretch closed out, and David approves the lasting facts once. App 2, release tags and every shared repository are committed by David only.
+**Close-out and commits.** Every step is closed by the agent: its session page, the devlog, and its work saved in the project's own repositories with `pdlf-commit.sh`. At each planned stop Claude closes out the stretch, and David approves the lasting facts once. App 2, release tags and every shared repository are committed by David only.
 
 **What PDLF refuses.** Ceremony: reports and logs nobody reads, duplicate records, steps that exist only to look careful (the planned stops and the checks are not ceremony; they are how David knows and controls what is built). Unearned skills. Silent decisions. Shared databases.
 
@@ -249,7 +249,7 @@ Every step is built to these rules. They are stated once here and not repeated i
 - **After `production-released`, tables only grow:** no table or column is renamed, removed or retyped.
 - **Names.** Every step names the app's folder `{app}` and the app's own run `{app-run}`, as [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) defines them.
 - **Mgmt is not a client instance.** It is recognised by `app_number` 5, never by a run's name alone. A rule for client instances is not applied to it, and each step that has one says what Mgmt does instead.
-- **The Orchestrator saves only the project's own repositories,** with `pdlf-commit.sh`. App 2, release tags and shared repositories are David's. New knowledge and every lesson reach GBrain only through the memory governor and `mb-submit-memory`.
+- **Claude saves only the project's own repositories,** with `pdlf-commit.sh`. App 2, release tags and shared repositories are David's. New knowledge and every lesson reach GBrain only through the memory governor and `mb-submit-memory`.
 - **No application is ever multi-tenant.** Every step that shapes data or code keeps each client's application and database separate.
 - **A change to an approved output needs the developer's authorisation,** as Spec: Gate Procedure, A Change After a Gate, sets out.
 - **Every diagram is scoped before it is drawn.** A step that draws a diagram runs `mb-archify-scope`, then `archify`. When Archify's validation fails on routing (an edge through a node, two edges sharing a port, a blocked corridor), the agent makes at most one repair. If that repair fails, it runs `mb-archify-scope`'s recovery and presents the revised Scope Card for the developer's approval, instead of repairing the drawing again.

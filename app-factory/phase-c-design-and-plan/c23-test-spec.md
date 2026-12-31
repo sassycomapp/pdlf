@@ -1,7 +1,7 @@
 ---
 title: "c23-test-spec"
 doc-id: "mb-dc5cd8dc"
-updated: "2026-12-26"
+updated: "2027-01-01"
 type: test
 aliases: ["mb-dc5cd8dc"]
 ---
@@ -14,7 +14,7 @@ Tests are defined in [[[default:test-suite/ts-catalogue]]](C:/dev/project-librar
 | Test | Applied here |
 |---|---|
 | PR-01 | The entry record is complete and Step 22 is complete. |
-| DC-16 | Theme usage: every element of every `new` and `changed` screen requirement was compared with the whole inventory, and each better-fitting component found is a high finding. |
+| DC-16 | Theme usage: every element of every `new` and `changed` screen requirement was compared with every component that the theme's `usage-guide.md` names, and each better-fitting component found is a high finding. |
 | Review complete | Every `new` and `changed` screen requirement in the index has its review entry; every finding has its element, proposed correction, severity and whether it changes what the screen does or who may use it. |
 
 **On failure:** The missing review entries are written before the step ends.

@@ -1,13 +1,13 @@
 ---
 title: "e38a-reference"
 doc-id: "mb-ee5b1678"
-updated: "2026-12-26"
+updated: "2027-01-01"
 type: step
 aliases: ["mb-ee5b1678"]
 ---
 # Step 38A — Package Check: Reference
 
-What the agent does at Step 38A, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-e-build-and-verify/e38a-config|Step 38A Configuration]]](C:/pdlf/app-factory/phase-e-build-and-verify/e38a-config.md). The pattern every step follows, the ticket run, its stops, its helpers and its resuming are in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and are not repeated here. Skill invocation: [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.
+What the agent does at Step 38A, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-e-build-and-verify/e38a-config|Step 38A Configuration]]](C:/pdlf/app-factory/phase-e-build-and-verify/e38a-config.md). The pattern every step follows, the ticket run, its stops, its reviews and its resuming are in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and are not repeated here. Skill invocation: [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.
 
 After each numbered item, and at each stop, record the item in the row's `notes_for_next_session`.
 

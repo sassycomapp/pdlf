@@ -1,7 +1,7 @@
 ---
 title: "pol-memory-and-knowledge"
 doc-id: "mb-d07a9e52"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: policy
 tags: ["PDLF", "documents"]
 aliases: ["mb-d07a9e52"]
@@ -33,11 +33,11 @@ Each fact lives in exactly one place:
 | `project-library-global`, every folder | What every Mybizz application must be |
 | The project's documents: `{slug}-project-library` `docs-local`, `docs-standard-local`, `policy-local` and `adr-local` | What this application is and does |
 
-1. **Opened at the source.** Every canonical document that governs a piece of work is opened at its source when that work begins, never recalled. The job sheet names them, from the links, the canonical folders on the disk and GBrain. How, is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Reading Canonical Sources.
+1. **Opened at the source.** Every canonical document that governs a piece of work is opened at its source when that work begins, never recalled. In a project, the Librarian finds them, from the earlier steps, the catalogue, the links and GBrain, and puts an exact copy of what governs in the step's `librarian` folder; reading the copy is reading the source. How, is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Reading Canonical Sources.
 2. **Requirements, not prior material.** Every statement in a canonical document is a requirement. The agent never treats a canonical document as background, a suggestion or prior material to check; never summarises it in place of carrying it; and never drops, softens or reinterprets a statement in it. What Mybizz wants is David's decision, written in that document.
 3. **A conflict is a fault to correct.** Two canonical documents that disagree are corrected at their source, in the same step: by the document the project names as its standard (for an application, its architecture reference), and by the rules they rest on. The correction is reported to David in one line. What the documents do not settle is a question of intent, put to David with a recommended resolution. The agent never resolves a conflict silently.
 4. **Canonical first.** Where a canonical document and a skill, a GBrain result, an earlier output or the agent's own judgement disagree, the canonical document is followed.
-5. **Carried into every skill.** Every skill invocation carries the rules the job sheet names, beside the context pack, as [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) section 2 sets out.
+5. **Carried into every skill.** Every skill invocation carries the rules in the step's `librarian` folder, beside the context pack, as [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) section 2 sets out.
 6. **Proven.** The session's record shows what was opened, how much and when. The ledger refuses to close work whose rules were not opened, or that breaks them. A list of files read is no proof.
 
 A project library's `AGENTS.md` holds the library's standing rules and applies in every step; where it and a PDLF step disagree, the step wins.

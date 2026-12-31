@@ -1,5 +1,5 @@
 import subprocess,os,shutil,yaml,sys
-X='/mnt/c/mybizz/scripts/extract.py'; T=os.environ['TMPDIR']+'/xt'; shutil.rmtree(T,ignore_errors=True); os.makedirs(T)
+X=os.environ.get('MB_SCRIPTS','/mnt/c/mybizz/scripts')+'/extract.py'; T=os.environ['TMPDIR']+'/xt'; shutil.rmtree(T,ignore_errors=True); os.makedirs(T)
 F31='C:\\dev\\project-library-global\\shared-features\\shared-f-031\\specification.md'
 LEX='/mnt/c/dev/project-library-global/specifications-global/spec-search-lexicon.md'
 SRC='/mnt/c/temp/extract-test'; os.makedirs(SRC,exist_ok=True)
@@ -42,14 +42,6 @@ open(T+'/fm.md','w').write('---\ntitle: "x"\ndoc-id: "mb-12345678"\n---\n\n'+g);
 r=run('make',lst({'request':'x','passages':[{'from':'C:\\pdlf\\pdlf-library\\agency\\agency-config.md','heading':'Files','why':'a table'},{'from':'C:\\mybizz\\mybizz-config-docs\\cupcake\\cupcake-reference.md','heading':'mg-grant / mg-revoke — cross-project access','why':'a code block'},{'from':'C:\\mybizz\\scripts\\mb-doc-check.sources','lines':'1-4','why':'not a document'}]}),T+'/odd.md'); say('table, code block and a file without headings',r.returncode==0,r.stdout+r.stderr)
 r=run('make',lst({'request':'x','passages':[{'from':F31,'lines':'60-61','why':'no heading given'},{'from':LEX,'lines':'1-3','why':'before any heading'}]}),T+'/h.md'); say('the heading is found from the lines',r.returncode==0 and '> 1.6 Reschedule and cancel, lines 60 to 61' in r.stdout and 'spec-search-lexicon.md, lines 1 to 3' in r.stdout,r.stdout+r.stderr)
 refuse('neither heading nor lines',{'request':'x','passages':[{'from':F31,'why':'y'}]},'give the heading')
-TR='/mnt/c/dev/project-library-global/specifications-global/spec-translation.md'
-def part(): return open(T+'/task.md').read().partition('## On the reading list and not quoted')[2]
-r=run('make',lst({'request':'x','task':'35 mb-1-fda app1 --ticket 05','passages':[{'from':LEX,'lines':'15-16','why':'y'}],'left_out':[{'document':'/mnt/c/dev/dev-mb-1-fda/mb-1-fda-project-library/docs-local/DESIGN.md','why':'z'}]}),T+'/task.md'); say('a listed document that is not quoted is named; one left out is not',r.returncode==0 and 'spec-translation.md' in part() and 'DESIGN.md' not in part(),r.stdout+r.stderr)
-r=run('add',lst({'request':'x','passages':[{'from':TR,'lines':'74','why':'y'}]}),T+'/task.md'); say('a document quoted later leaves that list',r.returncode==0 and 'spec-translation.md' not in part() and 'spec-security.md' in part(),r.stdout+r.stderr)
-refuse('a task that does not exist',{'request':'x','task':'99 nowhere app1','passages':[{'from':LEX,'lines':'15-16','why':'y'}]},'no reading list')
-K=T+'/x-e35-app1-task-01-extract.md'; r=run('make',lst(good),K); say('an extract of a task without its reading list',r.returncode==1 and "'task' is missing" in r.stdout and not os.path.exists(K),r.stdout+r.stderr)
-r=run('make',lst(dict(good,task='35 mb-1-fda app1 --ticket 05')),K); say('an extract of a task with it',r.returncode==0 and 'spec-translation.md' in r.stdout,r.stdout+r.stderr)
-g=open(K).read(); open(K,'w').write(g.replace('- Task: 35 mb-1-fda app1 --ticket 05\n','')); r=run('check',K); say('the task line taken out',r.returncode==1,r.stdout)
 # the save program changes nothing in an extract but its front matter
 import importlib.util; sys.dont_write_bytecode=True
 S=importlib.util.spec_from_file_location('mdc','/mnt/c/mybizz/scripts/mb-doc-check.py'); mdc=importlib.util.module_from_spec(S); sys.modules['mdc']=mdc; S.loader.exec_module(mdc)
@@ -72,6 +64,8 @@ try:
     see=lambda *w: run('saved','zz-extract-test',*w).stdout
     o=see('drones','/','refunded','money'); say('found from another step, by other forms of the words',K1 in o and o.count('STANDS')==2 and 'SEARCH AGAIN' in o,o)
     o=see('telephone','numbers'); say('another subject finds nothing',K1 not in o and 'No saved extract' in o,o)
+    os.makedirs(LIB+'/pdlf-outputs/c24'); K2=LIB+'/pdlf-outputs/c24/librarian/zz-c24-app1-refund-extract.md'
+    r=run('copy',K1,K2); say('a file that still stands is copied into a later step',os.path.exists(K2) and run('check',K2).returncode==0,r.stdout+r.stderr); os.remove(K2)
     open(DOC,'w').write('---\ntitle: "rule"\n---\n'+RULES); o=see('refund'); say('a text that only moved still stands, at its new lines',o.count('STANDS')==2 and 'lines 6-8' in o,o)
     open(DOC,'w').write(RULES.replace('five','ten')); o=see('refund'); say('a changed rule is named, the other stands',o.count('CHANGED')==1 and o.count('STANDS')==1 and 'something else now' in o,o)
     os.remove(DOC); o=see('refund'); say('a document that is gone',o.count('CHANGED')==2 and 'is gone' in o,o); open(DOC,'w').write(RULES)

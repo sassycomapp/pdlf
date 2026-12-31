@@ -1,35 +1,28 @@
 ---
 name: mb-ledger-record
-description: Writes the step rows, checkpoints, findings and devlog of a PDLF run, saves the project's repositories, and closes a step. For the Orchestrator only.
+description: Writes the step rows, checkpoints, findings and devlog of a PDLF run, saves the project's repositories, and closes a step. For Claude in a PDLF run.
 ---
 # mb-ledger-record
 
 Each command stands alone, exactly in this form: no `cd`, no variable, no pipe, nothing joined to it.
 
-- The ledger: `bash /mnt/c/mybizz/scripts/pdlf-sql.sh "<SQL>"`. Its tables and allowed values are in `spec-postgres-ledger.md`; open the table before you write to it the first time.
-- Save: `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} "{message}"`. It must say `SAVED`. At `STOPPED`, correct what it names. A document that its author must correct goes back to the subagent.
+- The ledger: `bash /mnt/c/mybizz/scripts/pdlf-sql.sh "<SQL>"`. Its tables and allowed values are in `/mnt/c/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md`; open the table before you write to it the first time.
+- Save: `bash /mnt/c/mybizz/scripts/pdlf-commit.sh {slug} {repository} "{message}"`. It must say `SAVED`. At `STOPPED`, correct what it names.
 - The devlog: `bash /mnt/c/mybizz/scripts/pdlf-sql.sh --devlog {slug}`, then `python3 /mnt/c/mybizz/scripts/pdlf-devlog.py {slug}`, as set out under "The devlog" in `a01-config.md`, after every change of a step's status and of a finding.
 
 ## Opening a step
 
-Write the row with `status` `in_progress` and `started_at`, or set the existing row to `in_progress`. Then the devlog.
+Write the row with `status` `in_progress` and `started_at`, or set the existing row to `in_progress`. Then the devlog. Then `pdlf-task.py start`, as `pdlf-init` sets out.
 
-## What a subagent asks to be recorded
+The ledger's lock speaks of tasks and job sheets. "Has no task map" or "no job sheet" means that the step was not started with `pdlf-task.py start`; "a task is not closed" means that the QC has not locked it.
 
-It ends with `RECORD` and says exactly what. Check that it is within its task, write it, save the repository when it asks for that, and continue it with `RECORDED` and the result. In a ticket this happens after every step from 35 to 38A: its row, its BFT record, its findings, the devlog, the commit.
+## During a step
 
-## After a group
-
-Only when no task is under way: saving changes the form of a file that a subagent may still be writing.
-
-1. Write the finished tasks into the row's `notes_for_next_session`.
-2. Save each repository that changed, with the message `Step {step}, tasks {n, n}: {titles}`.
-
-The catalogue and the maps are brought level at the planned stop.
+Write the last finished item of the step's reference into the row's `notes_for_next_session`. In a ticket, write after every step from 35 to 38A its row, its BFT record, its findings and the devlog, and save the app.
 
 ## Closing a step
 
-Only when `pdlf-task.py show` lists every task as closed.
+Only when `python3 /mnt/c/mybizz/scripts/pdlf-task.py show {slug} {run} {step}` says that it is done.
 
 1. **Nothing is open.** Every finding of the step is resolved. One that waits for something that does not exist yet has the label `ready-for-human`, what releases it, and a file in `planned-work/` that names its `finding_id`.
 2. The BFT record, at the step's level.

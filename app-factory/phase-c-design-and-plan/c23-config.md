@@ -1,7 +1,7 @@
 ---
 title: "c23-config"
 doc-id: "mb-1cbe5e07"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: step
 tags: ["PDLF", "screens"]
 aliases: ["mb-1cbe5e07"]
@@ -33,7 +33,7 @@ The fixed values of Step 23. Agent-facing. What the agent does, in order: [[[pdl
 | Screen requirements | The sections of the forms the index marks `new` or `changed`, in the `screens.md` files it names; for a task, those of its own features |
 | Design system | `{slug}-project-library\docs-local\DESIGN.md` |
 | Tickets, user flows and flow diagrams | `{slug}-project-library\pdlf-tickets\{run}\`; `docs-local\user-flows.md`; `pdlf-outputs\c19\`; for a task, those of its own features |
-| Theme documentation | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\`: `base-inventory.md` and `usage-guide.md`, read in full by the Librarian, who supplies what governs to every task that needs them; a component's own file in `components\` is supplied when that component is compared |
+| Theme documentation | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\`: sections 6 and 7 of `usage-guide.md`, which name every component, are supplied to every task that compares elements; so are the entries in `base-inventory.md` of the components on its screens. A component's own file in `components\` is supplied when that component is compared |
 | UI rules | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) sections 3, 12 and 13 |
 | Context pack | [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack\|Spec: Skill Context Pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) |
 
@@ -42,7 +42,7 @@ The fixed values of Step 23. Agent-facing. What the agent does, in order: [[[pdl
 | Review | By | Covers |
 |---|---|---|
 | Usability | `/plan-design-review` | Each design dimension the skill rates |
-| Theme usage | Claude Code | Every element against the whole inventory |
+| Theme usage | Claude Code | Every element against every component that `usage-guide.md` names |
 | Accessibility | Claude Code | `spec-ui-standards` section 13 |
 | Always-available controls | Claude Code | `spec-ui-standards` section 12 |
 

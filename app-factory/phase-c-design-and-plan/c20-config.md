@@ -1,7 +1,7 @@
 ---
 title: "c20-config"
 doc-id: "mb-47b5f04b"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: step
 tags: ["PDLF", "screens", "languages"]
 aliases: ["mb-47b5f04b"]
@@ -49,7 +49,7 @@ The fixed values of Step 20. Agent-facing. What the agent does, in order: [[[pdl
 | Brand material | `{slug}-project-library\assets-local\` |
 | Existing design system, when there is one | `{slug}-project-library\docs-local\DESIGN.md` |
 | Tone of text on shared screens | `project-library-global\shared-features\shared-f-010\specification.md`, section "Tone of text on shared screens" |
-| Theme documents | In `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\`: `usage-guide.md` and `base-inventory.md`, each read in full by the Librarian, who supplies what governs to every task that needs it; a file of `components\` is supplied when that component is chosen or compared |
+| Theme documents | In `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\`: `usage-guide.md`, whose sections 6 and 7 name every component, from which the Librarian supplies what governs to every task that needs it; the entries in `base-inventory.md` of the components a task chooses or compares; a file of `components\` is supplied when that component is chosen or compared |
 | UI rules | [[[default:specifications-global/spec-ui-standards\|UI Standards]]](C:/dev/project-library-global/specifications-global/spec-ui-standards.md) |
 | Dark mode | [[[default:shared-features/shared-f-010/decisions/adr-dark-mode\|Dark Mode]]](C:/dev/project-library-global/shared-features/shared-f-010/decisions/adr-dark-mode.md) |
 | Context pack | [[[pdlf:pdlf-library/specifications-local/spec-skill-context-pack\|Spec: Skill Context Pack]]](C:/pdlf/pdlf-library/specifications-local/spec-skill-context-pack.md) |

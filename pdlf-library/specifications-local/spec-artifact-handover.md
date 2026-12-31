@@ -1,7 +1,7 @@
 ---
 title: "pdlf-spec-artifact-handover"
 doc-id: "mb-f1745959"
-updated: "2026-12-30"
+updated: "2027-01-01"
 type: specification
 tags: ["PDLF", "documents"]
 aliases: ["mb-f1745959"]
@@ -69,12 +69,11 @@ pointing at the approved design doc.
 
 ## 2. The handoff contract
 
-2.1 **The skill gets what the job sheet holds.** A skill is given the extract of
-the task, every document under `full` of its job sheet, and the incoming
-artifacts named there, by their paths, as already read in this session. A
-helper, which starts with an empty memory, is given the paths and reads them
-first. A later step never depends on a skill locating a prior skill's file on
-disk, and no document is given to a skill that the job sheet does not hold.
+2.1 **The skill gets what the step's folder holds.** A skill is given the
+Librarian's files of the step and the incoming artifacts, by their paths, as
+already read in this session. A later step never depends on a skill locating a
+prior skill's file on disk, and a skill is given no document that bears on the
+step from anywhere else.
 
 2.2 **State what exists, explicitly.** Where a skill runs its own
 file-existence check regardless of what is pasted (the plan reviews glob

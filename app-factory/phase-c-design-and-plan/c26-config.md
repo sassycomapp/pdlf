@@ -1,7 +1,7 @@
 ---
 title: "c26-config"
 doc-id: "mb-b69a9094"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: step
 tags: ["PDLF", "screens", "access and roles"]
 aliases: ["mb-b69a9094"]
@@ -36,7 +36,7 @@ The fixed values of Step 26. Agent-facing. What the agent does, in order: [[[pdl
 | Design review | `{slug}-project-library\pdlf-outputs\c23\{slug}-c23-{run}-design-review.md` |
 | Design system | `{slug}-project-library\docs-local\DESIGN.md` |
 | Access matrix | `{slug}-project-library\docs-local\design\{app-run}\access-matrix.yaml` |
-| Theme documentation | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\`: `base-inventory.md`, `usage-guide.md`, and the component files a correction names |
+| Theme documentation | `C:\dev\dev-m3-custom-theme\m3-custom-theme-project-library\docs\`: sections 6 and 7 of `usage-guide.md`, which name every component; the entries in `base-inventory.md` of the components a correction names, and their own files in `components\` |
 | Receipts of Steps 21 to 23 | `{slug}-project-library\pdlf-outputs\c21\` to `c23\` |
 
 ## Finding outcomes

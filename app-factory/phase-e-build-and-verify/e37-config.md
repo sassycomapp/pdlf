@@ -1,7 +1,7 @@
 ---
 title: "e37-config"
 doc-id: "mb-c7c8ad61"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: step
 tags: ["PDLF", "security", "testing"]
 aliases: ["mb-c7c8ad61"]
@@ -18,7 +18,7 @@ The fixed values of Step 37. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 37, Code Review |
 | Phase | E, Build and Verify |
-| Carried out by | Helpers review; Claude Code runs the scanner, records and ends the step |
+| Carried out by | Claude Code reviews, runs the scanner, records and ends the step; the QC carries out the Sentinel review |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | 36 |
 | Next step | 38 |
@@ -63,9 +63,9 @@ The app is committed and level with GitHub, as [[[pdlf:app-factory/phase-e-build
 
 | Skill or tool | Used for |
 |---|---|
-| `code-review` | Standards and ticket, in its own two helpers. Fixed answers: the fixed point is the commit to compare with; the specification is the ticket, the test plan, `scaffold-spec.md`, the feature folder, the screens and the spec sheets, given by path; the standards are those above; there is no issue tracker and its setup is not run |
-| `cso` (GStack) | The security of the changes, in a helper: `/cso --diff --base {commit}`. No web search, no second AI, no repair proposals beyond the finding, no upgrade, no project `CLAUDE.md` rules ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover\|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8) |
-| `mb-sentinel-review` | The security review, Very High, in a helper, as `/mb-sentinel-review 37` with the ticket, against the documents Step 35 uses. A Flag or Escalate is recorded and the run goes on |
+| `code-review` | Standards and ticket, one after the other, in this session: no agent is started for them. Fixed answers: the fixed point is the commit to compare with; the specification is the ticket, the test plan, `scaffold-spec.md`, the feature folder, the screens and the spec sheets, given by path; the standards are those above; there is no issue tracker and its setup is not run |
+| `cso` (GStack) | The security of the changes: `/cso --diff --base {commit}`. No web search, no second AI, no repair proposals beyond the finding, no upgrade, no project `CLAUDE.md` rules ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover\|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8) |
+| `mb-sentinel-review` | The security review, Very High, by the QC, as `/mb-sentinel-review 37` with the ticket, against the documents Step 35 uses. A Flag or Escalate is recorded and the run goes on |
 | `ts_scan.py`, `bandit`, `ts_report.py` | As [[[default:test-suite/ts-method\|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md) sets out. ST-15 checks imports and links between the common and the trade parts |
 | `gitleaks` | The secret scan |
 

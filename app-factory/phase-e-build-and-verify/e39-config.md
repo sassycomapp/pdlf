@@ -1,7 +1,7 @@
 ---
 title: "e39-config"
 doc-id: "mb-a9424736"
-updated: "2026-12-30"
+updated: "2027-01-01"
 type: step
 tags: ["PDLF", "testing"]
 aliases: ["mb-a9424736"]
@@ -18,10 +18,10 @@ The fixed values of Step 39. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 39, Triage |
 | Phase | E, Build and Verify |
-| Carried out by | Claude Code, with the skills below. Items 1 to 16 of the reference by the ticket's subagent; the group review and the gate by the Controller; the closing by the Orchestrator. David tries the features and answers the gate |
+| Carried out by | Claude Code, with the skills below. The QC inspects and locks the ticket after item 16 of the reference, before the group review. David tries the features and answers the gate |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | 38A |
-| Next step | 35 of the next ticket of the group, with a new subagent; after the last ticket of the group, the group review; after the last group, 41 |
+| Next step | 35 of the next ticket of the group; after the last ticket of the group, the group review; after the last group, 41 |
 | Stops for David | A decision only he may make; the group review |
 | Gate | `build-verified`, for this ticket, asked once for the whole group ([[[pdlf:pdlf-library/specifications-local/spec-gate-procedure\|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md)) |
 | BFT level | Full (gate) |

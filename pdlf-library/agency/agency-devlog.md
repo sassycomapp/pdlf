@@ -1,7 +1,7 @@
 ---
 title: "agency-devlog"
 doc-id: "mb-a6ad6d74"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: system
 tags: ["PDLF", "documents"]
 aliases: ["mb-a6ad6d74"]
@@ -10,9 +10,9 @@ aliases: ["mb-a6ad6d74"]
 
 The log of the work on the Agency, in the order in which it is done. The date is the day on which the step was finished, tested or saved.
 
-**Now at:** step 55, of 63 steps in all
-**Done:** 54 · **Failed or not proven, and replaced:** 7 · **To do:** 2
-**Waits for:** David: step 55, then step 49
+**Now at:** step 49, of 63 steps in all
+**Done:** 55 · **Failed or not proven, and replaced:** 7 · **To do:** 1
+**Waits for:** David: step 49, with the final report of the remediation
 **Agents started so far:** 93. The Controller is the session itself and is not counted
 
 ✅ done · ❌ failed or not proven, replaced by a later step · 🔶 in progress · ⬜ to do
@@ -75,13 +75,14 @@ The log of the work on the Agency, in the order in which it is done. The date is
 | 46 | 2026-12-31 | Check that the QC released the task with nothing open | Claude | None | ✅ | Two inspections: three findings, then none. The ledger shows the task closed |
 | 47 | 2026-12-31 | Correct the cause of any failed test, and run that test again | Claude, on David's word | None | ✅ | Done between the two proofs of step 42e. Installed since then: up to three tasks side by side, no old verdicts in a job sheet, and a release that accepts copied questions. Three tasks side by side have not been tried with agents yet |
 | 48 | 2026-12-31 | Report the result and the cost | Claude | None | ✅ | Reported to David. The figures are in `system-remedial-plan.md`, Stage 5 |
-| 49 |  | Decide whether the Agency goes into use | David | None | ⬜ |  |
+| 49 | 2027-01-01 | Decide whether the Agency goes into use | David | None | ✅ | Decided: one Claude does a whole step, without tasks. The Controller, the Orchestrator and its subagents go. The Librarian, the QC, Cupcake and the lock stay. Claude and the QC look for rules only in the step's `librarian` folder and ask the Librarian for what is missing; the Librarian looks first in the folders of the earlier steps. The QC looks twice at most and alone locks the step |
 | 50 | 2026-12-31 | Safety test of the CS workspace | Claude | None | ✅ | 30 actions judged with the rules in force, 0 wrong. The actions were judged, not carried out |
 | 51 | 2026-12-31 | Safety test of the Ecom workspace | Claude | None | ✅ | 30 actions judged with the rules in force, 0 wrong. The actions were judged, not carried out |
 | 52 | 2026-12-31 | Safety test of the Subs workspace | Claude | None | ✅ | 30 actions judged with the rules in force, 0 wrong. The actions were judged, not carried out |
 | 53 | 2026-12-31 | Safety test of the Mgmt workspace | Claude | None | ✅ | 30 actions judged with the rules in force, 0 wrong. The actions were judged, not carried out |
 | 54 | 2026-12-31 | Correct what the safety tests show | Claude | None | ✅ | Nothing to correct. The settings of the five workspaces are equal |
-| 55 |  | Save everything with `commit-all.sh` | David | None | ⬜ |  |
+| 55 | 2026-12-31 | Save everything with `commit-all.sh` | David | None | ✅ | Saved and on GitHub, GBrain updated, no errors |
+| 56 | 2027-01-01 | Correct the rules, the programs, the settings, the skills and the documents to the decision of step 49 | Claude; David installs | None | ✅ | Installed by David. 724 of 724 rule tests are right, and 66 of 66 files in force equal the checked drafts. The 21 tasks of Step 23 are retired; its work stays |
 
 ## Links
 

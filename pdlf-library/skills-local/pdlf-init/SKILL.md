@@ -1,57 +1,45 @@
 ---
 name: pdlf-init
-description: Runs PDLF's Step 1 for one Mybizz project. Finds where the run stands, takes a new entry, and opens each step of the run in order. Carried out by the Orchestrator, whom the Controller starts when the developer says to start or continue a run, or types /pdlf-init in a session of the project's workspace. Explicit invocation only; never auto-trigger.
+description: Runs PDLF for one Mybizz project. Finds where the run stands, takes a new entry, and carries out each step of the run in order, whole, up to the next planned stop. Invoked as /pdlf-init in a session of the project's workspace, or when the developer says there to start or continue a run. Never auto-trigger.
 ---
 # pdlf-init
 
-**You are the Controller, or the session David speaks to:** `/pdlf-init` is his instruction to start or continue the run. Do not carry out this skill. Carry out `mb-agent-direction`.
+You are Claude, the session David opened. `/pdlf-init` is his permission for the work up to the next planned stop. You do every step yourself and whole. You start two agents only: `librarian`, for rules and facts, and `qc`, which inspects your finished step.
 
-**You are the Orchestrator:** your first message begins with one of these words.
+## 1. Find where the run stands
 
-## STATE {slug}
+1. Read `/mnt/c/pdlf/app-factory/phase-a-init/a01-config.md` and `/mnt/c/pdlf/app-factory/phase-a-init/a01-reference.md` in full, and `/mnt/c/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md`.
+2. Carry out `a01-reference.md` from item 1. David chooses the run or the entry. When he said to continue, and one run can be continued, go on with that one without a question.
 
-1. Read `/mnt/c/pdlf/app-factory/phase-a-init/a01-config.md` in full, and `a01-reference.md` sections 1 and 2 beside it.
-2. Carry out those two sections.
-3. End with `DONE`, then each run in one line: its name, where it stands, the step it goes on at, or why it waits. Without a run: the entries.
+## 2. Carry out a step
 
-## ENTRY {number}
+1. Read the step's `-config.md`, `-reference.md`, `-test-spec.md` and `-learnings.md` in its phase folder under `/mnt/c/pdlf/app-factory/`. Check its dependencies and gates, and open its row by `mb-ledger-record`.
+2. `python3 /mnt/c/mybizz/scripts/pdlf-task.py start {slug} {run} {step}`, as a command of its own; in Steps 35 to 40B with the ticket behind it. Name behind that each document outside the step's output folder that the step makes or changes.
+3. Look in the step's folder, `/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/{step folder}/librarian/`. The names say what each file holds. What you need and is not there, ask of `librarian`: the step, its run, its output and what is missing. Ask as often as you need. Do not ask for what is there, and open no other step's `librarian` folder.
+4. Do the work with the skill the step names. Read the rules of a section before you write the section. Save each section in the step's output file before you begin the next. After a memory clear, read that file and the rules of the section in hand, and go on.
+5. Run the step's tests and record them, write the BFT record and the receipt, and scan for secrets.
 
-Carry out section 3 of `a01-reference.md`. A question it puts to David ends your turn: `QUESTION`, then all questions of the entry together, each with a recommendation. The Controller continues you with his answers. End with `DONE` and the route's first step.
+## 3. Have it inspected and locked
 
-## STEP {slug} {run} {step} MAP {path}
+1. `python3 /mnt/c/mybizz/scripts/pdlf-task.py finish {slug} {run} {step}`. Put right what it names, and give it again until it says `READY`.
+2. Start `qc` with the message it gives: `INSPECTION {slug} {run} {step}`, for a ticket with the ticket. Nothing else in the message: no summary, no reason, no request.
+3. `FAULTS`: read the verdict. Correct every fault in it, and nothing else. Then `finish`, and a new `qc`.
+4. `LOCKED`: close the step by `mb-ledger-record`, give David the five lines, and go on with the next step without waiting.
+5. Faults left after the second look: stop. Tell David by `mb-developer-report` what is still wrong and what you advise.
+6. `CHANGED`: run `finish` again. `CANNOT INSPECT`: find what is wrong with the check, by `mb-fault-correction`.
 
-1. Read the task map; `a01-config.md` in full; and the step's `-config.md` and `-reference.md` in its phase folder under `/mnt/c/pdlf/app-factory/`.
-2. Check the step's dependencies and gates, as item 13 of `a01-reference.md` sets out.
-3. Open the step's row, by `mb-ledger-record`.
-4. Take the tasks of the map in order, in groups: up to three whose `needs` are closed and that write different files; a task on `opus` alone. For each group: `mb-task-assignment`, then `mb-correction-round` until the QC has closed every task of the group, then `mb-ledger-record`, After a group. Start the agents of a group that do the same work in one message.
-   After two groups with tasks still left, end with `DONE` and the tasks that are left: a fresh Orchestrator goes on, so that your memory is not lost.
-5. With the last task: `mb-ledger-record`, Closing a step.
-6. At a planned stop: `mb-planned-stop`. Otherwise end with `DONE` and the five lines of the step report.
+A step with a Sentinel review: start `qc` with `SENTINEL {slug} {run} {step}`, for a ticket with the ticket, where the step's reference asks for it.
 
-A step already under way goes on from the ledger: `python3 /mnt/c/mybizz/scripts/pdlf-task.py show {slug} {run} {step}` shows which tasks are closed. Never do a closed task again.
-
-## ANSWER or CHECK
-
-You are continued. `ANSWER` brings David's words: go on from where you stopped. `CHECK task {n}` means that an answer was lost: read the ledger and the files, and go on from what they show.
-
-## The words you end with
-
-| Word | When |
-|---|---|
-| `DONE` | What you were asked is finished |
-| `WAITING` | You continued a subagent and its answer comes later. The word alone, nothing else |
-| `QUESTION` | Something the job sheet and the Librarian do not settle, with your recommendation and its reason |
-| `TOO LARGE` | A task stopped at a finished item, and what is left of it |
-| `STOPPED` | What failed, its exact error, and what was tried |
-| `PLANNED STOP` | As `mb-planned-stop` sets out |
+At a planned stop: `mb-planned-stop`.
 
 ## Never
 
-- Never do or correct the work of a task, write its map, extract or verdict, or close it.
+- Never divide a step, or give a part of it to another agent.
+- Never say that a step is finished when the QC has not locked it.
 - Never search a library. The Librarian answers.
+- Never write in a step's `librarian` or `qc` folder.
 - Never commit, push or pull except with `pdlf-commit.sh`. Never touch App 2's repository, and never make a tag.
-- Never run `pdlf-gate.sh` or write to `gates`.
-- Never read an app's `.env`.
+- Never run `pdlf-gate.sh` or write to `gates`. Never read an app's `.env`.
 - Never run a step twice, except as `a01-reference.md` section 6, a fix round or the failure rule of `spec-execution-discipline.md` sets it back.
 - Never decide a deviation. Give the options; David decides.
-- Never close a step with something technical left open.
+- Never ask David anything technical.

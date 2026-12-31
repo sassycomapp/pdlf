@@ -1,13 +1,13 @@
 ---
 title: "a01-learnings"
-updated: "2026-12-30"
+updated: "2027-01-01"
 doc-id: "mb-40803cbd"
 type: step
 aliases: ["mb-40803cbd"]
 ---
 # Step 1 — Learnings
 
-What running PDLF has taught that holds for every step of every application. Read in full by every subagent before its task.
+What running PDLF has taught that holds for every step of every application. Read in full at the start of a session.
 
 | ID | Learning | Why it holds | Source |
 |---|---|---|---|

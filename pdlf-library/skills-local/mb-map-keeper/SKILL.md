@@ -13,6 +13,6 @@ Both maps are in `/mnt/c/mybizz/mybizz-os-docs/os-reference-docs/`. A program bu
 
 1. Bring both level after a folder, a step, a skill or a program was added, moved or removed, and at every planned stop.
 2. Run both again without `--write`. `build-sysmap.py` must say `up to date`, and `docmap.md` must hold no `(new — add a description)`.
-3. A project's workspace may not write these maps. Then run both without `--write`, and give the Controller what they report, for the planned stop.
+3. A project's workspace may not write these maps. Then run both without `--write`, and give Claude what they report, for the planned stop.
 
 Answer with what changed in each map, one line each.

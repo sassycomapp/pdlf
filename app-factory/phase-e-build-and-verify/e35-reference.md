@@ -1,19 +1,19 @@
 ---
 title: "e35-reference"
 doc-id: "mb-a32fbe97"
-updated: "2026-12-26"
+updated: "2027-01-01"
 type: step
 aliases: ["mb-a32fbe97"]
 ---
 # Step 35 — Build: Reference
 
-What the agent does at Step 35, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-e-build-and-verify/e35-config|Step 35 Configuration]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-config.md). The pattern every step follows, the ticket run, its stops, its helpers and its resuming are in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and are not repeated here. Skill invocation: [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2. The per-ticket method is [[[default:docs-platform/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) section 4.
+What the agent does at Step 35, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-e-build-and-verify/e35-config|Step 35 Configuration]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-config.md). The pattern every step follows, the ticket run, its stops, its reviews and its resuming are in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and are not repeated here. Skill invocation: [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2. The per-ticket method is [[[default:docs-platform/mo-ui-production|UI Production Method]]](C:/dev/project-library-global/docs-platform/mo-ui-production.md) section 4.
 
 After each numbered item, and at each stop, record the item in the row's `notes_for_next_session`.
 
 ## 1. Start
 
-1. Check the start of the configuration (test PR-01). If it is not met: stop and raise a deviation. Open the row as `in_progress`. Read the ticket and every input in the configuration; for a correction, also the diagnosis. A helper then checks that the ticket, its screens, the feature folder, the application schema and the access matrix agree, and writes `## Start check`. Correct what only needs correcting. Stop only for a disagreement David must decide: a change to an approved screen requirement, or to what the app does. A new table, screen or module stops the step ([[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md), A Change After a Gate).
+1. Check the start of the configuration (test PR-01). If it is not met: stop and raise a deviation. Open the row as `in_progress`. Read the ticket and every input in the configuration; for a correction, also the diagnosis. Then check that the ticket, its screens, the feature folder, the application schema and the access matrix agree, and write `## Start check`. Correct what only needs correcting. Stop only for a disagreement David must decide: a change to an approved screen requirement, or to what the app does. A new table, screen or module stops the step ([[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md), A Change After a Gate).
 
 ## 2. Server code
 
@@ -28,12 +28,12 @@ After each numbered item, and at each stop, record the item in the row's `notes_
 ## 3. Forms, rework and review
 
 3. Run `mb-form-builder` for the ticket's forms. Clear the ticket's items on the rework list, and remove the modules the disposition list marks remove for this ticket. Where a form of the ticket is a public page or part of the checkout, write its Playwright tests in the app's `tests\browser\`, as `ts-method` section 3, "Browsers", sets; Step 42A, or Step 41 for Mgmt, runs them in Firefox and WebKit. Run Levels 0 to 2 again.
-4. A helper reviews the server code and the forms with their spec sheets against the screens, the feature folder and the standards, and writes `## Code and forms review`. Correct each finding and run Levels 0 to 2 again. Scan for secrets with `gitleaks`. Save the app (the configuration, Saving the app).
+4. Review the server code and the forms with their spec sheets against the screens, the feature folder and the standards, and write `## Code and forms review`. Correct each finding and run Levels 0 to 2 again. Scan for secrets with `gitleaks`. Save the app (the configuration, Saving the app).
 
 ## 4. Wiring
 
 5. With `client-forms`, fill every empty event handler of the ticket's forms so that it does what the form's spec sheet states and calls the server functions it names. Change handler bodies only. Where a handler cannot do what its spec sheet states, find out which of the two is wrong and correct that one; a change to an approved screen requirement is David's. Run Levels 0 to 2.
-6. A helper reviews the wiring against the commit of item 4, the spec sheets and `spec-anvil-platform-standards`. Success means only handler bodies changed, each as its spec sheet states; it writes `## Wiring review`. Correct each finding, run Levels 0 to 2 again and save the app. A ticket without event handlers has no items 5 and 6.
+6. Review the wiring against the commit of item 4, the spec sheets and `spec-anvil-platform-standards`. Success means only handler bodies changed, each as its spec sheet states. Write `## Wiring review`. Correct each finding, run Levels 0 to 2 again and save the app. A ticket without event handlers has no items 5 and 6.
 
 ## 5. Level 3 and Sentinel
 

@@ -1,7 +1,7 @@
 ---
 title: "spec-postgres-ledger"
 doc-id: "mb-dcf9c65e"
-updated: "2026-12-30"
+updated: "2027-01-01"
 type: specification
 tags: ["PDLF", "database"]
 aliases: ["mb-dcf9c65e"]
@@ -122,16 +122,16 @@ UNIQUE constraint: (`project_slug`, `step_number`, `run`, `ticket`), so the feat
 
 ### `tasks`
 
-One row for each task of a step's task map ([[[pdlf:pdlf-library/agency/agency-explainer]]](C:/pdlf/pdlf-library/agency/agency-explainer.md)). Written only by `pdlf-task.py`, which signs in as `pdlf_checker`; its password is held on the Windows side and no agent reads it. `pdlf_agent` may only read the table.
+One row for each round of work on a step from Step 11 on, or on a ticket of the build loop; as a rule there is one ([[[pdlf:pdlf-library/agency/agency-explainer]]](C:/pdlf/pdlf-library/agency/agency-explainer.md)). Written only by `pdlf-task.py`, which signs in as `pdlf_checker`; its password is held on the Windows side and no agent reads it. `pdlf_agent` may only read the table.
 
 | Column | Type | Notes |
 |---|---|---|
 | `id` | integer (serial) | Primary key |
-| `project_slug`, `run`, `step_number`, `ticket`, `task_no` | text, `task_no` integer | The task's name. For a ticket of the build loop `step_number` is `39` |
-| `title` | text | From the task map |
+| `project_slug`, `run`, `step_number`, `ticket`, `task_no` | text, `task_no` integer | The step and its round. For a ticket of the build loop `step_number` is `39` |
+| `title` | text | The step's name, or the ticket's |
 | `status` | text | `pending`, `in_progress`, `complete`, `superseded` (CHECK) |
-| `sheet`, `sheet_hash` | text | The job sheet, and its content with that of its extract and criteria when it was recorded. A change recorded again empties the evidence and the pass |
-| `session`, `started_at` | text, timestamptz | Who does the task, from Claude Code's record, and since when |
+| `sheet`, `sheet_hash` | text | The list of the files outside the step's output folder that belong to the work, and the moment the round was started |
+| `session`, `started_at` | text, timestamptz | The session that does the step, from Claude Code's record, and since when |
 | `evidence_at`, `evidence_hash` | timestamptz, text | The evidence check passed, on this content |
 | `qc_at`, `qc_by`, `qc_hash` | timestamptz, text | The QC passed the work, which QC, and on what content |
 | `released_at`, `release_reason` | timestamptz, text | A release by hand. Only `pdlf_developer` writes these, with `pdlf-release.sh` |
@@ -143,9 +143,9 @@ Three rules in the database, from `C:\mybizz\scripts\pdlf-lock.sql`. They hold f
 
 | Rule | What it refuses or does |
 |---|---|
-| `tasks_guard` | A start without a job sheet; a close without the evidence check and the pass of the QC on the same content; a pass by the agent that did the task; a close with an open finding that is not `ready-for-human`; any change of a closed task |
-| `steps_guard` | A step from Step 11 on that becomes `complete` or `skipped` without a task map or with a task not closed. Steps 35 to 38A, 40 and 40B of a ticket need the ticket's task under way or closed |
-| `steps_reopened` | Makes the tasks of a step that is opened again, renamed or removed `superseded`, so that they are done again |
+| `tasks_guard` | A start other than through `pdlf-task.py start`; a close without the evidence check and the pass of the QC on the same content; a pass by the agent that did the work; a close with an open finding that is not `ready-for-human`; any change of closed work. Its messages speak of a task and a job sheet: the round of work and its list of files |
+| `steps_guard` | A step from Step 11 on that becomes `complete` or `skipped` without the QC's lock. Its message "has no task map" means that the step was never started with `pdlf-task.py`. Steps 35 to 38A, 40 and 40B of a ticket need the ticket under way or locked |
+| `steps_reopened` | Makes the work of a step that is opened again, renamed or removed `superseded`, so that it is done and locked again |
 
 ### `gates`
 

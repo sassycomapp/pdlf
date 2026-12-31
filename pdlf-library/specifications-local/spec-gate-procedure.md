@@ -1,7 +1,7 @@
 ---
 title: "spec-gate-procedure"
 doc-id: "mb-e1c94b00"
-updated: "2026-12-30"
+updated: "2027-01-01"
 type: specification
 tags: ["PDLF"]
 aliases: ["mb-e1c94b00"]
@@ -48,7 +48,7 @@ Presented to the developer in this visually distinct format:
 ### 3. Developer Approval
 
 The agent does not proceed past a gate without explicit approval:
-- **Yes:** The Controller gives the developer the command that records the approval, `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} {gate} {run}` (for `build-verified`, one command for every ticket he approved: `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} build-verified {run} {ticket} {ticket} ...`), and waits until the developer confirms it ran. The agent then reads the `gates` row and checks it is passed for this run. Only then does the gate pass. The agent never writes the row: the ledger refuses it, because `pdlf_agent` may only read the `gates` table and `pdlf-gate.sh` asks David for the `pdlf_developer` password.
+- **Yes:** Claude gives the developer the command that records the approval, `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} {gate} {run}` (for `build-verified`, one command for every ticket he approved: `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} build-verified {run} {ticket} {ticket} ...`), and waits until the developer confirms it ran. The agent then reads the `gates` row and checks it is passed for this run. Only then does the gate pass. The agent never writes the row: the ledger refuses it, because `pdlf_agent` may only read the `gates` table and `pdlf-gate.sh` asks David for the `pdlf_developer` password.
 - **No:** Gate blocked. The agent records his words as the blocker, corrects what he names, and offers the gate again. Pipeline does not advance.
 
 ---
@@ -81,7 +81,7 @@ A passed gate is a hard checkpoint. After gate approval:
 - The gate's row is in the `gates` table, written by the developer with its timestamp.
 - The step's ledger row is written with `completed_at`.
 - A Step Receipt is generated.
-- The Controller has the stretch closed, as At a Planned Stop of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) sets out, and ends.
+- Claude closes the stretch, as At a Planned Stop of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) sets out, and ends.
 
 A gate that was passed cannot be silently unwound. Reopening a gate requires a formal
 deviation request with developer authorization, or follows the failure rule of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), A Failure at Step 41 or Later. The developer reopens it with

@@ -1,7 +1,7 @@
 ---
 title: "e36-config"
 doc-id: "mb-67e8bd49"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: step
 tags: ["PDLF", "screens", "testing"]
 aliases: ["mb-67e8bd49"]
@@ -18,7 +18,7 @@ The fixed values of Step 36. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 36, Design Review |
 | Phase | E, Build and Verify |
-| Carried out by | A helper, in the browser; Claude Code signs in, records and ends the step |
+| Carried out by | Claude Code, in the browser |
 | Runs for | Every ticket of the run, once each, in build order |
 | Previous step | 40B |
 | Next step | 37 |

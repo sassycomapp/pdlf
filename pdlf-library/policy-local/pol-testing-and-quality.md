@@ -1,7 +1,7 @@
 ---
 title: "pol-testing-and-quality"
 doc-id: "mb-6296454f"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: policy
 tags: ["PDLF", "testing"]
 aliases: ["mb-6296454f"]
@@ -42,7 +42,7 @@ Nothing is reviewed or tested on hosted App 1 before it is committed. The agent 
 
 ### Reviews and corrections
 
-Reviews run in helpers, and a failure is corrected at once or in a fix round, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Reviews Run in Helpers and Corrections and the Fix Round, sets out.
+A review runs with the skill the step names, the QC inspects the finished work, and a failure is corrected at once or in a fix round, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Reviews of a Ticket and Corrections and the Fix Round, sets out.
 
 ### Signing in
 

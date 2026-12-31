@@ -1,13 +1,13 @@
 ---
 title: "e39-reference"
 doc-id: "mb-43a89cf2"
-updated: "2026-12-30"
+updated: "2027-01-01"
 type: step
 aliases: ["mb-43a89cf2"]
 ---
 # Step 39 — Triage: Reference
 
-What the agent does at Step 39, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-e-build-and-verify/e39-config|Step 39 Configuration]]](C:/pdlf/app-factory/phase-e-build-and-verify/e39-config.md). The pattern every step follows, the ticket run, its stops, its helpers and its resuming are in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and are not repeated here. Skill invocation: [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.
+What the agent does at Step 39, in order. Agent-facing. Fixed values: [[[pdlf:app-factory/phase-e-build-and-verify/e39-config|Step 39 Configuration]]](C:/pdlf/app-factory/phase-e-build-and-verify/e39-config.md). The pattern every step follows, the ticket run, its stops, its reviews and its resuming are in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) and are not repeated here. Skill invocation: [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.
 
 After each numbered item, and at each stop, record the item in the row's `notes_for_next_session`. The gate ceremony is in [[[pdlf:pdlf-library/specifications-local/spec-gate-procedure|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md) and is not repeated here.
 
@@ -37,15 +37,15 @@ After each numbered item, and at each stop, record the item in the row's `notes_
 13. Run `ts_report.py --check` on the receipts of Steps 35 to 38A of the ticket (PR-05). A receipt that does not match its evidence is written again from the evidence; a difference that remains is a finding.
 14. Check no `TEST_` user remains: `bash ts_local.sh APP_FOLDER run-hosted ts_signin.py check` (IN-18). If one remains, run `remove` and check again.
 15. Check every form of the ticket has its picture of Step 36 as it now stands, and no finding is open on it. A form changed since its last picture goes back through Step 36's "In a fix round".
-16. Check the app is saved and level with GitHub, and every step row of the ticket from 35 to 38A is `complete` or `skipped`. Run the Full BFT for the gate. Write this ticket's part of the gate block into the triage record, with every list filled in. Write `Ready for the group review` as the first line of the row's `notes_for_next_session`; the row stays `in_progress`. The ticket's task then closes, as Tasks and the Lock sets out.
+16. Check the app is saved and level with GitHub, and every step row of the ticket from 35 to 38A is `complete` or `skipped`. Run the Full BFT for the gate. Write this ticket's part of the gate block into the triage record, with every list filled in. Write `Ready for the group review` as the first line of the row's `notes_for_next_session`; the row stays `in_progress`. Then the ticket is finished, inspected and locked by the QC, as One Step, One Claude, One Lock of the execution discipline sets out.
 
 ## 5. The group review
 
-Held by the Controller, when Step 39 of every ticket of the group is ready.
+Held by Claude, when Step 39 of every ticket of the group is ready.
 
-17. For a group of more than one ticket, start the local runtime and run the whole suite once more on the code as it now stands (PR-08); stop the runtime. A failure goes back to item 2 for the ticket whose code causes it, as a new task of that ticket.
+17. For a group of more than one ticket, start the local runtime and run the whole suite once more on the code as it now stands (PR-08); stop the runtime. A failure goes back to item 2 for the ticket whose code causes it: `pdlf-task.py start` begins a new round of that ticket, and the QC locks it again.
 18. Put the gate block together from the triage records of the group and show it. At the group with the sign-in ticket, show David's account list above it. For Mgmt after launch, first open the visible browser for him: start the runtime, run `ts_signin.py make ROLE` and `ts_signin.py login ROLE --url http://localhost:3030` through `bash ts_local.sh APP_FOLDER run`, then, through `bash ts_local.sh APP_FOLDER browse`, the `goto`, `cookie-import` and `goto` that `login` prints, and `handoff "Try the feature, then answer in Claude"`. After his answer run `browse stop`, `ts_signin.py remove` and `bash ts_local.sh APP_FOLDER stop`. Ask: "Pass this gate? (yes / no / yes except ticket {nn})".
-19. For each ticket he does not approve: record his words under `## David's answer` and in `blockers`, set the row `blocked`, and write each thing he names as wrong to `triage_findings`, `source_step` `39`. Then set the row `in_progress` and add a new task to that ticket's map, which begins at item 2. When it is ready again, offer the gate again for that ticket. A change to what the app does follows A Change After a Gate of the gate procedure.
+19. For each ticket he does not approve: record his words under `## David's answer` and in `blockers`, set the row `blocked`, and write each thing he names as wrong to `triage_findings`, `source_step` `39`. Then set the row `in_progress` and give `pdlf-task.py start` for the ticket, which begins a new round at item 2. When it is ready again, offer the gate again for that ticket. A change to what the app does follows A Change After a Gate of the gate procedure.
 20. For the tickets he approves: give him `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} build-verified {run} {ticket} {ticket} ...`, naming each of them, and wait until he says it ran. Never run it and never write to `gates`. Read the rows and check each is passed; if one is not, tell him which. Record PR-03 and BR-09 for each ticket.
 
 ## 6. The end

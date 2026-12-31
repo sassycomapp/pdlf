@@ -1,7 +1,7 @@
 ---
 title: "f41-reference"
 doc-id: "mb-638f4cb1"
-updated: "2026-12-26"
+updated: "2027-01-01"
 type: step
 aliases: ["mb-638f4cb1"]
 ---
@@ -26,7 +26,7 @@ This step works one feature at a time and resumes where it stopped (Long Steps a
 
 ## 3. The app in the browser
 
-8. List every feature and its flows under `## Flows` of `…-flows.md`. For each unfinished feature, give a helper its flows, the screens, spec sheets, roles, address and saved sessions; it runs `/qa-only` with `TEST_` data only, writes each finding with its evidence and severity, fixes nothing and ends. When a session has ended, sign the role in again and continue. Mark the feature finished and record it in the row.
+8. List every feature and its flows under `## Flows` of `…-flows.md`. For each unfinished feature, with its flows, the screens, spec sheets, roles, address and saved sessions, run `/qa-only` with `TEST_` data only and write each finding with its evidence and severity. Fix nothing here. When a session has ended, sign the role in again and continue. Mark the feature finished and record it in the row.
 9. For Mgmt, run the registration pages in Firefox and WebKit.
 10. After every flow passed and unless the app is tested locally: give David the downloads into `after\`, and wait; compare the two sets (IN-18).
 

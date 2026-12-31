@@ -38,7 +38,7 @@ class Tools(unittest.TestCase):
 
     def test_a_check_that_cannot_run_is_no_pass(self):
         self.assertEqual(run(f"{SCRIPTS}/check-screens.py", "no-such-product", "app1")[0], 2)
-        self.assertEqual(run(f"{SCRIPTS}/check-task.py", "work", "/no/such/sheet.yaml", "no-such-session")[0], 2)
+        self.assertEqual(run(f"{SCRIPTS}/check-task.py", "reached", "no-such-session", RULES + "specifications-global/spec-ui-standards.md")[0], 2)
 
     def test_how_much_of_a_document_reached_a_session(self):
         rule = RULES + "specifications-global/spec-ui-standards.md"
@@ -46,7 +46,7 @@ class Tools(unittest.TestCase):
             lines = f.read().split("\n")
         with tempfile.TemporaryDirectory() as home:
             os.makedirs(home + "/p")
-            for name, shown in (("all", lines), ("none", lines[:3])):
+            for name, shown in (("all", lines), ("none", lines[:1])):
                 with open(f"{home}/p/{name}.jsonl", "w", encoding="utf-8") as f:
                     f.write(json.dumps({"type": "user", "timestamp": "2027-01-01T00:00:00Z", "message": {"role": "user", "content": [
                         {"type": "tool_result", "tool_use_id": "t", "content": "\n".join(shown)}]}}) + "\n")

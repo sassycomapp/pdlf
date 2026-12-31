@@ -1,7 +1,7 @@
 ---
 title: "e37-test-spec"
 doc-id: "mb-5a7320b0"
-updated: "2026-12-26"
+updated: "2027-01-01"
 type: test
 aliases: ["mb-5a7320b0"]
 ---
@@ -14,7 +14,7 @@ Tests are defined in [[[default:test-suite/ts-catalogue|Test Catalogue]]](C:/dev
 | Test | Applied here |
 |---|---|
 | PR-01 | Step 36 is complete or skipped for the ticket. |
-| SC-15 | `code-review`, `/cso --diff` and Sentinel, each in its own helper that did not write the change. |
+| SC-15 | `code-review` and `/cso --diff` are run on the whole change, and Sentinel is carried out by the QC, which did not write the change. |
 | ST-02 | The scanner passes on the changed code (ST-02 to ST-12). |
 | ST-15 | No common package imports a trade package; no common table links to a trade table; the financial tables depend on nothing above them. |
 | DC-13 | Each form and spec sheet matches its approved screen requirement; the wiring changed only handler bodies. |

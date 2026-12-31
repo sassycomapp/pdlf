@@ -1,16 +1,16 @@
 ---
 name: mb-fault-correction
-description: Finds the cause of a fault in the system, corrects it at its source, at once or at the next planned stop, and traces a ruling of the developer to every document it changes. For the Controller only.
+description: Finds the cause of a fault in the system, corrects it at its source, at once or at the next planned stop, and traces a ruling of the developer to every document it changes. For Claude in a PDLF run.
 ---
 # mb-fault-correction
 
-Used when the QC reports a cause, the Librarian finds no source or two that disagree, a check or a tool fails, an agent fails twice in the same way, or David gives a ruling.
+Used when the QC names a fault that a wrong document let through, the Librarian finds no source or two that disagree, a check or a tool fails, or David gives a ruling.
 
 ## 1. When
 
-A fault that stops the task or threatens security is corrected at once. Any other is written as one line in `planned-work/system-faults.md` of the project library (what failed, where, the cause as far as known), and the work goes on. At the next planned stop, before it is held, correct each line and take it off the list.
+A fault that stops the step or threatens security is corrected at once. Any other is written as one line in `planned-work/system-faults.md` of the project library (what failed, where, the cause as far as known), and the work goes on. At the next planned stop, before it is held, correct each line and take it off the list.
 
-A ruling of David and a rule missing from the task under way are not faults that wait. A missing link, topic or search word is added when the task is closed: a document that the open task was given is changed only when the task would be wrong without it.
+A ruling of David and a rule missing from the step under way are not faults that wait. A document that the Librarian copied for the open step is changed only when the step would be wrong without it; the Librarian then makes its file again.
 
 ## 2. The cause
 

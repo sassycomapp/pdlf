@@ -1,7 +1,7 @@
 ---
 title: "c23-reference"
 doc-id: "mb-9de2903a"
-updated: "2026-12-26"
+updated: "2027-01-01"
 type: step
 aliases: ["mb-9de2903a"]
 ---
@@ -13,14 +13,14 @@ What the agent does at Step 23, in order. Agent-facing. Fixed values: [[[pdlf:ap
 
 1. Read the entry record and Step 22's ledger row. Check Step 22 is complete for this run (test PR-01). If not: stop and raise a deviation.
 2. Prove the write to `~/.gstack` ([[[pdlf:pdlf-library/specifications-local/spec-artifact-handover|Spec: Artifact Handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md), section 2.8). Carry forward every input notice of Step 22 to this step's receipt.
-3. Read the requirement index, `DESIGN.md`, the theme's `base-inventory.md` and `usage-guide.md`, and the other inputs in the configuration. When the index has no `new` or `changed` form, there is nothing to do ([[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Steps With Nothing to Do): go to item 10.
+3. Read the requirement index, `DESIGN.md`, the theme's `usage-guide.md`, and the other inputs in the configuration, as the Librarian supplies them. When the index has no `new` or `changed` form, there is nothing to do ([[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Steps With Nothing to Do): go to item 10.
 
 ## 2. The reviews
 
 Review only the `new` and `changed` forms, one feature at a time; the design review shows which features are finished ([[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Long Steps and Resuming). For each feature, items 4 to 7:
 
 4. Run `/plan-design-review` on the feature's screen requirements and `DESIGN.md`, with the fixed answers in the configuration. Write its ratings and each gap it finds into the design review as findings.
-5. Compare every element with the whole inventory, reading a component's own file when comparing it. For each element a better-fitting theme component would serve, write a high finding naming that component and why it fits better.
+5. Compare every element with every component of the theme, which `usage-guide.md` names in its sections 6 and 7, each with what it is for. Where another component may fit better, compare the two by their entries in `base-inventory.md`, which the Librarian supplies. For each element a better-fitting theme component would serve, write a high finding naming that component and why it fits better.
 6. Check every screen requirement against the UI standards sections 12 and 13, and write each gap as a finding.
 7. Give every finding its requirement, element, proposed correction and severity, by the severity table in the configuration, and say whether the correction changes what the screen does or who may use it. Ask David to rate any finding the table does not settle.
 8. Change no screen requirement.

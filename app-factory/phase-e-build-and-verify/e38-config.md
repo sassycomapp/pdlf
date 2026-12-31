@@ -1,7 +1,7 @@
 ---
 title: "e38-config"
 doc-id: "mb-eaf9d4db"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: step
 tags: ["PDLF", "testing"]
 aliases: ["mb-eaf9d4db"]
@@ -18,7 +18,7 @@ The fixed values of Step 38. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Step | 38, Quality Testing |
 | Phase | E, Build and Verify |
-| Carried out by | Claude Code, with the skills below; a helper tests and measures |
+| Carried out by | Claude Code, with the skills below |
 | Runs for | Every ticket of the run, once each, in build order; again in a fix round |
 | Previous step | 37 |
 | Next step | 38A |

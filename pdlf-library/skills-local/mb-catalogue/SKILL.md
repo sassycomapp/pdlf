@@ -28,7 +28,7 @@ Add the word to the table "The words" in `/mnt/c/dev/project-library-global/spec
 
 ## Where a folder may not be written
 
-A project's workspace may write in the project and in `project-library-global`, and you may correct a document of PDLF or Mybizz-OS at its source: right for all five applications, without a project's name or facts. Prepare any other file whole in the step's `outside\` folder and name it to the Controller, who has it put in place at the planned stop.
+A project's workspace may write in the project and in `project-library-global`, and you may correct a document of PDLF or Mybizz-OS at its source: right for all five applications, without a project's name or facts. Prepare any other file whole in the step's `outside\` folder and name it to Claude, who has it put in place at the planned stop.
 
 ## Answer
 

@@ -1,29 +1,18 @@
 ---
 name: mb-task-release
-description: Records the QC's pass of a PDLF task without findings and closes it in the ledger. For the QC only.
+description: Locks a PDLF step, or one ticket, in the ledger when the QC found no fault. For the QC only.
 ---
 # mb-task-release
 
-Only when every criterion is met, every `LOOK` line has its answer, and no finding is open.
+Only when every test has its answer and no fault is left.
 
-1. Write `tasks/…task-{nn}-verdict.yaml`. The verdicts of earlier rounds, `…-round-{r}-verdict.yaml`, stay as they are.
-
-   ```yaml
-   findings: []
-   answers:
-     - look: (the LOOK line, copied exactly)
-       answer: ...
-       source: /mnt/c/... > Heading
-   ```
-
-2. As a command of its own: `python3 /mnt/c/mybizz/scripts/pdlf-task.py pass {job sheet} {verdict}`
-3. As a command of its own: `python3 /mnt/c/mybizz/scripts/pdlf-task.py close {job sheet}`
+`python3 /mnt/c/mybizz/scripts/pdlf-task.py verdict {slug} {run} {step} VERDICT`, for a ticket with the ticket before the verdict, as a command of its own. It answers `LOCKED`.
 
 A refusal names its reason:
 
-- Something was not opened: open the lines it names, judge them, and pass again.
-- The work changed after the evidence check: end with `CHANGED`. The subagent runs its check again.
-- An open finding in the ledger: it is resolved first, or it is a finding of this task.
-- The program cannot run: `CANNOT INSPECT`, with its message. The task stays open. Never look for another way to close it.
+- Something was not read: read the lines it names, judge them, and give the command again.
+- `CHANGED`: the work is not as it was when Claude finished it. End with `CHANGED`.
+- Something of the evidence is missing: end with `FAULTS` and its message.
+- The program cannot run: `CANNOT INSPECT`, with its message. The step stays open. Never look for another way to close it.
 
-End with `CLOSED` and the task.
+End with `LOCKED` and the step.
