@@ -1,7 +1,7 @@
 ---
 title: "pdlf-step-list"
 doc-id: "mb-7c3e91b5"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: system
 tags: ["PDLF"]
 aliases: ["mb-7c3e91b5"]
@@ -9,7 +9,7 @@ aliases: ["mb-7c3e91b5"]
 
 # PDLF — Step List
 
-PDLF has 49 steps in seven phases. This list says what each step is principally about. Each step's own explainer, in `C:\pdlf\app-factory\`, gives the full detail. A step's number is its name: the order a run takes is set by its route, in Step 1's configuration.
+PDLF has 41 steps in seven phases. This list says what each step is principally about. Each step's own explainer, in `C:\pdlf\app-factory\`, gives the full detail. A step's number is its name: the order a run takes is set by its route, in Step 1's configuration.
 
 ## Phase A — Init
 
@@ -60,19 +60,11 @@ PDLF has 49 steps in seven phases. This list says what each step is principally 
 
 ## Phase E — Build and Verify
 
-Steps 35 to 39 run once for every ticket, in this order: 35, 35A, 40, 40B, 36, 37, 38, 38A, 39.
+Step 35 runs once for every ticket, and each run is named by the ticket's number and name.
 
 | Step | Name | What it does |
 |---|---|---|
-| 35 | Build | Builds one ticket, its server code and its forms, and proves it works |
-| 35A | Testing | Tests the ticket more widely, and checks the packages it brings in |
-| 36 | Design review | Checks the ticket's forms against the approved designs |
-| 37 | Code review | Reviews everything the ticket changed |
-| 38 | Quality testing | Tests the ticket as people use it, checks nothing earlier broke, measures speed |
-| 38A | Package check | Records Anvil's security check of changed server packages |
-| 39 | Triage | Decides every finding, runs the fix round and closes the ticket at its gate |
-| 40 | Architecture scan | Looks for places where the code's structure could be cleaner, when a module was added or changed |
-| 40B | Improvements | Applies the clear improvements inside the planned modules |
+| 35 | Build Tickets | Builds one ticket completely: code, forms, tests, reviews and corrections, and closes it at its gate |
 
 ## Phase F — Ship and Monitor
 

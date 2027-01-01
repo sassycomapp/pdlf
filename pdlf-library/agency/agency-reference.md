@@ -10,7 +10,7 @@ aliases: ["mb-6dc4bc43"]
 
 How a step passes through the lock, in order. Agent-facing. How a step itself is carried out: [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md). Fixed values: [[[pdlf:pdlf-library/agency/agency-config]]](C:/pdlf/pdlf-library/agency/agency-config.md). What it is and why: [[[pdlf:pdlf-library/agency/agency-explainer]]](C:/pdlf/pdlf-library/agency/agency-explainer.md).
 
-Every `pdlf-task.py` and `pdlf-sql.sh` command is run as a command of its own, exactly as written: no `cd`, no variable, no pipe or redirect, nothing joined to it. Written otherwise, it stays in the sandbox and cannot reach the ledger. In Steps 35 to 40B the ticket stands behind the step.
+Every `pdlf-task.py` and `pdlf-sql.sh` command is run as a command of its own, exactly as written: no `cd`, no variable, no pipe or redirect, nothing joined to it. Written otherwise, it stays in the sandbox and cannot reach the ledger. In Step 35 the ticket stands behind the step.
 
 ## Claude does the step
 

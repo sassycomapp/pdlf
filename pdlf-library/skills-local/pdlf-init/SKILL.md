@@ -14,8 +14,8 @@ You are Claude, the session David opened. `/pdlf-init` is his permission for the
 ## 2. Carry out a step
 
 1. Read the step's `-config.md`, `-reference.md`, `-test-spec.md` and `-learnings.md` in its phase folder under `/mnt/c/pdlf/app-factory/`. Check its dependencies and gates, and open its row by `mb-ledger-record`.
-2. `python3 /mnt/c/mybizz/scripts/pdlf-task.py start {slug} {run} {step}`, as a command of its own; in Steps 35 to 40B with the ticket behind it. Name behind that each document outside the step's output folder that the step makes or changes.
-3. Look in the step's folder, `/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/{step folder}/librarian/`. The names say what each file holds. What you need and is not there, ask of `librarian`: the step, its run, its output and what is missing. Ask as often as you need. Do not ask for what is there, and open no other step's `librarian` folder.
+2. `python3 /mnt/c/mybizz/scripts/pdlf-task.py start {slug} {run} {step}`, as a command of its own; in Step 35 with the ticket behind it. Name behind that each document outside the step's output folder that the step makes or changes.
+3. Look in the step's folder, `/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/{step folder}/librarian/`, for a ticket `e35/librarian/{ticket}/`. The names say what each file holds. What you need and is not there, ask of `librarian`: the step, its run, its output and what is missing. Ask as often as you need. Do not ask for what is there, and open no other step's `librarian` folder.
 4. Do the work with the skill the step names. Read the rules of a section before you write the section. Save each section in the step's output file before you begin the next. After a memory clear, read that file and the rules of the section in hand, and go on.
 5. Run the step's tests and record them, write the BFT record and the receipt, and scan for secrets.
 
@@ -40,6 +40,6 @@ At a planned stop: `mb-planned-stop`.
 - Never write in a step's `librarian` or `qc` folder.
 - Never commit, push or pull except with `pdlf-commit.sh`. Never touch App 2's repository, and never make a tag.
 - Never run `pdlf-gate.sh` or write to `gates`. Never read an app's `.env`.
-- Never run a step twice, except as `a01-reference.md` section 6, a fix round or the failure rule of `spec-execution-discipline.md` sets it back.
+- Never run a step twice, except as `a01-reference.md` section 6, a new round of a ticket or the failure rule of `spec-execution-discipline.md` sets it back.
 - Never decide a deviation. Give the options; David decides.
 - Never ask David anything technical.

@@ -82,7 +82,7 @@ All are in `/mnt/c/mybizz/scripts/`.
 | `install-agency.sh` | Puts the agents, PDLF's own skills, the control programs, the settings and the Cupcake rules in place | Developer only |
 | `install-pdlf-lock.sh` | Puts the lock, its programs and the settings in place, and proves the lock on the ledger | Developer only |
 
-`pdlf-task.py` reaches the ledger as `pdlf_checker`, whose password Windows holds and no agent reads. In Steps 35 to 40B the ticket stands behind the step.
+`pdlf-task.py` reaches the ledger as `pdlf_checker`, whose password Windows holds and no agent reads. In Step 35 the ticket stands behind the step.
 
 | Command | What it does | Who |
 |---|---|---|
@@ -95,7 +95,7 @@ All are in `/mnt/c/mybizz/scripts/`.
 
 ## Files
 
-All are in the project library, `pdlf-outputs\{step folder}\`. For a ticket the step folder is `e39`. Each name starts with `{slug}-{step folder}-{run}-`, for a ticket followed by the ticket and a hyphen.
+All are in the project library, `pdlf-outputs\{step folder}\`. For a ticket the step folder is `e35`, and the Librarian's files stand in the ticket's own folder, `e35\librarian\{ticket}\`. Each name starts with `{slug}-{step folder}-{run}-`, for a ticket followed by the ticket and a hyphen.
 
 | File | Folder | Name ends with | Written by |
 |---|---|---|---|
@@ -119,12 +119,11 @@ The form of a verdict stands at the top of `check-task.py`, which refuses one th
 | Item | Value |
 |---|---|
 | Where | The ledger, table `tasks` and the rules `tasks_guard`, `steps_guard` and `steps_reopened`, from `pdlf-lock.sql` |
-| One piece of work | One step from Step 11 on, or one ticket from Step 35 to Step 39. Steps 02 to 10 are the developer's own answers and have no lock |
+| One piece of work | One step from Step 11 on, or one ticket of Step 35. Steps 02 to 10 are the developer's own answers and have no lock |
 | Who records | Claude Code's own record of the session names who runs a command. The QC counts only when the session that did the work called it |
 | `finish` asks | The receipt; no failed test in a checks file; no note that leaves work for later; no open finding; every file of the Librarian that was opened still says what its source says; no document claimed on the receipt that never reached the session. A finding that waits for something that does not exist yet has the label `ready-for-human` and is named in a file of `planned-work` |
 | The QC's verdict asks | An answer to every test of the step's test list, or on the second look to every fault of the first; every file of the work opened whole; the work unchanged since `finish` |
 | A step closes or is skipped | Only when it is locked |
-| Steps 35 to 38A, 40 and 40B of a ticket | Close while the ticket is under way; Step 39 closes when the ticket is locked |
 | After the developer's no at a gate or a group review | `start` begins a new round of the same work |
 | A step opened again | Is done and locked again |
 | Released by hand | `bash /mnt/c/mybizz/scripts/pdlf-release.sh {slug} {run} {step} {round} "{reason}" [{ticket}]`, by the developer, with the password of `pdlf_developer`; then `finish`. The round is 1, unless the step was started anew |

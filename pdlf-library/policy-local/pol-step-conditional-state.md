@@ -1,7 +1,7 @@
 ---
 title: "step-conditional-state-policy"
 doc-id: "mb-5a62c5ff"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: policy
 tags: ["PDLF"]
 aliases: ["mb-5a62c5ff"]
@@ -24,7 +24,7 @@ values and downstream propagation.
 |---|---|---|---|
 | Full run | `complete` | `false` | The step ran, or had nothing to do and says so on its receipt |
 | Synthesized | `complete` | `true` | The agent produced the output from pre-existing inputs instead of running the step's skill (Step 12). An artifact exists |
-| Skipped | `skipped` | `false` | The step was not run, because its configuration says when it is skipped (Steps 38A, 40 and 40B). No new artifact |
+| Skipped | `skipped` | `false` | The step was not run, because its configuration says when it is skipped. No new artifact |
 
 `synthesized` is not `skipped`: a synthesized step leaves an artifact, a skipped step leaves none. A step with nothing to do is neither: it completes. A step outside the run's route has no row at all.
 

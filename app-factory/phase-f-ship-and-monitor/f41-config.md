@@ -1,7 +1,7 @@
 ---
 title: "f41-config"
 doc-id: "mb-dccc0401"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: step
 tags: ["PDLF", "testing", "hosting", "security"]
 aliases: ["mb-dccc0401"]
@@ -20,7 +20,7 @@ The fixed values of Step 41. Agent-facing. What the agent does, in order: [[[pdl
 | Phase | F, Ship and Monitor |
 | Carried out by | Claude Code, with the skills below; David downloads the backups, commits where a correction is needed, tags and pushes |
 | Runs for | Every run that ends in a release: the app's first run, each feature and correction run, each Release run, and Mgmt's runs |
-| Previous step | 39 of the run's last ticket; for a Release run, the entry |
+| Previous step | 35 of the run's last ticket; for a Release run, the entry |
 | Next step | 50, after the wait ([[[pdlf:app-factory/phase-a-init/a01-config\|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md), The wait); for Mgmt, 44 |
 | Stops for David | Missing hosted keys; each backup download; a finding only he may leave open; missing legal texts; the tag command; the end |
 | Gate | None |
@@ -35,7 +35,7 @@ A **first release** is a run of an app that has no tag `v1.0.0` or later.
 | Body | Folders |
 |---|---|
 | `project-library-global` | `test-suite\`; `shared-features\` (the features whose flows are run); `specifications-global\` (deployment; client app and deploy) |
-| The project | `pdlf-tickets\{run}\`; `features\`; `docs-local\`; `docs-standard-local\`; `adr-local\`; `pdlf-outputs\`, the step folders `a04\` to `a10\`, `e38a\` and `e39\` |
+| The project | `pdlf-tickets\{run}\`; `features\`; `docs-local\`; `docs-standard-local\`; `adr-local\`; `pdlf-outputs\`, the step folders `a04\` to `a10\` and `e35\` |
 
 ## Skills and tools
 
@@ -62,16 +62,16 @@ Every GStack skill (`/cso`, `/qa-only`, `benchmark`, `browse`) also: no web sear
 |---|---|
 | Entry record (route, `app_number`, `start_commit`) | The entry's `steps` row |
 | Closed tickets, section `## Closed`, for a run with tickets | `pdlf-tickets\{run}\{ticket}.md` |
-| Step 39 receipts, lines `App commit:` and `Deploy commit:` | `pdlf-outputs\e39\{slug}-e39-{run}-{ticket}-receipt.md` |
-| Step 39 suite results and test lists | `pdlf-outputs\e39\…-suite.xml`, `…-checks.xml`; the `## Gate block` of `…-triage.md` |
-| Step 39 rows, `build-verified` gates, findings | Ledger `steps`, `gates`, `triage_findings` |
+| Step 35 receipts, lines `App commit:` and `Deploy commit:` | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-receipt.md` |
+| Step 35 suite results and test lists | `pdlf-outputs\e35\…-suite.xml`, `…-checks.xml`; the `## Gate block` of `…-report.md` |
+| Step 35 rows, `build-verified` gates, findings | Ledger `steps`, `gates`, `triage_findings` |
 | Rework items marked cleared | `docs-local\design\{run}\rework.md`, where the run has one |
 | Test plans, requirement indexes, design documents | The app's documents |
 | Access matrix and threat model, with its assessment plan | `docs-local\design\{app-run}\` |
 | User flows and migration log | `docs-local\user-flows.md`, `docs-local\schema-migration-log.md` |
 | Screens and spec sheets | Each feature's `screens.md` and adaptation; `theme\assets\docs\app{n}\` in the app |
 | Baseline suite results | `pdlf-outputs\a{nn}\{slug}-a{nn}-{run}-suite.xml`, for a run of entry 04, 05, 06, 09 or 10 |
-| Server packages | `pdlf-outputs\e38a\{slug}-e38a-{run}-{ticket}-packages.md`, where any exists; else `server_spec` in the app's `anvil.yaml` |
+| Server packages | `pdlf-outputs\e35\{slug}-e35-{run}-{ticket}-packages.md`, where any exists; else `server_spec` in the app's `anvil.yaml` |
 | The app and its test settings | `C:\dev\dev-{slug}\{app}`, committed and level with GitHub; `tests\`, `tests\ts-config.yaml`. For Mgmt also `mb-5-mgmt-deploy` |
 | Mybizz's legal texts for the product (first release) | `C:\data-mybizz-mgt\business\`, the product's or `mybizz-live` folder |
 
@@ -207,11 +207,11 @@ The video list is a table: video (from the `Help videos` column of the requireme
 | `notes_for_next_session` | The last finished item, and the last feature whose flows finished |
 | `synthesized` | `false` |
 | `artifact_path` | `pdlf-outputs\f41\{slug}-f41-{run}-readiness.md` |
-| `inputs_used` | Step 39 of the run's last ticket; for a Release run, the entry row |
+| `inputs_used` | Step 35 of the run's last ticket; for a Release run, the entry row |
 
 ## Links
 
 - **Governs:** [[[default:specifications-global/spec-deployment]]](C:/dev/project-library-global/specifications-global/spec-deployment.md) (releases); [[[default:specifications-global/spec-client-app-and-deploy]]](C:/dev/project-library-global/specifications-global/spec-client-app-and-deploy.md) (App 3 and release repository); [[[pdlf:pdlf-library/policy-local/pol-testing-and-quality]]](C:/pdlf/pdlf-library/policy-local/pol-testing-and-quality.md) (test levels); [[[default:security-global/requirements/sec-requirements-release-readiness]]](C:/dev/project-library-global/security-global/requirements/sec-requirements-release-readiness.md) (security before a release); [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) (how every step runs); [[[pdlf:pdlf-library/specifications-local/spec-artifact-handover]]](C:/pdlf/pdlf-library/specifications-local/spec-artifact-handover.md) (what every step hands over).
-- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-b-discover-and-define/b15-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b15-config.md) (access matrix and threat model); [[[pdlf:app-factory/phase-c-design-and-plan/c17-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c17-config.md) (migration log); [[[pdlf:app-factory/phase-c-design-and-plan/c19-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md) (tickets and user flows); [[[pdlf:app-factory/phase-e-build-and-verify/e38a-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e38a-config.md) (server packages); [[[pdlf:app-factory/phase-e-build-and-verify/e39-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e39-config.md) (the ticket results); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[default:anvil-docs/data-tables/multiple-databases]]](C:/dev/project-library-global/anvil-docs/data-tables/multiple-databases.md) (databases and migration); [[[default:anvil-docs/server/custom-packages/_index]]](C:/dev/project-library-global/anvil-docs/server/custom-packages/_index.md) (Python packages); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
+- **Uses:** [[[pdlf:app-factory/phase-a-init/a01-config]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) (names, commands and the app's documents); [[[pdlf:app-factory/phase-b-discover-and-define/b15-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b15-config.md) (access matrix and threat model); [[[pdlf:app-factory/phase-c-design-and-plan/c17-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c17-config.md) (migration log); [[[pdlf:app-factory/phase-c-design-and-plan/c19-config]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-config.md) (tickets and user flows); [[[pdlf:app-factory/phase-e-build-and-verify/e35-config]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-config.md) (the ticket results and server packages); [[[default:test-suite/ts-method]]](C:/dev/project-library-global/test-suite/ts-method.md) (how tests are run); [[[default:anvil-docs/data-tables/multiple-databases]]](C:/dev/project-library-global/anvil-docs/data-tables/multiple-databases.md) (databases and migration); [[[default:anvil-docs/server/custom-packages/_index]]](C:/dev/project-library-global/anvil-docs/server/custom-packages/_index.md) (Python packages); [[[pdlf:pdlf-library/templates-local/step-receipt-template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md) (the receipt).
 - **Tested by:** [[[pdlf:app-factory/phase-f-ship-and-monitor/f41-test-spec]]](C:/pdlf/app-factory/phase-f-ship-and-monitor/f41-test-spec.md).
 - **Topics:** PDLF; testing; hosting; security.

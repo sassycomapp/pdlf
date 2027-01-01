@@ -68,7 +68,7 @@ The planned stops of a new app:
 | The concept | 21 | Gate |
 | The screens | 26 | Gate |
 | The skeleton of the app | 34 | Gate |
-| Each group of about six tickets | 39 | Try the features, then the gate |
+| Each group of about six tickets | 35 | Try the features, then the gate |
 | Ready for release | 41 | Read the result, make the release tag |
 | The release stops | 51, 44, 46 | See section 8 |
 
@@ -93,7 +93,7 @@ A gate is your yes or no. Nothing goes on without it.
 | `concept-locked` | 21 | The concept |
 | `screens-approved` | 26 | The screens |
 | `architecture-verified` | 34 | The skeleton of the app |
-| `build-verified` | 39 | The finished tickets, one group at a time |
+| `build-verified` | 35 | The finished tickets, one group at a time |
 | `production-released` | 44 | The release |
 | `released` | 46 | The close of the run |
 

@@ -13,7 +13,7 @@ This step works one feature at a time and resumes where it stopped (Long Steps a
 
 ## 1. Start
 
-1. Read the entry record. Check the start (PR-01): for a run with tickets, the Step 39 row of every ticket is `complete` and the gate `build-verified` is passed for every ticket, and every `triage_findings` row of the tickets' steps is resolved or `wontfix`. For a Release run, its entry row is `complete`, and so is every correction ticket it has had. If not: stop and raise a deviation. Check the Step 39 receipts match their evidence with `ts_report.py --check` (PR-05).
+1. Read the entry record. Check the start (PR-01): for a run with tickets, the Step 35 row of every ticket is `complete` and the gate `build-verified` is passed for every ticket, and every `triage_findings` row of the tickets' steps is resolved or `wontfix`. For a Release run, its entry row is `complete`, and so is every correction ticket it has had. If not: stop and raise a deviation. Check the Step 35 receipts match their evidence with `ts_report.py --check` (PR-05).
 2. Read every input in the configuration. Check the app is committed and level with GitHub; for Mgmt, `mb-5-mgmt-deploy` too. Work out the release's tag.
 3. Open the row. Run the `~/.gstack` check.
 

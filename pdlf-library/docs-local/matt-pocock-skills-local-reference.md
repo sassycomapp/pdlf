@@ -1,7 +1,7 @@
 ---
 title: "matt-pocock-skills-local-reference"
 doc-id: "mb-b97bfee0"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: system
 tags: ["PDLF"]
 aliases: ["mb-b97bfee0"]
@@ -39,7 +39,7 @@ Each step that uses a Matt Pocock skill records it in its own configuration.
 | [[[pdlf:app-factory/phase-c-design-and-plan/c19-reference\|Step 19 to Tickets]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-reference.md) | `pdlf-tickets\`, one file per ticket |
 | `triage` | The ledger's `triage_findings` table |
 | `setup-matt-pocock-skills` | `docs\agents\` and the `## Agent skills` block of `AGENTS.md` |
-| [[[pdlf:app-factory/phase-e-build-and-verify/e40-reference\|Step 40 Improve Codebase Architecture]]](C:/pdlf/app-factory/phase-e-build-and-verify/e40-reference.md) | As the step's configuration sets out |
+| [[[pdlf:app-factory/phase-e-build-and-verify/e35-reference\|Step 35 Build Tickets, activity 9]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-reference.md) | As the step's configuration sets out |
 
 ---
 
@@ -58,5 +58,5 @@ Matt Pocock's skills are small and composable, so PDLF takes only the few it nee
 
 ## Links
 
-- **Uses:** [[[pdlf:pdlf-library/policy-local/pol-skill-invocation]]](C:/pdlf/pdlf-library/policy-local/pol-skill-invocation.md) (skill rules); [[[pdlf:app-factory/phase-b-discover-and-define/b11-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b11-config.md) (setup step); [[[pdlf:app-factory/phase-b-discover-and-define/b16-reference]]](C:/pdlf/app-factory/phase-b-discover-and-define/b16-reference.md) (use in a step); [[[pdlf:app-factory/phase-c-design-and-plan/c19-reference]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-reference.md) (use in design); [[[pdlf:app-factory/phase-e-build-and-verify/e40-reference]]](C:/pdlf/app-factory/phase-e-build-and-verify/e40-reference.md) (use in the build).
+- **Uses:** [[[pdlf:pdlf-library/policy-local/pol-skill-invocation]]](C:/pdlf/pdlf-library/policy-local/pol-skill-invocation.md) (skill rules); [[[pdlf:app-factory/phase-b-discover-and-define/b11-config]]](C:/pdlf/app-factory/phase-b-discover-and-define/b11-config.md) (setup step); [[[pdlf:app-factory/phase-b-discover-and-define/b16-reference]]](C:/pdlf/app-factory/phase-b-discover-and-define/b16-reference.md) (use in a step); [[[pdlf:app-factory/phase-c-design-and-plan/c19-reference]]](C:/pdlf/app-factory/phase-c-design-and-plan/c19-reference.md) (use in design); [[[pdlf:app-factory/phase-e-build-and-verify/e35-reference]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-reference.md) (use in the build).
 - **Topics:** PDLF.

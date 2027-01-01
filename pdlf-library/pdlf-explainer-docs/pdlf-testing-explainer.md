@@ -1,6 +1,6 @@
 ---
 title: "pdlf-testing-explainer"
-updated: "2026-12-28"
+updated: "2027-01-01"
 doc-id: "mb-2bb4ba8f"
 type: system
 tags: ["PDLF", "testing"]
@@ -37,14 +37,14 @@ App 1 has one database, and Mybizz uses no test environment. Tests therefore run
 - **Phase B:** the test environment works, and the plans are complete: measurable success, data and law settled, test plan, access matrix and threat model written.
 - **Phase C:** the schema matches the design and obeys the data rules; tickets carry their tests; the design system is readable, and every screen requirement is complete and makes full use of the theme.
 - **Phase D:** forms obey the UI rules; at Step 34 the skeleton passes every static check and implements the threat model before any code is written.
-- **Phase E:** each ticket is built test-first and proven through logic, integration, access, attack and browser tests, reviewed by separate helpers, and signed off by the developer at the gate.
+- **Phase E:** each ticket is built test-first and proven through logic, integration, access, attack and browser tests, reviewed, inspected by the QC, and signed off by the developer at the gate.
 - **Phase F:** the release is proven, backed up and reversible; the test client instance is checked; health is watched; every escaped fault becomes a test.
 - **Phase G:** the platform refuses what it should; the release image is signed; a client can be restored, rolled back and exported.
 
 ## 5. When a test fails
 
-- At Steps 35, 35A and 40B, before the reviews, a failure is corrected at once, with its cause found first.
-- From Step 36 on, a finding is recorded and waits. All are fixed together in a fix round at Step 39, and each fix gets a test that fails first.
+- At Step 35, a failure while building is corrected at once, with its cause found first.
+- The findings of the reviews are corrected together before the browser is opened, and those of the browser before the last run of the whole suite. Each correction gets a test that fails first, and only what changed is looked at again.
 - A failure at Step 41 or later is corrected through the build steps with a new correction ticket, never by changing a release.
 - No gate passes while a finding is open. No test is made easier to pass.
 

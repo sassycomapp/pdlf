@@ -18,7 +18,7 @@ The ledger's lock speaks of tasks and job sheets. "Has no task map" or "no job s
 
 ## During a step
 
-Write the last finished item of the step's reference into the row's `notes_for_next_session`. In a ticket, write after every step from 35 to 38A its row, its BFT record, its findings and the devlog, and save the app.
+Write the number and name of the last finished item or activity of the step's reference into the row's `notes_for_next_session`. In a ticket, save the app where the reference of Step 35 says so.
 
 ## Closing a step
 

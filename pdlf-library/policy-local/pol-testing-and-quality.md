@@ -8,9 +8,9 @@ aliases: ["mb-6296454f"]
 ---
 # PDLF Policy — Testing and Quality
 
-**Binding.** The agent complies from Step 35 (the build loop) to Step 39 (triage) and the `build-verified` gate. No exceptions without a deviation the developer decides.
+**Binding.** The agent complies in Step 35 (Build Tickets), up to and including the `build-verified` gate. No exceptions without a deviation the developer decides.
 
-How every application is tested is set by the test suite, [[[default:test-suite/ts-method|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md), and by [[[default:policy-global/pol-testing-and-quality|Policy — Testing and Quality]]](C:/dev/project-library-global/policy-global/pol-testing-and-quality.md): the order of the levels, the local runtime, the two connections, the backups around hosted runs, sign-off and the findings files. This policy holds only what PDLF adds: the order in which the build loop runs its steps.
+How every application is tested is set by the test suite, [[[default:test-suite/ts-method|Test Suite — Method]]](C:/dev/project-library-global/test-suite/ts-method.md), and by [[[default:policy-global/pol-testing-and-quality|Policy — Testing and Quality]]](C:/dev/project-library-global/policy-global/pol-testing-and-quality.md): the order of the levels, the local runtime, the two connections, the backups around hosted runs, sign-off and the findings files. This policy holds only what PDLF adds: the order in which a ticket is built, reviewed and tried.
 
 ---
 
@@ -18,31 +18,28 @@ How every application is tested is set by the test suite, [[[default:test-suite/
 
 ### A ticket
 
-A ticket is one feature, or a group of its parts: small enough to go from Step 35 to Step 38A in one session, and testable on its own. A feature with more than about eight forms is split along its parts.
+A ticket is one feature, or a group of its parts: small enough to be built and proven in Step 35 in one session, and testable on its own. A feature with more than about eight forms is split along its parts.
 
-### The loop for each ticket
+### The order of a ticket
 
-| Step | What it does |
+| Activities of Step 35 | What they do |
 |---|---|
-| 35 | Build the ticket test-first; Levels 0 to 2 of the test suite, then the browser check. |
-| 35A | Broader test coverage and supply-chain checks. |
-| 40 | Architecture scan: a read-only report, when the ticket added or changed a module. |
-| 40B | The clear improvements inside the planned modules. |
-| 36 | Design check against the approved screens. |
-| 37 | Code review and security review. |
-| 38 | Functional and regression testing (Level 3), report only. |
-| 38A | Server-package check, when the packages changed. |
-| 39 | Triage, the fix round, and the `build-verified` gate. |
+| 1 to 6 | Build the ticket test-first, at Levels 0 to 2 of the test suite. |
+| 7 to 13 | Test more widely, tidy the code, run the whole suite, and check changed packages. |
+| 14 to 17 | Review the code and its security, and correct what is found. |
+| 18 to 22 | Level 3: the look, the use and the speed of the screens, in one pass in the browser. |
+| 23 to 27 | Correct what is found, run the last checks, and lock the ticket. |
+| 28 to 30 | The group review and the `build-verified` gate. |
 
-How one ticket runs as one session, and how a group of tickets is reviewed, is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Ticket Run.
+The activities are in [[[pdlf:app-factory/phase-e-build-and-verify/e35-reference|Step 35 Reference]]](C:/pdlf/app-factory/phase-e-build-and-verify/e35-reference.md). How a ticket runs is in [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Ticket Run.
 
 ### Committed before it is reviewed or tested
 
-Nothing is reviewed or tested on hosted App 1 before it is committed. The agent saves it with `pdlf-commit.sh`, the ticket's name as the message. Steps 36 to 38 begin by checking that the app is clean and level with GitHub.
+Nothing is reviewed or tested on hosted App 1 before it is committed. The agent saves it with `pdlf-commit.sh`, the ticket's name as the message. The reviews begin only after the save says that the app is level with GitHub.
 
 ### Reviews and corrections
 
-A review runs with the skill the step names, the QC inspects the finished work, and a failure is corrected at once or in a fix round, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Reviews of a Ticket and Corrections and the Fix Round, sets out.
+A review runs with the skill the activity names, the QC inspects the finished work, and a finding is corrected inside the step, as [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), The Reviews of a Ticket and Corrections, sets out.
 
 ### Signing in
 
@@ -50,19 +47,19 @@ The agent signs in to hosted App 1 and to a test client instance only through `t
 
 ### Sign-off by group
 
-Tickets are built one at a time. The next ticket of a group enters Step 35 when the one before it has passed every review and test and has no finding open. David signs off the features of a group together, at the gate in Step 39. The next group starts only after every ticket of this one has passed.
+Tickets are built one at a time. The next ticket of a group enters Step 35 when the one before it has passed every review and test and has no finding open. David signs off the features of a group together, at the gate in Step 35. The next group starts only after every ticket of this one has passed.
 
 ---
 
 ## Why
 
-A fix that ships without a retest can break what the reviews had just passed. Running Steps 36 to 38 after Step 40B, retesting every fix round, and placing the gate after them means nothing reaches the gate unverified. One ticket at a time, each proven before the next, keeps a known-good baseline, so a later fault can be traced to what came after it. A group gives David something whole to try, and is small enough that a wrong direction is seen early.
+A fix that ships without a retest can break what the reviews had just passed. Reviewing the code after it is tidied, trying the screens after the code is corrected, looking again at everything a correction changed, and running the whole suite at the end means nothing reaches the gate unverified. One ticket at a time, each proven before the next, keeps a known-good baseline, so a later fault can be traced to what came after it. A group gives David something whole to try, and is small enough that a wrong direction is seen early.
 
 ---
 
 ## Where
 
-Steps 35 to 40B and the `build-verified` gate. PDLF's own orchestration is tested with [[[pdlf:pdlf-library/templates-local/chk-pdlf-self-test|PDLF Self-Test Checklist]]](C:/pdlf/pdlf-library/templates-local/chk-pdlf-self-test.md).
+Step 35 and the `build-verified` gate. PDLF's own orchestration is tested with [[[pdlf:pdlf-library/templates-local/chk-pdlf-self-test|PDLF Self-Test Checklist]]](C:/pdlf/pdlf-library/templates-local/chk-pdlf-self-test.md).
 
 ## Links
 

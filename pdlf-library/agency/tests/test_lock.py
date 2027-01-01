@@ -24,7 +24,7 @@ INSERT INTO projects VALUES ('mb-1-fda', 'Test');
 """
 RULE = "/mnt/c/dev/project-library-global/specifications-global/spec-ui-standards.md"
 STEP = ("mb-1-fda", "app1", "33")
-TICKET = ("mb-1-fda", "app1", "39", "01-x")
+TICKET = ("mb-1-fda", "app1", "35", "01-x")
 OLD = ("ALTER TABLE tasks DISABLE TRIGGER USER; ALTER TABLE tasks ADD method_at timestamptz, ADD method_by text, ADD method_hash text, ADD quality_at timestamptz, "
        "ADD quality_by text, ADD quality_hash text; INSERT INTO tasks (project_slug, run, step_number, task_no, title, status, method_at) "
        "VALUES ('mb-1-fda', 'old', '33', 1, 'Old', '{}', now()); ALTER TABLE tasks ENABLE TRIGGER USER;")
@@ -48,7 +48,7 @@ class Lock(unittest.TestCase):
         cls.psql("postgres", cls.lock)
         cls.psql("postgres", cls.lock)                      # it may be run again without harm
         cls.factory = cls.home + "/factory"                 # made-up test lists
-        for phase, steps in (("d", ("33", "34")), ("e", ("35", "35a", "40", "40b", "36", "37", "38", "38a", "39"))):
+        for phase, steps in (("d", ("33", "34")), ("e", ("35",))):
             os.makedirs(f"{cls.factory}/phase-{phase}-x")
             for step in steps:
                 with open(f"{cls.factory}/phase-{phase}-x/{phase}{step}-test-spec.md", "w", encoding="utf-8") as f:
@@ -312,22 +312,21 @@ class Lock(unittest.TestCase):
         self.assertEqual(self.agent("UPDATE steps SET status = 'complete' WHERE step_number = '34'").returncode, 0)
 
     def test_a_ticket(self):
-        self.psql("pdlf_agent", "INSERT INTO steps (project_slug, step_number, run, ticket, status) VALUES ('mb-1-fda','35','app1','01-x','in_progress'), ('mb-1-fda','39','app1','01-x','in_progress')")
-        close = "UPDATE steps SET status = 'complete' WHERE ticket = '01-x' AND step_number = '{}'"
-        self.assertIn("LOCK", self.agent(close.format("35")).stderr)
-        self.refused(self.run_as("one", "start", "mb-1-fda", "app1", "35"), "a ticket is named with Steps 35 to 40B")
-        self.good(self.run_as("one", "start", "mb-1-fda", "app1", "35", "01-x"), "Step 39, ticket 01-x")
-        self.assertEqual(self.agent(close.format("35")).returncode, 0)
-        self.assertIn("LOCK", self.agent(close.format("39")).stderr)
+        self.psql("pdlf_agent", "INSERT INTO steps (project_slug, step_number, run, ticket, status) VALUES ('mb-1-fda','35','app1','01-x','in_progress')")
+        close = "UPDATE steps SET status = 'complete' WHERE ticket = '01-x' AND step_number = '35'"
+        self.assertIn("LOCK", self.agent(close).stderr)
+        self.refused(self.run_as("one", "start", "mb-1-fda", "app1", "35"), "a ticket is named with Step 35")
+        self.good(self.run_as("one", "start", "mb-1-fda", "app1", "35", "01-x"), "Step 35, ticket 01-x", "e35/librarian/01-x")
+        self.assertIn("LOCK", self.agent(close).stderr)
         self.wrote(self.app, "def result():\n    return 'the finished result of the ticket'\n")
         self.refused(self.run_as("one", "finish", *TICKET), "has no receipt", "e35/mb-1-fda-e35-app1-01-x-receipt.md")
         receipt = self.wrote(self.library + "/pdlf-outputs/e35/mb-1-fda-e35-app1-01-x-receipt.md", "# Receipt\n\nStep 35 of the ticket is finished.\n")
-        self.good(self.run_as("one", "finish", *TICKET), "INSPECTION mb-1-fda app1 39 01-x")
+        self.good(self.run_as("one", "finish", *TICKET), "INSPECTION mb-1-fda app1 35 01-x")
         self.saw("one/q1", self.app, receipt)
-        checks = [{"test": f"T-{s}", "place": self.app, "answer": "The ticket does what it says", "result": "met"} for s in ("35", "35a", "40", "40b", "36", "37", "38", "38a", "39")]
-        v = self.verdict(1, *checks, name="mb-1-fda-e39-app1-01-x", folder=self.library + "/pdlf-outputs/e39")
-        self.good(self.run_as("one/q1", "verdict", *TICKET, v), "LOCKED: Step 39, ticket 01-x")
-        self.assertEqual(self.agent(close.format("39")).returncode, 0)
+        checks = [{"test": f"T-{s}", "place": self.app, "answer": "The ticket does what it says", "result": "met"} for s in ("35",)]
+        v = self.verdict(1, *checks, name="mb-1-fda-e35-app1-01-x", folder=self.library + "/pdlf-outputs/e35")
+        self.good(self.run_as("one/q1", "verdict", *TICKET, v), "LOCKED: Step 35, ticket 01-x")
+        self.assertEqual(self.agent(close).returncode, 0)
 
     def test_the_check_cannot_run(self):
         self.finished()

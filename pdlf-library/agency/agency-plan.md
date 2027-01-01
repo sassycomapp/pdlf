@@ -8,8 +8,7 @@ aliases: ["mb-98f1270e"]
 ---
 # Agency: Plan
 
-What the Agency must achieve, and the rules of its design. Where the work on it stands: [[[pdlf:pdlf-library/agency/agency-devlog]]](C:/pdlf/pdlf-library/agency/agency-devlog.md).
-
+What the Agency must achieve, and the rules of its design.
 ## The mandate
 
 The developer's mandate, which every part of this plan serves:

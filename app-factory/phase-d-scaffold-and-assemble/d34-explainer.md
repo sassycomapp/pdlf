@@ -1,7 +1,7 @@
 ---
 title: "d34-explainer"
 doc-id: "mb-97fe5e3e"
-updated: "2026-12-26"
+updated: "2027-01-01"
 type: step
 aliases: ["mb-97fe5e3e"]
 ---
@@ -27,4 +27,4 @@ A fault in what PDLF built is fixed at the step that built it. In an app that al
 ## What has to happen
 
 - David decides each finding he is asked about, and sees the technical choices Claude made as a short plain list.
-- David answers the gate: yes to start the build loop, or no to stop. On yes, he runs the `pdlf-gate.sh` command the agent gives him.
+- David answers the gate: yes to start building the tickets, or no to stop. On yes, he runs the `pdlf-gate.sh` command the agent gives him.

@@ -1,7 +1,7 @@
 ---
 title: "step-receipt-template"
 doc-id: "mb-c0c99119"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: template
 aliases: ["mb-c0c99119"]
 ---
@@ -28,7 +28,7 @@ ledger row. A step adds its own sections after Tests.
 ## Template
 
 ```markdown
-# Step Receipt — {project_slug} — Step {step_number} — {run}{ticket_suffix}   <!-- " — {ticket}" for Steps 35 to 40B; otherwise empty -->
+# Step Receipt — {project_slug} — Step {step_number} — {run}{ticket_suffix}   <!-- " — {ticket}" for Step 35; otherwise empty -->
 
 Phase: {phase}   |   Type: {step_type}   |   Status: {status}
 Started: {started_at}   |   Completed: {completed_at}
@@ -53,7 +53,7 @@ App commit: {app_commit}   <!-- only rendered at Steps 17, 18, 32, 33 and 39, an
 
 ## Tests
 
-<!-- the table printed by `ts_report.py {step output folder} --prefix {slug}-{step}-{run}-` (with `{ticket}-` after the run in Steps 35 to 40B), pasted unchanged; its Total
+<!-- the table printed by `ts_report.py {step output folder} --prefix {slug}-{step}-{run}-` (with `{ticket}-` after the run in Step 35), pasted unchanged; its Total
      row is what test PR-05 checks against the evidence -->
 {ts_report table}
 

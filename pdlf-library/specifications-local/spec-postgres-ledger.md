@@ -94,11 +94,11 @@ Primary key: `slug`. Referenced by `steps`, `gates`, `deviations`, `bft_records`
 |---|---|---|---|---|
 | `id` | integer (serial) | NO | sequence | Primary key. Target of FKs from `gates`, `deviations`, `bft_records`, `triage_findings` |
 | `project_slug` | text | NO | — | FK → `projects(slug)` |
-| `step_number` | text | NO | — | Step number: `02` to `10` for an entry point, `11` to `52` for a pipeline step, plus lettered sub-steps. **Text, not integer** — text supports lettered sub-steps (e.g. `35A`) |
+| `step_number` | text | NO | — | Step number: `02` to `10` for an entry point, `11` to `52` for a pipeline step, plus lettered sub-steps. **Text, not integer** — text supports lettered sub-steps (e.g. `42A`) |
 | `sort_order` | numeric | NO | — | Numeric ordering value for the step. For a Phase G step it is the step's number. It never decides the order: the run's route does |
 | `phase` | text | YES | — | Phase label; `G` for Phase G |
 | `run` | text | NO | — | The run's name, as [[[pdlf:app-factory/phase-a-init/a01-config\|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) sets it; `{run}-retired-{id}` for a retired run ([[[pdlf:app-factory/phase-a-init/a01-reference\|Step 1 Reference]]](C:/pdlf/app-factory/phase-a-init/a01-reference.md) section 7) |
-| `ticket` | text | NO | `''` | The ticket's slug for a row of the Phase E build loop (Steps 35 to 40B), which runs once per ticket; empty for every other step |
+| `ticket` | text | NO | `''` | The ticket's slug for a row of Step 35, which runs once per ticket; empty for every other step |
 | `app_number` | smallint | NO | `1` | The app the row concerns: 1, 2, 3 or 5 (CHECK) |
 | `step_type` | text | NO | — | `skill`, `manual`, `optional`, or `gate` (CHECK; lowercase values) |
 | `skill_family` | text | YES | — | `gstack`, `matt-skills`, `claude-code`, `opencode`, `manual`, `anvil`, `mybizz` (Sentinel and the mybizz-os skills), `security`; `claude-code` for every new row of a step Claude Code carries out without a named skill, `opencode` on the rows of steps OpenCode carried out, `security`, or NULL (CHECK) |
@@ -115,19 +115,19 @@ Primary key: `slug`. Referenced by `steps`, `gates`, `deviations`, `bft_records`
 | `gbrain_query` | text | YES | — | No step writes this column |
 | `gbrain_results` | text | YES | — | No step writes this column |
 
-UNIQUE constraint: (`project_slug`, `step_number`, `run`, `ticket`), so the feature path can run Steps 12 to 16 again for every feature, and the build loop can run Steps 35 to 40B once for every ticket of a run.
+UNIQUE constraint: (`project_slug`, `step_number`, `run`, `ticket`), so the feature path can run Steps 12 to 16 again for every feature, and Step 35 can run once for every ticket of a run.
 
 **The entry record** is the `inputs_used` of the run's entry-point row (`step_number` `02` to `10`). It is written once, when the entry is taken, and every step of the run reads it from there. Its fields and values are set in [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md). The only foreign key on `steps` is
 `project_slug` — there is no inter-step constraint (see Principle 2).
 
 ### `tasks`
 
-One row for each round of work on a step from Step 11 on, or on a ticket of the build loop; as a rule there is one ([[[pdlf:pdlf-library/agency/agency-explainer]]](C:/pdlf/pdlf-library/agency/agency-explainer.md)). Written only by `pdlf-task.py`, which signs in as `pdlf_checker`; its password is held on the Windows side and no agent reads it. `pdlf_agent` may only read the table.
+One row for each round of work on a step from Step 11 on, or on a ticket of Step 35; as a rule there is one ([[[pdlf:pdlf-library/agency/agency-explainer]]](C:/pdlf/pdlf-library/agency/agency-explainer.md)). Written only by `pdlf-task.py`, which signs in as `pdlf_checker`; its password is held on the Windows side and no agent reads it. `pdlf_agent` may only read the table.
 
 | Column | Type | Notes |
 |---|---|---|
 | `id` | integer (serial) | Primary key |
-| `project_slug`, `run`, `step_number`, `ticket`, `task_no` | text, `task_no` integer | The step and its round. For a ticket of the build loop `step_number` is `39` |
+| `project_slug`, `run`, `step_number`, `ticket`, `task_no` | text, `task_no` integer | The step and its round. For a ticket `step_number` is `35` |
 | `title` | text | The step's name, or the ticket's |
 | `status` | text | `pending`, `in_progress`, `complete`, `superseded` (CHECK) |
 | `sheet`, `sheet_hash` | text | The list of the files outside the step's output folder that belong to the work, and the moment the round was started |
@@ -144,7 +144,7 @@ Three rules in the database, from `C:\mybizz\scripts\pdlf-lock.sql`. They hold f
 | Rule | What it refuses or does |
 |---|---|
 | `tasks_guard` | A start other than through `pdlf-task.py start`; a close without the evidence check and the pass of the QC on the same content; a pass by the agent that did the work; a close with an open finding that is not `ready-for-human`; any change of closed work. Its messages speak of a task and a job sheet: the round of work and its list of files |
-| `steps_guard` | A step from Step 11 on that becomes `complete` or `skipped` without the QC's lock. Its message "has no task map" means that the step was never started with `pdlf-task.py`. Steps 35 to 38A, 40 and 40B of a ticket need the ticket under way or locked |
+| `steps_guard` | A step from Step 11 on that becomes `complete` or `skipped` without the QC's lock. Its message "has no task map" means that the step was never started with `pdlf-task.py`. |
 | `steps_reopened` | Makes the work of a step that is opened again, renamed or removed `superseded`, so that it is done and locked again |
 
 ### `gates`
@@ -231,7 +231,7 @@ No step writes or reads this table. It holds no row.
 | `recommended_control` | text | Proposed fix |
 | `verification` | text | How to confirm it's resolved |
 
-The `build-verified` gate queries this table: every row of every step row of the run and ticket (Steps 35 to 39) must have `triage_label = 'wontfix'` or `resolved_at IS NOT NULL`. No open finding remains. The `.scratch/` triage output is transient input; the ledger row is authoritative.
+The `build-verified` gate queries this table: every row of the Step 35 row of the run and ticket must have `triage_label = 'wontfix'` or `resolved_at IS NOT NULL`. No open finding remains. The `.scratch/` triage output is transient input; the ledger row is authoritative.
 
 ```sql
 SELECT t.id FROM triage_findings t JOIN steps s ON s.id = t.step_id

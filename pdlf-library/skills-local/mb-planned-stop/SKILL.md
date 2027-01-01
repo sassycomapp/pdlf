@@ -15,7 +15,7 @@ Which stops a run has is in `a01-config.md`, The planned stops.
    - every question of the stretch that waited for him, each with a recommendation;
    - the facts under `## Facts for approval` in every session page since the last stop, without repeats;
    - every file in an `outside/` folder of the stretch, with the repository it belongs to.
-4. At a gate, the summary is as `spec-gate-procedure.md` sets out, with the Full BFT passed. For a group of tickets, section 5 of `e39-reference.md`.
+4. At a gate, the summary is as `spec-gate-procedure.md` sets out, with the Full BFT passed. For a group of tickets, section 7 of `e35-reference.md`.
 5. In one message to `librarian`: prepare the project's documents by `mb-project-docs` up to its presentation, and check each governed fact by `mb-submit-memory` up to its report.
 
 ## 2. With David

@@ -1,7 +1,7 @@
 ---
 title: "b11-config"
 doc-id: "mb-ea7e8074"
-updated: "2026-12-29"
+updated: "2027-01-01"
 type: step
 tags: ["PDLF", "access and roles", "hosting"]
 aliases: ["mb-ea7e8074"]
@@ -114,14 +114,6 @@ pdlf-outputs\d32
 pdlf-outputs\d33
 pdlf-outputs\d34
 pdlf-outputs\e35
-pdlf-outputs\e35a
-pdlf-outputs\e36
-pdlf-outputs\e37
-pdlf-outputs\e38
-pdlf-outputs\e38a
-pdlf-outputs\e39
-pdlf-outputs\e40
-pdlf-outputs\e40b
 pdlf-outputs\f41
 pdlf-outputs\f42
 pdlf-outputs\f42a

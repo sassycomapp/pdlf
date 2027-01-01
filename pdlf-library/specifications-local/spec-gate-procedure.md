@@ -61,7 +61,7 @@ The agent does not proceed past a gate without explicit approval:
 | `concept-locked` | 21 | The concept, after a cross-document coherence audit; no feature is added after it without the gate being reopened |
 | `screens-approved` | 26 | Every screen requirement, approved by David feature by feature; Phase C |
 | `architecture-verified` | 34 | The app's tables, structure, access and trust boundaries, verified against the locked decisions before any code is written |
-| `build-verified` | 39, once for each ticket | The ticket's feature, after remediation and its retest, and David's sign-off of it; asked once for a whole group of tickets |
+| `build-verified` | 35, once for each ticket | The ticket's feature, after remediation and its retest, and David's sign-off of it; asked once for a whole group of tickets |
 | `production-released` | 44 | The production release |
 | `released` | 46 | The release in service |
 

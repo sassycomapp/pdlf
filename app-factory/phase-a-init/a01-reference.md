@@ -40,7 +40,7 @@ What Claude does as the orchestrator, in order. Agent-facing. Fixed values: [[[p
 
 12. Take the step the resume check gives. A step outside the run's route is never taken.
 13. Check its dependencies in the configuration are `complete` or `skipped`, and every gate before it in the route is passed for the run (test PR-01). If the step is Step 50, also check no other run of the app is active. If the run is waiting: report which wait, and stop. If any other check fails: find out why, and correct what a step before left undone; stop only where the correction is David's to decide.
-14. Do the step, whole, as One Step, One Claude, One Lock of the execution discipline sets out: start it in the lock, do the work with the skill the step names, finish it, and have the QC inspect and lock it (test PR-15). A ticket is done from Step 35 to Step 39 before the next is begun.
+14. Do the step, whole, as One Step, One Claude, One Lock of the execution discipline sets out: start it in the lock, do the work with the skill the step names, finish it, and have the QC inspect and lock it (test PR-15). A ticket is done whole, in Step 35, before the next is begun.
 15. End with the step report to David. Then:
     1. **The next step belongs to the same stretch:** go to item 12 with it, without waiting.
     2. **A planned stop is reached:** it is held as At a Planned Stop of the execution discipline sets out, and the session's work ends. The next stretch starts with `/pdlf-init` in a new session.

@@ -1,7 +1,7 @@
 ---
 title: "f41-test-spec"
 doc-id: "mb-8fd2257d"
-updated: "2026-12-26"
+updated: "2027-01-01"
 type: test
 aliases: ["mb-8fd2257d"]
 ---
@@ -13,7 +13,7 @@ Tests are defined in [[[default:test-suite/ts-catalogue|Test Catalogue]]](C:/dev
 
 | Test | Applied here |
 |---|---|
-| PR-01 | Every ticket's Step 39 and `build-verified` gate; for a Release run, the entry row. |
+| PR-01 | Every ticket's Step 35 and `build-verified` gate; for a Release run, the entry row. |
 | PR-09 | The local runtime and its connections work before the suite. |
 | RL-01 | Every feature passed `build-verified`; the suite passes; no High or Critical finding is open. The image findings, end-of-life and signature parts are proved at Step 42. |
 | ST-10 | `ts_scan.py` passes on the app, relative imports included. |
@@ -24,9 +24,9 @@ Tests are defined in [[[default:test-suite/ts-catalogue|Test Catalogue]]](C:/dev
 | BR-06 | The performance baseline is recorded. |
 | DC-14 | Release notes and migration plan; before a first release, the legal texts. |
 | IN-18 | No `TEST_` user or row remains, and the hand-made rows match the backup. |
-| PR-05 | The Step 39 receipts match their evidence. |
+| PR-05 | The Step 35 receipts match their evidence. |
 | PR-06 | David's tag is on the release commit and on GitHub. |
 
 **Particular to this step:** the comparison with the baseline: no test that passed at the entry fails or is missing now.
 
-**On failure:** One correction ticket holds every failure of the pass; it goes through Steps 35 to 39 and its gate, and Step 41 runs again.
+**On failure:** One correction ticket holds every failure of the pass; it goes through Step 35 and its gate, and Step 41 runs again.

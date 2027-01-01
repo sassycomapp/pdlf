@@ -144,7 +144,7 @@ upgrade are always declined.
 
 ## 4. The step output folder
 
-Every project library holds `pdlf-outputs\`, with one folder per step, named as in the app factory: `a01\` to `a10\`, `b11\`, `b12\`, `b14\` to `b16\`, `c17\` to `c23\`, `c26\`, `d31\` to `d34\`, `e35\`, `e35a\`, `e36\` to `e38\`, `e38a\`, `e39\`, `e40\`, `e40b\`, `f41\`, `f42\`, `f42a\`, `f43\` to `f46\` and `g47\` to `g52\`. Everything a step produces for that project is kept in its step folder:
+Every project library holds `pdlf-outputs\`, with one folder per step, named as in the app factory: `a01\` to `a10\`, `b11\`, `b12\`, `b14\` to `b16\`, `c17\` to `c23\`, `c26\`, `d31\` to `d34\`, `e35\`, `f41\`, `f42\`, `f42a\`, `f43\` to `f46\` and `g47\` to `g52\`. Everything a step produces for that project is kept in its step folder:
 
 - the Step Receipt, `{slug}-{step}-{run}-receipt.md`;
 - a copy of every artifact a skill saved elsewhere (for example in GStack's own save location), named `{slug}-{step}-{run}-{name}`;
@@ -152,7 +152,7 @@ Every project library holds `pdlf-outputs\`, with one folder per step, named as 
 
 **The run.** `{run}` is the run's name, as [[[pdlf:app-factory/phase-a-init/a01-config|Step 1 Configuration]]](C:/pdlf/app-factory/phase-a-init/a01-config.md) sets it. For example `mb-3-cs-b14-app1-ceo-plan.md`, `mb-5-mgmt-b14-mgmt-ceo-plan.md` and `mb-3-cs-b14-reminders-ceo-plan.md`. Why: the whole-application path and every feature run the same steps, so a name without the run would be overwritten.
 
-**The ticket.** Steps 35 to 40B run once for each ticket, so every file, receipt, ledger row and gate of those steps also carries the ticket: `{slug}-{step}-{run}-{ticket}-{name}`, and `{slug}-{step}-{run}-{ticket}-receipt.md`. No other step's files carry one.
+**The ticket.** Step 35 runs once for each ticket, so every file, receipt, ledger row and gate of that step also carries the ticket: `{slug}-{step}-{run}-{ticket}-{name}`, and `{slug}-{step}-{run}-{ticket}-receipt.md`. No other step's files carry one.
 
 **The app's commit.** The receipts of Steps 17, 18, 32, 33 and 39 record the app's commit, and so does the entry of a correction. A later step compares with that record.
 

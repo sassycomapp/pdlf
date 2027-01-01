@@ -48,7 +48,7 @@ A run goes from one planned stop to the next without waiting for David. A stop c
 | 21 | Approves the concept | The gate is passed |
 | 26 | Approves the screens | The gate is passed |
 | 34 | Approves the structure of the app | The gate is passed |
-| 39, once for each group of tickets | Tries the finished features and approves the group | The gate of every ticket of the group is passed |
+| 35, once for each group of tickets | Tries the finished features and approves the group | The gate of every ticket of the group is passed |
 | 41 | Reads the result of the release check | The step is complete |
 | 51 | Sees the release working on the test client | The step is complete |
 | 44 | Approves the release | The gate is passed |
@@ -71,7 +71,7 @@ The session that David opens in the project's workspace is Claude. David types `
 How a step is done, inspected and locked: [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), One Step, One Claude, One Lock.
 
 - **One step at a time,** in the order of the route. A step is not divided.
-- **Checking a result.** The ledger counts, not a report: `python3 /mnt/c/mybizz/scripts/pdlf-task.py show {slug} {run} {step}` shows the step locked; the step's row is `complete` or `skipped` (a ticket's Step 39 is ready for its group); no finding of it is open; the devlog matches (`--check`); and the project's repositories are clean and level with GitHub.
+- **Checking a result.** The ledger counts, not a report: `python3 /mnt/c/mybizz/scripts/pdlf-task.py show {slug} {run} {step}` shows the step locked; the step's row is `complete` or `skipped` (a ticket that waits for its group says so); no finding of it is open; the devlog matches (`--check`); and the project's repositories are clean and level with GitHub.
 - **Never put to David.** A setting, link, fault or choice of a tool, a program or a PDLF document is Claude's to settle. What the workspace may not write is prepared as Writing Outside the Project's Folder of the execution discipline sets out. The step report names what was settled in one line, with no question and no list of faults.
 - **A question for David.** While it waits, the first line of the row's `notes_for_next_session` is `Waiting for David: {the question}`, and the devlog shows it. His answer goes into the row in his own words, and the line is removed.
 - **A pause.** Where the app waits, David types "continue", and the run goes on from the ledger and the step's output file.
@@ -177,7 +177,7 @@ A step's number is its name; only the routes set the order.
 | Part | Steps, in order |
 |---|---|
 | Design | 12, 14, 15, 16 (gate `domain-locked`), 17, 18, 19, 20, 21 (gate `concept-locked`), 22, 23, 26 (gate `screens-approved`), 31, 32, 33, 34 (gate `architecture-verified`) |
-| Tickets | For each ticket in build order: 35, 35A, 40, 40B, 36, 37, 38, 38A, 39 (gate `build-verified`) |
+| Tickets | For each ticket in build order: 35 (gate `build-verified`) |
 | Product release | 41, the wait, 50, 42, 51, 42A, 43, 52, 44 (gate `production-released`), 45, 46 (gate `released`) |
 | Mgmt release | 41, 44 (gate `production-released`), 49, 45, 46 (gate `released`) |
 
@@ -215,16 +215,8 @@ A step runs only when every step it depends on is `complete` or `skipped`, and e
 | 32 | Step 31 of the run |
 | 33 | Step 32 of the run |
 | 34 | Step 33 of the run |
-| 35 | Step 34 of the run and its gate `architecture-verified`; for a later ticket of the group, Step 39 of the previous ticket ready for its group; for the first ticket of a later group, the gate `build-verified` of every ticket before it; for a `correction`, and for the correction ticket of a `release` run, the entry row |
-| 35A | Step 35 of the ticket |
-| 40 | Step 35A of the ticket |
-| 40B | Step 40 of the ticket |
-| 36 | Step 40B of the ticket |
-| 37 | Step 36 of the ticket |
-| 38 | Step 37 of the ticket |
-| 38A | Step 38 of the ticket |
-| 39 | Step 38A of the ticket |
-| 41 | Step 39 of the run's last ticket and its gate `build-verified`; for a `release` run, the entry row |
+| 35 | Step 34 of the run and its gate `architecture-verified`; for a later ticket of the group, Step 35 of the previous ticket ready for its group; for the first ticket of a later group, the gate `build-verified` of every ticket before it; for a `correction`, and for the correction ticket of a `release` run, the entry row |
+| 41 | Step 35 of the run's last ticket and its gate `build-verified`; for a `release` run, the entry row |
 | 47 | Step 11 of the `app3` run, and Step 41 `complete` in the product's `app1` run |
 | 48 | Step 47 |
 | 50 | Step 41 of the run; Step 49 `complete` in the run `mgmt` of `mb-5-mgmt`; Step 48 `complete` in the product's `app3` run |
@@ -265,7 +257,7 @@ The order across the suite:
 | `concept-locked` | 21 | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} concept-locked {run}` |
 | `screens-approved` | 26 | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} screens-approved {run}` |
 | `architecture-verified` | 34 | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} architecture-verified {run}` |
-| `build-verified` | 39, once per ticket, recorded for a whole group at once | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} build-verified {run} {ticket} {ticket} ...` |
+| `build-verified` | 35, once per ticket, recorded for a whole group at once | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} build-verified {run} {ticket} {ticket} ...` |
 | `production-released` | 44 | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} production-released {run}` |
 | `released` | 46 | `bash /mnt/c/mybizz/scripts/pdlf-gate.sh {slug} released {run}` |
 
@@ -283,7 +275,7 @@ A step with no row counts as `pending`. For a waiting run, the rows on a newer w
 | Waiting for App 3: Step 41 and Mgmt's Step 49 `complete`, the product's Step 48 not | Reports it, and offers entry 07, or the run `app3` where it exists |
 | Waiting, and a newer run of the same app also waits | Reports "released with {newer run}" |
 | Waiting, and another run of the app is active | Reports which run must finish first |
-| Between Steps 35 and 39 | Continues at the first ticket that is not ready for its group, by the table "A stopped ticket"; where every ticket of the group is ready, holds the group review |
+| In Step 35 | Continues at the first ticket that is not ready for its group, by the table "A stopped ticket"; where every ticket of the group is ready, holds the group review |
 | A step that works by feature (19, 21, 22, 23, 26, 41) is `in_progress` | Continues at the first unfinished feature |
 | Another step is `in_progress` or `pending` | Offers that step from its beginning; files already there are checked, not made again |
 | A step is `blocked` | Presents its blocker; David decides |
@@ -360,11 +352,11 @@ For entries 02 and 03, Step 11 writes the receipt and test results from the entr
 One file in each project, `{slug}-project-library\planned-work\devlog.md`. For each run it shows, in this order:
 
 1. **Progress:** how many planned stops are passed, the step at work now, the next stop, and, where the run waits, "Waiting for David" with the reason.
-2. **The table:** all 49 steps, in the order in which the run carries them out, under a heading line for each phase; a line for each planned stop, after its step; and a line for each group of tickets. A step the run does not need stands at the end of its phase, marked `Not required`.
+2. **The table:** all 41 steps, in the order in which the run carries them out, under a heading line for each phase; a line for each planned stop, after its step; and a line for each group of tickets. A step the run does not need stands at the end of its phase, marked `Not required`.
 
 | Line | Status |
 |---|---|
-| Step | `Not required`; `Not started`; `WIP`, with the number of finished tickets for Steps 35 to 40B; `WIP (waiting for David)`; `WIP (blocked)`; `Run Completed`; `To run again`; `Skipped`. "Gate" stands behind the name of a gate step |
+| Step | `Not required`; `Not started`; `WIP`, with the number of finished tickets for Step 35; `WIP (waiting for David)`; `WIP (blocked)`; `Run Completed`; `To run again`; `Skipped`. "Gate" stands behind the name of a gate step |
 | Phase | `Not started`; `WIP`; `Finished` |
 | Group of tickets | `Not started`; `WIP`, with the number of tickets ready; `Ready for David`; `Finished` |
 | Planned stop | `Not reached`; `Next stop`; `Passed`; `Reopened` |

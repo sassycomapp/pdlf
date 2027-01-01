@@ -1,7 +1,7 @@
 ---
 title: "c19-config"
 doc-id: "mb-5e1eb893"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: step
 tags: ["PDLF", "screens", "testing"]
 aliases: ["mb-5e1eb893"]
@@ -70,7 +70,7 @@ All paths without a repository name are inside `{slug}-project-library\`.
 | Item | Value |
 |---|---|
 | Name | `{nn}-f-nnn-{name}.md`, or for a piece of a feature `{nn}-f-nnn-{part}-{name}.md`: `{nn}` the build order, `f-nnn` the feature's register number, `{name}` in kebab-case. Only small letters, digits and hyphens: part `f-003.1` is written `{nn}-f-003-1-{name}` |
-| What a ticket is | A feature, or a group of its parts, small enough to be built from Step 35 to Step 38A in one session: about eight forms at most |
+| What a ticket is | A feature, or a group of its parts, small enough to be built and proven in Step 35 in one session: about eight forms at most |
 | A larger feature | Split along its parts, each piece testable alone. A group of parts takes the number of its first part |
 | Layouts and shared components | The `layouts` package and the shared components that no other feature describes belong to f-010, the design system. A component that one feature describes belongs to that feature. Each shared component is its own ticket |
 | A group of tickets | About six tickets that follow each other in build order, from four to eight, holding what David can try together: a group ends where a feature is finished, never in the middle of one that David could only half try. The first group holds the layouts, the shared components and the sign-in, however many tickets they need. In `ticket-list.md`: `## Groups`, a table `\| Group \| Tickets \| What David can try \|`, the group a number and the tickets their numbers `{nn}` from first to last, as `01 to 06` |

@@ -1,7 +1,7 @@
 ---
 title: "d34-reference"
 doc-id: "mb-b9f09cb4"
-updated: "2026-12-26"
+updated: "2027-01-01"
 type: step
 aliases: ["mb-b9f09cb4"]
 ---
@@ -37,4 +37,4 @@ What the agent does at Step 34, in order. Agent-facing. Fixed values: [[[pdlf:ap
 ## 5. The end
 
 14. Copy the rework list into the step folder. Then scan everything the step wrote that will be committed with `gitleaks` ([[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md), Execution Sequence, item 6). Complete the Step 34 `steps` row with the ledger values in the configuration, and write the Full BFT record and the Step Receipt, from the [[[pdlf:pdlf-library/templates-local/step-receipt-template|Step Receipt Template]]](C:/pdlf/pdlf-library/templates-local/step-receipt-template.md).
-15. Explain what was done, that Phase D is closed and that the build loop begins at Step 35. Close the step, then end the planned stop, as Closing a Step and At a Planned Stop of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) set out.
+15. Explain what was done, that Phase D is closed and that the building of the tickets begins, at Step 35. Close the step, then end the planned stop, as Closing a Step and At a Planned Stop of [[[pdlf:pdlf-library/specifications-local/spec-execution-discipline|Spec: Execution Discipline]]](C:/pdlf/pdlf-library/specifications-local/spec-execution-discipline.md) set out.

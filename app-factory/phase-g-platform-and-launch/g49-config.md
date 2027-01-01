@@ -1,6 +1,6 @@
 ---
 title: "g49-config"
-updated: "2026-12-28"
+updated: "2027-01-01"
 doc-id: "mb-4cff0502"
 type: step
 tags: ["PDLF", "hosting", "security", "outside services"]
@@ -33,7 +33,7 @@ The fixed values of Step 49. Agent-facing. What the agent does, in order: [[[pdl
 |---|---|
 | Mgmt, published | Step 44 of this run; `https://mgmt.mybizz.live` |
 | Mgmt's server code | `C:\dev\dev-mb-5-mgmt\mb-5-mgmt` |
-| The provisioning runner's code | `C:\dev\dev-mb-5-mgmt\mb-5-mgmt-deploy`, built by Mgmt's Steps 35 to 39 |
+| The provisioning runner's code | `C:\dev\dev-mb-5-mgmt\mb-5-mgmt-deploy`, built by Mgmt's Step 35 |
 | Mgmt's task notes | `mb-5-mgmt-project-library\planned-work\`: `ai-gateway-accounts.md`, `mgmt-r2-bucket.md`, `mybizz-live-routes.md`, `paddle-account-and-product.md` |
 | Hosting specification | [[[default:specifications-global/spec-client-instance-hosting\|Client Instance Hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) |
 | Server management | [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-074/specification\|f-074]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-074/specification.md) |

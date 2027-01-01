@@ -57,7 +57,7 @@ class Tools(unittest.TestCase):
         self.assertEqual(numbers(none)[0], 0, none)
 
     def test_the_system_map_is_current_and_holds_every_step(self):
-        self.assertEqual(run(f"{SCRIPTS}/build-sysmap.py"), (0, "up to date: 49 steps\n"))
+        self.assertEqual(run(f"{SCRIPTS}/build-sysmap.py"), (0, "up to date: 41 steps\n"))
 
     def test_the_installer_adds_what_is_missing_and_nothing_else(self):
         with tempfile.TemporaryDirectory() as home:

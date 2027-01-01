@@ -1,7 +1,7 @@
 ---
 title: "d34-config"
 doc-id: "mb-192abeee"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: step
 tags: ["PDLF", "security", "database"]
 aliases: ["mb-192abeee"]
@@ -19,7 +19,7 @@ The fixed values of Step 34. Agent-facing. What the agent does, in order: [[[pdl
 | Carried out by | Claude Code, with the skills below; David decides findings and answers the gate |
 | Runs for | Every run that reached Step 33 |
 | Previous step | 33 |
-| Next step | 35, the first step of Phase E |
+| Next step | 35, the step of Phase E |
 | Gate | `architecture-verified` ([[[pdlf:pdlf-library/specifications-local/spec-gate-procedure\|Spec: Gate Procedure]]](C:/pdlf/pdlf-library/specifications-local/spec-gate-procedure.md)) |
 | BFT level | Full (gate) |
 | Sentinel scrutiny | Very High |

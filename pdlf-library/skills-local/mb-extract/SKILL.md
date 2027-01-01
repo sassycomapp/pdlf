@@ -40,7 +40,7 @@ For a step, think of the rules nobody named: security, roles, languages, screens
 
 ## 4. The files
 
-One file for each subject, so that each piece of work opens only what it needs. No file holds more than 30,000 characters; the program refuses a larger one. All stand in the folder of the step that asks: `/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/{step folder}/librarian/` (`e39` for a ticket).
+One file for each subject, so that each piece of work opens only what it needs. No file holds more than 30,000 characters; the program refuses a larger one. All stand in the folder of the step that asks: `/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/{step folder}/librarian/` (for a ticket `e35/librarian/{ticket}/`, the ticket's own folder).
 
 The name says what is in it, so that nobody has to open a file to know: `{slug}-{step folder}-{run}-{subject}-extract.md`, for a ticket `{slug}-{step folder}-{run}-{ticket}-{subject}-extract.md`. Subjects such as `intent` (scope, ticket, plan), `rules-roles`, `rules-buttons`, `screens-f-001`, `theme` or `data`. For screens, also the properties of the components they use and the rules for names.
 

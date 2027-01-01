@@ -1,7 +1,7 @@
 ---
 title: "pdlf-skills-scoping-strategy"
 doc-id: "mb-bf8e49f0"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: system
 tags: ["PDLF"]
 aliases: ["mb-bf8e49f0"]
@@ -96,7 +96,7 @@ Every result has one home, and a fact lives in only one of them.
 | Which steps use each skill | The PDLF Steps column of `skills-catalog.md` |
 | How the skills are scoped | This document |
 
-**The PDLF Steps column** lists, for each skill, the app-factory codes of the steps that use it, separated by commas, for example `b11, c17, e35a`. The column only mirrors the step configurations. Where the two differ, the configuration is right and the column is corrected.
+**The PDLF Steps column** lists, for each skill, the app-factory codes of the steps that use it, separated by commas, for example `b11, c17, e35`. The column only mirrors the step configurations. Where the two differ, the configuration is right and the column is corrected.
 
 ## Links
 

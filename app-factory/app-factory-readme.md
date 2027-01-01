@@ -1,7 +1,7 @@
 ---
 title: "README"
 doc-id: "mb-ab3dbf19"
-updated: "2026-12-28"
+updated: "2027-01-01"
 type: step
 aliases: ["mb-ab3dbf19"]
 ---
@@ -17,7 +17,7 @@ The app factory holds every step of PDLF, in the phase it belongs to. How PDLF w
 | `phase-b-discover-and-define/` | 11 to 16 | Sets up the project and defines the application |
 | `phase-c-design-and-plan/` | 17 to 28 | Designs and plans the application |
 | `phase-d-scaffold-and-assemble/` | 29 to 34 | Builds the application's scaffold |
-| `phase-e-build-and-verify/` | 35 to 40B | Builds the application ticket by ticket and verifies it |
+| `phase-e-build-and-verify/` | 35 | Builds the application ticket by ticket and verifies it |
 | `phase-f-ship-and-monitor/` | 41 to 46 | Releases the application and learns from the run |
 | `phase-g-platform-and-launch/` | 47 to 52 | The client app, the release image, the platform, the test client and the launch |
 
@@ -32,7 +32,7 @@ The order each run takes through the steps is in [[[pdlf:app-factory/phase-a-ini
   - `b11-explainer.md`: what the step is, how it works and why;
   - `b11-decision-tree.html`: the picture of the reference.
 - Step numbers are global, behind the phase letter. A number is the step's identity in the ledger, the gates, the receipts and every document, so steps are never renumbered.
-- Inserted steps carry a lowercase letter after the number: `e35a`, `e38a`, `e40b`, `f42a`.
+- An inserted step carries a lowercase letter after the number: `f42a`.
 - Numbers 13, 24, 25, 27, 28, 29 and 30 are not used as steps. Each keeps one placeholder file (for example `c24-placeholder.md`), so the gap is visible.
 
 ## The build plan

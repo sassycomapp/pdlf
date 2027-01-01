@@ -1,7 +1,7 @@
 ---
 title: "b15-explainer"
 doc-id: "mb-f8dcddc6"
-updated: "2026-12-26"
+updated: "2027-01-01"
 type: step
 aliases: ["mb-f8dcddc6"]
 ---
@@ -35,7 +35,7 @@ Finally the agent checks everything against tests DC-01 and DC-04 to DC-08, Sent
 - **One plan, every decision.** The engineering review amends the same plan as the CEO review, so the concept, the scope and the architecture are read together, in one place.
 - **Each review at its own depth.** Step 14 settled what to build; Step 15 settles how. David is not asked the same question twice.
 - **The app keeps one access matrix and one threat model.** Every feature extends them, so the tests built from them always cover the whole application, not one feature at a time.
-- **PDLF writes its own test plan.** GStack's test plan says what to test; PDLF's ties every flow to the test suite's numbered tests, so Steps 35 to 38 run exactly what was planned.
+- **PDLF writes its own test plan.** GStack's test plan says what to test; PDLF's ties every flow to the test suite's numbered tests, so Step 35 runs exactly what was planned.
 - **Nothing weak is published.** The project library is public. It records boundaries and controls; an open weakness stays in the ledger until it is fixed.
 - **The feature folder is the complete requirement.** Every later step that designs, builds or tests a feature reads that folder, so no feature goes on without one.
 - **Global documents stay global.** A global decision that serves only this application is proposed for its own project library, because the global library depends on no application.

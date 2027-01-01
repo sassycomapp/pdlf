@@ -34,7 +34,7 @@ A run takes its rules from the skill `pdlf-init`, the step files and the project
 
 ## 2. The steps and phases
 
-PDLF has 49 steps in seven phases. A step's number is its name, not its place: only the route sets the order.
+PDLF has 41 steps in seven phases. A step's number is its name, not its place: only the route sets the order.
 
 | Phase | Steps | What it does |
 |---|---|---|
@@ -42,7 +42,7 @@ PDLF has 49 steps in seven phases. A step's number is its name, not its place: o
 | B, Discover and Define | 11, 12, 14 to 16 | Sets up the project and defines the application |
 | C, Design and Plan | 17 to 23, 26 | Tables, tickets, design system and screens |
 | D, Scaffold and Assemble | 31 to 34 | The skeleton of the application |
-| E, Build and Verify | 35 to 40B | Builds and proves one ticket at a time |
+| E, Build and Verify | 35 | Builds and proves one ticket at a time |
 | F, Ship and Monitor | 41 to 46 | Releases the application and learns from the run |
 | G, Platform and Launch | 47 to 52 | The client app, the release image, the platform, the test client and the launch |
 
@@ -104,7 +104,7 @@ Why: David always knows what was done without having to steer it, and no session
 
 ### The ticket
 
-The application is built one ticket at a time. Claude does one ticket from Step 35 to Step 39, in the order 35, 35A, 40, 40B, 36, 37, 38, 38A, 39. It builds the server code and the forms and connects them itself. About six tickets that follow each other form a group; when all of them are ready, David tries their features in the browser and signs them off at one gate. The security review of Sentinel and the inspection of the whole ticket are done by the QC, a separate agent with an empty memory, and only the QC can lock the ticket. Findings from the reviews are fixed together at Step 39.
+The application is built one ticket at a time. Step 35 does one ticket completely, in 30 numbered activities: it builds the server code and the forms, connects them, tests and reviews them, and tries them in the browser. About six tickets that follow each other form a group; when all of them are ready, David tries their features in the browser and signs them off at one gate. The security review of Sentinel and the inspection of the whole ticket are done by the QC, a separate agent with an empty memory, and only the QC can lock the ticket. Every finding is corrected inside the step, and only what changed is looked at again.
 
 ### Gates
 
@@ -116,7 +116,7 @@ A gate is a hard stop where David approves a commitment before anything is built
 | `concept-locked` | 21 |
 | `screens-approved` | 26 |
 | `architecture-verified` | 34 |
-| `build-verified` | 39, for each ticket, asked once for a group |
+| `build-verified` | 35, for each ticket, asked once for a group |
 | `production-released` | 44 |
 | `released` | 46 |
 

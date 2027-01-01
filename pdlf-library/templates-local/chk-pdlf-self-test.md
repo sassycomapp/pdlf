@@ -1,7 +1,7 @@
 ---
 title: "chk-pdlf-self-test"
 doc-id: "mb-afcdd367"
-updated: "2026-12-31"
+updated: "2027-01-01"
 type: template
 aliases: ["mb-afcdd367"]
 ---
@@ -30,7 +30,7 @@ Run per step file, or against a live step execution. A step's reference links to
 | 1.5 | BFT run at the step's assigned level, with non-boilerplate answers | Cross-check the level set in the step's config; for a live run, confirm each answer is specific to the step, not generic |
 | 1.6 | Ledger row matches [[[pdlf:pdlf-library/specifications-local/spec-postgres-ledger\|Spec: Postgres Ledger]]](C:/pdlf/pdlf-library/specifications-local/spec-postgres-ledger.md)'s schema exactly | Compare the step's ledger-write substep against the real `steps` table columns |
 | 1.7 | Step Receipt generated from the ledger row, not composed separately | Confirm the receipt substep says "generate from the row just written," not "write a summary" |
-| 1.8 | The step closes itself: nothing technical open, session page, devlog, work saved with `pdlf-commit.sh`; it writes no memory | Confirm the last item of the reference closes the step as the execution discipline sets out (Steps 35 to 38A go straight on), with no other commit, push, memory or dream-cycle action |
+| 1.8 | The step closes itself: nothing technical open, session page, devlog, work saved with `pdlf-commit.sh`; it writes no memory | Confirm the last item of the reference closes the step as the execution discipline sets out, with no other commit, push, memory or dream-cycle action |
 | 1.9 | The run goes on to the next planned stop, and stops there | Confirm the last item of a step on the list of planned stops ends the stop, and of every other step the step report |
 
 ## 2. Gate Integrity
