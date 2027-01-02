@@ -11,9 +11,11 @@ You name the passages. The program `extract.py` copies them. You never type the 
 For a project, in one message:
 
 - What this step's folder already holds: list `/mnt/c/dev/dev-{slug}/{slug}-project-library/pdlf-outputs/{step folder}/librarian/`. What it holds is not made again.
-- What the earlier steps hold: `python3 /mnt/c/mybizz/scripts/extract.py saved SLUG WORDS / OTHER WORDS`.
+- What the earlier steps hold, of this application and of every other application: `python3 /mnt/c/mybizz/scripts/extract.py saved SLUG WORDS / OTHER WORDS`.
 
 A passage marked `STANDS` is the exact text of its document as it is now. Copy its file into this step's folder: `python3 /mnt/c/mybizz/scripts/extract.py copy SAVED EXTRACT`, with the name of this step (section 4). The program takes over what still stands and names what does not: `FETCH AGAIN` is fetched from its document with `extract.py add`, `SEARCH AGAIN` is searched anew. The old file stays as it is.
+
+Most features are shared, so a later application finds much of its work already done by an earlier one. Of another application the program gives only what was copied from shared documents. What belongs to that application alone is never shown and never copied: search the same subject for this application.
 
 ## 2. Only what is missing
 

@@ -1,7 +1,7 @@
 ---
 title: "librarian-scope"
 doc-id: "mb-30ca0b6f"
-updated: "2027-01-01"
+updated: "2027-01-02"
 type: system
 tags: ["PDLF", "documents"]
 aliases: ["mb-30ca0b6f"]
@@ -55,7 +55,7 @@ The Mybizz documents are a closed and countable body of knowledge. An answer is 
 
 | No. | Action |
 |---|---|
-| 1 | Look in the `librarian\` folders of the earlier steps. A program says which passages still equal their source. A file that still stands is copied into this step's folder; what has changed is fetched anew. Look up the work in the catalogue as well, because a saved file knows no document written after it |
+| 1 | Look in the `librarian\` folders of the earlier steps, of this application and of every other application. Of another application only what comes from shared documents is used. A program says which passages still equal their source. A file that still stands is copied into this step's folder; what has changed is fetched anew. Look up the work in the catalogue as well, because a saved file knows no document written after it |
 | 2 | Run `reading-list.py` for the step, and follow the links with `map-links.py` |
 | 3 | Search GBrain, only for what the first two did not settle. Read `spec-search-lexicon`, replace everyday words with the documents' words, name the types wanted, and use the tool `search`, never `query`. A document found only this way lacks a link; the link is added |
 | 4 | Open each passage in its file, at its heading. The file is the source; the catalogue and GBrain only lead to it |

@@ -1,7 +1,7 @@
 ---
 title: "b11-config"
 doc-id: "mb-ea7e8074"
-updated: "2027-01-01"
+updated: "2027-01-02"
 type: step
 tags: ["PDLF", "access and roles", "hosting"]
 aliases: ["mb-ea7e8074"]
@@ -216,7 +216,7 @@ The folder holds spec sheets only, because everything in it is public. `pilot-do
 
 ## Users service settings
 
-They apply to App 1, App 3 and Mgmt. David switches the Users service on in the Anvil editor, allowing authenticator apps, security keys (FIDO2) and two-factor reset by email. The agent then sets the values below in `anvil.yaml` with the `anvil-yaml` skill, with David's permission, as [[[default:shared-features/shared-f-001/specification|f-001 Specification]]](C:/dev/project-library-global/shared-features/shared-f-001/specification.md) section 1.1 sets them and [[[pdlf:pdlf-library/policy-local/pol-anvil-platform|Policy: Anvil Platform]]](C:/pdlf/pdlf-library/policy-local/pol-anvil-platform.md) allows. It checks them whether or not the service was already on. App 3 carries them for every client instance.
+They apply to App 1, App 3 and Mgmt. David switches the Users service on in the Anvil editor, allowing authenticator apps and security keys (FIDO2), with two-factor reset by email off. The agent then sets the values below in `anvil.yaml` with the `anvil-yaml` skill, with David's permission, as [[[default:shared-features/shared-f-001/specification|f-001 Specification]]](C:/dev/project-library-global/shared-features/shared-f-001/specification.md) section 1.1 sets them and [[[pdlf:pdlf-library/policy-local/pol-anvil-platform|Policy: Anvil Platform]]](C:/pdlf/pdlf-library/policy-local/pol-anvil-platform.md) allows. It checks them whether or not the service was already on. App 3 carries them for every client instance.
 
 | Setting in `anvil.yaml` | Value |
 |---|---|
@@ -224,7 +224,8 @@ They apply to App 1, App 3 and Mgmt. David switches the Users service on in the 
 | `allow_signup` | `false` |
 | `confirm_email` | `true` |
 | `allow_remember_me` | `false` |
-| `require_mfa` | `true`; authenticator apps and security keys (FIDO2); two-factor reset by email allowed |
+| `require_mfa` | `true`; authenticator apps and security keys (FIDO2) |
+| `allow_mfa_email_reset` | `false` |
 | `mfa_timeout_days` | `0` |
 | `require_secure_passwords` | `true` |
 | `use_token`, `use_google`, `use_facebook`, `use_microsoft`, `use_saml` | `false` |

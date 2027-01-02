@@ -1,7 +1,7 @@
 ---
 title: "spec-execution-discipline"
 doc-id: "mb-913cd6af"
-updated: "2027-01-01"
+updated: "2027-01-02"
 type: specification
 tags: ["PDLF"]
 aliases: ["mb-913cd6af"]
@@ -132,7 +132,7 @@ Which documents are canonical is set in [[[pdlf:pdlf-library/policy-local/pol-me
 
 - **One folder.** Claude and the QC look for every rule and fact in the step's own folder first: `{slug}-project-library\pdlf-outputs\{step folder}\librarian\`. A ticket has its own folder in it, `e35\librarian\{ticket}\`. They open no `librarian` folder of another step. Besides it they open the step's own documents, the work itself and the application's code.
 - **Not there: ask the Librarian,** as often as needed, with the step, its run and what is missing. What stands in the folder is not asked again.
-- **Only the Librarian searches** in a project workspace. The Librarian looks first in the `librarian` folders of the earlier steps and tickets. A file there that still says what its source says is copied into this step's folder; one that does not is fetched anew from the source. Then comes the catalogue, then GBrain with `search`, never `query`.
+- **Only the Librarian searches** in a project workspace. The Librarian looks first in the `librarian` folders of the earlier steps and tickets, of this application and of every other application. Of another application only what comes from shared documents is used. A file there that still says what its source says is copied into this step's folder; one that does not is fetched anew from the source. Then comes the catalogue, then GBrain with `search`, never `query`.
 - **The files hold what governs.** Each holds one subject and says so in its name. A program copies the passages from their sources, word for word with their address, and compares them again at `finish`, so reading a passage there is reading it at its source.
 - **Before each item,** the passages that govern it are read, before anything the item produces is written.
 - **After a memory clear** the passages of the item in hand are read again before the work goes on. A summary of an earlier part is no source.

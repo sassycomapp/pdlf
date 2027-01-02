@@ -1,7 +1,7 @@
 ---
 title: "b11-reference"
 doc-id: "mb-71ad6f4f"
-updated: "2026-12-26"
+updated: "2027-01-02"
 type: step
 aliases: ["mb-71ad6f4f"]
 ---
@@ -54,7 +54,7 @@ Route C does only what is missing or wrong, for any app or repository that alrea
 ## 5. Setting up one app
 
 27. Use the `wizard` skill to give David exact numbered instructions, as steps in the conversation, never as a script, each web page by its full address:
-    - every app: create the app `{app}` in his Anvil account; connect it to GitHub as `sassycomapp/{app}`; switch on the Users service, allowing authenticator apps, security keys (FIDO2) and two-factor reset by email;
+    - every app: create the app `{app}` in his Anvil account; connect it to GitHub as `sassycomapp/{app}`; switch on the Users service, allowing authenticator apps and security keys (FIDO2), with two-factor reset by email off;
     - App 1 and Mgmt: add the theme dependency and Anvil Routing as the configuration sets out (Settings → Dependencies; remove Anvil's Material 3 Theme if it is listed); add the text column `role` to the Users table in the Data Tables view; set the web address in Anvil (Publish, custom domain) and in Cloudflare (an `A` record to the address Anvil shows, proxied);
     - App 1 and Mgmt: make the folder for the forms' spec sheets, as the configuration sets out under The spec sheets' folder;
     - App 3: in Settings → Dependencies, remove every dependency listed and add `{slug}-app2`, as the configuration sets out under App 3's dependency;

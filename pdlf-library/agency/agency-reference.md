@@ -1,6 +1,6 @@
 ---
 title: "agency-reference"
-updated: "2027-01-01"
+updated: "2027-01-02"
 doc-id: "mb-6dc4bc43"
 type: system
 tags: ["PDLF", "documents"]
@@ -22,7 +22,7 @@ Every `pdlf-task.py` and `pdlf-sql.sh` command is run as a command of its own, e
 
 ## The Librarian supplies the rules
 
-6. Look first in the folders of the earlier steps: `python3 /mnt/c/mybizz/scripts/extract.py saved PROJECT WORDS / OTHER WORDS`.
+6. Look first in the folders of the earlier steps, of this application and of every other application: `python3 /mnt/c/mybizz/scripts/extract.py saved PROJECT WORDS / OTHER WORDS`.
 7. A file whose passages stand is copied into this step's folder: `python3 /mnt/c/mybizz/scripts/extract.py copy SAVED EXTRACT`. What it names as changed is fetched anew.
 8. Only for what is missing: the catalogue, the reading list of the step, then GBrain with `search`. `extract.py make LIST EXTRACT` copies each passage from its document, word for word, with its address.
 9. One subject to a file, and the subject in its name. Name conflicts and what has no source. Return the path of each file.

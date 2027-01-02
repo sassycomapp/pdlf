@@ -1,6 +1,6 @@
 ---
 title: "agency-explainer"
-updated: "2027-01-01"
+updated: "2027-01-02"
 doc-id: "mb-fc7b152a"
 type: system
 tags: ["PDLF", "documents"]
@@ -18,7 +18,7 @@ It answers two facts. Mybizz keeps its rules in a few thousand linked documents,
 
 1. Claude does the step with the skill that PDLF names for it. It saves its work section by section, so that it can go on from the file.
 2. What it must know stands in the step's own `librarian` folder. What is missing there, it asks of the Librarian.
-3. The Librarian looks first in what it saved for the earlier steps, and copies what still holds. Only the rest is fetched anew, word for word, from the source.
+3. The Librarian looks first in what it saved for the earlier steps, of this application and of every other application, and copies what still holds. Only the rest is fetched anew, word for word, from the source.
 4. When the step is finished, a program looks whether the evidence is there.
 5. A fresh QC compares the work with what was specified, and lists the faults.
 6. Claude corrects them, and a QC looks at the corrections.
